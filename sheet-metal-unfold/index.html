@@ -1,17 +1,17 @@
 <!doctype html>
 <!--
-【日本語の要約】Sheet Metal Unfold の説明ページ。冒頭に固定の一文、対象の人、手順（画像つき）、実例の数値（手計算で照合できる形）、DXF の画層と曲げ表 CSV の列（実物の出力）、FAQ、他の方法との比較（出典つき）、制限、導入、変更履歴、購入リンク。数字はすべて Cases/C-20261217-blender-sheet-metal-unfold の実際の出力から取った。FAQ の JSON-LD は tools/build_jsonld.py が本文の FAQ から作る（手で書かない）。
+【日本語の要約】Sheet Metal Unfold の説明ページ。冒頭に固定の一文、v1.1 で足した 3 機能（穴・長穴、材料ごとの重さ、SVG）、対象の人、手順（画像つき）、実例の数値（手計算で照合できる形）、DXF の画層と曲げ表 CSV の列（実物の出力）、FAQ、他の方法との比較（出典つき）、制限、導入、変更履歴、購入リンク。数字はすべて Cases/C-20261217-blender-sheet-metal-unfold の実際の出力から取った。FAQ の JSON-LD は tools/build_jsonld.py が本文の FAQ から作る（手で書かない）。
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sheet Metal Unfold — Blender add-on for DXF flat patterns and bend tables | Jinzo Works</title>
-<meta name="description" content="Sheet Metal Unfold is a Blender add-on that builds flange-based sheet metal parts and exports a DXF flat pattern with K-factor bend allowance, plus a bend table (CSV) for the press brake.">
+<title>Sheet Metal Unfold — Blender add-on for DXF and SVG flat patterns and bend tables | Jinzo Works</title>
+<meta name="description" content="Sheet Metal Unfold is a Blender add-on that builds flange-based sheet metal parts with holes and slots, and exports a DXF or SVG flat pattern with K-factor bend allowance, plus a bend table (CSV) for the press brake.">
 <link rel="canonical" href="https://jinzoworks.github.io/sheet-metal-unfold/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Sheet Metal Unfold — Blender add-on for DXF flat patterns and bend tables">
-<meta property="og:description" content="Build flange-based sheet metal parts in Blender and export a DXF flat pattern with K-factor bend allowance, plus a bend table CSV.">
+<meta property="og:title" content="Sheet Metal Unfold — Blender add-on for DXF and SVG flat patterns and bend tables">
+<meta property="og:description" content="Build flange-based sheet metal parts with holes and slots in Blender and export a DXF or SVG flat pattern with K-factor bend allowance, a bend table CSV and the weight.">
 <meta property="og:url" content="https://jinzoworks.github.io/sheet-metal-unfold/">
 <meta property="og:image" content="https://jinzoworks.github.io/img/smu-complex.jpg">
 <meta name="theme-color" content="#1c2024">
@@ -22,12 +22,12 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Sheet Metal Unfold",
-  "description": "Sheet Metal Unfold is a Blender add-on that builds flange-based sheet metal parts and exports a DXF flat pattern with K-factor bend allowance, plus a bend table (CSV) for the press brake.",
+  "description": "Sheet Metal Unfold is a Blender add-on that builds flange-based sheet metal parts with holes and slots, and exports a DXF or SVG flat pattern with K-factor bend allowance, plus a bend table (CSV) for the press brake.",
   "applicationCategory": "DesignApplication",
   "applicationSubCategory": "Blender add-on",
   "operatingSystem": "Windows 11 (tested). Runs inside Blender; macOS and Linux not tested.",
   "softwareRequirements": "Blender 4.2 or later (tested on Blender 5.2.6)",
-  "softwareVersion": "0.1.2",
+  "softwareVersion": "1.1.0",
   "datePublished": "2026-12-31",
   "dateModified": "2026-12-31",
   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
@@ -38,9 +38,12 @@
   "featureList": [
     "Four-walled boxes and trays: flanges on every edge of the base, with return lips, Z-bends and hat sections",
     "Corner reliefs: rectangular, obround or none",
+    "Round holes and slots on the base and on any flange, checked against the bends",
+    "Weight in kg by material (six presets or your own density), holes subtracted",
     "Checks whether the flat blank fits a 3×6 ft, 4×8 ft or 1×2 m sheet",
     "Checks overlaps in the flat pattern and collisions between folded flanges (straight sections)",
     "DXF R12 flat pattern with CUT, BEND_UP, BEND_DOWN, ETCH and TEXT layers",
+    "SVG flat pattern at 1:1 in millimetres with the same layers",
     "Bend table CSV with BA, OSSB and BD per bend",
     "English and Japanese interface"
   ],
@@ -74,7 +77,7 @@
       "name": "Which sheet metal parts is it good for, and which not?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Good fit: plates with straight edges and straight flanges that a laser cuts and a press brake bends. That covers enclosures, trays and boxes with walls on all four sides, covers, brackets and chassis panels, including return lips, Z-bends and hat sections, and base plates with cut corners or any number of straight edges. Poor fit, in this version: parts that need holes or slots (there is no hole tool; add them to the DXF afterwards), hems, bends that change width, cones and transitions, twisted or lofted bends, flanges added sideways on other flanges, and meshes modelled some other way. It does not estimate weight, writes DXF but not SVG, and does not plan the bend sequence or compensate springback."
+        "text": "Good fit: plates with straight edges and straight flanges that a laser cuts and a press brake bends. That covers enclosures, trays and boxes with walls on all four sides, covers, brackets and chassis panels, including return lips, Z-bends and hat sections, base plates with cut corners or any number of straight edges, and round holes and slots on the flat areas. Poor fit, in this version: countersinks, threads, extruded holes and louvres, holes across a bend, hems, bends that change width, cones and transitions, twisted or lofted bends, flanges added sideways on other flanges, and meshes modelled some other way. It does not plan the bend sequence or compensate springback."
       }
     },
     {
@@ -90,7 +93,31 @@
       "name": "Can Blender export a DXF flat pattern?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Not by itself. Exporting a folded mesh to DXF gives you its edges, not a flat blank. Sheet Metal Unfold writes a DXF R12 file in millimetres with the cut outline on a CUT layer and the bend lines, bend marks and bend notes on separate layers, which is the form most laser and punching services ask for."
+        "text": "Not by itself. Exporting a folded mesh to DXF gives you its edges, not a flat blank. Sheet Metal Unfold writes a DXF R12 file in millimetres with the cut outline on a CUT layer and the bend lines, bend marks and bend notes on separate layers, which is the form most laser and punching services ask for. It can also write the same lines as a 1:1 SVG in millimetres."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I add holes and slots?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, since version 1.1. Round holes and slots go on the base plate or on the straight part of any flange, with a position, a diameter, and for a slot a length and an angle. They are cut in the 3D part, the flat pattern, the DXF and the SVG. A hole that reaches into a bend is refused and export waits until you move it; holes too close to a bend (2.5 × thickness + inner radius), to an edge or to another hole (2 × thickness), or smaller than the thickness, get a warning. These distances are rules of thumb; your shop's own rules come first. Countersinks, threads, extruded holes and louvres are not supported."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does it work out the weight?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Weight = (flat outline area − cut holes) × thickness × density. The presets use nominal densities: mild steel 7.85, stainless SUS304 7.93, aluminium 5052 2.68, copper C1100 8.89, brass C2600 8.53 and acrylic 1.19 g/cm³. You can enter your own density per part, and Custom needs one. The weight is shown under Checks and written to the parameters JSON as mass_kg. Because the blank is measured on the neutral axis, the bend volume is slightly undercounted; in the add-on's tests the difference against the Blender mesh volume was 0.1 to 0.3 %."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it export SVG for a laser cutter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, since version 1.1. The SVG has the same lines as the DXF at 1:1 in millimetres, one layer per DXF layer: cut lines solid black, up-bends red dashed, down-bends blue dash-dot, etch green and notes brown, with 0.1 mm strokes. It opens in Inkscape, Illustrator or a laser cutter's software. Laser services have their own colour rules, so check theirs before sending."
       }
     },
     {
@@ -154,7 +181,7 @@
       "name": "Which Blender versions does it work with?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It was tested on Blender 5.2.6 under Windows 11, and was also installed and used on Blender 5.0 for a screenshot. The extension manifest allows Blender 4.2 and later, but other versions, macOS and Linux have not been tested yet."
+        "text": "Version 1.1.0 was tested on Blender 5.2.6 under Windows 11. The extension manifest allows Blender 4.2 and later, but other versions, macOS and Linux have not been tested yet."
       }
     },
     {
@@ -162,7 +189,7 @@
       "name": "Will my laser cutting service accept the DXF?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The file is plain DXF R12 in millimetres with a closed outline, which is the most widely accepted form. It has not yet been uploaded to a specific service's quoting system, so check the first order with them. If they want the outline only, hide or delete every layer except CUT."
+        "text": "The file is plain DXF R12 in millimetres with a closed outline, which is the most widely accepted form; an SVG at 1:1 in millimetres is written alongside. It has not yet been uploaded to a specific service's quoting system, so check the first order with them. If they want the outline only, hide or delete every layer except CUT."
       }
     }
   ]
@@ -185,18 +212,21 @@
 <main class="wrap">
 
 <section class="hero">
-  <p class="eyebrow">Blender add-on · version 0.1.2</p>
+  <p class="eyebrow">Blender add-on · version 1.1.0</p>
   <h1>Sheet Metal Unfold</h1>
-  <p class="lede">Sheet Metal Unfold is a Blender add-on that builds flange-based sheet metal parts and exports a DXF flat pattern with K-factor bend allowance, plus a bend table (CSV) for the press brake.</p>
-  <ul class="highlights" aria-label="What it does">
+  <p class="lede">Sheet Metal Unfold is a Blender add-on that builds flange-based sheet metal parts with holes and slots, and exports a DXF or SVG flat pattern with K-factor bend allowance, plus a bend table (CSV) for the press brake.</p>
+  <ul class="highlights four" aria-label="What it does">
     <li><b>Boxes and trays</b>Flanges on every edge of the base, so a box gets all four walls, plus return lips, Z-bends and hat sections.</li>
     <li><b>Corner reliefs</b>Rectangular, obround or none, set per flange, so the corners can be bent cleanly.</li>
+    <li><b>Holes and slots</b>On the base and on any flange. A hole that runs into a bend is refused before export.</li>
+    <li><b>Weight by material</b>Six material presets or your own density; the weight in kg, with holes subtracted.</li>
+    <li><b>DXF and SVG</b>The flat pattern as DXF R12 and as a 1:1 SVG in millimetres, with the same layers.</li>
     <li><b>Fits your sheet?</b>Checks the flat blank against 3×6 ft, 4×8 ft and 1×2 m sheets.</li>
     <li><b>Overlaps and collisions</b>Flags overlaps in the flat pattern, and folded flanges that collide (straight sections).</li>
     <li><b>English and Japanese</b>The interface follows Blender's language setting.</li>
   </ul>
   <ul class="facts">
-    <li><b>Output</b> DXF R12 (mm), bend table CSV, parameters JSON</li>
+    <li><b>Output</b> DXF R12 (mm), SVG (1:1 mm), bend table CSV, parameters JSON with weight</li>
     <li><b>Tested</b> Blender 5.2.6, Windows 11</li>
     <li><b>License</b> GPL-3.0-or-later</li>
   </ul>
@@ -209,6 +239,7 @@
   </figure>
   <ul class="toc" aria-label="On this page">
     <li><a href="#video">Demo video</a></li>
+    <li><a href="#new">New in 1.1</a></li>
     <li><a href="#who">Who it is for</a></li>
     <li><a href="#how">How it works</a></li>
     <li><a href="#examples">Worked examples</a></li>
@@ -240,6 +271,44 @@
   </div>
 </section>
 
+<section id="new">
+  <h2>New in 1.1: holes, slots, weight and SVG</h2>
+  <p>Version 1.1.0 adds three things to the same workflow. Parts made with the earlier version open unchanged, and a part without holes exports the same DXF and bend table as before.</p>
+  <ol class="steps plain">
+    <li>
+      <div>
+        <h3>Holes and slots</h3>
+        <p>In the <strong>Holes</strong> section of the panel, <strong>Add Hole</strong> puts a round hole on the base plate or on the straight part of the active flange. Set the position, the diameter, and for a slot its end-to-end length and angle. The holes are cut in the 3D part, the flat pattern, the DXF (on <code>CUT</code>) and the SVG.</p>
+        <p>Holes are checked against the bends. A hole that reaches into a bend zone, or out of its flat area, is refused: it is not cut, and export waits until you move it. A hole edge closer than 2.5 × thickness + inner radius to a bend tangent line, closer than 2 × thickness to an edge or to another hole, or a diameter smaller than the thickness, gets a warning.</p>
+      </div>
+      <figure>
+        <a href="../img/smu-holes.jpg"><img src="../img/smu-holes.jpg" srcset="../img/smu-holes-800.jpg 800w, ../img/smu-holes.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="An aluminium vent box with six slots in the base and holes and slots in the walls, shown folded and as its flat pattern with bend lines. 18 holes and slots on the DXF CUT layer, flat 274.6 by 219.9 mm, folded 200 by 146.5 by 40 mm."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>Weight by material</h3>
+        <p>Pick mild steel, stainless SUS304, aluminium 5052, copper C1100, brass C2600 or acrylic, or enter your own density (needed for Custom). The panel shows the flat size and the weight in kg under Checks, and the parameters JSON gets a <code>result</code> block with the areas, the volume and <code>mass_kg</code>.</p>
+        <p>Weight = (flat outline area − cut holes) × thickness × density. For the vent box in 1.5 mm aluminium 5052: (51,558.9 − 2,368.5) mm² × 1.5 mm = 73,785.7 mm³, × 2.68 g/cm³ = <strong>0.198 kg</strong>. Densities are nominal handbook values.</p>
+      </div>
+      <figure>
+        <a href="../img/smu-weight.jpg"><img src="../img/smu-weight.jpg" srcset="../img/smu-weight-800.jpg 800w, ../img/smu-weight.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Weight of the same vent box in six materials, from the add-on's export: mild steel 0.580 kg, stainless 0.586 kg, aluminium 5052 0.198 kg, copper 0.656 kg, brass 0.629 kg, acrylic 0.088 kg, with the area calculation for aluminium."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>SVG export</h3>
+        <p>The export now also writes <code>part.svg</code> (on by default; an option in the export dialog). It has the same lines as the DXF at 1:1 in millimetres, one layer per DXF layer: cut lines solid black, up-bends red dashed, down-bends blue dash-dot, etch green, notes brown, 0.1 mm strokes. That makes it easy to open in Inkscape, Illustrator or a laser cutter's software. Check your laser service's colour rules.</p>
+      </div>
+      <figure>
+        <a href="../img/smu-svg.jpg"><img src="../img/smu-svg.jpg" srcset="../img/smu-svg-800.jpg 800w, ../img/smu-svg.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="The exported vent_box.svg, 278.6 by 223.9 mm, with an enlarged view of the front wall showing a red dashed up-bend, a blue dash-dot down-bend, round holes and bend notes, and a legend of the five layers."></a>
+        <figcaption>In the close-up the lines are drawn wider than in the file (0.1 mm) so they show at this size.</figcaption>
+      </figure>
+    </li>
+  </ol>
+  <p class="small"><a href="../samples/vent_box.dxf" download>vent_box.dxf</a> · <a href="../samples/vent_box.svg" download>vent_box.svg</a> · <a href="../samples/vent_box_bends.csv" download>vent_box_bends.csv</a></p>
+</section>
+
 <section id="who">
   <h2>Who it is for</h2>
   <p>People who already model in Blender and need a part cut from sheet and bent: an electronics enclosure, a tray or a box with walls on all four sides, a bracket, a chassis panel for an installation. You draw the part as a base plate with flanges, and the add-on gives you the flat blank that a laser or punch cuts, with the bend lines in the right places, and a table that tells the press-brake operator what to bend and where.</p>
@@ -253,7 +322,7 @@
       <div>
         <h3>Start a base plate</h3>
         <p>Open the <strong>Sheet Metal</strong> tab in the 3D Viewport sidebar (<kbd>N</kbd>). Use <strong>New Rectangle Plate</strong>, or select one flat face of an existing mesh in Edit Mode and use <strong>Plate from Selected Face</strong>. The source mesh is not changed.</p>
-        <p>Set the thickness, the inner bend radius and the material. The material picks a starting K-factor (mild steel, stainless SUS304, aluminium 5052, acrylic for line-heater bending, or custom).</p>
+        <p>Set the thickness, the inner bend radius and the material. The material picks a starting K-factor and the density for the weight (mild steel, stainless SUS304, aluminium 5052, copper C1100, brass C2600, acrylic for line-heater bending, or custom).</p>
       </div>
       <figure>
         <a href="../img/smu-ui.jpg"><img src="../img/smu-ui.jpg" srcset="../img/smu-ui-800.jpg 800w, ../img/smu-ui.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Blender screenshot: the Sheet Metal Unfold panel in the sidebar with material, thickness, inner radius, dimension mode, K-factor mode and relief settings, next to a tray and its flat preview."></a>
@@ -263,7 +332,7 @@
       <div>
         <h3>Add flanges</h3>
         <p>Pick a base edge and add a flange. Each flange has a length, a bend angle, up or down, its own inner radius if needed, start and end offsets, and a corner relief (rectangular, obround or none).</p>
-        <p>Flanges can be chained onto flanges for return lips, Z-bends and hat sections (same width as the parent). Everything is stored on the object, so changing a value rebuilds the part; undo and redo work.</p>
+        <p>Flanges can be chained onto flanges for return lips, Z-bends and hat sections (same width as the parent). Round holes and slots can be added on the base and on any flange (<a href="#new">see above</a>). Everything is stored on the object, so changing a value rebuilds the part; undo and redo work.</p>
       </div>
       <figure>
         <a href="../img/smu-build.jpg"><img src="../img/smu-build.jpg" srcset="../img/smu-build-800.jpg 800w, ../img/smu-build.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="An enclosure tray with four 40 mm flanges and two 12 mm return lips, next to a table listing each flange, its edge, length and direction."></a>
@@ -288,6 +357,7 @@
           <li>missing or undersized reliefs, corners that touch at a single point;</li>
           <li>overlaps in the flat pattern;</li>
           <li>folded flanges colliding (straight sections only);</li>
+          <li>holes in or near a bend, near an edge or another hole, or too small;</li>
           <li>whether the blank fits a 3×6 ft, 4×8 ft or 1×2 m sheet.</li>
         </ul>
       </div>
@@ -299,7 +369,7 @@
     <li>
       <div>
         <h3>Export</h3>
-        <p><strong>Export DXF + Bend Table</strong> writes three files next to each other: <code>part.dxf</code> for cutting, <code>part_bends.csv</code> for bending, and <code>part.smu.json</code> with all parameters. The formats are described <a href="#output">below</a>.</p>
+        <p><strong>Export DXF + Bend Table</strong> writes the files next to each other: <code>part.dxf</code> and <code>part.svg</code> for cutting, <code>part_bends.csv</code> for bending, and <code>part.smu.json</code> with all parameters and the weight. If a hole is refused, nothing is written until it is fixed. The formats are described <a href="#output">below</a>.</p>
       </div>
       <figure>
         <a href="../img/smu-export.jpg"><img src="../img/smu-export.jpg" srcset="../img/smu-export-800.jpg 800w, ../img/smu-export.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="The exported DXF drawn with CUT outline, BEND_UP and BEND_DOWN lines, next to the first eight columns of the bend table CSV for 11 bends."></a>
@@ -347,7 +417,7 @@ side to side: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
     <table>
       <thead><tr><th>Layer</th><th>Line type</th><th>ACI colour</th><th>Contents</th></tr></thead>
       <tbody>
-        <tr><td><code>CUT</code></td><td>Continuous</td><td class="num">7</td><td>Closed outline of the blank, including reliefs</td></tr>
+        <tr><td><code>CUT</code></td><td>Continuous</td><td class="num">7</td><td>Closed outline of the blank, including reliefs; holes as circles and slots as closed polylines</td></tr>
         <tr><td><code>BEND_UP</code></td><td>Dashed</td><td class="num">1</td><td>Bend centre lines for bends toward the viewer</td></tr>
         <tr><td><code>BEND_DOWN</code></td><td>Dash-dot</td><td class="num">5</td><td>Bend centre lines for bends away from the viewer</td></tr>
         <tr><td><code>ETCH</code></td><td>Continuous</td><td class="num">3</td><td>3 mm marks at both ends of every bend line</td></tr>
@@ -356,6 +426,22 @@ side to side: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
     </table>
   </div>
   <p>A bend note from the chassis file reads <code>B1 UP 90.0deg R1.5 BA3.369</code>. Many shops only want the <code>CUT</code> layer for quoting; ask them, and turn the other layers off before sending if they do.</p>
+
+  <h3>SVG flat pattern</h3>
+  <p>The same lines as the DXF, written as <code>part.svg</code>. Width and height are given in mm with a matching viewBox, so 1 unit = 1 mm and the file opens at 1:1. Each DXF layer becomes its own layer (an Inkscape layer group), with 0.1 mm strokes:</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Layer</th><th>Stroke</th><th>Contents</th></tr></thead>
+      <tbody>
+        <tr><td><code>CUT</code></td><td>Black, solid</td><td>Outline, holes and slots</td></tr>
+        <tr><td><code>BEND_UP</code></td><td>Red, dashed</td><td>Up-bend centre lines</td></tr>
+        <tr><td><code>BEND_DOWN</code></td><td>Blue, dash-dot</td><td>Down-bend centre lines</td></tr>
+        <tr><td><code>ETCH</code></td><td>Green</td><td>Bend-line ticks</td></tr>
+        <tr><td><code>TEXT</code></td><td>Brown</td><td>Bend notes</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Laser services have their own colour rules for cut and engrave lines; check theirs before sending. <a href="../samples/vent_box.svg" download>vent_box.svg</a> is a real export.</p>
 
   <h3>Bend table CSV</h3>
   <p>UTF-8 with a byte-order mark (so Excel opens it cleanly), one header row, one row per bend, lengths in mm. Column names can be written in English or Japanese.</p>
@@ -384,19 +470,41 @@ side to side: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
 3,F3,1,0,UP,90.00,90.00,1.500,1.500,0.4300,table,25.000,OUTSIDE,22.000,23.685,1.685,33.941,3.3694,3.0000,2.6306</code></pre>
 
   <h3>Parameters JSON</h3>
-  <p><code>part.smu.json</code> holds the base outline, every flange, the material, the K mode and the dimension mode, so a part can be checked or rebuilt later. An excerpt:</p>
+  <p><code>part.smu.json</code> holds the base outline, every flange and hole, the material, the K mode and the dimension mode, so a part can be checked or rebuilt later. Since 1.1 it also has a <code>result</code> block with the flat size, the areas, the volume and the weight (<code>mass_kg</code>); it is written for you to read and is ignored when the file is read back. An excerpt from <code>vent_box.smu.json</code>:</p>
 <pre><code>{
  "thickness": 1.5,
  "radius": 1.5,
  "flanges": [
-  { "id": "F1", "length": 25.0, "angle": 90.0, "direction": "UP", "edge": 0,
-    "parent": null, "offset_start": 3.0, "offset_end": 3.0, "relief": "RECT" },
+  { "id": "F1", "length": 40.0, "angle": 90.0, "direction": "UP", "edge": 0,
+    "parent": null, "offset_start": 3.0, "offset_end": 3.0, "relief": "RECT", ... },
   ...
  ],
- "material": "MILD_STEEL",
+ "material": "AL5052",
  "k_mode": "TABLE",
  "dim_mode": "OUTSIDE",
- "schema": "jinzo.sheet_metal_unfold/1"
+ "holes": [
+  { "id": "H1", "face": "BASE", "x": 60.0, "y": 65.0, "diameter": 5.0,
+    "kind": "SLOT", "length": 50.0, "angle": 90.0 },
+  ...
+  { "id": "H18", "face": "F5", "x": 174.0, "y": 11.0, "diameter": 4.5,
+    "kind": "ROUND", "length": 15.0, "angle": 0.0 }
+ ],
+ "density": 0.0,
+ "schema": "jinzo.sheet_metal_unfold/1",
+ "result": {
+  "material": "AL5052",
+  "density_g_cm3": 2.68,
+  "density_source": "material",
+  "thickness_mm": 1.5,
+  "flat_bbox_mm": [274.597, 219.896],
+  "flat_area_gross_mm2": 51558.938,
+  "holes_area_mm2": 2368.501,
+  "flat_area_net_mm2": 49190.437,
+  "volume_mm3": 73785.655,
+  "mass_kg": 0.1977,
+  "holes_cut": 18,
+  "holes_rejected": 0
+ }
 }</code></pre>
 </section>
 
@@ -406,8 +514,8 @@ side to side: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
   <details id="faq-fit" open>
     <summary>Which sheet metal parts is it good for, and which not?</summary>
     <div class="answer">
-      <p>Good fit: plates with straight edges and straight flanges that a laser cuts and a press brake bends. That covers enclosures, trays and boxes with walls on all four sides, covers, brackets and chassis panels, including return lips, Z-bends and hat sections, and base plates with cut corners or any number of straight edges.</p>
-      <p>Poor fit, in this version: parts that need holes or slots (there is no hole tool; add them to the DXF afterwards), hems, bends that change width, cones and transitions, twisted or lofted bends, flanges added sideways on other flanges, and meshes modelled some other way. It does not estimate weight, writes DXF but not SVG, and does not plan the bend sequence or compensate springback.</p>
+      <p>Good fit: plates with straight edges and straight flanges that a laser cuts and a press brake bends. That covers enclosures, trays and boxes with walls on all four sides, covers, brackets and chassis panels, including return lips, Z-bends and hat sections, base plates with cut corners or any number of straight edges, and round holes and slots on the flat areas.</p>
+      <p>Poor fit, in this version: countersinks, threads, extruded holes and louvres, holes across a bend, hems, bends that change width, cones and transitions, twisted or lofted bends, flanges added sideways on other flanges, and meshes modelled some other way. It does not plan the bend sequence or compensate springback.</p>
     </div>
   </details>
 
@@ -421,7 +529,28 @@ side to side: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
   <details open>
     <summary>Can Blender export a DXF flat pattern?</summary>
     <div class="answer">
-      <p>Not by itself. Exporting a folded mesh to DXF gives you its edges, not a flat blank. Sheet Metal Unfold writes a DXF R12 file in millimetres with the cut outline on a <code>CUT</code> layer and the bend lines, bend marks and bend notes on separate layers, which is the form most laser and punching services ask for.</p>
+      <p>Not by itself. Exporting a folded mesh to DXF gives you its edges, not a flat blank. Sheet Metal Unfold writes a DXF R12 file in millimetres with the cut outline on a <code>CUT</code> layer and the bend lines, bend marks and bend notes on separate layers, which is the form most laser and punching services ask for. It can also write the same lines as a 1:1 SVG in millimetres.</p>
+    </div>
+  </details>
+
+  <details id="faq-holes" open>
+    <summary>Can I add holes and slots?</summary>
+    <div class="answer">
+      <p>Yes, since version 1.1. Round holes and slots go on the base plate or on the straight part of any flange, with a position, a diameter, and for a slot a length and an angle. They are cut in the 3D part, the flat pattern, the DXF and the SVG. A hole that reaches into a bend is refused and export waits until you move it; holes too close to a bend (2.5 × thickness + inner radius), to an edge or to another hole (2 × thickness), or smaller than the thickness, get a warning. These distances are rules of thumb; your shop's own rules come first. Countersinks, threads, extruded holes and louvres are not supported.</p>
+    </div>
+  </details>
+
+  <details id="faq-weight" open>
+    <summary>How does it work out the weight?</summary>
+    <div class="answer">
+      <p>Weight = (flat outline area − cut holes) × thickness × density. The presets use nominal densities: mild steel 7.85, stainless SUS304 7.93, aluminium 5052 2.68, copper C1100 8.89, brass C2600 8.53 and acrylic 1.19 g/cm³. You can enter your own density per part, and Custom needs one. The weight is shown under Checks and written to the parameters JSON as <code>mass_kg</code>. Because the blank is measured on the neutral axis, the bend volume is slightly undercounted; in the add-on's tests the difference against the Blender mesh volume was 0.1 to 0.3 %.</p>
+    </div>
+  </details>
+
+  <details id="faq-svg" open>
+    <summary>Can it export SVG for a laser cutter?</summary>
+    <div class="answer">
+      <p>Yes, since version 1.1. The SVG has the same lines as the DXF at 1:1 in millimetres, one layer per DXF layer: cut lines solid black, up-bends red dashed, down-bends blue dash-dot, etch green and notes brown, with 0.1 mm strokes. It opens in Inkscape, Illustrator or a laser cutter's software. Laser services have their own colour rules, so check theirs before sending.</p>
     </div>
   </details>
 
@@ -477,14 +606,14 @@ side to side: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
   <details open>
     <summary>Which Blender versions does it work with?</summary>
     <div class="answer">
-      <p>It was tested on Blender 5.2.6 under Windows 11, and was also installed and used on Blender 5.0 for a screenshot. The extension manifest allows Blender 4.2 and later, but other versions, macOS and Linux have not been tested yet.</p>
+      <p>Version 1.1.0 was tested on Blender 5.2.6 under Windows 11. The extension manifest allows Blender 4.2 and later, but other versions, macOS and Linux have not been tested yet.</p>
     </div>
   </details>
 
   <details open>
     <summary>Will my laser cutting service accept the DXF?</summary>
     <div class="answer">
-      <p>The file is plain DXF R12 in millimetres with a closed outline, which is the most widely accepted form. It has not yet been uploaded to a specific service's quoting system, so check the first order with them. If they want the outline only, hide or delete every layer except <code>CUT</code>.</p>
+      <p>The file is plain DXF R12 in millimetres with a closed outline, which is the most widely accepted form; an SVG at 1:1 in millimetres is written alongside. It has not yet been uploaded to a specific service's quoting system, so check the first order with them. If they want the outline only, hide or delete every layer except <code>CUT</code>.</p>
     </div>
   </details>
 </section>
@@ -496,7 +625,7 @@ side to side: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
     <table class="compare">
       <thead><tr><th>Option</th><th>Flat pattern and bend allowance</th><th>DXF out</th><th>Cost and terms</th></tr></thead>
       <tbody>
-        <tr><td>Sheet Metal Unfold</td><td>Inside Blender, for parts built with its flange tools. K-factor from a table, a fixed value or DIN 6935; bend table CSV.</td><td>R12, layered</td><td>One-time purchase on Gumroad, GPL</td></tr>
+        <tr><td>Sheet Metal Unfold</td><td>Inside Blender, for parts built with its flange tools. K-factor from a table, a fixed value or DIN 6935; bend table CSV.</td><td>R12, layered; also SVG at 1:1</td><td>One-time purchase on Gumroad, GPL</td></tr>
         <tr><td>Autodesk Fusion</td><td>Sheet metal environment with flat pattern <a href="#src-fusion-dxf">[1]</a></td><td>Yes, outer and inner profiles, bend lines and text on separate layers <a href="#src-fusion-dxf">[1]</a></td><td>Personal Use licence is free for non-commercial use <a href="#src-fusion-personal">[2]</a>; paid plans from US$680 a year <a href="#src-fusion-price">[3]</a></td></tr>
         <tr><td>SOLIDWORKS</td><td>K-factor, bend allowance and bend deduction, bend tables <a href="#src-sw-k">[4]</a></td><td>Yes, from the flat pattern <a href="#src-sw-dxf">[5]</a></td><td>Commercial licence; SOLIDWORKS for Makers for personal, non-commercial use <a href="#src-sw-makers">[6]</a></td></tr>
         <tr><td>Onshape</td><td>Sheet metal on all plans <a href="#src-onshape-price">[7]</a></td><td>Flattened views to DXF and DWG <a href="#src-onshape-export">[8]</a></td><td>Free plan is non-commercial with public documents <a href="#src-onshape-price">[7]</a></td></tr>
@@ -506,20 +635,21 @@ side to side: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
       </tbody>
     </table>
   </div>
-  <p>Other Blender add-ons that compute bend allowance from a K-factor have started to appear (late December 2026). If you compare them, the points this one was built around are the ones at the top of this page: four-walled boxes and trays, corner reliefs, the sheet-size check, the overlap and collision checks, and a Japanese interface. Tools that unfold meshes for paper craft, or cut solids into flat panels for laser cutting, also exist, but they do not account for sheet thickness at the bends.</p>
+  <p>Other Blender add-ons that compute bend allowance from a K-factor have started to appear (late December 2026). If you compare them, the points this one was built around are the ones at the top of this page: four-walled boxes and trays, corner reliefs, holes and slots checked against the bends, weight by material, the sheet-size check, the overlap and collision checks, and a Japanese interface. Tools that unfold meshes for paper craft, or cut solids into flat panels for laser cutting, also exist, but they do not account for sheet thickness at the bends.</p>
   <p>If you already pay for or are comfortable in one of the CAD programs above, use it: they handle a wider range of sheet metal features than this add-on. If your model lives in Blender and the parts are plates with straight flanges, this add-on saves the round trip.</p>
 </section>
 
 <section id="limits">
   <h2>Limitations</h2>
   <ul>
-    <li>The default K-factor is a rule of thumb. Real allowances depend on your shop's machine, tooling and material. Check a test bend with your shop, then enter the calibrated K or a BA adjustment before ordering parts.</li>
+    <li>The default K-factor comes from a generic rule-of-thumb table. Real allowances depend on your shop's machine, tooling and material. Do a test bend with your shop, then enter the calibrated K or a BA adjustment before ordering parts.</li>
+    <li>The hole-distance and weight figures are rules of thumb and nominal densities. Your shop's own rules come first.</li>
     <li>It unfolds parts built with the add-on. It does not analyse arbitrary meshes.</li>
-    <li>Not supported: hems (180°), bends that change width, cones, twists, and flanges added sideways on other flanges. No springback compensation, no bend sequence planning.</li>
-    <li>No hole or slot tool, no weight estimate, and no SVG output in this version.</li>
+    <li>Holes go on flat areas only. There are no countersinks, threads, extruded holes or louvres.</li>
+    <li>Not supported: hems (180°), bends that change width, cones, twists and flanges added sideways on other flanges. It does no springback compensation and no bend sequence planning.</li>
     <li>3D collision checks cover straight sections only, not the bend arcs.</li>
     <li>Acrylic: no reliable published allowance for line-heater bending was found, so K = 0.5 is an assumption. Calibrate with a test strip.</li>
-    <li>Tested on Windows 11 with Blender 5.2.6. Other Blender versions, macOS and Linux have not been tested.</li>
+    <li>Tested on Windows 11 with Blender 5.2.6. The extension manifest allows Blender 4.2+, but other versions, macOS and Linux have not been tested.</li>
     <li>The DXF has not yet been run through a specific cutting service's quoting system.</li>
   </ul>
 </section>
@@ -527,16 +657,18 @@ side to side: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
 <section id="install">
   <h2>Install</h2>
   <ol>
-    <li>Download the zip (<code>sheet_metal_unfold-0.1.2.zip</code>) from your Gumroad receipt. Do not unzip it.</li>
+    <li>Download the zip (<code>sheet_metal_unfold-1.1.0.zip</code>) from your Gumroad receipt. Do not unzip it.</li>
     <li>In Blender, open <strong>Edit → Preferences → Get Extensions</strong>, open the menu at the top right, choose <strong>Install from Disk…</strong> and pick the zip.</li>
     <li>In the 3D Viewport press <kbd>N</kbd> and open the <strong>Sheet Metal</strong> tab.</li>
   </ol>
-  <p>The interface is in English and Japanese and follows Blender's language setting. The add-on asks for file access only to write the DXF, CSV and JSON files you export.</p>
+  <p>The interface is in English and Japanese and follows Blender's language setting. The add-on asks for file access only to write the DXF, SVG, CSV and JSON files you export. Parts made with the earlier version open unchanged.</p>
 </section>
 
 <section id="changelog">
   <h2>Version and changelog</h2>
   <dl class="changelog">
+    <dt>1.1.0 — 31 December 2026</dt>
+    <dd>Holes and slots on the base plate and on the straight part of any flange, cut in the 3D part, the flat pattern, the DXF and the SVG. Holes reaching into a bend or out of their flat area are refused and export waits until they are fixed; new warnings for holes near a bend, an edge or another hole, and for holes smaller than the thickness. Weight by material: copper C1100 and brass C2600 added to the materials, an optional density override, flat size and kg shown under Checks, and a <code>result</code> block in the JSON. SVG export at 1:1 in millimetres with the DXF's layers. Unchanged: existing DXF layers, CSV columns and parts without holes; a part saved with 0.1.2 re-exports a byte-identical DXF and CSV.</dd>
     <dt>0.1.2 — 17 December 2026</dt>
     <dd>When the active object is not a sheet metal part, the panel explains how to start and shows the matching button. When a flat-pattern preview is selected, the panel names the folded part and offers Select Folded Part. Zip built with Blender's own extension build command.</dd>
     <dt>0.1.1 — 17 December 2026</dt>
@@ -588,7 +720,7 @@ side to side: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
 <footer class="site-footer">
   <div class="wrap">
     <p>Jinzo Works · <a href="../">All add-ons</a> · <a href="../tube-bend-exporter/">Tube Bend Exporter</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a></p>
-    <p>All parts, numbers, DXF and CSV on this page come from the add-on's own output. The 3D images are renders of those parts; the dashed lines drawn on the steel mark the bend centre lines.</p>
+    <p>All parts, numbers, DXF, SVG and CSV on this page come from the add-on's own output. The 3D images are renders of those parts; the dashed lines drawn on the steel mark the bend centre lines.</p>
     <p>Blender is a trademark of the Blender Foundation. Jinzo Works is not affiliated with or endorsed by the Blender Foundation.</p>
   </div>
 </footer>

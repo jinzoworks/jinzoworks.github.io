@@ -8,7 +8,7 @@
 <meta name="google-site-verification" content="M9rBPUeGV5L9Jf2taXlitsAgnE1t9rbl8ucVjr8C6_g">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jinzo Works — Blender add-ons for sheet metal and tube fabrication</title>
-<meta name="description" content="Jinzo Works makes small Blender add-ons that turn models into files a fabricator can use: Sheet Metal Unfold (DXF flat patterns and bend tables) and Tube Bend Exporter (LRA / XYZ bend data and cut length).">
+<meta name="description" content="Jinzo Works makes small Blender add-ons that turn models into files a fabricator can use: Sheet Metal Unfold (DXF and SVG flat patterns, bend tables and weight) and Tube Bend Exporter (LRA / XYZ bend data and cut length).">
 <link rel="canonical" href="https://jinzoworks.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Jinzo Works — Blender add-ons for fabrication">
@@ -47,7 +47,7 @@
   <p class="eyebrow">Blender add-ons</p>
   <h1>From a Blender model to the files a fabricator works from</h1>
   <p class="lede">Jinzo Works makes small Blender add-ons that turn models into files a fabricator can use.</p>
-  <p class="sub">Sheet Metal Unfold builds boxes and trays with flanges on every edge and corner reliefs, and checks the blank against your sheet before you order. Tube Bend Exporter writes the LRA table and cut length for a tube bender. Each add-on does a narrow job, writes plain files (DXF, CSV, text), and says what it does not do.</p>
+  <p class="sub">Sheet Metal Unfold builds boxes and trays with flanges on every edge, corner reliefs, holes and slots, works out the weight, and checks the blank against your sheet before you order. Tube Bend Exporter writes the LRA table and cut length for a tube bender. Each add-on does a narrow job, writes plain files (DXF, SVG, CSV, text), and says what it does not do.</p>
 </section>
 
 <section aria-label="Add-ons">
@@ -56,16 +56,19 @@
       <a href="sheet-metal-unfold/"><img src="img/smu-complex-800.jpg" srcset="img/smu-complex-800.jpg 800w, img/smu-complex.jpg 1600w" sizes="(max-width: 900px) 100vw, 548px" width="800" height="450" alt="A sheet metal chassis folded and as its flat pattern with bend lines."></a>
       <div class="card-body">
         <h2>Sheet Metal Unfold</h2>
-        <p>Sheet Metal Unfold is a Blender add-on that builds flange-based sheet metal parts and exports a DXF flat pattern with K-factor bend allowance, plus a bend table (CSV) for the press brake.</p>
+        <p>Sheet Metal Unfold is a Blender add-on that builds flange-based sheet metal parts with holes and slots, and exports a DXF or SVG flat pattern with K-factor bend allowance, plus a bend table (CSV) for the press brake.</p>
         <ul class="highlights">
           <li><b>Boxes and trays:</b> flanges on every edge, with return lips, Z-bends and hat sections</li>
           <li><b>Corner reliefs:</b> rectangular, obround or none</li>
+          <li><b>Holes and slots</b> on the base and any flange, checked against the bends</li>
+          <li><b>Weight by material</b> in kg, holes subtracted</li>
+          <li><b>DXF and SVG</b> flat patterns at 1:1 in millimetres</li>
           <li><b>Sheet-size check:</b> does the blank fit 3×6 ft, 4×8 ft or 1×2 m?</li>
           <li><b>Overlap and collision checks</b> in the flat and the folded part</li>
           <li><b>English and Japanese</b> interface</li>
         </ul>
         <ul class="facts">
-          <li><b>v0.1.2</b></li>
+          <li><b>v1.1.0</b></li>
           <li>Example: 11 bends → flat 343.5 × 269.8 mm</li>
         </ul>
         <div class="actions">

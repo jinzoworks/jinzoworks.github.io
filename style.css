@@ -150,6 +150,7 @@ figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; max-width: 
   margin-right: 8px; color: var(--muted); font-variant-numeric: tabular-nums;
 }
 .steps figure { margin: 0; }
+.steps.plain h3::before { content: none; }
 .steps p, .steps ul { max-width: none; }
 
 /* ---------- products (index): two columns of plain text under each picture, no boxed cards ---------- */
@@ -297,6 +298,7 @@ blockquote cite { font-style: normal; font-size: 14px; color: var(--muted); }
 }
 .highlights li { margin: 0; padding: 0; font-size: 15px; line-height: 1.5; color: var(--text-2); }
 .highlights b { display: block; color: var(--text); font-weight: 600; font-size: 16px; margin-bottom: 4px; }
+.highlights.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .card .highlights { margin: 4px 0 20px; padding: 0 0 0 20px; border: 0; display: block; list-style: disc; }
 .card .highlights li { margin: 6px 0; font-size: 15px; }
 .card .highlights b { display: inline; font-size: 15px; margin: 0; }
@@ -330,8 +332,9 @@ blockquote cite { font-style: normal; font-size: 14px; color: var(--muted); }
 
 @media (max-width: 900px) {
   .video { grid-template-columns: 1fr; gap: 16px; }
+  .highlights.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
-  .highlights { grid-template-columns: 1fr; gap: 14px; margin-top: 24px; }
+  .highlights, .highlights.four { grid-template-columns: 1fr; gap: 14px; margin-top: 24px; }
   .highlights b { font-size: 15.5px; margin-bottom: 2px; }
 }
