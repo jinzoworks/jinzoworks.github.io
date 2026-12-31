@@ -1,0 +1,5 @@
+# Jinzo Works documentation site. All crawlers, including search and AI crawlers, are allowed.
+User-agent: *
+Allow: /
+
+Sitemap: https://jinzoworks.github.io/sitemap.xml

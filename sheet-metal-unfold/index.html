@@ -1,0 +1,597 @@
+<!doctype html>
+<!--
+【日本語の要約】Sheet Metal Unfold の説明ページ。冒頭に固定の一文、対象の人、手順（画像つき）、実例の数値（手計算で照合できる形）、DXF の画層と曲げ表 CSV の列（実物の出力）、FAQ、他の方法との比較（出典つき）、制限、導入、変更履歴、購入リンク。数字はすべて Cases/C-20261217-blender-sheet-metal-unfold の実際の出力から取った。FAQ の JSON-LD は tools/build_jsonld.py が本文の FAQ から作る（手で書かない）。
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheet Metal Unfold — Blender add-on for DXF flat patterns and bend tables | Jinzo Works</title>
+<meta name="description" content="Sheet Metal Unfold is a Blender add-on that builds flange-based sheet metal parts and exports a DXF flat pattern with K-factor bend allowance, plus a bend table (CSV) for the press brake.">
+<link rel="canonical" href="https://jinzoworks.github.io/sheet-metal-unfold/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sheet Metal Unfold — Blender add-on for DXF flat patterns and bend tables">
+<meta property="og:description" content="Build flange-based sheet metal parts in Blender and export a DXF flat pattern with K-factor bend allowance, plus a bend table CSV.">
+<meta property="og:url" content="https://jinzoworks.github.io/sheet-metal-unfold/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/smu-complex.jpg">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Sheet Metal Unfold",
+  "description": "Sheet Metal Unfold is a Blender add-on that builds flange-based sheet metal parts and exports a DXF flat pattern with K-factor bend allowance, plus a bend table (CSV) for the press brake.",
+  "applicationCategory": "DesignApplication",
+  "applicationSubCategory": "Blender add-on",
+  "operatingSystem": "Windows 11 (tested). Runs inside Blender; macOS and Linux not tested.",
+  "softwareRequirements": "Blender 4.2 or later (tested on Blender 5.2.6)",
+  "softwareVersion": "0.1.2",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "url": "https://jinzoworks.github.io/sheet-metal-unfold/",
+  "image": "https://jinzoworks.github.io/img/smu-complex.jpg",
+  "screenshot": "https://jinzoworks.github.io/img/smu-ui.jpg",
+  "author": { "@type": "Organization", "name": "Jinzo Works", "url": "https://jinzoworks.github.io/" },
+  "featureList": [
+    "Four-walled boxes and trays: flanges on every edge of the base, with return lips, Z-bends and hat sections",
+    "Corner reliefs: rectangular, obround or none",
+    "Checks whether the flat blank fits a 3×6 ft, 4×8 ft or 1×2 m sheet",
+    "Checks overlaps in the flat pattern and collisions between folded flanges (straight sections)",
+    "DXF R12 flat pattern with CUT, BEND_UP, BEND_DOWN, ETCH and TEXT layers",
+    "Bend table CSV with BA, OSSB and BD per bend",
+    "English and Japanese interface"
+  ],
+  "video": { "@id": "https://jinzoworks.github.io/sheet-metal-unfold/#video" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": "https://jinzoworks.github.io/sheet-metal-unfold/#video",
+  "name": "Unfold sheet metal in Blender → DXF flat pattern + bend table",
+  "description": "Sheet Metal Unfold demo: a 180 × 120 mm tray with four walls and two return lips, its flat pattern, the DXF and bend table export, the checks, and an 11-bend chassis from a 6-sided plate. Real screen captures of the add-on in Blender.",
+  "thumbnailUrl": "https://jinzoworks.github.io/img/smu-video.jpg",
+  "uploadDate": "2026-12-31",
+  "duration": "PT2M24S",
+  "url": "https://www.youtube.com/watch?v=0j5yHful-C4",
+  "embedUrl": "https://www.youtube.com/embed/0j5yHful-C4",
+  "inLanguage": "en",
+  "publisher": { "@type": "Organization", "name": "Jinzo Works", "url": "https://jinzoworks.github.io/" }
+}
+</script>
+<!-- FAQ-JSONLD:BEGIN -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which sheet metal parts is it good for, and which not?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Good fit: plates with straight edges and straight flanges that a laser cuts and a press brake bends. That covers enclosures, trays and boxes with walls on all four sides, covers, brackets and chassis panels, including return lips, Z-bends and hat sections, and base plates with cut corners or any number of straight edges. Poor fit, in this version: parts that need holes or slots (there is no hole tool; add them to the DXF afterwards), hems, bends that change width, cones and transitions, twisted or lofted bends, flanges added sideways on other flanges, and meshes modelled some other way. It does not estimate weight, writes DXF but not SVG, and does not plan the bend sequence or compensate springback."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I unfold sheet metal in Blender?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Blender has no sheet-metal tools of its own, so the flat pattern has to come from somewhere that knows the thickness, the bend radius and the K-factor. With this add-on you build the part from a base plate and flanges, then press Show Flat Pattern; the add-on computes the bend allowance for every bend and lays out the blank. If you only need a paper-craft style net without thickness, the free Export Paper Model add-on unfolds any mesh, but it does not add bend allowance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Blender export a DXF flat pattern?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not by itself. Exporting a folded mesh to DXF gives you its edges, not a flat blank. Sheet Metal Unfold writes a DXF R12 file in millimetres with the cut outline on a CUT layer and the bend lines, bend marks and bend notes on separate layers, which is the form most laser and punching services ask for."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the K-factor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When sheet bends, the inside is compressed and the outside is stretched. Somewhere in between is a layer that keeps its length, the neutral axis. The K-factor is the position of that layer as a fraction of the thickness, measured from the inside: K = t / T. Typical values are between about 0.3 and 0.5. The add-on uses it to compute how much flat material each bend consumes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between bend allowance and bend deduction?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bend allowance (BA) is the length of the neutral axis through the bend: BA = θ · (R + K·T), with θ in radians. Bend deduction (BD) is what you subtract from the sum of the outside flange lengths to get the flat length: BD = 2 · OSSB − BA, where the outside setback OSSB = tan(θ/2) · (R + T). For a 90° bend in 1.5 mm steel with R = 1.5 mm and K = 0.43, BA = 3.3694 mm and BD = 2.6306 mm. The bend table CSV lists BA, OSSB and BD for every bend."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which K-factor should I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The one your shop measured. The default comes from a generic air-bending table: 0.33 / 0.38 / 0.40 for aluminium / steel / stainless when R/T is below 1, 0.40 / 0.43 / 0.45 for R/T from 1 to 3, and 0.50 above that. Real values depend on the machine, the die and the material batch. Ask the shop for their K or bend deduction, or bend a test strip, and enter it as a fixed K or as a BA adjustment. A DIN 6935 based mode is included but has not been checked against the paid standard text."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it unfold a mesh I already modelled, or an STL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It unfolds parts built with its own base plate and flange tools. Detecting thickness, bend faces and inner/outer pairs on an arbitrary mesh reliably is a separate problem, and a wrong guess would give a wrong blank without warning. You can, however, start from one flat face of an existing mesh (Plate from Selected Face) and add flanges to it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which bends are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Straight bends along base edges at any angle, up or down, with optional per-flange radius, offsets and corner reliefs; flanges chained onto flanges (return lips, Z-bends, hat sections) at the same width as the parent; base plates with any number of straight edges. Not supported: hems (180°), bends that change width, cones, twisted or lofted bends, and flanges added sideways on other flanges."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it account for springback or plan the bend sequence?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Springback compensation is a machine setting, and bend sequence planning depends on the press brake and its tooling; both stay with the shop. The 3D collision check only looks at the straight parts of flanges, not the bend arcs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Outside, inside or tangent dimensions — which does it use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Outside dimensions by default: base edges and flange lengths are measured to the outer mould line, as on most drawings. You can switch the part to inside dimensions or to straight segments only (tangent). The bend table records which mode was used."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Blender versions does it work with?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It was tested on Blender 5.2.6 under Windows 11, and was also installed and used on Blender 5.0 for a screenshot. The extension manifest allows Blender 4.2 and later, but other versions, macOS and Linux have not been tested yet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will my laser cutting service accept the DXF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The file is plain DXF R12 in millimetres with a closed outline, which is the most widely accepted form. It has not yet been uploaded to a specific service's quoting system, so check the first order with them. If they want the outline only, hide or delete every layer except CUT."
+      }
+    }
+  ]
+}
+</script>
+<!-- FAQ-JSONLD:END -->
+</head>
+<body class="theme-smu">
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../">Jinzo Works</a>
+    <nav class="site-nav" aria-label="Products">
+      <a href="./" aria-current="page">Sheet Metal Unfold</a>
+      <a href="../tube-bend-exporter/">Tube Bend Exporter</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">Blender add-on · version 0.1.2</p>
+  <h1>Sheet Metal Unfold</h1>
+  <p class="lede">Sheet Metal Unfold is a Blender add-on that builds flange-based sheet metal parts and exports a DXF flat pattern with K-factor bend allowance, plus a bend table (CSV) for the press brake.</p>
+  <ul class="highlights" aria-label="What it does">
+    <li><b>Boxes and trays</b>Flanges on every edge of the base, so a box gets all four walls, plus return lips, Z-bends and hat sections.</li>
+    <li><b>Corner reliefs</b>Rectangular, obround or none, set per flange, so the corners can be bent cleanly.</li>
+    <li><b>Fits your sheet?</b>Checks the flat blank against 3×6 ft, 4×8 ft and 1×2 m sheets.</li>
+    <li><b>Overlaps and collisions</b>Flags overlaps in the flat pattern, and folded flanges that collide (straight sections).</li>
+    <li><b>English and Japanese</b>The interface follows Blender's language setting.</li>
+  </ul>
+  <ul class="facts">
+    <li><b>Output</b> DXF R12 (mm), bend table CSV, parameters JSON</li>
+    <li><b>Tested</b> Blender 5.2.6, Windows 11</li>
+    <li><b>License</b> GPL-3.0-or-later</li>
+  </ul>
+  <div class="actions">
+    <a class="btn" href="https://jinzo31.gumroad.com/l/lwyvvl?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=smu">See it on Gumroad</a>
+    <a class="btn btn-ghost" href="#video">Watch the 2:24 demo</a>
+  </div>
+  <figure class="hero-figure">
+    <img src="../img/smu-complex.jpg" srcset="../img/smu-complex-800.jpg 800w, ../img/smu-complex.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1120px" width="1600" height="900" alt="A sheet metal chassis built with the add-on, shown folded on the left and as its flat pattern with dashed bend lines on the right. 11 bends, flat 343.5 by 269.8 mm, folded 240 by 170.5 by 60 mm.">
+  </figure>
+  <ul class="toc" aria-label="On this page">
+    <li><a href="#video">Demo video</a></li>
+    <li><a href="#who">Who it is for</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#examples">Worked examples</a></li>
+    <li><a href="#output">Output files</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#compare">Other ways to do it</a></li>
+    <li><a href="#limits">Limitations</a></li>
+    <li><a href="#install">Install</a></li>
+    <li><a href="#changelog">Changelog</a></li>
+  </ul>
+</section>
+
+<section id="video">
+  <h2>Demo video</h2>
+  <div class="video">
+    <a class="video-link" href="https://www.youtube.com/watch?v=0j5yHful-C4"><img src="../img/smu-video.jpg" srcset="../img/smu-video-800.jpg 800w, ../img/smu-video.jpg 1280w" sizes="(max-width: 900px) 100vw, 640px" width="1280" height="720" loading="lazy" alt="Video thumbnail: a six-sided chassis in Blender and its flat pattern, 343.5 by 269.8 mm."><span class="play">Watch on YouTube · 2:24</span></a>
+    <div>
+      <p>Real screen captures of the add-on in Blender, no narration. A 180 × 120 mm tray with four walls and two return lips, its flat pattern and export, the checks, and an 11-bend chassis.</p>
+      <ol class="chapters">
+        <li><time>0:08</time> Build the part</li>
+        <li><time>0:43</time> Unfold / flat pattern</li>
+        <li><time>0:53</time> Export DXF + bend table</li>
+        <li><time>1:13</time> Checks and warnings</li>
+        <li><time>1:34</time> Complex example</li>
+        <li><time>2:12</time> Limits</li>
+      </ol>
+      <p class="small muted">Opens on YouTube. Nothing from YouTube is loaded on this page.</p>
+    </div>
+  </div>
+</section>
+
+<section id="who">
+  <h2>Who it is for</h2>
+  <p>People who already model in Blender and need a part cut from sheet and bent: an electronics enclosure, a tray or a box with walls on all four sides, a bracket, a chassis panel for an installation. You draw the part as a base plate with flanges, and the add-on gives you the flat blank that a laser or punch cuts, with the bend lines in the right places, and a table that tells the press-brake operator what to bend and where.</p>
+  <p>It is probably not for you if you already work in a CAD program with a sheet metal environment, or if you need to unfold a mesh that was modelled some other way (an imported STL, a sculpt, a shape built with modifiers). The add-on only unfolds parts it built itself, because that is the only way it can know the thickness, the bend radius and which faces are bends.</p>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li>
+      <div>
+        <h3>Start a base plate</h3>
+        <p>Open the <strong>Sheet Metal</strong> tab in the 3D Viewport sidebar (<kbd>N</kbd>). Use <strong>New Rectangle Plate</strong>, or select one flat face of an existing mesh in Edit Mode and use <strong>Plate from Selected Face</strong>. The source mesh is not changed.</p>
+        <p>Set the thickness, the inner bend radius and the material. The material picks a starting K-factor (mild steel, stainless SUS304, aluminium 5052, acrylic for line-heater bending, or custom).</p>
+      </div>
+      <figure>
+        <a href="../img/smu-ui.jpg"><img src="../img/smu-ui.jpg" srcset="../img/smu-ui-800.jpg 800w, ../img/smu-ui.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Blender screenshot: the Sheet Metal Unfold panel in the sidebar with material, thickness, inner radius, dimension mode, K-factor mode and relief settings, next to a tray and its flat preview."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>Add flanges</h3>
+        <p>Pick a base edge and add a flange. Each flange has a length, a bend angle, up or down, its own inner radius if needed, start and end offsets, and a corner relief (rectangular, obround or none).</p>
+        <p>Flanges can be chained onto flanges for return lips, Z-bends and hat sections (same width as the parent). Everything is stored on the object, so changing a value rebuilds the part; undo and redo work.</p>
+      </div>
+      <figure>
+        <a href="../img/smu-build.jpg"><img src="../img/smu-build.jpg" srcset="../img/smu-build-800.jpg 800w, ../img/smu-build.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="An enclosure tray with four 40 mm flanges and two 12 mm return lips, next to a table listing each flange, its edge, length and direction."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>Show the flat pattern</h3>
+        <p><strong>Show Flat Pattern</strong> unfolds the part. Each bend gets its own bend allowance from the K-factor, and the bend centre lines are placed on the blank. Lengths can be read as outside dimensions (default), inside dimensions, or straight segments only.</p>
+      </div>
+      <figure>
+        <a href="../img/smu-unfold.jpg"><img src="../img/smu-unfold.jpg" srcset="../img/smu-unfold-800.jpg 800w, ../img/smu-unfold.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="The tray folded, 180 by 120 by 40 mm, and its flat pattern, 255.8 by 215.6 mm with 6 bend lines."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>Read the checks</h3>
+        <p>Before you export, the panel lists problems a shop would otherwise send back:</p>
+        <ul>
+          <li>flange shorter than the minimum for the V-die;</li>
+          <li>inner radius small for the thickness;</li>
+          <li>missing or undersized reliefs, corners that touch at a single point;</li>
+          <li>overlaps in the flat pattern;</li>
+          <li>folded flanges colliding (straight sections only);</li>
+          <li>whether the blank fits a 3×6 ft, 4×8 ft or 1×2 m sheet.</li>
+        </ul>
+      </div>
+      <figure>
+        <a href="../img/smu-checks.jpg"><img src="../img/smu-checks.jpg" srcset="../img/smu-checks-800.jpg 800w, ../img/smu-checks.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Check results: the tray as built passes with no errors or warnings; edited copies show warnings for a 4 mm flange below the 5.04 mm minimum, flanges meeting at a point, and an inner radius of 0.4 mm on 1.2 mm sheet."></a>
+        <figcaption>Real check output on the tray and three deliberately broken copies.</figcaption>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>Export</h3>
+        <p><strong>Export DXF + Bend Table</strong> writes three files next to each other: <code>part.dxf</code> for cutting, <code>part_bends.csv</code> for bending, and <code>part.smu.json</code> with all parameters. The formats are described <a href="#output">below</a>.</p>
+      </div>
+      <figure>
+        <a href="../img/smu-export.jpg"><img src="../img/smu-export.jpg" srcset="../img/smu-export-800.jpg 800w, ../img/smu-export.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="The exported DXF drawn with CUT outline, BEND_UP and BEND_DOWN lines, next to the first eight columns of the bend table CSV for 11 bends."></a>
+      </figure>
+    </li>
+  </ol>
+</section>
+
+<section id="examples">
+  <h2>Worked examples</h2>
+  <p>Both parts below were built with the add-on's own operators and exported by it. The numbers are copied from the exported files, and you can redo the arithmetic by hand.</p>
+
+  <h3>1. Enclosure tray, 1.2 mm mild steel</h3>
+  <p>Base 180 × 120 mm, four 40 mm flanges bent up 90°, and a 12 mm return lip on each long side. Thickness T = 1.2 mm, inner radius R = 1.2 mm. Mild steel with R/T = 1 takes K = 0.43 from the add-on's rule-of-thumb table. Dimensions are outside dimensions.</p>
+  <div class="formula">BA = θ · (R + K·T) = 1.5708 × (1.2 + 0.43 × 1.2) = 2.6955 mm<br>
+OSSB = tan(θ/2) · (R + T) = 1 × 2.4 = 2.4000 mm<br>
+BD = 2 · OSSB − BA = 4.8000 − 2.6955 = 2.1045 mm</div>
+  <p>With outside dimensions, the flat length in each direction is the sum of the outside lengths minus one bend deduction per bend:</p>
+  <div class="formula">across the short flanges: 40 + 180 + 40 − 2 × 2.1045 = 255.79 mm<br>
+across the long flanges and lips: 12 + 40 + 120 + 40 + 12 − 4 × 2.1045 = 215.58 mm</div>
+  <p>The exported DXF measures <strong>255.8 × 215.6 mm</strong>, and every row of the bend table lists BA 2.6955, OSSB 2.4000 and BD 2.1045. The blank fits all three stock sheet sizes the add-on checks.</p>
+  <figure>
+    <a href="../img/smu-flat.jpg"><img src="../img/smu-flat.jpg" srcset="../img/smu-flat-800.jpg 800w, ../img/smu-flat.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1120px" width="1600" height="900" loading="lazy" alt="The tray flat pattern as exported, dimensioned 255.8 by 215.6 mm, with six bend lines labelled UP 90 degrees R1.2 and a table of material, thickness, K-factor 0.43 and BA 2.6955 mm."></a>
+  </figure>
+  <p class="small"><a href="../samples/enclosure_tray.dxf" download>enclosure_tray.dxf</a> · <a href="../samples/enclosure_tray_bends.csv" download>enclosure_tray_bends.csv</a></p>
+
+  <h3>2. Chassis with a Z-bend and a C-channel, 1.5 mm mild steel</h3>
+  <p>A six-sided base with cut front corners (front edge 180 mm, back edge 240 mm, sides 130 mm, two 42.4 mm diagonal edges), a Z-bend along the front, a C-channel along the back and return lips on both sides. <strong>11 bends</strong>, 10 up and 1 down, all 90° with R = 1.5 mm and K = 0.43.</p>
+  <div class="formula">BA = 1.5708 × (1.5 + 0.43 × 1.5) = 3.3694 mm · BD = 2 × 3.0 − 3.3694 = 2.6306 mm<br>
+side to side: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
+  <p>The exported flat pattern is <strong>343.5 × 269.8 mm</strong>; folded, the part is <strong>240 × 170.5 × 60 mm</strong>. The DXF has 45 entities: one closed outline, 11 bend lines, 22 bend-mark ticks and 11 bend notes.</p>
+  <p class="small"><a href="../samples/chassis.dxf" download>chassis.dxf</a> · <a href="../samples/chassis_bends.csv" download>chassis_bends.csv</a></p>
+
+  <div class="note">
+    <p>The bend formulas are checked in the add-on's unit tests against SendCutSend's published example for a 5052 aluminium part with a 6 in base and two 2 in flanges (BA 0.1326 in, BD 0.1274 in, flat length 9.7452 in), and against hand calculations like the ones above. That makes the arithmetic right; it does not make K right for your shop. See <a href="#faq-k">Which K-factor should I use?</a></p>
+  </div>
+</section>
+
+<section id="output">
+  <h2>Output files</h2>
+
+  <h3>DXF flat pattern</h3>
+  <p>DXF R12 (AC1009), units in millimetres, seen from the top face of the part (UP bends come toward you). Five layers, so the cutting service can keep or delete what it needs:</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Layer</th><th>Line type</th><th>ACI colour</th><th>Contents</th></tr></thead>
+      <tbody>
+        <tr><td><code>CUT</code></td><td>Continuous</td><td class="num">7</td><td>Closed outline of the blank, including reliefs</td></tr>
+        <tr><td><code>BEND_UP</code></td><td>Dashed</td><td class="num">1</td><td>Bend centre lines for bends toward the viewer</td></tr>
+        <tr><td><code>BEND_DOWN</code></td><td>Dash-dot</td><td class="num">5</td><td>Bend centre lines for bends away from the viewer</td></tr>
+        <tr><td><code>ETCH</code></td><td>Continuous</td><td class="num">3</td><td>3 mm marks at both ends of every bend line</td></tr>
+        <tr><td><code>TEXT</code></td><td>Continuous</td><td class="num">2</td><td>One note per bend, 3 mm high</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>A bend note from the chassis file reads <code>B1 UP 90.0deg R1.5 BA3.369</code>. Many shops only want the <code>CUT</code> layer for quoting; ask them, and turn the other layers off before sending if they do.</p>
+
+  <h3>Bend table CSV</h3>
+  <p>UTF-8 with a byte-order mark (so Excel opens it cleanly), one header row, one row per bend, lengths in mm. Column names can be written in English or Japanese.</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Column</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>bend_no</code></td><td>Bend number</td></tr>
+        <tr><td><code>flange_id</code>, <code>edge</code>, <code>chain_index</code></td><td>Which flange, on which base edge, and how far down a chain (0 = on the base)</td></tr>
+        <tr><td><code>direction</code></td><td>UP or DOWN, seen from the top face</td></tr>
+        <tr><td><code>bend_angle_deg</code>, <code>opening_angle_deg</code></td><td>Amount bent from flat (90 = right angle) and 180 minus that</td></tr>
+        <tr><td><code>inner_R_mm</code>, <code>T_mm</code>, <code>K</code>, <code>K_source</code></td><td>Inner radius, thickness, K-factor and where K came from (table, fixed, DIN 6935)</td></tr>
+        <tr><td><code>flange_length_mm</code>, <code>dim_mode</code></td><td>Flange length as entered and whether it is OUTSIDE, INSIDE or TANGENT</td></tr>
+        <tr><td><code>flat_straight_mm</code></td><td>Straight part of the flange in the flat</td></tr>
+        <tr><td><code>dist_from_flange_edge_mm</code></td><td>Distance in the flat from the free flange edge to the bend centre line</td></tr>
+        <tr><td><code>dist_from_base_tangent_mm</code></td><td>Distance in the flat from the base-side bend tangent line to the bend centre line</td></tr>
+        <tr><td><code>bend_line_length_mm</code></td><td>Length of the bend line</td></tr>
+        <tr><td><code>BA_mm</code>, <code>OSSB_mm</code>, <code>BD_mm</code></td><td>Bend allowance, outside setback and bend deduction</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="file-label"><a href="../samples/chassis_bends.csv" download>chassis_bends.csv</a> — first three rows</p>
+<pre><code>bend_no,flange_id,edge,chain_index,direction,bend_angle_deg,opening_angle_deg,inner_R_mm,T_mm,K,K_source,flange_length_mm,dim_mode,flat_straight_mm,dist_from_flange_edge_mm,dist_from_base_tangent_mm,bend_line_length_mm,BA_mm,OSSB_mm,BD_mm
+1,F1,0,0,UP,90.00,90.00,1.500,1.500,0.4300,table,25.000,OUTSIDE,19.000,33.054,1.685,171.515,3.3694,3.0000,2.6306
+2,F2,0,1,DOWN,90.00,90.00,1.500,1.500,0.4300,table,12.000,OUTSIDE,9.000,10.685,24.054,171.515,3.3694,3.0000,2.6306
+3,F3,1,0,UP,90.00,90.00,1.500,1.500,0.4300,table,25.000,OUTSIDE,22.000,23.685,1.685,33.941,3.3694,3.0000,2.6306</code></pre>
+
+  <h3>Parameters JSON</h3>
+  <p><code>part.smu.json</code> holds the base outline, every flange, the material, the K mode and the dimension mode, so a part can be checked or rebuilt later. An excerpt:</p>
+<pre><code>{
+ "thickness": 1.5,
+ "radius": 1.5,
+ "flanges": [
+  { "id": "F1", "length": 25.0, "angle": 90.0, "direction": "UP", "edge": 0,
+    "parent": null, "offset_start": 3.0, "offset_end": 3.0, "relief": "RECT" },
+  ...
+ ],
+ "material": "MILD_STEEL",
+ "k_mode": "TABLE",
+ "dim_mode": "OUTSIDE",
+ "schema": "jinzo.sheet_metal_unfold/1"
+}</code></pre>
+</section>
+
+<section id="faq" class="faq">
+  <h2>FAQ</h2>
+
+  <details id="faq-fit" open>
+    <summary>Which sheet metal parts is it good for, and which not?</summary>
+    <div class="answer">
+      <p>Good fit: plates with straight edges and straight flanges that a laser cuts and a press brake bends. That covers enclosures, trays and boxes with walls on all four sides, covers, brackets and chassis panels, including return lips, Z-bends and hat sections, and base plates with cut corners or any number of straight edges.</p>
+      <p>Poor fit, in this version: parts that need holes or slots (there is no hole tool; add them to the DXF afterwards), hems, bends that change width, cones and transitions, twisted or lofted bends, flanges added sideways on other flanges, and meshes modelled some other way. It does not estimate weight, writes DXF but not SVG, and does not plan the bend sequence or compensate springback.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>How do I unfold sheet metal in Blender?</summary>
+    <div class="answer">
+      <p>Blender has no sheet-metal tools of its own, so the flat pattern has to come from somewhere that knows the thickness, the bend radius and the K-factor. With this add-on you build the part from a base plate and flanges, then press Show Flat Pattern; the add-on computes the bend allowance for every bend and lays out the blank. If you only need a paper-craft style net without thickness, the free Export Paper Model add-on unfolds any mesh, but it does not add bend allowance.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Can Blender export a DXF flat pattern?</summary>
+    <div class="answer">
+      <p>Not by itself. Exporting a folded mesh to DXF gives you its edges, not a flat blank. Sheet Metal Unfold writes a DXF R12 file in millimetres with the cut outline on a <code>CUT</code> layer and the bend lines, bend marks and bend notes on separate layers, which is the form most laser and punching services ask for.</p>
+    </div>
+  </details>
+
+  <details id="faq-kfactor" open>
+    <summary>What is the K-factor?</summary>
+    <div class="answer">
+      <p>When sheet bends, the inside is compressed and the outside is stretched. Somewhere in between is a layer that keeps its length, the neutral axis. The K-factor is the position of that layer as a fraction of the thickness, measured from the inside: K = t / T. Typical values are between about 0.3 and 0.5. The add-on uses it to compute how much flat material each bend consumes.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>What is the difference between bend allowance and bend deduction?</summary>
+    <div class="answer">
+      <p>Bend allowance (BA) is the length of the neutral axis through the bend: BA = θ · (R + K·T), with θ in radians. Bend deduction (BD) is what you subtract from the sum of the outside flange lengths to get the flat length: BD = 2 · OSSB − BA, where the outside setback OSSB = tan(θ/2) · (R + T). For a 90° bend in 1.5 mm steel with R = 1.5 mm and K = 0.43, BA = 3.3694 mm and BD = 2.6306 mm. The bend table CSV lists BA, OSSB and BD for every bend.</p>
+    </div>
+  </details>
+
+  <details id="faq-k" open>
+    <summary>Which K-factor should I use?</summary>
+    <div class="answer">
+      <p>The one your shop measured. The default comes from a generic air-bending table: 0.33 / 0.38 / 0.40 for aluminium / steel / stainless when R/T is below 1, 0.40 / 0.43 / 0.45 for R/T from 1 to 3, and 0.50 above that. Real values depend on the machine, the die and the material batch. Ask the shop for their K or bend deduction, or bend a test strip, and enter it as a fixed K or as a BA adjustment. A DIN 6935 based mode is included but has not been checked against the paid standard text.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Can it unfold a mesh I already modelled, or an STL?</summary>
+    <div class="answer">
+      <p>No. It unfolds parts built with its own base plate and flange tools. Detecting thickness, bend faces and inner/outer pairs on an arbitrary mesh reliably is a separate problem, and a wrong guess would give a wrong blank without warning. You can, however, start from one flat face of an existing mesh (Plate from Selected Face) and add flanges to it.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Which bends are supported?</summary>
+    <div class="answer">
+      <p>Straight bends along base edges at any angle, up or down, with optional per-flange radius, offsets and corner reliefs; flanges chained onto flanges (return lips, Z-bends, hat sections) at the same width as the parent; base plates with any number of straight edges. Not supported: hems (180°), bends that change width, cones, twisted or lofted bends, and flanges added sideways on other flanges.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Does it account for springback or plan the bend sequence?</summary>
+    <div class="answer">
+      <p>No. Springback compensation is a machine setting, and bend sequence planning depends on the press brake and its tooling; both stay with the shop. The 3D collision check only looks at the straight parts of flanges, not the bend arcs.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Outside, inside or tangent dimensions — which does it use?</summary>
+    <div class="answer">
+      <p>Outside dimensions by default: base edges and flange lengths are measured to the outer mould line, as on most drawings. You can switch the part to inside dimensions or to straight segments only (tangent). The bend table records which mode was used.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Which Blender versions does it work with?</summary>
+    <div class="answer">
+      <p>It was tested on Blender 5.2.6 under Windows 11, and was also installed and used on Blender 5.0 for a screenshot. The extension manifest allows Blender 4.2 and later, but other versions, macOS and Linux have not been tested yet.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Will my laser cutting service accept the DXF?</summary>
+    <div class="answer">
+      <p>The file is plain DXF R12 in millimetres with a closed outline, which is the most widely accepted form. It has not yet been uploaded to a specific service's quoting system, so check the first order with them. If they want the outline only, hide or delete every layer except <code>CUT</code>.</p>
+    </div>
+  </details>
+</section>
+
+<section id="compare">
+  <h2>Other ways to do it</h2>
+  <p>Sheet Metal Unfold does not replace a CAD program with a sheet metal environment. It exists for the case where the part is already, or is better, modelled in Blender, and moving it to another program only to get the flat blank is the expensive step. The table compares the options we could document from their own pages; prices and licence terms were checked in December 2026 and change often.</p>
+  <div class="table-scroll">
+    <table class="compare">
+      <thead><tr><th>Option</th><th>Flat pattern and bend allowance</th><th>DXF out</th><th>Cost and terms</th></tr></thead>
+      <tbody>
+        <tr><td>Sheet Metal Unfold</td><td>Inside Blender, for parts built with its flange tools. K-factor from a table, a fixed value or DIN 6935; bend table CSV.</td><td>R12, layered</td><td>One-time purchase on Gumroad, GPL</td></tr>
+        <tr><td>Autodesk Fusion</td><td>Sheet metal environment with flat pattern <a href="#src-fusion-dxf">[1]</a></td><td>Yes, outer and inner profiles, bend lines and text on separate layers <a href="#src-fusion-dxf">[1]</a></td><td>Personal Use licence is free for non-commercial use <a href="#src-fusion-personal">[2]</a>; paid plans from US$680 a year <a href="#src-fusion-price">[3]</a></td></tr>
+        <tr><td>SOLIDWORKS</td><td>K-factor, bend allowance and bend deduction, bend tables <a href="#src-sw-k">[4]</a></td><td>Yes, from the flat pattern <a href="#src-sw-dxf">[5]</a></td><td>Commercial licence; SOLIDWORKS for Makers for personal, non-commercial use <a href="#src-sw-makers">[6]</a></td></tr>
+        <tr><td>Onshape</td><td>Sheet metal on all plans <a href="#src-onshape-price">[7]</a></td><td>Flattened views to DXF and DWG <a href="#src-onshape-export">[8]</a></td><td>Free plan is non-commercial with public documents <a href="#src-onshape-price">[7]</a></td></tr>
+        <tr><td>FreeCAD SheetMetal workbench</td><td>Unfolder with K-factor, per-bend values possible <a href="#src-freecad">[9]</a></td><td>DXF and SVG <a href="#src-freecad">[9]</a></td><td>Free, open source (LGPL-2.1)</td></tr>
+        <tr><td>Export Paper Model (Blender)</td><td>Unfolds any mesh into a net for paper; no thickness or bend allowance <a href="#src-papermodel">[10]</a></td><td>PDF and SVG</td><td>Free</td></tr>
+        <tr><td>By hand</td><td>BA = θ·(R + K·T) per bend, subtracted from outside lengths <a href="#src-wiki">[11]</a> <a href="#src-scs">[12]</a></td><td>Draw it yourself</td><td>Time, and a chance of arithmetic mistakes on parts with many bends</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Other Blender add-ons that compute bend allowance from a K-factor have started to appear (late December 2026). If you compare them, the points this one was built around are the ones at the top of this page: four-walled boxes and trays, corner reliefs, the sheet-size check, the overlap and collision checks, and a Japanese interface. Tools that unfold meshes for paper craft, or cut solids into flat panels for laser cutting, also exist, but they do not account for sheet thickness at the bends.</p>
+  <p>If you already pay for or are comfortable in one of the CAD programs above, use it: they handle a wider range of sheet metal features than this add-on. If your model lives in Blender and the parts are plates with straight flanges, this add-on saves the round trip.</p>
+</section>
+
+<section id="limits">
+  <h2>Limitations</h2>
+  <ul>
+    <li>The default K-factor is a rule of thumb. Real allowances depend on your shop's machine, tooling and material. Check a test bend with your shop, then enter the calibrated K or a BA adjustment before ordering parts.</li>
+    <li>It unfolds parts built with the add-on. It does not analyse arbitrary meshes.</li>
+    <li>Not supported: hems (180°), bends that change width, cones, twists, and flanges added sideways on other flanges. No springback compensation, no bend sequence planning.</li>
+    <li>No hole or slot tool, no weight estimate, and no SVG output in this version.</li>
+    <li>3D collision checks cover straight sections only, not the bend arcs.</li>
+    <li>Acrylic: no reliable published allowance for line-heater bending was found, so K = 0.5 is an assumption. Calibrate with a test strip.</li>
+    <li>Tested on Windows 11 with Blender 5.2.6. Other Blender versions, macOS and Linux have not been tested.</li>
+    <li>The DXF has not yet been run through a specific cutting service's quoting system.</li>
+  </ul>
+</section>
+
+<section id="install">
+  <h2>Install</h2>
+  <ol>
+    <li>Download the zip (<code>sheet_metal_unfold-0.1.2.zip</code>) from your Gumroad receipt. Do not unzip it.</li>
+    <li>In Blender, open <strong>Edit → Preferences → Get Extensions</strong>, open the menu at the top right, choose <strong>Install from Disk…</strong> and pick the zip.</li>
+    <li>In the 3D Viewport press <kbd>N</kbd> and open the <strong>Sheet Metal</strong> tab.</li>
+  </ol>
+  <p>The interface is in English and Japanese and follows Blender's language setting. The add-on asks for file access only to write the DXF, CSV and JSON files you export.</p>
+</section>
+
+<section id="changelog">
+  <h2>Version and changelog</h2>
+  <dl class="changelog">
+    <dt>0.1.2 — 17 December 2026</dt>
+    <dd>When the active object is not a sheet metal part, the panel explains how to start and shows the matching button. When a flat-pattern preview is selected, the panel names the folded part and offers Select Folded Part. Zip built with Blender's own extension build command.</dd>
+    <dt>0.1.1 — 17 December 2026</dt>
+    <dd>Fixed an import error in the interface found in the first test on Blender 5.2.6. The full test plan (background and GUI) passed afterwards.</dd>
+    <dt>0.1.0 — 17 December 2026</dt>
+    <dd>First version: flange-built parts, K-factor bend allowance, DXF R12 and bend table CSV, checks.</dd>
+  </dl>
+  <p class="updated">Last updated: 31 December 2026</p>
+</section>
+
+<section id="buy">
+  <h2>Buy</h2>
+  <p>Sheet Metal Unfold is sold on Gumroad as a one-time purchase; the current price, and any sale, is shown there. You get the installable zip. Bug reports are welcome as a reply to the receipt email.</p>
+  <div class="actions">
+    <a class="btn" href="https://jinzo31.gumroad.com/l/lwyvvl?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=smu">See it on Gumroad</a>
+  </div>
+  <p class="small muted">License: GPL-3.0-or-later, as required for Blender add-ons that use its Python API.</p>
+</section>
+
+<section id="sources">
+  <h2>Sources</h2>
+  <p>On the K-factor, Wikipedia's article on bending summarises the usual definition:</p>
+  <blockquote>
+    <p>“K-factor is a ratio of the location of the neutral line to the material thickness as defined by t/T.” It “is typically between 0.3 and 0.5.”</p>
+    <cite>— Wikipedia, “Bending (metalworking)” <a href="#src-wiki">[11]</a></cite>
+  </blockquote>
+  <blockquote>
+    <p>“The term K-factor is used to show how much the neutral axis moves off center in a bend.”</p>
+    <cite>— SendCutSend, guide to calculating bend allowance and bend deduction <a href="#src-scs">[12]</a></cite>
+  </blockquote>
+  <ol class="sources">
+    <li id="src-fusion-dxf">Autodesk, Fusion help: export a sheet metal flat pattern as DXF. <a href="https://help.autodesk.com/cloudhelp/ENU/Fusion-Sheet-Metal/files/GUID-9C211F95-7739-460F-BCA4-100AF6A444A2.htm">https://help.autodesk.com/cloudhelp/ENU/Fusion-Sheet-Metal/files/GUID-9C211F95-7739-460F-BCA4-100AF6A444A2.htm</a></li>
+    <li id="src-fusion-personal">Autodesk, Fusion for personal use (non-commercial, annual revenue under US$1,000; limited export formats). <a href="https://www.autodesk.com/campaigns/fusion-360-personal-use-changes">https://www.autodesk.com/campaigns/fusion-360-personal-use-changes</a> — and SendCutSend, exporting a DXF from the free version of Fusion. <a href="https://sendcutsend.com/faq/how-to-export-dxf-from-the-free-version-of-fusion/">https://sendcutsend.com/faq/how-to-export-dxf-from-the-free-version-of-fusion/</a></li>
+    <li id="src-fusion-price">Autodesk, Fusion subscription FAQ (US$680 per year, read December 2026). <a href="https://www.autodesk.com/solutions/autodesk-fusion-subscription-faq">https://www.autodesk.com/solutions/autodesk-fusion-subscription-faq</a></li>
+    <li id="src-sw-k">SOLIDWORKS help, K-Factor and Bend Table overview. <a href="https://help.solidworks.com/2017/English/SolidWorks/sldworks/c_K_Factor.htm">https://help.solidworks.com/2017/English/SolidWorks/sldworks/c_K_Factor.htm</a></li>
+    <li id="src-sw-dxf">SOLIDWORKS help, saving sheet metal flat patterns to DXF. <a href="https://help.solidworks.com/2020/English/SolidWorks/sldworks/t_Saving_Sheet_Metal_Flat_Patterns_DXF_Files.htm">https://help.solidworks.com/2020/English/SolidWorks/sldworks/t_Saving_Sheet_Metal_Flat_Patterns_DXF_Files.htm</a></li>
+    <li id="src-sw-makers">SOLIDWORKS for Makers. <a href="https://www.solidworks.com/makers">https://www.solidworks.com/makers</a></li>
+    <li id="src-onshape-price">Onshape pricing. <a href="https://www.onshape.com/en/pricing">https://www.onshape.com/en/pricing</a></li>
+    <li id="src-onshape-export">Onshape help, exporting files. <a href="https://cad.onshape.com/help/Content/exporting-files.htm">https://cad.onshape.com/help/Content/exporting-files.htm</a></li>
+    <li id="src-freecad">FreeCAD SheetMetal workbench. <a href="https://github.com/shaise/FreeCAD_SheetMetal">https://github.com/shaise/FreeCAD_SheetMetal</a></li>
+    <li id="src-papermodel">Blender manual, Export Paper Model. <a href="https://docs.blender.org/manual/en/3.6/addons/import_export/paper_model.html">https://docs.blender.org/manual/en/3.6/addons/import_export/paper_model.html</a></li>
+    <li id="src-wiki">Wikipedia, Bending (metalworking). <a href="https://en.wikipedia.org/wiki/Bending_(metalworking)">https://en.wikipedia.org/wiki/Bending_(metalworking)</a></li>
+    <li id="src-scs">SendCutSend, guide to calculating bend allowance and bend deduction (5052 example: T 0.080 in, R 0.050 in, K 0.43, BA 0.1326 in, BD 0.1274 in, flat 9.7452 in). <a href="https://sendcutsend.com/blog/guide-to-calculating-bend-allowance-and-bend-deduction/">https://sendcutsend.com/blog/guide-to-calculating-bend-allowance-and-bend-deduction/</a></li>
+  </ol>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="../">All add-ons</a> · <a href="../tube-bend-exporter/">Tube Bend Exporter</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a></p>
+    <p>All parts, numbers, DXF and CSV on this page come from the add-on's own output. The 3D images are renders of those parts; the dashed lines drawn on the steel mark the bend centre lines.</p>
+    <p>Blender is a trademark of the Blender Foundation. Jinzo Works is not affiliated with or endorsed by the Blender Foundation.</p>
+  </div>
+</footer>
+
+</body>
+</html>

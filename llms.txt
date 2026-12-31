@@ -1,0 +1,15 @@
+# Jinzo Works
+
+> Jinzo Works makes small Blender add-ons that turn models into files a fabricator can use.
+
+Both add-ons are sold on Gumroad as a one-time purchase (prices are shown there), are licensed GPL-3.0-or-later, and were tested on Blender 5.2.6 / Windows 11.
+
+## Add-ons
+
+- [Sheet Metal Unfold](https://jinzoworks.github.io/sheet-metal-unfold/): Sheet Metal Unfold is a Blender add-on that builds flange-based sheet metal parts and exports a DXF flat pattern with K-factor bend allowance, plus a bend table (CSV) for the press brake. Version 0.1.2. What it is built around: four-walled boxes and trays (flanges on every edge of the base, with return lips, Z-bends and hat sections), corner reliefs (rectangular, obround or none), a check that the flat blank fits a 3×6 ft, 4×8 ft or 1×2 m sheet, checks for overlaps in the flat pattern and collisions between folded flanges (straight sections), and an English and Japanese interface. Not in this version: holes and slots, weight, SVG output, hems, bends that change width, unfolding arbitrary meshes or STL files. The default K-factor is a rule of thumb; calibrate with your shop. Demo video: https://www.youtube.com/watch?v=0j5yHful-C4
+- [Tube Bend Exporter](https://jinzoworks.github.io/tube-bend-exporter/): Tube Bend Exporter is a Blender add-on that turns a bent-tube centreline into LRA (feed, rotation, bend angle) and XYZ bend data plus the cut length, exported as CSV for a tube bender. Version 0.1.3. It has not yet been run on a real tube bender. Demo video: https://www.youtube.com/watch?v=bxJGihiFGxM
+
+## Site
+
+- [Privacy policy](https://jinzoworks.github.io/privacy/)
+- [Terms of use](https://jinzoworks.github.io/terms/)

@@ -1,0 +1,22 @@
+Tube Bend Exporter - bend report
+
+Tube: OD 22.000 mm, wall 1.500 mm, CLR 45.000 mm (CLR/OD 2.05), material carbon steel
+
+Bend  Feed L [mm]  Rotation R [deg]  Angle A [deg]  Cmd A [deg]
+----  -----------  ----------------  -------------  -----------
+1         675.000             0.000         90.000       90.000
+2         410.000             0.000         90.000       90.000
+END       675.000                 -              -            -
+
+bends: 2
+Cut length (developed): 1901.372 mm
+Sharp-corner path length: 1940.000 mm
+Estimated mass: 1.442 kg
+
+Conventions: L = straight between tangent points; R = twist of this bend plane vs. the previous one, right-hand about the feed direction; A = deflection angle. Verify the rotation sign on your machine before production.
+
+Checks:
+  [NOTE] CLR/OD = 2.05: below the common 3D design guideline; usually fine, confirm with the shop.
+  [NOTE] Cut length assumes the centreline does not stretch. Real tubes may elongate; adjust with the shop's test bend.
+  [NOTE] Rough self-collision check (tube vs. itself, centreline distance < OD): none found.
+  [NOTE] Not checked: collision with the machine, tooling, floor or clamp during bending.
