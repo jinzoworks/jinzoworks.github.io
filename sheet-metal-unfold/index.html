@@ -16,7 +16,9 @@
 <meta property="og:image" content="https://jinzoworks.github.io/img/smu-complex.jpg">
 <meta name="theme-color" content="#1c2024">
 <link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -29,7 +31,7 @@
   "softwareRequirements": "Blender 4.2 or later (tested on Blender 5.2.6)",
   "softwareVersion": "1.1.0",
   "datePublished": "2026-12-31",
-  "dateModified": "2026-12-31",
+  "dateModified": "2027-01-01",
   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
   "url": "https://jinzoworks.github.io/sheet-metal-unfold/",
   "image": "https://jinzoworks.github.io/img/smu-complex.jpg",
@@ -101,7 +103,7 @@
       "name": "Can I add holes and slots?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, since version 1.1. Round holes and slots go on the base plate or on the straight part of any flange, with a position, a diameter, and for a slot a length and an angle. They are cut in the 3D part, the flat pattern, the DXF and the SVG. A hole that reaches into a bend is refused and export waits until you move it; holes too close to a bend (2.5 × thickness + inner radius), to an edge or to another hole (2 × thickness), or smaller than the thickness, get a warning. These distances are rules of thumb; your shop's own rules come first. Countersinks, threads, extruded holes and louvres are not supported."
+        "text": "Yes, since version 1.1. Round holes and slots go on the base plate or on the straight part of any flange, with a position, a diameter, and for a slot a length and an angle. They are cut in the 3D part, the flat pattern, the DXF and the SVG. A hole that reaches into a bend or out of its flat area, or whose settings are impossible (for example, a slot no longer than its width), is refused, and export waits until you fix it. Overlapping holes are flagged as an error but do not stop the export. Holes too close to a bend (2.5 × thickness + inner radius), to an edge or to another hole (2 × thickness), or smaller than the thickness, get a warning. These distances are rules of thumb; your shop's own rules come first. Countersinks, threads, extruded holes and louvres are not supported."
       }
     },
     {
@@ -189,7 +191,7 @@
       "name": "Will my laser cutting service accept the DXF?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The file is plain DXF R12 in millimetres with a closed outline, which is the most widely accepted form; an SVG at 1:1 in millimetres is written alongside. It has not yet been uploaded to a specific service's quoting system, so check the first order with them. If they want the outline only, hide or delete every layer except CUT."
+        "text": "The file is plain DXF R12 in millimetres with a closed outline, which is the most widely accepted form; an SVG at 1:1 in millimetres is written alongside. R12 files carry no unit setting, so if your software asks for units on import, choose millimetres. It has not yet been uploaded to a specific service's quoting system, so check the first order with them. If they want the outline only, hide or delete every layer except CUT."
       }
     }
   ]
@@ -218,7 +220,7 @@
   <ul class="highlights four" aria-label="What it does">
     <li><b>Boxes and trays</b>Flanges on every edge of the base, so a box gets all four walls, plus return lips, Z-bends and hat sections.</li>
     <li><b>Corner reliefs</b>Rectangular, obround or none, set per flange, so the corners can be bent cleanly.</li>
-    <li><b>Holes and slots</b>On the base and on any flange. A hole that runs into a bend is refused before export.</li>
+    <li><b>Holes and slots</b>On the base and on any flange. A hole that runs into a bend or off its flat area, or has impossible settings, is refused before export.</li>
     <li><b>Weight by material</b>Six material presets or your own density; the weight in kg, with holes subtracted.</li>
     <li><b>DXF and SVG</b>The flat pattern as DXF R12 and as a 1:1 SVG in millimetres, with the same layers.</li>
     <li><b>Fits your sheet?</b>Checks the flat blank against 3×6 ft, 4×8 ft and 1×2 m sheets.</li>
@@ -279,7 +281,7 @@
       <div>
         <h3>Holes and slots</h3>
         <p>In the <strong>Holes</strong> section of the panel, <strong>Add Hole</strong> puts a round hole on the base plate or on the straight part of the active flange. Set the position, the diameter, and for a slot its end-to-end length and angle. The holes are cut in the 3D part, the flat pattern, the DXF (on <code>CUT</code>) and the SVG.</p>
-        <p>Holes are checked against the bends. A hole that reaches into a bend zone, or out of its flat area, is refused: it is not cut, and export waits until you move it. A hole edge closer than 2.5 × thickness + inner radius to a bend tangent line, closer than 2 × thickness to an edge or to another hole, or a diameter smaller than the thickness, gets a warning.</p>
+        <p>Holes are checked against the bends. A hole that reaches into a bend zone or out of its flat area, or whose settings are impossible (for example, a slot no longer than its width), is refused: it is not cut, and export waits until you fix it. Overlapping holes are flagged as an error, but export still runs. A hole edge closer than 2.5 × thickness + inner radius to a bend tangent line, closer than 2 × thickness to an edge or to another hole, or a diameter smaller than the thickness, gets a warning.</p>
       </div>
       <figure>
         <a href="../img/smu-holes.jpg"><img src="../img/smu-holes.jpg" srcset="../img/smu-holes-800.jpg 800w, ../img/smu-holes.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="An aluminium vent box with six slots in the base and holes and slots in the walls, shown folded and as its flat pattern with bend lines. 18 holes and slots on the DXF CUT layer, flat 274.6 by 219.9 mm, folded 200 by 146.5 by 40 mm."></a>
@@ -357,7 +359,7 @@
           <li>missing or undersized reliefs, corners that touch at a single point;</li>
           <li>overlaps in the flat pattern;</li>
           <li>folded flanges colliding (straight sections only);</li>
-          <li>holes in or near a bend, near an edge or another hole, or too small;</li>
+          <li>holes in or near a bend, overlapping, near an edge or another hole, or too small;</li>
           <li>whether the blank fits a 3×6 ft, 4×8 ft or 1×2 m sheet.</li>
         </ul>
       </div>
@@ -369,7 +371,7 @@
     <li>
       <div>
         <h3>Export</h3>
-        <p><strong>Export DXF + Bend Table</strong> writes the files next to each other: <code>part.dxf</code> and <code>part.svg</code> for cutting, <code>part_bends.csv</code> for bending, and <code>part.smu.json</code> with all parameters and the weight. If a hole is refused, nothing is written until it is fixed. The formats are described <a href="#output">below</a>.</p>
+        <p><strong>Export DXF + Bend Table</strong> writes the files next to each other: <code>part.dxf</code> and <code>part.svg</code> for cutting, <code>part_bends.csv</code> for bending, and <code>part.smu.json</code> with all parameters and the weight. If a hole is refused, nothing is written until it is fixed; overlapping holes are reported as an error but do not stop the export. The formats are described <a href="#output">below</a>.</p>
       </div>
       <figure>
         <a href="../img/smu-export.jpg"><img src="../img/smu-export.jpg" srcset="../img/smu-export-800.jpg 800w, ../img/smu-export.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="The exported DXF drawn with CUT outline, BEND_UP and BEND_DOWN lines, next to the first eight columns of the bend table CSV for 11 bends."></a>
@@ -412,7 +414,7 @@ side to side: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
   <h2>Output files</h2>
 
   <h3>DXF flat pattern</h3>
-  <p>DXF R12 (AC1009), units in millimetres, seen from the top face of the part (UP bends come toward you). Five layers, so the cutting service can keep or delete what it needs:</p>
+  <p>DXF R12 (AC1009), drawn in millimetres, seen from the top face of the part (UP bends come toward you). R12 files carry no unit setting, so if your software asks for units on import, choose millimetres. Five layers, so the cutting service can keep or delete what it needs:</p>
   <div class="table-scroll">
     <table>
       <thead><tr><th>Layer</th><th>Line type</th><th>ACI colour</th><th>Contents</th></tr></thead>
@@ -536,7 +538,7 @@ side to side: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
   <details id="faq-holes" open>
     <summary>Can I add holes and slots?</summary>
     <div class="answer">
-      <p>Yes, since version 1.1. Round holes and slots go on the base plate or on the straight part of any flange, with a position, a diameter, and for a slot a length and an angle. They are cut in the 3D part, the flat pattern, the DXF and the SVG. A hole that reaches into a bend is refused and export waits until you move it; holes too close to a bend (2.5 × thickness + inner radius), to an edge or to another hole (2 × thickness), or smaller than the thickness, get a warning. These distances are rules of thumb; your shop's own rules come first. Countersinks, threads, extruded holes and louvres are not supported.</p>
+      <p>Yes, since version 1.1. Round holes and slots go on the base plate or on the straight part of any flange, with a position, a diameter, and for a slot a length and an angle. They are cut in the 3D part, the flat pattern, the DXF and the SVG. A hole that reaches into a bend or out of its flat area, or whose settings are impossible (for example, a slot no longer than its width), is refused, and export waits until you fix it. Overlapping holes are flagged as an error but do not stop the export. Holes too close to a bend (2.5 × thickness + inner radius), to an edge or to another hole (2 × thickness), or smaller than the thickness, get a warning. These distances are rules of thumb; your shop's own rules come first. Countersinks, threads, extruded holes and louvres are not supported.</p>
     </div>
   </details>
 
@@ -613,7 +615,7 @@ side to side: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
   <details open>
     <summary>Will my laser cutting service accept the DXF?</summary>
     <div class="answer">
-      <p>The file is plain DXF R12 in millimetres with a closed outline, which is the most widely accepted form; an SVG at 1:1 in millimetres is written alongside. It has not yet been uploaded to a specific service's quoting system, so check the first order with them. If they want the outline only, hide or delete every layer except <code>CUT</code>.</p>
+      <p>The file is plain DXF R12 in millimetres with a closed outline, which is the most widely accepted form; an SVG at 1:1 in millimetres is written alongside. R12 files carry no unit setting, so if your software asks for units on import, choose millimetres. It has not yet been uploaded to a specific service's quoting system, so check the first order with them. If they want the outline only, hide or delete every layer except <code>CUT</code>.</p>
     </div>
   </details>
 </section>
@@ -668,7 +670,7 @@ side to side: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
   <h2>Version and changelog</h2>
   <dl class="changelog">
     <dt>1.1.0 — 31 December 2026</dt>
-    <dd>Holes and slots on the base plate and on the straight part of any flange, cut in the 3D part, the flat pattern, the DXF and the SVG. Holes reaching into a bend or out of their flat area are refused and export waits until they are fixed; new warnings for holes near a bend, an edge or another hole, and for holes smaller than the thickness. Weight by material: copper C1100 and brass C2600 added to the materials, an optional density override, flat size and kg shown under Checks, and a <code>result</code> block in the JSON. SVG export at 1:1 in millimetres with the DXF's layers. Unchanged: existing DXF layers, CSV columns and parts without holes; a part saved with 0.1.2 re-exports a byte-identical DXF and CSV.</dd>
+    <dd>Holes and slots on the base plate and on the straight part of any flange, cut in the 3D part, the flat pattern, the DXF and the SVG. Holes reaching into a bend or out of their flat area, or with impossible settings, are refused and export waits until they are fixed; overlapping holes are flagged as an error; new warnings for holes near a bend, an edge or another hole, and for holes smaller than the thickness. Weight by material: copper C1100 and brass C2600 added to the materials, an optional density override, flat size and kg shown under Checks, and a <code>result</code> block in the JSON. SVG export at 1:1 in millimetres with the DXF's layers. Unchanged: existing DXF layers, CSV columns and parts without holes; a part saved with 0.1.2 re-exports a byte-identical DXF and CSV.</dd>
     <dt>0.1.2 — 17 December 2026</dt>
     <dd>When the active object is not a sheet metal part, the panel explains how to start and shows the matching button. When a flat-pattern preview is selected, the panel names the folded part and offers Select Folded Part. Zip built with Blender's own extension build command.</dd>
     <dt>0.1.1 — 17 December 2026</dt>
@@ -676,7 +678,7 @@ side to side: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
     <dt>0.1.0 — 17 December 2026</dt>
     <dd>First version: flange-built parts, K-factor bend allowance, DXF R12 and bend table CSV, checks.</dd>
   </dl>
-  <p class="updated">Last updated: 31 December 2026</p>
+  <p class="updated">Last updated: 1 January 2027</p>
 </section>
 
 <section id="buy">
