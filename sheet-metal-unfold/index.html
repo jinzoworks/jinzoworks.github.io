@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-【日本語の要約】Sheet Metal Unfold の説明ページ。冒頭に固定の一文、v1.1 で足した 3 機能（穴・長穴、材料ごとの重さ、SVG）、対象の人、手順（画像つき）、実例の数値（手計算で照合できる形）、DXF の画層と曲げ表 CSV の列（実物の出力）、FAQ、他の方法との比較（出典つき）、制限、導入、変更履歴、購入リンク。数字はすべて Cases/C-20261217-blender-sheet-metal-unfold の実際の出力から取った。FAQ の JSON-LD は tools/build_jsonld.py が本文の FAQ から作る（手で書かない）。
+【日本語の要約】Sheet Metal Unfold の説明ページ。冒頭に固定の一文、v1.2 で足した AI アシスタントからの使い方（Claude・blender-mcp、試験の環境・結果は書かない：本人 12/31）、v1.1 で足した 3 機能（穴・長穴、材料ごとの重さ、SVG）、対象の人、手順（画像つき）、実例の数値（手計算で照合できる形）、DXF の画層と曲げ表 CSV の列（実物の出力）、FAQ、他の方法との比較（出典つき）、制限、導入、変更履歴、購入リンク。数字はすべて Cases/C-20261217-blender-sheet-metal-unfold の実際の出力から取った。FAQ の JSON-LD は tools/build_jsonld.py が本文の FAQ から作る（手で書かない）。
 -->
 <html lang="en">
 <head>
@@ -29,7 +29,7 @@
   "applicationSubCategory": "Blender add-on",
   "operatingSystem": "Windows 11 (tested). Runs inside Blender; macOS and Linux not tested.",
   "softwareRequirements": "Blender 4.2 or later (tested on Blender 5.2.6)",
-  "softwareVersion": "1.1.0",
+  "softwareVersion": "1.2.0",
   "datePublished": "2026-12-31",
   "dateModified": "2027-01-01",
   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
@@ -47,7 +47,8 @@
     "DXF R12 flat pattern with CUT, BEND_UP, BEND_DOWN, ETCH and TEXT layers",
     "SVG flat pattern at 1:1 in millimetres with the same layers",
     "Bend table CSV with BA, OSSB and BD per bend",
-    "English and Japanese interface"
+    "English and Japanese interface",
+    "Python API for scripts and AI assistants: use it with Claude and blender-mcp (JSON Schema per function, JSON results)"
   ],
   "video": { "@id": "https://jinzoworks.github.io/sheet-metal-unfold/#video" }
 }
@@ -183,7 +184,15 @@
       "name": "Which Blender versions does it work with?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Version 1.1.0 was tested on Blender 5.2.6 under Windows 11. The extension manifest allows Blender 4.2 and later, but other versions, macOS and Linux have not been tested yet."
+        "text": "Version 1.2.0 was tested on Blender 5.2.6 under Windows 11. The extension manifest allows Blender 4.2 and later, but other versions, macOS and Linux have not been tested yet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it with an AI assistant such as Claude?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, if the assistant can run Python inside Blender through an MCP server such as the free blender-mcp. The add-on has a Python API with a built-in guide (smu.help()) and returns JSON. In blender-mcp's safe mode, use bpy.ops.smu.api_help() and bpy.ops.smu.api_call."
       }
     },
     {
@@ -214,7 +223,7 @@
 <main class="wrap">
 
 <section class="hero">
-  <p class="eyebrow">Blender add-on · version 1.1.0</p>
+  <p class="eyebrow">Blender add-on · version 1.2.0</p>
   <h1>Sheet Metal Unfold</h1>
   <p class="lede">Sheet Metal Unfold is a Blender add-on that builds flange-based sheet metal parts with holes and slots, and exports a DXF or SVG flat pattern with K-factor bend allowance, plus a bend table (CSV) for the press brake.</p>
   <ul class="highlights four" aria-label="What it does">
@@ -229,6 +238,7 @@
   </ul>
   <ul class="facts">
     <li><b>Output</b> DXF R12 (mm), SVG (1:1 mm), bend table CSV, parameters JSON with weight</li>
+    <li><b>AI assistants</b> Use it with Claude and blender-mcp through a documented Python API</li>
     <li><b>Tested</b> Blender 5.2.6, Windows 11</li>
     <li><b>License</b> GPL-3.0-or-later</li>
   </ul>
@@ -241,6 +251,7 @@
   </figure>
   <ul class="toc" aria-label="On this page">
     <li><a href="#video">Demo video</a></li>
+    <li><a href="#ai">Use it from an AI assistant</a></li>
     <li><a href="#new">New in 1.1</a></li>
     <li><a href="#who">Who it is for</a></li>
     <li><a href="#how">How it works</a></li>
@@ -271,6 +282,23 @@
       <p class="small muted">Opens on YouTube. Nothing from YouTube is loaded on this page.</p>
     </div>
   </div>
+</section>
+
+<section id="ai">
+  <h2>New in 1.2: use it from an AI assistant</h2>
+  <p>Version 1.2 adds a Python API for scripts and AI assistants. If you already connect Claude or another MCP-compatible assistant to Blender through an MCP server that can run Python, such as the free blender-mcp, you can ask it in plain words to build a part, run the checks and export the DXF, SVG and bend table.</p>
+  <ul>
+    <li>The add-on has a built-in guide for the assistant, covering units, the workflow, limits and examples, and a JSON Schema for every function. Results and errors come back as JSON.</li>
+    <li>The same rules as the panel apply. Refused holes stop the export, and existing files are only overwritten when asked.</li>
+    <li>Start by asking the assistant to run the guide:</li>
+  </ul>
+  <pre><code>import bl_ext.user_default.sheet_metal_unfold.api as smu
+print(smu.help())</code></pre>
+  <ul>
+    <li>In blender-mcp's safe mode, where only <code>bpy</code> can be imported, it should run <code>import bpy; bpy.ops.smu.api_help()</code> instead and use <code>bpy.ops.smu.api_call</code>.</li>
+    <li>The add-on itself opens no network connection and runs no code. The MCP server you install runs the code.</li>
+    <li>The assistant, its MCP server and any account it needs are not included. blender-mcp is a separate free project. Check the part and the flat pattern yourself before you order, as you would with any drawing.</li>
+  </ul>
 </section>
 
 <section id="new">
@@ -608,7 +636,14 @@ side to side: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
   <details open>
     <summary>Which Blender versions does it work with?</summary>
     <div class="answer">
-      <p>Version 1.1.0 was tested on Blender 5.2.6 under Windows 11. The extension manifest allows Blender 4.2 and later, but other versions, macOS and Linux have not been tested yet.</p>
+      <p>Version 1.2.0 was tested on Blender 5.2.6 under Windows 11. The extension manifest allows Blender 4.2 and later, but other versions, macOS and Linux have not been tested yet.</p>
+    </div>
+  </details>
+
+  <details id="faq-ai" open>
+    <summary>Can I use it with an AI assistant such as Claude?</summary>
+    <div class="answer">
+      <p>Yes, if the assistant can run Python inside Blender through an MCP server such as the free blender-mcp. The add-on has a Python API with a built-in guide (<code>smu.help()</code>) and returns JSON. In blender-mcp's safe mode, use <code>bpy.ops.smu.api_help()</code> and <code>bpy.ops.smu.api_call</code>.</p>
     </div>
   </details>
 
@@ -659,7 +694,7 @@ side to side: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
 <section id="install">
   <h2>Install</h2>
   <ol>
-    <li>Download the zip (<code>sheet_metal_unfold-1.1.0.zip</code>) from your Gumroad receipt. Do not unzip it.</li>
+    <li>Download the zip (<code>sheet_metal_unfold-1.2.0.zip</code>) from your Gumroad receipt. Do not unzip it.</li>
     <li>In Blender, open <strong>Edit → Preferences → Get Extensions</strong>, open the menu at the top right, choose <strong>Install from Disk…</strong> and pick the zip.</li>
     <li>In the 3D Viewport press <kbd>N</kbd> and open the <strong>Sheet Metal</strong> tab.</li>
   </ol>
@@ -669,6 +704,8 @@ side to side: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
 <section id="changelog">
   <h2>Version and changelog</h2>
   <dl class="changelog">
+    <dt>1.2.0 — 1 January 2027</dt>
+    <dd>A Python API for scripts and AI assistants (<code>import bl_ext.user_default.sheet_metal_unfold.api as smu</code>): lengths in mm, JSON results, JSON Schema checks, error codes, a built-in guide (<code>smu.help()</code>, also in Japanese) and <code>smu.describe()</code> for every schema. Operators for places where only <code>bpy</code> can be imported, such as blender-mcp's safe mode: <code>bpy.ops.smu.api_call</code> and <code>bpy.ops.smu.api_help</code>. The add-on still opens no network connection. The panel, the calculations and the exported files are the same as in 1.1.0.</dd>
     <dt>1.1.0 — 31 December 2026</dt>
     <dd>Holes and slots on the base plate and on the straight part of any flange, cut in the 3D part, the flat pattern, the DXF and the SVG. Holes reaching into a bend or out of their flat area, or with impossible settings, are refused and export waits until they are fixed; overlapping holes are flagged as an error; new warnings for holes near a bend, an edge or another hole, and for holes smaller than the thickness. Weight by material: copper C1100 and brass C2600 added to the materials, an optional density override, flat size and kg shown under Checks, and a <code>result</code> block in the JSON. SVG export at 1:1 in millimetres with the DXF's layers. Unchanged: existing DXF layers, CSV columns and parts without holes; a part saved with 0.1.2 re-exports a byte-identical DXF and CSV.</dd>
     <dt>0.1.2 — 17 December 2026</dt>
@@ -723,7 +760,7 @@ side to side: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
   <div class="wrap">
     <p>Jinzo Works · <a href="../">All add-ons</a> · <a href="../tube-bend-exporter/">Tube Bend Exporter</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a></p>
     <p>All parts, numbers, DXF, SVG and CSV on this page come from the add-on's own output. The 3D images are renders of those parts; the dashed lines drawn on the steel mark the bend centre lines.</p>
-    <p>Blender is a trademark of the Blender Foundation. Jinzo Works is not affiliated with or endorsed by the Blender Foundation.</p>
+    <p>Blender is a trademark of the Blender Foundation. Jinzo Works is not affiliated with or endorsed by the Blender Foundation. Claude is a trademark of Anthropic. blender-mcp is an independent open-source project. Jinzo Works is not affiliated with or endorsed by either.</p>
   </div>
 </footer>
 
