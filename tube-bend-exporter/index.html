@@ -189,7 +189,6 @@
     <li><a href="#examples">Worked examples</a></li>
     <li><a href="#output">Output files</a></li>
     <li><a href="#faq">FAQ</a></li>
-    <li><a href="#compare">Other ways to do it</a></li>
     <li><a href="#limits">Limitations</a></li>
     <li><a href="#install">Install</a></li>
     <li><a href="#changelog">Changelog</a></li>
@@ -454,25 +453,6 @@ Checks:
   </details>
 </section>
 
-<section id="compare">
-  <h2>Other ways to do it</h2>
-  <p>Tube bending data is normally produced in CAD or in the bender's own software. The table compares the options we could document from their own pages (checked December 2026).</p>
-  <div class="table-scroll">
-    <table class="compare">
-      <thead><tr><th>Option</th><th>What it produces</th><th>Cost and terms</th></tr></thead>
-      <tbody>
-        <tr><td>Tube Bend Exporter</td><td>LRA and XYZ CSV, cut length and checks from a centreline in Blender</td><td>One-time purchase on Gumroad, GPL</td></tr>
-        <tr><td>Tube Bending Data Exchanger (for Autodesk Fusion)</td><td>XYZ and LRA/YBC export and developed length from Fusion geometry; XYZ import <a href="#src-tbde">[1]</a></td><td>US$9.99 on the Autodesk App Store <a href="#src-tbde">[1]</a>, plus Fusion</td></tr>
-        <tr><td>Autodesk Inventor Tube &amp; Pipe</td><td>Bending-machine ASCII files in XYZ or YBC/LRA format <a href="#src-inventor">[2]</a></td><td>Inventor licence</td></tr>
-        <tr><td>SOLIDWORKS Routing</td><td>Bend data table of tangent or intersection points; LRA through the third-party TubeWorks add-in <a href="#src-sw-route">[3]</a> <a href="#src-tubeworks">[4]</a></td><td>SOLIDWORKS licence with Routing</td></tr>
-        <tr><td>VTube-STEP (Advanced Tubular)</td><td>Imports a part and creates nominal bender data <a href="#src-vtube">[5]</a></td><td>Paid; the free VTube-VIEWER only views <a href="#src-vtube">[5]</a></td></tr>
-        <tr><td>By hand</td><td>Setbacks, arcs and straights per bend, as in example 1 <a href="#src-md">[6]</a></td><td>Time; rotations between bend planes are where mistakes happen</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p>In searches in December 2026 (Superhive, Gumroad, Blender Extensions and the forums) we did not find another Blender add-on that exports LRA or XYZ bending data. If your parts are modelled in Fusion, the Fusion app above does the same job there and also imports XYZ; this add-on is for parts that are modelled in Blender.</p>
-</section>
-
 <section id="limits">
   <h2>Limitations</h2>
   <ul>
@@ -524,18 +504,13 @@ Checks:
   <h2>Sources</h2>
   <blockquote>
     <p>“LRA means Length, Rotation, (Bend) Angle. It is also called ‘bender data.’” … “LRA is considered the nominal (perfect) data, and YBC is considered to as the adjusted bender data.”</p>
-    <cite>— Advanced Tubular, Acronyms for Tube Fabrication <a href="#src-at">[7]</a></cite>
+    <cite>— Advanced Tubular, Acronyms for Tube Fabrication <a href="#src-at">[2]</a></cite>
   </blockquote>
   <blockquote>
     <p>“A good guideline regarding bending die selection is to choose a radius at least three times the tube’s outer diameter.” … “The three-times rule, however, is only a guideline.”</p>
-    <cite>— Machine Design, A quick course in bending tubes <a href="#src-md">[6]</a></cite>
+    <cite>— Machine Design, A quick course in bending tubes <a href="#src-md">[1]</a></cite>
   </blockquote>
   <ol class="sources">
-    <li id="src-tbde">Autodesk App Store, Tube Bending Data Exchanger. <a href="https://marketplace.autodesk.com/apps/687bbeaf-63aa-4444-ad29-d3da94b04784">https://marketplace.autodesk.com/apps/687bbeaf-63aa-4444-ad29-d3da94b04784</a></li>
-    <li id="src-inventor">Autodesk Inventor help, About Tube Bending Output. <a href="https://help.autodesk.com/cloudhelp/2026/ENU/Inventor-Help/files/GUID-9845B870-C66D-4566-B56D-E045C355BEFF.htm">https://help.autodesk.com/cloudhelp/2026/ENU/Inventor-Help/files/GUID-9845B870-C66D-4566-B56D-E045C355BEFF.htm</a></li>
-    <li id="src-sw-route">SOLIDWORKS help, exporting pipe/tube data. <a href="https://help.solidworks.com/2018/English/SolidWorks/sldpiping/HIDD_DVE_PIPE_BEND_OUT.htm">https://help.solidworks.com/2018/English/SolidWorks/sldpiping/HIDD_DVE_PIPE_BEND_OUT.htm</a></li>
-    <li id="src-tubeworks">SOLIDWORKS partner product, TubeWorks. <a href="https://www.solidworks.com/partner-product/tubeworks">https://www.solidworks.com/partner-product/tubeworks</a></li>
-    <li id="src-vtube">Advanced Tubular, differences between VTube licence types. <a href="https://advancedtubular.helpjuice.com/vtube-general-step-and-laser/what-are-the-differences-between-vtube-license-types">https://advancedtubular.helpjuice.com/vtube-general-step-and-laser/what-are-the-differences-between-vtube-license-types</a></li>
     <li id="src-md">Machine Design, A quick course in bending tubes. <a href="https://www.machinedesign.com/archive/article/21818735/a-quick-course-in-bending-tubes">https://www.machinedesign.com/archive/article/21818735/a-quick-course-in-bending-tubes</a></li>
     <li id="src-at">Advanced Tubular, Acronyms for Tube Fabrication. <a href="https://advancedtubular.helpjuice.com/vtube-general-step-and-laser/acronyms-for-tube-fabrication">https://advancedtubular.helpjuice.com/vtube-general-step-and-laser/acronyms-for-tube-fabrication</a></li>
   </ol>

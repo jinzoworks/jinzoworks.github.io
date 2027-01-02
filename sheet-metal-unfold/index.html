@@ -84,7 +84,7 @@
       "name": "How do I unfold sheet metal in Blender?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Blender has no sheet-metal tools of its own, so the flat pattern has to come from somewhere that knows the thickness, the bend radius and the K-factor. With this add-on you build the part from a base plate and flanges, then press Show Flat Pattern; the add-on computes the bend allowance for every bend and lays out the blank. If you only need a paper-craft style net without thickness, the free Export Paper Model add-on unfolds any mesh, but it does not add bend allowance."
+        "text": "Blender has no sheet-metal tools of its own, so the flat pattern has to come from somewhere that knows the thickness, the bend radius and the K-factor. With this add-on you build the part from a base plate and flanges, then press Show Flat Pattern; the add-on computes the bend allowance for every bend and lays out the blank."
       }
     },
     {
@@ -255,7 +255,6 @@
     <li><a href="#examples">Worked examples</a></li>
     <li><a href="#output">Output files</a></li>
     <li><a href="#faq">FAQ</a></li>
-    <li><a href="#compare">Other ways to do it</a></li>
     <li><a href="#limits">Limitations</a></li>
     <li><a href="#install">Install</a></li>
     <li><a href="#changelog">Changelog</a></li>
@@ -549,7 +548,7 @@ side to side: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
   <details open>
     <summary>How do I unfold sheet metal in Blender?</summary>
     <div class="answer">
-      <p>Blender has no sheet-metal tools of its own, so the flat pattern has to come from somewhere that knows the thickness, the bend radius and the K-factor. With this add-on you build the part from a base plate and flanges, then press Show Flat Pattern; the add-on computes the bend allowance for every bend and lays out the blank. If you only need a paper-craft style net without thickness, the free Export Paper Model add-on unfolds any mesh, but it does not add bend allowance.</p>
+      <p>Blender has no sheet-metal tools of its own, so the flat pattern has to come from somewhere that knows the thickness, the bend radius and the K-factor. With this add-on you build the part from a base plate and flanges, then press Show Flat Pattern; the add-on computes the bend allowance for every bend and lays out the blank.</p>
     </div>
   </details>
 
@@ -652,27 +651,6 @@ side to side: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
   </details>
 </section>
 
-<section id="compare">
-  <h2>Other ways to do it</h2>
-  <p>Sheet Metal Unfold does not replace a CAD program with a sheet metal environment. It exists for the case where the part is already, or is better, modelled in Blender, and moving it to another program only to get the flat blank is the expensive step. The table compares the options we could document from their own pages; prices and licence terms were checked in December 2026 and change often.</p>
-  <div class="table-scroll">
-    <table class="compare">
-      <thead><tr><th>Option</th><th>Flat pattern and bend allowance</th><th>DXF out</th><th>Cost and terms</th></tr></thead>
-      <tbody>
-        <tr><td>Sheet Metal Unfold</td><td>Inside Blender, for parts built with its flange tools. K-factor from a table, a fixed value or DIN 6935; bend table CSV.</td><td>R12, layered; also SVG at 1:1</td><td>One-time purchase on Gumroad, GPL</td></tr>
-        <tr><td>Autodesk Fusion</td><td>Sheet metal environment with flat pattern <a href="#src-fusion-dxf">[1]</a></td><td>Yes, outer and inner profiles, bend lines and text on separate layers <a href="#src-fusion-dxf">[1]</a></td><td>Personal Use licence is free for non-commercial use <a href="#src-fusion-personal">[2]</a>; paid plans from US$680 a year <a href="#src-fusion-price">[3]</a></td></tr>
-        <tr><td>SOLIDWORKS</td><td>K-factor, bend allowance and bend deduction, bend tables <a href="#src-sw-k">[4]</a></td><td>Yes, from the flat pattern <a href="#src-sw-dxf">[5]</a></td><td>Commercial licence; SOLIDWORKS for Makers for personal, non-commercial use <a href="#src-sw-makers">[6]</a></td></tr>
-        <tr><td>Onshape</td><td>Sheet metal on all plans <a href="#src-onshape-price">[7]</a></td><td>Flattened views to DXF and DWG <a href="#src-onshape-export">[8]</a></td><td>Free plan is non-commercial with public documents <a href="#src-onshape-price">[7]</a></td></tr>
-        <tr><td>FreeCAD SheetMetal workbench</td><td>Unfolder with K-factor, per-bend values possible <a href="#src-freecad">[9]</a></td><td>DXF and SVG <a href="#src-freecad">[9]</a></td><td>Free, open source (LGPL-2.1)</td></tr>
-        <tr><td>Export Paper Model (Blender)</td><td>Unfolds any mesh into a net for paper; no thickness or bend allowance <a href="#src-papermodel">[10]</a></td><td>PDF and SVG</td><td>Free</td></tr>
-        <tr><td>By hand</td><td>BA = θ·(R + K·T) per bend, subtracted from outside lengths <a href="#src-wiki">[11]</a> <a href="#src-scs">[12]</a></td><td>Draw it yourself</td><td>Time, and a chance of arithmetic mistakes on parts with many bends</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p>Other Blender add-ons that compute bend allowance from a K-factor have started to appear (late December 2026). If you compare them, the points this one was built around are the ones at the top of this page: four-walled boxes and trays, corner reliefs, holes and slots checked against the bends, weight by material, the sheet-size check, the overlap and collision checks, and a Japanese interface. Tools that unfold meshes for paper craft, or cut solids into flat panels for laser cutting, also exist, but they do not account for sheet thickness at the bends.</p>
-  <p>If you already pay for or are comfortable in one of the CAD programs above, use it: they handle a wider range of sheet metal features than this add-on. If your model lives in Blender and the parts are plates with straight flanges, this add-on saves the round trip.</p>
-</section>
-
 <section id="limits">
   <h2>Limitations</h2>
   <ul>
@@ -729,23 +707,13 @@ side to side: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
   <p>On the K-factor, Wikipedia's article on bending summarises the usual definition:</p>
   <blockquote>
     <p>“K-factor is a ratio of the location of the neutral line to the material thickness as defined by t/T.” It “is typically between 0.3 and 0.5.”</p>
-    <cite>— Wikipedia, “Bending (metalworking)” <a href="#src-wiki">[11]</a></cite>
+    <cite>— Wikipedia, “Bending (metalworking)” <a href="#src-wiki">[1]</a></cite>
   </blockquote>
   <blockquote>
     <p>“The term K-factor is used to show how much the neutral axis moves off center in a bend.”</p>
-    <cite>— SendCutSend, guide to calculating bend allowance and bend deduction <a href="#src-scs">[12]</a></cite>
+    <cite>— SendCutSend, guide to calculating bend allowance and bend deduction <a href="#src-scs">[2]</a></cite>
   </blockquote>
   <ol class="sources">
-    <li id="src-fusion-dxf">Autodesk, Fusion help: export a sheet metal flat pattern as DXF. <a href="https://help.autodesk.com/cloudhelp/ENU/Fusion-Sheet-Metal/files/GUID-9C211F95-7739-460F-BCA4-100AF6A444A2.htm">https://help.autodesk.com/cloudhelp/ENU/Fusion-Sheet-Metal/files/GUID-9C211F95-7739-460F-BCA4-100AF6A444A2.htm</a></li>
-    <li id="src-fusion-personal">Autodesk, Fusion for personal use (non-commercial, annual revenue under US$1,000; limited export formats). <a href="https://www.autodesk.com/campaigns/fusion-360-personal-use-changes">https://www.autodesk.com/campaigns/fusion-360-personal-use-changes</a> — and SendCutSend, exporting a DXF from the free version of Fusion. <a href="https://sendcutsend.com/faq/how-to-export-dxf-from-the-free-version-of-fusion/">https://sendcutsend.com/faq/how-to-export-dxf-from-the-free-version-of-fusion/</a></li>
-    <li id="src-fusion-price">Autodesk, Fusion subscription FAQ (US$680 per year, read December 2026). <a href="https://www.autodesk.com/solutions/autodesk-fusion-subscription-faq">https://www.autodesk.com/solutions/autodesk-fusion-subscription-faq</a></li>
-    <li id="src-sw-k">SOLIDWORKS help, K-Factor and Bend Table overview. <a href="https://help.solidworks.com/2017/English/SolidWorks/sldworks/c_K_Factor.htm">https://help.solidworks.com/2017/English/SolidWorks/sldworks/c_K_Factor.htm</a></li>
-    <li id="src-sw-dxf">SOLIDWORKS help, saving sheet metal flat patterns to DXF. <a href="https://help.solidworks.com/2020/English/SolidWorks/sldworks/t_Saving_Sheet_Metal_Flat_Patterns_DXF_Files.htm">https://help.solidworks.com/2020/English/SolidWorks/sldworks/t_Saving_Sheet_Metal_Flat_Patterns_DXF_Files.htm</a></li>
-    <li id="src-sw-makers">SOLIDWORKS for Makers. <a href="https://www.solidworks.com/makers">https://www.solidworks.com/makers</a></li>
-    <li id="src-onshape-price">Onshape pricing. <a href="https://www.onshape.com/en/pricing">https://www.onshape.com/en/pricing</a></li>
-    <li id="src-onshape-export">Onshape help, exporting files. <a href="https://cad.onshape.com/help/Content/exporting-files.htm">https://cad.onshape.com/help/Content/exporting-files.htm</a></li>
-    <li id="src-freecad">FreeCAD SheetMetal workbench. <a href="https://github.com/shaise/FreeCAD_SheetMetal">https://github.com/shaise/FreeCAD_SheetMetal</a></li>
-    <li id="src-papermodel">Blender manual, Export Paper Model. <a href="https://docs.blender.org/manual/en/3.6/addons/import_export/paper_model.html">https://docs.blender.org/manual/en/3.6/addons/import_export/paper_model.html</a></li>
     <li id="src-wiki">Wikipedia, Bending (metalworking). <a href="https://en.wikipedia.org/wiki/Bending_(metalworking)">https://en.wikipedia.org/wiki/Bending_(metalworking)</a></li>
     <li id="src-scs">SendCutSend, guide to calculating bend allowance and bend deduction (5052 example: T 0.080 in, R 0.050 in, K 0.43, BA 0.1326 in, BD 0.1274 in, flat 9.7452 in). <a href="https://sendcutsend.com/blog/guide-to-calculating-bend-allowance-and-bend-deduction/">https://sendcutsend.com/blog/guide-to-calculating-bend-allowance-and-bend-deduction/</a></li>
   </ol>
