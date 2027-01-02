@@ -10,6 +10,7 @@
   --muted: #8b949d;
   --blue: #4da3ff;
   --orange: #ff8a1f;
+  --yellow: #f2c14e;
   --ok: #4cc38a;
   --warn: #f2b33d;
   --accent: var(--blue);
@@ -22,6 +23,7 @@
 
 .theme-smu { --accent: var(--blue); }
 .theme-tube { --accent: var(--orange); }
+.theme-tm { --accent: var(--yellow); }
 
 * { box-sizing: border-box; }
 
@@ -136,6 +138,7 @@ kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4p
   font-size: 16px;
 }
 .theme-tube .btn:not(.btn-ghost) { color: #1a1206; }
+.theme-tm .btn:not(.btn-ghost) { color: #1a1406; }
 .btn:hover { filter: brightness(1.08); }
 .btn-ghost {
   background: transparent; color: var(--text); border: 1px solid var(--line); font-weight: 600;
@@ -175,6 +178,11 @@ figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; max-width: 
 .card { display: flex; flex-direction: column; }
 .card.smu { --accent: var(--blue); }
 .card.tube { --accent: var(--orange); }
+.card.tm { --accent: var(--yellow); }
+.card.tm .btn:not(.btn-ghost) { color: #1a1406; }
+/* one product of another kind (After Effects): picture and text side by side, full width */
+.card.wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 56px; align-items: start; }
+.card.wide .card-body { padding-top: 0; }
 .card img { border: 1px solid var(--line); border-radius: var(--radius); }
 .card-body { padding: 24px 0 0; display: flex; flex-direction: column; flex: 1; }
 .card h2 { font-size: 26px; margin-bottom: 10px; }
@@ -289,6 +297,8 @@ blockquote cite { font-style: normal; font-size: 14px; color: var(--muted); }
 /* ---------- responsive ---------- */
 
 @media (max-width: 900px) {
+  .card.wide { grid-template-columns: 1fr; }
+  .card.wide .card-body { padding-top: 24px; }
   .steps > li { grid-template-columns: 1fr; gap: 16px; }
   .two-col { grid-template-columns: 1fr; gap: 8px; }
   .cards { grid-template-columns: 1fr; }
@@ -364,3 +374,17 @@ blockquote cite { font-style: normal; font-size: 14px; color: var(--muted); }
   .highlights, .highlights.four { grid-template-columns: 1fr; gap: 14px; margin-top: 24px; }
   .highlights b { font-size: 15.5px; margin-bottom: 2px; }
 }
+
+/* ---------- Looks (Toon Mesh 3D): the plug-in's own output, one picture per Look ---------- */
+
+.looks {
+  list-style: none; padding: 0; margin: 24px 0 8px; max-width: none;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px;
+}
+.looks li { margin: 0; }
+.looks figure { margin: 0; }
+.looks img { width: 100%; }
+.looks figcaption { font-size: 14px; color: var(--text-2); margin-top: 8px; }
+.looks figcaption b { display: block; color: var(--text); font-weight: 600; font-size: 15px; }
+@media (max-width: 900px) { .looks { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .looks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }

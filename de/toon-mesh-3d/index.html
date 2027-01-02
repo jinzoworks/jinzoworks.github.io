@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toon Mesh 3D — After Effects-Plug-in für Cel-Shading und Umrisslinien auf 3D-Modellen (OBJ) | Jinzo Works</title>
+<meta name="description" content="Toon Mesh 3D ist ein Plug-in für Adobe After Effects 2026 und neuer (Windows), das 3D-Modelle im OBJ-Format mit Cel-Shading und Umrisslinien im Anime- und Comic-Stil direkt in Ihrer Komposition zeichnet.">
+<link rel="canonical" href="https://jinzoworks.github.io/de/toon-mesh-3d/">
+<link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/toon-mesh-3d/">
+<link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/toon-mesh-3d/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/toon-mesh-3d/">
+<link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/toon-mesh-3d/">
+<link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/toon-mesh-3d/">
+<link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/toon-mesh-3d/">
+<link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/toon-mesh-3d/">
+<link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/toon-mesh-3d/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Toon Mesh 3D — Cel-Shading und Umrisslinien für 3D-Modelle in After Effects">
+<meta property="og:description" content="Laden Sie ein OBJ in After Effects, wählen Sie einen Stil und erhalten Sie Cel-Shading mit Umrisslinien im Anime- oder Comic-Stil auf transparentem Hintergrund.">
+<meta property="og:url" content="https://jinzoworks.github.io/de/toon-mesh-3d/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/tm-hero.jpg">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Toon Mesh 3D",
+  "alternateName": "Toon Mesh 3D for After Effects",
+  "description": "Toon Mesh 3D ist ein Plug-in für Adobe After Effects 2026 und neuer (Windows), das 3D-Modelle im OBJ-Format mit Cel-Shading und Umrisslinien im Anime- und Comic-Stil direkt in Ihrer Komposition zeichnet.",
+  "applicationCategory": "MultimediaApplication",
+  "applicationSubCategory": "After Effects plug-in (effect)",
+  "operatingSystem": "Nur Windows. Läuft in Adobe After Effects; eine macOS-Version gibt es nicht.",
+  "softwareRequirements": "Adobe After Effects 2026 oder neuer (getestet mit 26.5.4 und 27.0.1)",
+  "softwareVersion": "1.1.0",
+  "datePublished": "2027-01-03",
+  "dateModified": "2027-01-03",
+  "featureList": [
+    "Lädt 3D-Modelle im OBJ-Format; Würfel, Kugel, Torus und Zylinder sind integriert",
+    "Fünf Stile: Anime, Comic, Flach, Strichzeichnung und Pastell",
+    "Cel-Shading mit 2 bis 5 Tönen",
+    "Umriss, Knickkanten und Silhouettenlinie, jeweils mit eigener Farbe, Breite und Deckkraft",
+    "Weiches Ein- und Ausblenden der Kontur: Umrisslinien blenden sich über mehrere Bilder ein und aus, während sich ein Modell dreht",
+    "Integrierte Kamera (perspektivisch, orthografisch, isometrisch) oder die aktive After Effects-Kamera",
+    "3D-Array: lineare, rasterförmige, radiale oder zufällige Kopien",
+    "3D-Schnitt mit keyframefähigem Einblendfortschritt",
+    "Transparenter Hintergrund; 8, 16 und 32 bpc; Multi-Frame Rendering",
+    "Oberfläche in 11 Sprachen"
+  ],
+  "url": "https://jinzoworks.github.io/de/toon-mesh-3d/",
+  "image": "https://jinzoworks.github.io/img/tm-hero.jpg",
+  "screenshot": "https://jinzoworks.github.io/img/tm-camera.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "20.00",
+    "priceCurrency": "USD",
+    "url": "https://jinzo31.gumroad.com/l/dbxwus",
+    "availability": "https://schema.org/InStock",
+    "seller": {
+      "@type": "Organization",
+      "name": "Jinzo Works"
+    }
+  },
+  "inLanguage": "de"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "de",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Wie rendere ich ein 3D-Modell mit Toon- oder Cel-Shading in After Effects?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "After Effects hat kein eigenes Toon-Material. Mit Toon Mesh 3D wenden Sie den Effekt auf eine Farbfläche in Kompositionsgröße an, klicken auf „OBJ laden...“ (Load OBJ...), wählen Ihr Modell und dann einen Stil (Look): Anime, Comic, Flach (Flat), Strichzeichnung (Line Art) oder Pastell (Pastel). Das Modell wird mit Cel-Shading und Umrisslinien auf transparentem Hintergrund direkt in der Komposition gezeichnet, ohne separates 3D-Programm oder Render-Pass."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann ich eine OBJ-Datei in After Effects importieren und als Cartoon zeichnen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Toon Mesh 3D liest OBJ-Dateien direkt und zeichnet sie mit Cel-Shading in 2 bis 5 Tönen, einem Umriss, Knickkanten und einer Silhouettenlinie. Materialien und Texturen im OBJ werden nicht gelesen; Sie legen die Farben im Effekt fest, über eine Grundfarbe, eine von 9 Paletten oder 5 eigene Töne."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Braucht Toon Mesh 3D ein 3D-Programm oder eine GPU?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Es liest eine OBJ-Datei und zeichnet in After Effects auf der CPU. Ein 3D- oder CAD-Programm brauchen Sie nur, um das OBJ zu erstellen oder zu exportieren."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann ich FBX, GLB oder andere Formate verwenden?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nicht direkt. Toon Mesh 3D liest nur OBJ. Die meisten 3D- und CAD-Programme können OBJ exportieren. Liegt ein Modell aus Rhino oder einem CAD-Programm auf der Seite, stellen Sie „Hochachse“ (Up Axis) auf „Z oben“ (Z Up)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Funktioniert es mit der After Effects-Kamera?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Stellen Sie „Kameraquelle“ (Camera Source) auf „Aktive AE-Kamera“ (AE Active Camera) und lassen Sie den Effekt auf einer 2D-Farbfläche in Kompositionsgröße. Mehrere Toon Mesh 3D-Ebenen können sich einen Raum teilen, wenn sie dieselben Skalierungseinstellungen verwenden, verdecken sich aber nicht gegenseitig: Ihre Reihenfolge ist die Ebenenreihenfolge."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann ich es animieren?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Modelldrehung, Licht, Farben, Linienbreiten, das 3D-Array und der „Einblendfortschritt“ (Reveal Progress) des Schnitts sind keyframefähig. Ein Stil füllt die Werte nur im Moment der Auswahl aus; um im Schnitt zwischen Stilen zu wechseln, verwenden Sie für jeden Stil eine eigene Ebene."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann ich nur die Linien oder nur die Füllungen bekommen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Schalten Sie „Flächen füllen“ (Fill Faces) aus, um nur Linien zu erhalten, oder schalten Sie Umriss und Knickkanten aus, um nur Füllungen zu erhalten. Der Hintergrund ist transparent, sodass beide Ergebnisse direkt über Ihrem Footage liegen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Warum tauchen Umrisslinien beim Drehen des Modells plötzlich auf und verschwinden wieder, und wie verhindere ich das?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Eine Umrisskante entsteht dort, wo eine Fläche von der Kamera zugewandt zu abgewandt wechselt; während sich ein Modell dreht, schalten sich daher einige Kanten ein oder aus. Seit Version 1.1 blendet „Kontur weich ein-/ausblenden“ (Smooth Outline, standardmäßig aktiv) eine solche Kante über mehrere Bilder statt in einem einzigen Bild ein oder aus. Schalten Sie die Option in „05 - Umriss“ (05 - Outline) aus, wenn Sie das harte Verhalten möchten."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Welche After Effects-Versionen und Systeme werden unterstützt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Windows mit Adobe After Effects 2026 oder neuer. Getestet wurde mit After Effects 2026 (26.5.4) und 2027 (27.0.1) unter Windows. Eine macOS-Version gibt es nicht, und das Plug-in läuft nicht in After Effects 2025 oder älter und nicht in Premiere Pro."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Darf ich es für kommerzielle Arbeiten verwenden?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Bilder und Videos, die Sie mit Toon Mesh 3D erstellen, dürfen Sie in privaten und kommerziellen Arbeiten verwenden, ohne Namensnennung und ohne Lizenzgebühren. Die Lizenz gilt pro Person: Ein Studio braucht für jede Person, die das Plug-in verwendet, einen Kauf. Die Beispielmodelle in der ZIP-Datei dürfen ebenfalls in Ihren Arbeiten verwendet werden."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was kann es nicht?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Es zeichnet keine Linien dort, wo sich getrennte Teile durchdringen, die Linienbreite ändert sich nicht mit der Tiefe, und überlappende Flächen oder sehr dünne Platten können flackern. Die Schnittfläche des 3D-Schnitts setzt ein geschlossenes Mesh voraus, daher können offene Meshes Lücken in der Schnittfläche zeigen. Modelle mit vielen Flächen und Arrays mit vielen Kopien brauchen länger zum Rendern, weil das Rendering auf der CPU läuft."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-tm">
+
+<header class="site-header">
+  <div class="wrap lang-row">
+    <nav class="lang-nav" aria-label="Sprache">
+      <a href="../../toon-mesh-3d/" lang="en" hreflang="en">English</a>
+      <a href="../../ja/toon-mesh-3d/" lang="ja" hreflang="ja">日本語</a>
+      <a href="../../zh-Hans/toon-mesh-3d/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="../../ko/toon-mesh-3d/" lang="ko" hreflang="ko">한국어</a>
+      <a href="../../de/toon-mesh-3d/" lang="de" hreflang="de" aria-current="true">Deutsch</a>
+      <a href="../../fr/toon-mesh-3d/" lang="fr" hreflang="fr">Français</a>
+      <a href="../../es/toon-mesh-3d/" lang="es" hreflang="es">Español</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <a class="brand" href="../../de/">Jinzo Works</a>
+    <nav class="site-nav" aria-label="Website">
+      <a href="../../de/sheet-metal-unfold/">Sheet Metal Unfold</a>
+      <a href="../../de/tube-bend-exporter/">Tube Bend Exporter</a>
+      <a href="../../de/toon-mesh-3d/" aria-current="page">Toon Mesh 3D</a>
+      <a href="../../de/guides/">Anleitungen</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">After Effects-Plug-in · Version 1.1.0</p>
+  <h1>Toon Mesh 3D</h1>
+  <p class="lede">Toon Mesh 3D ist ein Plug-in für Adobe After Effects 2026 und neuer (Windows), das 3D-Modelle im OBJ-Format mit Cel-Shading und Umrisslinien im Anime- und Comic-Stil direkt in Ihrer Komposition zeichnet.</p>
+  <ul class="facts">
+    <li><b>Eingabe</b> OBJ-Dateien</li>
+    <li><b>Getestet</b> After Effects 2026 (26.5.4) und 2027 (27.0.1), Windows</li>
+    <li><b>Nicht für</b> macOS, After Effects 2025 oder älter, Premiere Pro</li>
+  </ul>
+  <div class="actions"><a class="btn" href="https://jinzo31.gumroad.com/l/dbxwus?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=tm">Auf Gumroad ansehen</a> <a class="btn btn-ghost" href="#looks">Die fünf Stile ansehen</a></div>
+  <figure class="hero-figure">
+    <img src="../../img/tm-hero.jpg" srcset="../../img/tm-hero-800.jpg 800w, ../../img/tm-hero.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1120px" width="1600" height="900" alt="The same robot model drawn five times by Toon Mesh 3D, labelled Anime, Comic, Flat, Pastel and Line Art.">
+  </figure>
+  <ul class="toc" aria-label="On this page">
+    <li><a href="#looks">Stile</a></li>
+    <li><a href="#what">Funktionen</a></li>
+    <li><a href="#how">Verwendung</a></li>
+    <li><a href="#requirements">Voraussetzungen</a></li>
+    <li><a href="#install">Installation</a></li>
+    <li><a href="#faq">Häufige Fragen</a></li>
+    <li><a href="#limits">Einschränkungen</a></li>
+    <li><a href="#verification">So wurde getestet</a></li>
+    <li><a href="#changelog">Änderungsprotokoll</a></li>
+  </ul>
+</section>
+
+<section id="looks">
+  <h2>Fünf Stile</h2>
+  <p>Ein Stil ist ein Ausgangspunkt: Die Auswahl füllt die Einstellungen für Schattierung, Farbe und Linien in einem Schritt aus, und danach können Sie alles ändern. Pose, Kamera und Linienfarben bleiben unverändert. Diese fünf Bilder sind die unveränderte Ausgabe des Plug-ins, nur mit gewähltem Stil und ohne weitere Anpassung, am mitgelieferten Beispielmodell eines Roboters.</p>
+  <ul class="looks">
+    <li><figure><img src="../../img/tm-look-anime.jpg" width="480" height="624" loading="lazy" alt="Anime Look: an orange robot with two tones of shading, a thick black outline and a rim line."><figcaption><b>Anime</b> Zwei Töne, ein dicker Umriss, eine Randlinie um die Form</figcaption></figure></li>
+    <li><figure><img src="../../img/tm-look-comic.jpg" width="480" height="624" loading="lazy" alt="Comic Look: the robot with three hard tones and a heavy black silhouette line around the whole shape."><figcaption><b>Comic</b> Drei harte Töne, eine kräftige Silhouettenlinie</figcaption></figure></li>
+    <li><figure><img src="../../img/tm-look-flat.jpg" width="480" height="624" loading="lazy" alt="Flat Look: the robot as one flat orange colour without shading or lines."><figcaption><b>Flach (Flat)</b> Eine Farbe ohne Schattierung, keine Linien</figcaption></figure></li>
+    <li><figure><img src="../../img/tm-look-line-art.jpg" width="480" height="624" loading="lazy" alt="Line Art Look: the robot drawn with thin black lines only, nothing filled."><figcaption><b>Strichzeichnung (Line Art)</b> Nur Linien, nichts gefüllt</figcaption></figure></li>
+    <li><figure><img src="../../img/tm-look-pastel.jpg" width="480" height="624" loading="lazy" alt="Pastel Look: the robot in light pink with soft tone borders and thin faint lines."><figcaption><b>Pastell (Pastel)</b> Helle Farben, weiche Tongrenzen, dünne blasse Linien</figcaption></figure></li>
+  </ul>
+  <p class="small muted">Eine sechste Auswahl, „Benutzerdefiniert“ (Custom), behält die aktuellen Einstellungen bei.</p>
+</section>
+
+<section id="what">
+  <h2>Funktionen</h2>
+  <ul>
+    <li><strong>Lädt OBJ-Dateien direkt.</strong> Klicken Sie im Bedienfeld „Effekteinstellungen“ auf <strong>„OBJ laden...“</strong> (Load OBJ...). Würfel, Kugel, Torus und Zylinder sind integriert.</li>
+    <li><strong>Cel-Shading.</strong> 2 bis 5 Töne, Tongrenze und Weichheit, Lichtwinkel und Lichtneigung. Das Licht kann der Kamera, der Welt oder dem Modell folgen.</li>
+    <li><strong>Farbe.</strong> Wählen Sie eine Grundfarbe, der Schatten und Glanzlichter folgen, eine von 9 Paletten, oder legen Sie alle 5 Töne selbst fest.</li>
+    <li><strong>Drei Arten von Linien</strong>, jeweils mit eigener Farbe, Breite und Deckkraft: der Umriss, Knickkanten an scharfen Kanten und eine Silhouettenlinie, eine gleichmäßige Linie um die gesamte Form (außen, mittig oder innen).</li>
+    <li><strong>„Kontur weich ein-/ausblenden“ (Smooth Outline)</strong> (neu in 1.1, standardmäßig aktiv). Wenn sich ein Modell dreht und eine Fläche seitlich zur Kamera steht, blendet ihr Umriss über mehrere Bilder aus oder ein, statt in einem einzigen Bild aufzutauchen oder zu verschwinden.</li>
+    <li><strong>Kamera.</strong> Eine integrierte Kamera (perspektivisch, orthografisch oder isometrisch) oder die aktive After Effects-Kamera.</li>
+    <li><strong>3D-Array.</strong> Lineare, rasterförmige, radiale oder zufällige Kopien des Modells, auf Wunsch mit Farbvariation pro Kopie.</li>
+    <li><strong>3D-Schnitt.</strong> Schneiden Sie das Modell mit einer Ebene und setzen Sie Keyframes für <strong>„Einblendfortschritt“</strong> (Reveal Progress), um es aufbauen zu lassen, oder zeigen Sie nur den Querschnitt oder eine einzelne Scheibe.</li>
+    <li><strong>Bereit zum Compositing.</strong> Transparenter Hintergrund (oder eine Volltonfarbe oder das eigene Bild der Ebene). Projekte mit 8, 16 und 32 bpc und Multi-Frame Rendering.</li>
+    <li><strong>11 Sprachen für die Oberfläche.</strong> Die Parameternamen folgen der Sprache, in der After Effects läuft: Englisch, Japanisch, Deutsch, Französisch, Spanisch, Italienisch, brasilianisches Portugiesisch, Russisch, Koreanisch, vereinfachtes Chinesisch und traditionelles Chinesisch.</li>
+  </ul>
+</section>
+
+<section id="how">
+  <h2>Verwendung</h2>
+  <ol class="steps">
+    <li>
+      <div>
+        <h3>Den Effekt auf eine Farbfläche anwenden</h3>
+        <p>Erstellen Sie eine Farbfläche in Kompositionsgröße (<strong>Ebene &gt; Neu &gt; Farbfläche</strong>) und wenden Sie <strong>Effekt &gt; Toon Mesh 3D &gt; Toon Mesh 3D</strong> an. Ein Torus erscheint: Der Effekt funktioniert.</p>
+      </div>
+      <figure>
+        <a href="../../img/tm-any-obj.jpg"><img src="../../img/tm-any-obj.jpg" srcset="../../img/tm-any-obj-800.jpg 800w, ../../img/tm-any-obj.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="A cup and saucer, a shoe and a pair of headphones, each loaded from an OBJ file and drawn with cel shading and outlines, under the title ANY OBJ."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>Ihr OBJ laden</h3>
+        <p>Klicken Sie in <strong>„01 - Modell“</strong> (01 - Model) auf <strong>„OBJ laden...“</strong> (Load OBJ...) und wählen Sie eine <code>.obj</code>-Datei. Nachdem Sie die Datei in einem anderen Programm bearbeitet haben, klicken Sie auf <strong>„Datei neu laden“</strong> (Reload File). Liegt ein Rhino- oder CAD-Modell auf der Seite, stellen Sie <strong>„Hochachse“</strong> (Up Axis) auf <strong>„Z oben“</strong> (Z Up). Materialien und Texturen im OBJ werden nicht gelesen; die Farben werden im Effekt festgelegt.</p>
+      </div>
+      <figure>
+        <a href="../../img/tm-slice.jpg"><img src="../../img/tm-slice.jpg" srcset="../../img/tm-slice-800.jpg 800w, ../../img/tm-slice.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="A scooter model in blue cel shading with black outlines, under the title 3D SLICE."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>Einen Stil wählen, dann anpassen</h3>
+        <p>Wählen Sie ganz oben im Effekt einen <strong>„Stil“</strong> (Look) und ändern Sie dann Farben, Linien und Licht. <strong>„Drehung X / Y / Z“</strong> (Rotation X / Y / Z), das Licht, die Farben, die Linienbreiten, das Array und <strong>„Einblendfortschritt“</strong> (Reveal Progress) sind keyframefähig.</p>
+      </div>
+      <figure>
+        <a href="../../img/tm-array.jpg"><img src="../../img/tm-array.jpg" srcset="../../img/tm-array-800.jpg 800w, ../../img/tm-array.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Rows of robots in blue, orange, yellow, green and pink on a dark background, made with the 3D array, under the title 105 COPIES."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>Die After Effects-Kamera verwenden</h3>
+        <p>Stellen Sie <strong>„02 - Kamera“</strong> &gt; <strong>„Kameraquelle“</strong> (Camera Source) auf <strong>„Aktive AE-Kamera“</strong> (AE Active Camera) und lassen Sie den Effekt auf einer 2D-Farbfläche in Kompositionsgröße. Das Modell bewegt sich dann mit der Kamera, die Sie in After Effects animieren.</p>
+      </div>
+      <figure>
+        <a href="../../img/tm-camera.jpg"><img src="../../img/tm-camera.jpg" srcset="../../img/tm-camera-800.jpg 800w, ../../img/tm-camera.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="A robot standing in a street of blue buildings, all drawn with cel shading and outlines, seen through a perspective camera, under the title 3D CAMERA."></a>
+      </figure>
+    </li>
+  </ol>
+  <p class="small muted">Die vier Bilder oben wurden mit Toon Mesh 3D in After Effects gerendert. Die Einstellungen wurden nach der Wahl des jeweiligen Stils angepasst, und die Titel wurden in After Effects hinzugefügt.</p>
+
+  <h3>Häufige Anpassungen</h3>
+  <div class="table-scroll narrow">
+    <table>
+      <thead><tr><th>Ziel</th><th>Einstellung</th></tr></thead>
+      <tbody>
+        <tr><td>Farbe ändern</td><td><strong>„04 - Farben“</strong> &gt; <strong>„Grundfarbe“</strong> (Schatten und Glanzlichter folgen)</td></tr>
+        <tr><td>Ein fertiges Farbset verwenden</td><td><strong>„Palette“</strong></td></tr>
+        <tr><td>Mehr oder weniger Schatten</td><td><strong>„03 - Cel-Shading“</strong> &gt; <strong>„Tongrenze“</strong></td></tr>
+        <tr><td>Schattenkante weicher machen</td><td><strong>„Weicher Tonübergang“</strong></td></tr>
+        <tr><td>Anzahl der Töne</td><td><strong>„Schattierungsstufen“</strong> (2 bis 5)</td></tr>
+        <tr><td>Licht bewegen</td><td><strong>„Lichtwinkel“</strong>, <strong>„Lichtneigung“</strong></td></tr>
+        <tr><td>Dickerer oder dünnerer Umriss</td><td><strong>„05 - Umriss“</strong> &gt; <strong>„Umrissbreite“</strong></td></tr>
+        <tr><td>Harter Umriss beim Drehen</td><td><strong>„05 - Umriss“</strong> &gt; <strong>„Kontur weich ein-/ausblenden“</strong> ausschalten</td></tr>
+        <tr><td>Weniger Linien an Ecken</td><td><strong>„06 - Knickkanten“</strong> &gt; <strong>„Knickwinkel“</strong> erhöhen</td></tr>
+        <tr><td>Eine dicke Linie um das ganze Modell</td><td><strong>„07 - Silhouettenlinie“</strong> &gt; <strong>„Silhouettenlinie anzeigen“</strong></td></tr>
+        <tr><td>Viele Kopien</td><td><strong>„08 - 3D-Array“</strong> &gt; <strong>„Array-Modus“</strong></td></tr>
+        <tr><td>Aufbau von unten</td><td><strong>„09 - 3D-Schnitt“</strong> einschalten und <strong>„Einblendfortschritt“</strong> von 0 bis 100 % animieren</td></tr>
+        <tr><td>Schneller rendern</td><td><strong>„10 - Ausgabe“</strong> &gt; <strong>„Antialiasing“</strong> verringern</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="requirements">
+  <h2>Voraussetzungen</h2>
+  <ul>
+    <li><strong>Nur Windows.</strong> Eine macOS-Version gibt es nicht.</li>
+    <li><strong>Adobe After Effects 2026 oder neuer.</strong> Getestet mit After Effects 2026 (26.5.4) und 2027 (27.0.1). Nicht für After Effects 2025 oder älter und nicht für Premiere Pro.</li>
+    <li><strong>Modelle im OBJ-Format.</strong> Exportieren Sie OBJ aus Ihrem 3D- oder CAD-Programm. FBX, GLB und andere Formate werden nicht gelesen.</li>
+    <li><strong>Keine GPU nötig.</strong> Das Rendering läuft auf der CPU innerhalb von After Effects.</li>
+  </ul>
+</section>
+
+<section id="install">
+  <h2>Installation</h2>
+  <ol>
+    <li>Laden Sie <code>ToonMesh3D-1.1.0-win.zip</code> über Ihre Gumroad-Kaufbestätigung herunter und entpacken Sie die Datei.</li>
+    <li>Beenden Sie After Effects.</li>
+    <li>Kopieren Sie <code>ToonMesh3D.aex</code> nach <code>C:\Program Files\Adobe\Common\Plug-ins\7.0\MediaCore</code> (bestätigen Sie die Administratorabfrage).</li>
+    <li>Starten Sie After Effects. Der Effekt befindet sich unter <strong>Effekt &gt; Toon Mesh 3D &gt; Toon Mesh 3D</strong>.</li>
+  </ol>
+  <p>Zum Deinstallieren beenden Sie After Effects und löschen <code>ToonMesh3D.aex</code> aus demselben Ordner.</p>
+  <p>Die ZIP-Datei enthält das Plug-in, eine Kurzanleitung in den 11 Sprachen der Oberfläche, zwei Beispielmodelle im OBJ-Format von Jinzo Works (einen Roboter und einen Motorroller), die Sie in Ihren Arbeiten verwenden dürfen, die Lizenzvereinbarung und eine README-Datei.</p>
+</section>
+
+<section id="faq" class="faq">
+  <h2>Häufige Fragen</h2>
+
+  <details open>
+    <summary>Wie rendere ich ein 3D-Modell mit Toon- oder Cel-Shading in After Effects?</summary>
+    <div class="answer">
+      <p>After Effects hat kein eigenes Toon-Material. Mit Toon Mesh 3D wenden Sie den Effekt auf eine Farbfläche in Kompositionsgröße an, klicken auf „OBJ laden...“ (Load OBJ...), wählen Ihr Modell und dann einen Stil (Look): Anime, Comic, Flach (Flat), Strichzeichnung (Line Art) oder Pastell (Pastel). Das Modell wird mit Cel-Shading und Umrisslinien auf transparentem Hintergrund direkt in der Komposition gezeichnet, ohne separates 3D-Programm oder Render-Pass.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Kann ich eine OBJ-Datei in After Effects importieren und als Cartoon zeichnen?</summary>
+    <div class="answer">
+      <p>Ja. Toon Mesh 3D liest OBJ-Dateien direkt und zeichnet sie mit Cel-Shading in 2 bis 5 Tönen, einem Umriss, Knickkanten und einer Silhouettenlinie. Materialien und Texturen im OBJ werden nicht gelesen; Sie legen die Farben im Effekt fest, über eine Grundfarbe, eine von 9 Paletten oder 5 eigene Töne.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Braucht Toon Mesh 3D ein 3D-Programm oder eine GPU?</summary>
+    <div class="answer">
+      <p>Nein. Es liest eine OBJ-Datei und zeichnet in After Effects auf der CPU. Ein 3D- oder CAD-Programm brauchen Sie nur, um das OBJ zu erstellen oder zu exportieren.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Kann ich FBX, GLB oder andere Formate verwenden?</summary>
+    <div class="answer">
+      <p>Nicht direkt. Toon Mesh 3D liest nur OBJ. Die meisten 3D- und CAD-Programme können OBJ exportieren. Liegt ein Modell aus Rhino oder einem CAD-Programm auf der Seite, stellen Sie „Hochachse“ (Up Axis) auf „Z oben“ (Z Up).</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Funktioniert es mit der After Effects-Kamera?</summary>
+    <div class="answer">
+      <p>Ja. Stellen Sie „Kameraquelle“ (Camera Source) auf „Aktive AE-Kamera“ (AE Active Camera) und lassen Sie den Effekt auf einer 2D-Farbfläche in Kompositionsgröße. Mehrere Toon Mesh 3D-Ebenen können sich einen Raum teilen, wenn sie dieselben Skalierungseinstellungen verwenden, verdecken sich aber nicht gegenseitig: Ihre Reihenfolge ist die Ebenenreihenfolge.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Kann ich es animieren?</summary>
+    <div class="answer">
+      <p>Ja. Modelldrehung, Licht, Farben, Linienbreiten, das 3D-Array und der „Einblendfortschritt“ (Reveal Progress) des Schnitts sind keyframefähig. Ein Stil füllt die Werte nur im Moment der Auswahl aus; um im Schnitt zwischen Stilen zu wechseln, verwenden Sie für jeden Stil eine eigene Ebene.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Kann ich nur die Linien oder nur die Füllungen bekommen?</summary>
+    <div class="answer">
+      <p>Ja. Schalten Sie „Flächen füllen“ (Fill Faces) aus, um nur Linien zu erhalten, oder schalten Sie Umriss und Knickkanten aus, um nur Füllungen zu erhalten. Der Hintergrund ist transparent, sodass beide Ergebnisse direkt über Ihrem Footage liegen.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Warum tauchen Umrisslinien beim Drehen des Modells plötzlich auf und verschwinden wieder, und wie verhindere ich das?</summary>
+    <div class="answer">
+      <p>Eine Umrisskante entsteht dort, wo eine Fläche von der Kamera zugewandt zu abgewandt wechselt; während sich ein Modell dreht, schalten sich daher einige Kanten ein oder aus. Seit Version 1.1 blendet „Kontur weich ein-/ausblenden“ (Smooth Outline, standardmäßig aktiv) eine solche Kante über mehrere Bilder statt in einem einzigen Bild ein oder aus. Schalten Sie die Option in „05 - Umriss“ (05 - Outline) aus, wenn Sie das harte Verhalten möchten.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Welche After Effects-Versionen und Systeme werden unterstützt?</summary>
+    <div class="answer">
+      <p>Windows mit Adobe After Effects 2026 oder neuer. Getestet wurde mit After Effects 2026 (26.5.4) und 2027 (27.0.1) unter Windows. Eine macOS-Version gibt es nicht, und das Plug-in läuft nicht in After Effects 2025 oder älter und nicht in Premiere Pro.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Darf ich es für kommerzielle Arbeiten verwenden?</summary>
+    <div class="answer">
+      <p>Ja. Bilder und Videos, die Sie mit Toon Mesh 3D erstellen, dürfen Sie in privaten und kommerziellen Arbeiten verwenden, ohne Namensnennung und ohne Lizenzgebühren. Die Lizenz gilt pro Person: Ein Studio braucht für jede Person, die das Plug-in verwendet, einen Kauf. Die Beispielmodelle in der ZIP-Datei dürfen ebenfalls in Ihren Arbeiten verwendet werden.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Was kann es nicht?</summary>
+    <div class="answer">
+      <p>Es zeichnet keine Linien dort, wo sich getrennte Teile durchdringen, die Linienbreite ändert sich nicht mit der Tiefe, und überlappende Flächen oder sehr dünne Platten können flackern. Die Schnittfläche des 3D-Schnitts setzt ein geschlossenes Mesh voraus, daher können offene Meshes Lücken in der Schnittfläche zeigen. Modelle mit vielen Flächen und Arrays mit vielen Kopien brauchen länger zum Rendern, weil das Rendering auf der CPU läuft.</p>
+    </div>
+  </details>
+</section>
+
+<section id="limits">
+  <h2>Einschränkungen</h2>
+  <ul>
+    <li>Nur Windows und After Effects 2026 oder neuer. Keine macOS-Version; nicht für Premiere Pro.</li>
+    <li>Nur OBJ. Materialien und Texturen werden nicht gelesen.</li>
+    <li>Das Rendering läuft auf der CPU. Modelle mit vielen Flächen und Arrays mit vielen Kopien brauchen länger zum Rendern.</li>
+    <li>Wo sich getrennte Teile durchdringen, werden keine Linien gezeichnet. Überlappende Flächen oder sehr dünne Platten können flackern.</li>
+    <li>Die Linienbreite ändert sich nicht mit der Tiefe.</li>
+    <li>Die Schnittfläche des 3D-Schnitts setzt ein geschlossenes Mesh voraus. Offene Meshes können Lücken in der Schnittfläche zeigen.</li>
+    <li>Mehrere Toon Mesh 3D-Ebenen verdecken sich nicht gegenseitig; ihre Reihenfolge ist die Ebenenreihenfolge.</li>
+  </ul>
+</section>
+
+<section id="verification">
+  <h2>So wurde getestet</h2>
+  <p>Version 1.1.0 wurde mit derselben Plug-in-Datei (gleicher SHA-256) wie in der verkauften ZIP-Datei in After Effects 2026 (26.5.4) und 2027 (27.0.1) unter Windows geprüft: Der Effekt erscheint in der Effektliste als Version 1.1, „Kontur weich ein-/ausblenden“ (Smooth Outline) ist standardmäßig aktiv, und die Parameternamen wechseln zwischen Japanisch, Englisch und Deutsch. aerender, der Befehlszeilen-Renderer von After Effects, hat den Beispielroboter und den Motorroller in beiden Versionen gerendert, und die Bilder aus 2026 und 2027 sind pixelgenau identisch.</p>
+  <figure>
+    <a href="../../img/tm-aerender.jpg"><img src="../../img/tm-aerender.jpg" srcset="../../img/tm-aerender-800.jpg 800w, ../../img/tm-aerender.jpg 1200w" sizes="(max-width: 900px) 100vw, 800px" width="1200" height="544" loading="lazy" alt="Two identical renders of the orange robot seen from above, the left from After Effects 2026 and the right from After Effects 2027."></a>
+    <figcaption>Der Beispielroboter, von aerender in After Effects 2026 (links) und 2027 (rechts) gerendert, beschnitten. Die beiden Bilder sind identisch.</figcaption>
+  </figure>
+  <p>Der Zeichenkern besteht 15171 automatisierte Prüfungen und stimmt ohne Abweichung mit 130 Referenzbildern überein. Diese Prüfungen liefen per Skript; die manuelle Installation über die Windows-Oberfläche wird separat geprüft.</p>
+</section>
+
+<section id="changelog">
+  <h2>Version und Änderungsprotokoll</h2>
+  <dl class="changelog">
+    <dt>1.1.0 — 3. Januar 2027</dt>
+    <dd>Erste Veröffentlichung auf Gumroad. Neu: „Kontur weich ein-/ausblenden“ (Smooth Outline; in „05 - Umriss“, standardmäßig aktiv). Während sich ein Modell dreht, blendet eine Umrisskante, die seitlich zur Kamera kommt, über mehrere Bilder ein oder aus, statt in einem einzigen Bild aufzutauchen oder zu verschwinden. Schalten Sie die Option aus, um das bisherige harte Verhalten zu erhalten.</dd>
+  </dl>
+  <p class="updated">Zuletzt aktualisiert: 3. Januar 2027</p>
+</section>
+
+<section id="buy">
+  <h2>Kaufen</h2>
+  <p>Toon Mesh 3D wird auf Gumroad als Einmalkauf verkauft; der aktuelle Preis und eventuelle Rabattaktionen stehen dort. Sie erhalten die ZIP-Datei mit dem Plug-in, der Anleitung und den Beispielmodellen. Fehlermeldungen sind als Antwort auf die Kaufbestätigung willkommen.</p>
+  <div class="actions"><a class="btn" href="https://jinzo31.gumroad.com/l/dbxwus?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=tm">Auf Gumroad ansehen</a></div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="../">Alle Produkte</a> · <a href="../sheet-metal-unfold/">Sheet Metal Unfold</a> · <a href="../tube-bend-exporter/">Tube Bend Exporter</a> · <a href="../../privacy/">Datenschutz</a> · <a href="../../terms/">Nutzungsbedingungen</a></p>
+    <p>Für die <a href="../../privacy/" hreflang="en">Datenschutzerklärung</a> und die <a href="../../terms/" hreflang="en">Nutzungsbedingungen</a> ist allein die englische Fassung maßgeblich.</p>
+    <p>Alle Bilder auf dieser Seite wurden mit Toon Mesh 3D in After Effects gerendert.</p>
+    <p>Adobe und After Effects sind eingetragene Marken oder Marken von Adobe in den USA und/oder anderen Ländern. Toon Mesh 3D wird von Adobe weder hergestellt noch gesponsert oder unterstützt.</p>
+  </div>
+</footer>
+
+</body>
+</html>

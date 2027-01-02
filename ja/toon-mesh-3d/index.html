@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toon Mesh 3D — 3D モデル（OBJ）をセル塗りと外形線で描く After Effects プラグイン | Jinzo Works</title>
+<meta name="description" content="Toon Mesh 3D は、Adobe After Effects 2026 以降（Windows）用のプラグインです。OBJ 形式の 3D モデルを、コンポジションの中でそのままアニメ・コミック調のセル塗りと外形線で描きます。">
+<link rel="canonical" href="https://jinzoworks.github.io/ja/toon-mesh-3d/">
+<link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/toon-mesh-3d/">
+<link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/toon-mesh-3d/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/toon-mesh-3d/">
+<link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/toon-mesh-3d/">
+<link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/toon-mesh-3d/">
+<link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/toon-mesh-3d/">
+<link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/toon-mesh-3d/">
+<link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/toon-mesh-3d/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Toon Mesh 3D — After Effects で 3D モデルをセル塗りと外形線で描く">
+<meta property="og:description" content="After Effects で OBJ を読み込んでルックを選ぶと、アニメ・コミック調のセル塗りと外形線の絵が透明な背景で得られます。">
+<meta property="og:url" content="https://jinzoworks.github.io/ja/toon-mesh-3d/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/tm-hero.jpg">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Toon Mesh 3D",
+  "alternateName": "Toon Mesh 3D for After Effects",
+  "description": "Toon Mesh 3D は、Adobe After Effects 2026 以降（Windows）用のプラグインです。OBJ 形式の 3D モデルを、コンポジションの中でそのままアニメ・コミック調のセル塗りと外形線で描きます。",
+  "applicationCategory": "MultimediaApplication",
+  "applicationSubCategory": "After Effects plug-in (effect)",
+  "operatingSystem": "Windows 専用。Adobe After Effects の中で動きます。macOS 版はありません。",
+  "softwareRequirements": "Adobe After Effects 2026 以降（26.5.4 と 27.0.1 で試験済み）",
+  "softwareVersion": "1.1.0",
+  "datePublished": "2027-01-03",
+  "dateModified": "2027-01-03",
+  "featureList": [
+    "OBJ 形式の 3D モデルを読み込み。立方体・球・トーラス・円柱を内蔵",
+    "5 種のルック：アニメ、コミック、フラット、線画、パステル",
+    "2〜5 段のセル塗り",
+    "外形線・鋭角エッジ・シルエット線。それぞれ色・太さ・不透明度を個別に設定",
+    "外形線をなめらかに（Smooth Outline）：モデルが回るとき、外形線が数コマかけて現れ、消える",
+    "内蔵のカメラ（透視・平行・アイソメ）または After Effects のアクティブカメラ",
+    "3D 配列：直線・グリッド・放射・ランダムに複製",
+    "キーフレームで動かせる「出現の進行」（Reveal Progress）付きの 3D スライス",
+    "透明な背景、8／16／32 bpc、Multi-Frame Rendering（マルチフレームレンダリング）",
+    "表示は 11 言語"
+  ],
+  "url": "https://jinzoworks.github.io/ja/toon-mesh-3d/",
+  "image": "https://jinzoworks.github.io/img/tm-hero.jpg",
+  "screenshot": "https://jinzoworks.github.io/img/tm-camera.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "20.00",
+    "priceCurrency": "USD",
+    "url": "https://jinzo31.gumroad.com/l/dbxwus",
+    "availability": "https://schema.org/InStock",
+    "seller": {
+      "@type": "Organization",
+      "name": "Jinzo Works"
+    }
+  },
+  "inLanguage": "ja"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ja",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "After Effects の中で、3D モデルをトゥーン調やセル塗りで描くにはどうすればよいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "After Effects 自体にはトゥーン用のマテリアルがありません。Toon Mesh 3D では、コンポジションと同じ大きさの平面にエフェクトを適用し、「OBJを読み込む...」（Load OBJ...）でモデルを選び、「ルック」でアニメ（Anime）、コミック（Comic）、フラット（Flat）、線画（Line Art）、パステル（Pastel）のいずれかを選びます。モデルはコンポジションの中で、透明な背景にセル塗りと外形線で描かれます。別の 3D ソフトやレンダーパスは要りません。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "OBJ ファイルを After Effects に読み込んで、アニメ調の絵にできますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "できます。Toon Mesh 3D は OBJ ファイルを直接読み込み、2〜5 段のセル塗り、外形線、鋭角エッジ、シルエット線で描きます。OBJ の材質とテクスチャは読み込まれません。色はエフェクトの中で、1 色のベースカラー、9 種のパレット、自分で決めた 5 色のいずれかで設定します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Toon Mesh 3D に 3D ソフトや GPU は必要ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "必要ありません。Toon Mesh 3D は OBJ ファイルを読み込み、After Effects の中で CPU で描きます。3D ソフトや CAD が要るのは、OBJ を作る・書き出すときだけです。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "FBX や GLB などの形式は使えますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "直接は使えません。Toon Mesh 3D が読み込めるのは OBJ だけです。多くの 3D ソフトや CAD は OBJ で書き出せます。Rhino や CAD のモデルが横倒しになるときは、「上方向の軸」（Up Axis）を「Z が上」（Z Up）にします。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "After Effects のカメラと一緒に使えますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "使えます。Toon Mesh 3D の「カメラソース」（Camera Source）を「AEのアクティブカメラ」（AE Active Camera）にし、エフェクトはコンポジションと同じ大きさの 2D の平面に載せたままにします。スケールの設定がそろっていれば複数の Toon Mesh 3D レイヤーを同じ空間に置けますが、互いに隠し合うことはなく、前後はレイヤーの重ね順で決まります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "アニメーションできますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "できます。Toon Mesh 3D では、モデルの回転、ライト、色、線の太さ、3D 配列、スライスの「出現の進行」（Reveal Progress）をキーフレームで動かせます。ルックは選んだときに値を入れるだけなので、編集の途中でルックを切り替えたいときは、ルックごとに別のレイヤーを使います。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "線だけ、または塗りだけにできますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "できます。Toon Mesh 3D の「面を塗る」（Fill Faces）をオフにすると線だけ、外形線と鋭角エッジをオフにすると塗りだけになります。背景は透明なので、どちらも映像の上にそのまま重ねられます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "モデルを回すと外形線が急に出たり消えたりするのはなぜですか？ どうすれば防げますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Toon Mesh 3D の外形線は、面がカメラの側から向こう側へ向きを変える所に出ます。そのため、モデルが回ると一部の線が出たり消えたりします。バージョン 1.1 からは「外形線をなめらかに」（Smooth Outline、初期値はオン）により、こうした線が 1 コマではなく数コマかけて変わります。硬い出方にしたいときは、「05｜外形線」でオフにします。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "どの After Effects のバージョンと OS に対応していますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Toon Mesh 3D は、Windows の Adobe After Effects 2026 以降に対応しています。Windows 上の After Effects 2026（26.5.4）と 2027（27.0.1）で試験しました。macOS 版はなく、After Effects 2025 以前や Premiere Pro では動きません。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "商用の仕事に使えますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "使えます。Toon Mesh 3D で作った画像や映像は、個人の作品にも商用の仕事にも使えます。クレジットの表記や使用料は要りません。ライセンスは 1 人ごとなので、スタジオでは使う人の数だけ購入が必要です。zip に入っている見本のモデルも作品に使えます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "できないことは何ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Toon Mesh 3D は、別々の部品が突き抜けている所の線は描きません。線の太さは奥行きで変わらず、重なった面や非常に薄い板はちらつくことがあります。3D スライスの切り口は閉じたメッシュを前提にしているため、開いたメッシュでは切り口が欠けることがあります。描画は CPU で行うので、面の多いモデルやコピーの多い配列は描画に時間がかかります。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-tm">
+
+<header class="site-header">
+  <div class="wrap lang-row">
+    <nav class="lang-nav" aria-label="言語">
+      <a href="../../toon-mesh-3d/" lang="en" hreflang="en">English</a>
+      <a href="../../ja/toon-mesh-3d/" lang="ja" hreflang="ja" aria-current="true">日本語</a>
+      <a href="../../zh-Hans/toon-mesh-3d/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="../../ko/toon-mesh-3d/" lang="ko" hreflang="ko">한국어</a>
+      <a href="../../de/toon-mesh-3d/" lang="de" hreflang="de">Deutsch</a>
+      <a href="../../fr/toon-mesh-3d/" lang="fr" hreflang="fr">Français</a>
+      <a href="../../es/toon-mesh-3d/" lang="es" hreflang="es">Español</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <a class="brand" href="../../ja/">Jinzo Works</a>
+    <nav class="site-nav" aria-label="サイト">
+      <a href="../../ja/sheet-metal-unfold/">Sheet Metal Unfold</a>
+      <a href="../../ja/tube-bend-exporter/">Tube Bend Exporter</a>
+      <a href="../../ja/toon-mesh-3d/" aria-current="page">Toon Mesh 3D</a>
+      <a href="../../ja/guides/">ガイド</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">After Effects プラグイン · バージョン 1.1.0</p>
+  <h1>Toon Mesh 3D</h1>
+  <p class="lede">Toon Mesh 3D は、Adobe After Effects 2026 以降（Windows）用のプラグインです。OBJ 形式の 3D モデルを、コンポジションの中でそのままアニメ・コミック調のセル塗りと外形線で描きます。</p>
+  <ul class="facts">
+    <li><b>入力</b> OBJ ファイル</li>
+    <li><b>試験した環境</b> After Effects 2026（26.5.4）、2027（27.0.1）、Windows</li>
+    <li><b>対象外</b> macOS、After Effects 2025 以前、Premiere Pro</li>
+  </ul>
+  <div class="actions"><a class="btn" href="https://jinzo31.gumroad.com/l/dbxwus?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=tm">Gumroad で見る</a> <a class="btn btn-ghost" href="#looks">5 種のルックを見る</a></div>
+  <figure class="hero-figure">
+    <img src="../../img/tm-hero.jpg" srcset="../../img/tm-hero-800.jpg 800w, ../../img/tm-hero.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1120px" width="1600" height="900" alt="The same robot model drawn five times by Toon Mesh 3D, labelled Anime, Comic, Flat, Pastel and Line Art.">
+  </figure>
+  <ul class="toc" aria-label="On this page">
+    <li><a href="#looks">ルック</a></li>
+    <li><a href="#what">できること</a></li>
+    <li><a href="#how">使い方</a></li>
+    <li><a href="#requirements">動作環境</a></li>
+    <li><a href="#install">インストール</a></li>
+    <li><a href="#faq">よくある質問</a></li>
+    <li><a href="#limits">制限</a></li>
+    <li><a href="#verification">試験の方法</a></li>
+    <li><a href="#changelog">変更履歴</a></li>
+  </ul>
+</section>
+
+<section id="looks">
+  <h2>5 種のルック</h2>
+  <p>ルックは出発点です。選ぶと陰影・色・線の設定がまとめて入り、そのあと何でも変えられます。モデルの向き、カメラ、線の色は変わりません。この 5 枚の画像は、付属の見本のロボットのモデルでルックを選んだだけで、何も調整していないプラグインの出力です。</p>
+  <ul class="looks">
+    <li><figure><img src="../../img/tm-look-anime.jpg" width="480" height="624" loading="lazy" alt="Anime Look: an orange robot with two tones of shading, a thick black outline and a rim line."><figcaption><b>アニメ（Anime）</b> 影 2 段、太い外形線、形の外周の線</figcaption></figure></li>
+    <li><figure><img src="../../img/tm-look-comic.jpg" width="480" height="624" loading="lazy" alt="Comic Look: the robot with three hard tones and a heavy black silhouette line around the whole shape."><figcaption><b>コミック（Comic）</b> くっきりした影 3 段、太いシルエット線</figcaption></figure></li>
+    <li><figure><img src="../../img/tm-look-flat.jpg" width="480" height="624" loading="lazy" alt="Flat Look: the robot as one flat orange colour without shading or lines."><figcaption><b>フラット（Flat）</b> 影のない 1 色、線なし</figcaption></figure></li>
+    <li><figure><img src="../../img/tm-look-line-art.jpg" width="480" height="624" loading="lazy" alt="Line Art Look: the robot drawn with thin black lines only, nothing filled."><figcaption><b>線画（Line Art）</b> 線だけで、塗りなし</figcaption></figure></li>
+    <li><figure><img src="../../img/tm-look-pastel.jpg" width="480" height="624" loading="lazy" alt="Pastel Look: the robot in light pink with soft tone borders and thin faint lines."><figcaption><b>パステル（Pastel）</b> 淡い色、柔らかい影の境界、細く薄い線</figcaption></figure></li>
+  </ul>
+  <p class="small muted">6 つ目の選択肢「カスタム」（Custom）は、今の設定をそのまま残します。</p>
+</section>
+
+<section id="what">
+  <h2>できること</h2>
+  <ul>
+    <li><strong>OBJ をそのまま読み込めます。</strong>エフェクトコントロールパネルで<strong>「OBJを読み込む...」</strong>（Load OBJ...）を押します。立方体・球・トーラス・円柱も内蔵しています。</li>
+    <li><strong>セル塗り。</strong>2〜5 段の陰影、明暗の境界とぼかし、ライトの角度と傾き。ライトの基準はカメラ・ワールド・モデルから選べます。</li>
+    <li><strong>色。</strong>ベースカラーを 1 色選ぶと影とハイライトが自動で付きます。9 種のパレットから選ぶことも、5 段の色をすべて自分で決めることもできます。</li>
+    <li><strong>3 種類の線</strong>を、それぞれ別の色・太さ・不透明度で描けます。外形線、鋭い角に出る鋭角エッジ、形全体を一定の太さで囲むシルエット線（外側・中央・内側）です。</li>
+    <li><strong>外形線をなめらかに（Smooth Outline）</strong>（1.1 の新機能、初期値はオン）。モデルが回って面が真横を向くとき、その外形線は 1 コマで急に出たり消えたりせず、数コマかけて薄くなります。</li>
+    <li><strong>カメラ。</strong>内蔵のカメラ（透視・平行・アイソメ）か、After Effects のアクティブカメラを使えます。</li>
+    <li><strong>3D 配列。</strong>モデルを直線・グリッド・放射・ランダムに複製できます。コピーごとに色のばらつきを付けることもできます。</li>
+    <li><strong>3D スライス。</strong>モデルを平面で切り、<strong>「出現の進行」</strong>（Reveal Progress）をキーフレームで動かして組み上がる演出にしたり、断面や 1 枚の輪切りだけを見せたりできます。</li>
+    <li><strong>そのまま合成に使えます。</strong>背景は透明です（単色やレイヤー自身の画像にもできます）。8／16／32 bpc のプロジェクトと Multi-Frame Rendering（マルチフレームレンダリング）に対応しています。</li>
+    <li><strong>表示は 11 言語。</strong>パラメータ名は After Effects の表示言語に合わせて切り替わります。英語、日本語、ドイツ語、フランス語、スペイン語、イタリア語、ポルトガル語（ブラジル）、ロシア語、韓国語、簡体字中国語、繁体字中国語です。</li>
+  </ul>
+</section>
+
+<section id="how">
+  <h2>使い方</h2>
+  <ol class="steps">
+    <li>
+      <div>
+        <h3>平面にエフェクトを適用する</h3>
+        <p>コンポジションと同じ大きさの平面を作り（<strong>「レイヤー &gt; 新規 &gt; 平面」</strong>）、<strong>「エフェクト &gt; Toon Mesh 3D &gt; Toon Mesh 3D」</strong>を適用します。トーラスが表示されれば、エフェクトは動いています。</p>
+      </div>
+      <figure>
+        <a href="../../img/tm-any-obj.jpg"><img src="../../img/tm-any-obj.jpg" srcset="../../img/tm-any-obj-800.jpg 800w, ../../img/tm-any-obj.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="A cup and saucer, a shoe and a pair of headphones, each loaded from an OBJ file and drawn with cel shading and outlines, under the title ANY OBJ."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>OBJ を読み込む</h3>
+        <p><strong>「01｜モデル」</strong>（01 - Model）で<strong>「OBJを読み込む...」</strong>（Load OBJ...）を押し、<code>.obj</code> ファイルを選びます。ほかのソフトでファイルを直したら、<strong>「ファイルを再読み込み」</strong>（Reload File）を押します。Rhino や CAD のモデルが横倒しになるときは、<strong>「上方向の軸」</strong>（Up Axis）を<strong>「Z が上」</strong>（Z Up）にします。OBJ の材質とテクスチャは読み込まれません。色はエフェクトの中で決めます。</p>
+      </div>
+      <figure>
+        <a href="../../img/tm-slice.jpg"><img src="../../img/tm-slice.jpg" srcset="../../img/tm-slice-800.jpg 800w, ../../img/tm-slice.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="A scooter model in blue cel shading with black outlines, under the title 3D SLICE."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>ルックを選んでから調整する</h3>
+        <p>エフェクトの一番上の<strong>「ルック」</strong>（Look）で見た目を選び、色・線・ライトを変えます。<strong>「回転 X / Y / Z」</strong>（Rotation X / Y / Z）、ライト、色、線の太さ、配列、<strong>「出現の進行」</strong>（Reveal Progress）はキーフレームで動かせます。</p>
+      </div>
+      <figure>
+        <a href="../../img/tm-array.jpg"><img src="../../img/tm-array.jpg" srcset="../../img/tm-array-800.jpg 800w, ../../img/tm-array.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Rows of robots in blue, orange, yellow, green and pink on a dark background, made with the 3D array, under the title 105 COPIES."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>After Effects のカメラを使う</h3>
+        <p><strong>「02｜カメラ」</strong>（02 - Camera）の<strong>「カメラソース」</strong>（Camera Source）を<strong>「AEのアクティブカメラ」</strong>（AE Active Camera）にし、エフェクトはコンポジションと同じ大きさの 2D の平面に載せたままにします。これで、After Effects で動かしたカメラに合わせてモデルが動きます。</p>
+      </div>
+      <figure>
+        <a href="../../img/tm-camera.jpg"><img src="../../img/tm-camera.jpg" srcset="../../img/tm-camera-800.jpg 800w, ../../img/tm-camera.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="A robot standing in a street of blue buildings, all drawn with cel shading and outlines, seen through a perspective camera, under the title 3D CAMERA."></a>
+      </figure>
+    </li>
+  </ol>
+  <p class="small muted">上の 4 枚の画像は、After Effects で Toon Mesh 3D を使って描いた物です。各ルックを選んだあとに設定を調整し、タイトルは After Effects で入れています。</p>
+
+  <h3>よく使う調整</h3>
+  <div class="table-scroll narrow">
+    <table>
+      <thead><tr><th>やりたいこと</th><th>操作</th></tr></thead>
+      <tbody>
+        <tr><td>色を変える</td><td><strong>「04｜カラー」</strong>の<strong>「ベースカラー」</strong>（影とハイライトは自動）</td></tr>
+        <tr><td>決まった配色にする</td><td><strong>「パレット」</strong></td></tr>
+        <tr><td>影の量を変える</td><td><strong>「03｜セル塗り」</strong>の<strong>「明暗の境界」</strong></td></tr>
+        <tr><td>影の境目をぼかす</td><td><strong>「境界のぼかし」</strong></td></tr>
+        <tr><td>影の段数を変える</td><td><strong>「陰影の段数」</strong>（2〜5）</td></tr>
+        <tr><td>光の向きを変える</td><td><strong>「ライトの角度」</strong>、<strong>「ライトの傾き」</strong></td></tr>
+        <tr><td>外形線を太く・細くする</td><td><strong>「05｜外形線」</strong>の<strong>「外形線の太さ」</strong></td></tr>
+        <tr><td>回したときの外形線を硬い出方にする</td><td><strong>「05｜外形線」</strong>の<strong>「外形線をなめらかに」</strong>をオフ</td></tr>
+        <tr><td>角の線を減らす</td><td><strong>「06｜鋭角エッジ」</strong>の<strong>「鋭角とみなす角度」</strong>を上げる</td></tr>
+        <tr><td>モデル全体を太い線で囲む</td><td><strong>「07｜シルエット線」</strong>の<strong>「シルエット線を表示」</strong></td></tr>
+        <tr><td>たくさん並べる</td><td><strong>「08｜3D配列」</strong>の<strong>「配列モード」</strong></td></tr>
+        <tr><td>下から組み上がる演出</td><td><strong>「09｜3Dスライス」</strong>をオンにして、<strong>「出現の進行」</strong>を 0〜100% で動かす</td></tr>
+        <tr><td>描画を速くする</td><td><strong>「10｜出力」</strong>の<strong>「アンチエイリアス」</strong>を下げる</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="requirements">
+  <h2>動作環境</h2>
+  <ul>
+    <li><strong>Windows 専用です。</strong>macOS 版はありません。</li>
+    <li><strong>Adobe After Effects 2026 以降。</strong>After Effects 2026（26.5.4）と 2027（27.0.1）で試験しています。After Effects 2025 以前と Premiere Pro には対応していません。</li>
+    <li><strong>3D モデルは OBJ 形式。</strong>お使いの 3D ソフトや CAD から OBJ で書き出してください。FBX、GLB などの形式は読み込めません。</li>
+    <li><strong>GPU は不要です。</strong>描画は After Effects の中で CPU で行います。</li>
+  </ul>
+</section>
+
+<section id="install">
+  <h2>インストール</h2>
+  <ol>
+    <li>Gumroad の購入確認メールから <code>ToonMesh3D-1.1.0-win.zip</code> をダウンロードし、展開します。</li>
+    <li>After Effects を終了します。</li>
+    <li><code>ToonMesh3D.aex</code> を <code>C:\Program Files\Adobe\Common\Plug-ins\7.0\MediaCore</code> にコピーします（管理者の確認が出たら許可します）。</li>
+    <li>After Effects を起動します。エフェクトは<strong>「エフェクト &gt; Toon Mesh 3D &gt; Toon Mesh 3D」</strong>にあります。</li>
+  </ol>
+  <p>アンインストールするときは、After Effects を終了し、同じフォルダの <code>ToonMesh3D.aex</code> を削除します。</p>
+  <p>zip には、プラグイン本体、表示と同じ 11 言語のはじめての手引き、Jinzo Works が作った見本の OBJ モデル 2 点（ロボットとスクーター。作品に使えます）、使用許諾書、README が入っています。</p>
+</section>
+
+<section id="faq" class="faq">
+  <h2>よくある質問</h2>
+
+  <details open>
+    <summary>After Effects の中で、3D モデルをトゥーン調やセル塗りで描くにはどうすればよいですか？</summary>
+    <div class="answer">
+      <p>After Effects 自体にはトゥーン用のマテリアルがありません。Toon Mesh 3D では、コンポジションと同じ大きさの平面にエフェクトを適用し、「OBJを読み込む...」（Load OBJ...）でモデルを選び、「ルック」でアニメ（Anime）、コミック（Comic）、フラット（Flat）、線画（Line Art）、パステル（Pastel）のいずれかを選びます。モデルはコンポジションの中で、透明な背景にセル塗りと外形線で描かれます。別の 3D ソフトやレンダーパスは要りません。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>OBJ ファイルを After Effects に読み込んで、アニメ調の絵にできますか？</summary>
+    <div class="answer">
+      <p>できます。Toon Mesh 3D は OBJ ファイルを直接読み込み、2〜5 段のセル塗り、外形線、鋭角エッジ、シルエット線で描きます。OBJ の材質とテクスチャは読み込まれません。色はエフェクトの中で、1 色のベースカラー、9 種のパレット、自分で決めた 5 色のいずれかで設定します。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Toon Mesh 3D に 3D ソフトや GPU は必要ですか？</summary>
+    <div class="answer">
+      <p>必要ありません。Toon Mesh 3D は OBJ ファイルを読み込み、After Effects の中で CPU で描きます。3D ソフトや CAD が要るのは、OBJ を作る・書き出すときだけです。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>FBX や GLB などの形式は使えますか？</summary>
+    <div class="answer">
+      <p>直接は使えません。Toon Mesh 3D が読み込めるのは OBJ だけです。多くの 3D ソフトや CAD は OBJ で書き出せます。Rhino や CAD のモデルが横倒しになるときは、「上方向の軸」（Up Axis）を「Z が上」（Z Up）にします。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>After Effects のカメラと一緒に使えますか？</summary>
+    <div class="answer">
+      <p>使えます。Toon Mesh 3D の「カメラソース」（Camera Source）を「AEのアクティブカメラ」（AE Active Camera）にし、エフェクトはコンポジションと同じ大きさの 2D の平面に載せたままにします。スケールの設定がそろっていれば複数の Toon Mesh 3D レイヤーを同じ空間に置けますが、互いに隠し合うことはなく、前後はレイヤーの重ね順で決まります。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>アニメーションできますか？</summary>
+    <div class="answer">
+      <p>できます。Toon Mesh 3D では、モデルの回転、ライト、色、線の太さ、3D 配列、スライスの「出現の進行」（Reveal Progress）をキーフレームで動かせます。ルックは選んだときに値を入れるだけなので、編集の途中でルックを切り替えたいときは、ルックごとに別のレイヤーを使います。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>線だけ、または塗りだけにできますか？</summary>
+    <div class="answer">
+      <p>できます。Toon Mesh 3D の「面を塗る」（Fill Faces）をオフにすると線だけ、外形線と鋭角エッジをオフにすると塗りだけになります。背景は透明なので、どちらも映像の上にそのまま重ねられます。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>モデルを回すと外形線が急に出たり消えたりするのはなぜですか？ どうすれば防げますか？</summary>
+    <div class="answer">
+      <p>Toon Mesh 3D の外形線は、面がカメラの側から向こう側へ向きを変える所に出ます。そのため、モデルが回ると一部の線が出たり消えたりします。バージョン 1.1 からは「外形線をなめらかに」（Smooth Outline、初期値はオン）により、こうした線が 1 コマではなく数コマかけて変わります。硬い出方にしたいときは、「05｜外形線」でオフにします。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>どの After Effects のバージョンと OS に対応していますか？</summary>
+    <div class="answer">
+      <p>Toon Mesh 3D は、Windows の Adobe After Effects 2026 以降に対応しています。Windows 上の After Effects 2026（26.5.4）と 2027（27.0.1）で試験しました。macOS 版はなく、After Effects 2025 以前や Premiere Pro では動きません。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>商用の仕事に使えますか？</summary>
+    <div class="answer">
+      <p>使えます。Toon Mesh 3D で作った画像や映像は、個人の作品にも商用の仕事にも使えます。クレジットの表記や使用料は要りません。ライセンスは 1 人ごとなので、スタジオでは使う人の数だけ購入が必要です。zip に入っている見本のモデルも作品に使えます。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>できないことは何ですか？</summary>
+    <div class="answer">
+      <p>Toon Mesh 3D は、別々の部品が突き抜けている所の線は描きません。線の太さは奥行きで変わらず、重なった面や非常に薄い板はちらつくことがあります。3D スライスの切り口は閉じたメッシュを前提にしているため、開いたメッシュでは切り口が欠けることがあります。描画は CPU で行うので、面の多いモデルやコピーの多い配列は描画に時間がかかります。</p>
+    </div>
+  </details>
+</section>
+
+<section id="limits">
+  <h2>制限</h2>
+  <ul>
+    <li>Windows と After Effects 2026 以降だけに対応しています。macOS 版はなく、Premiere Pro には対応していません。</li>
+    <li>読み込めるのは OBJ だけです。材質とテクスチャは読み込まれません。</li>
+    <li>描画は CPU で行います。面の多いモデルやコピーの多い配列は、描画に時間がかかります。</li>
+    <li>別々の部品が突き抜けている所には線が描かれません。重なった面や非常に薄い板はちらつくことがあります。</li>
+    <li>線の太さは奥行きで変わりません。</li>
+    <li>3D スライスの切り口は閉じたメッシュを前提にしています。開いたメッシュでは切り口が欠けることがあります。</li>
+    <li>複数の Toon Mesh 3D レイヤーは互いに隠し合いません。前後はレイヤーの重ね順で決まります。</li>
+  </ul>
+</section>
+
+<section id="verification">
+  <h2>試験の方法</h2>
+  <p>バージョン 1.1.0 は、販売している zip と同じプラグインのファイル（SHA-256 が同じ）で、Windows 上の After Effects 2026（26.5.4）と 2027（27.0.1）で確かめました。エフェクトの一覧にバージョン 1.1 として表示されること、「外形線をなめらかに」の初期値がオンであること、パラメータ名が日本語・英語・ドイツ語で切り替わることを確認しています。After Effects のコマンドラインのレンダラー aerender で見本のロボットとスクーターを両方のバージョンで描画し、2026 と 2027 のフレームが画素単位で一致しました。</p>
+  <figure>
+    <a href="../../img/tm-aerender.jpg"><img src="../../img/tm-aerender.jpg" srcset="../../img/tm-aerender-800.jpg 800w, ../../img/tm-aerender.jpg 1200w" sizes="(max-width: 900px) 100vw, 800px" width="1200" height="544" loading="lazy" alt="Two identical renders of the orange robot seen from above, the left from After Effects 2026 and the right from After Effects 2027."></a>
+    <figcaption>After Effects 2026（左）と 2027（右）で aerender が描画した見本のロボット（一部を切り抜き）。2 枚のフレームは同一です。</figcaption>
+  </figure>
+  <p>描画の中核部分は 15,171 件の自動検査に合格し、130 枚の基準画像と差なく一致します。これらの検査はスクリプトで行いました。Windows の画面を使った手作業でのインストールは、別に確かめています。</p>
+</section>
+
+<section id="changelog">
+  <h2>バージョンと変更履歴</h2>
+  <dl class="changelog">
+    <dt>1.1.0 — 2027 年 1 月 3 日</dt>
+    <dd>Gumroad での最初のリリース。新機能：「外形線をなめらかに」（Smooth Outline、「05｜外形線」、初期値はオン）。モデルが回るとき、真横を向いた外形線が 1 コマで出たり消えたりせず、数コマかけて変わります。オフにすると、以前の硬い出方になります。</dd>
+  </dl>
+  <p class="updated">最終更新：2027 年 1 月 3 日</p>
+</section>
+
+<section id="buy">
+  <h2>購入</h2>
+  <p>Toon Mesh 3D は Gumroad で買い切りで販売しています。現在の価格とセールの有無はそちらに表示されます。プラグイン、手引き、見本のモデルが入った zip が届きます。不具合の報告は、購入確認メールへの返信でお寄せください。</p>
+  <div class="actions"><a class="btn" href="https://jinzo31.gumroad.com/l/dbxwus?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=tm">Gumroad で見る</a></div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="../">製品一覧</a> · <a href="../sheet-metal-unfold/">Sheet Metal Unfold</a> · <a href="../tube-bend-exporter/">Tube Bend Exporter</a> · <a href="../../privacy/">Privacy</a> · <a href="../../terms/">Terms</a></p>
+    <p><a href="../../privacy/" hreflang="en">プライバシーポリシー</a>と<a href="../../terms/" hreflang="en">利用条件</a>は英語の原文が正です。</p>
+    <p>このページの画像は、すべて After Effects で Toon Mesh 3D を使って描いた物です。</p>
+    <p>Adobe および After Effects は、米国およびその他の国における Adobe の登録商標または商標です。Toon Mesh 3D は Adobe が作成・提供・保証するものではありません。</p>
+  </div>
+</footer>
+
+</body>
+</html>

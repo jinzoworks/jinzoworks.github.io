@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toon Mesh 3D — 3D 모델(OBJ)에 셀 셰이딩과 외곽선을 입히는 After Effects 플러그인 | Jinzo Works</title>
+<meta name="description" content="Toon Mesh 3D는 Adobe After Effects 2026 이상(Windows)용 플러그인으로, OBJ 형식의 3D 모델을 애니메이션·만화 스타일의 셀 셰이딩과 외곽선으로 컴포지션 안에서 바로 그립니다.">
+<link rel="canonical" href="https://jinzoworks.github.io/ko/toon-mesh-3d/">
+<link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/toon-mesh-3d/">
+<link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/toon-mesh-3d/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/toon-mesh-3d/">
+<link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/toon-mesh-3d/">
+<link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/toon-mesh-3d/">
+<link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/toon-mesh-3d/">
+<link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/toon-mesh-3d/">
+<link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/toon-mesh-3d/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Toon Mesh 3D — After Effects에서 3D 모델에 셀 셰이딩과 외곽선 적용">
+<meta property="og:description" content="After Effects에서 OBJ를 불러와 스타일을 고르면, 투명 배경 위에 애니메이션·만화 스타일의 셀 셰이딩과 외곽선이 그려집니다.">
+<meta property="og:url" content="https://jinzoworks.github.io/ko/toon-mesh-3d/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/tm-hero.jpg">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Toon Mesh 3D",
+  "alternateName": "Toon Mesh 3D for After Effects",
+  "description": "Toon Mesh 3D는 Adobe After Effects 2026 이상(Windows)용 플러그인으로, OBJ 형식의 3D 모델을 애니메이션·만화 스타일의 셀 셰이딩과 외곽선으로 컴포지션 안에서 바로 그립니다.",
+  "applicationCategory": "MultimediaApplication",
+  "applicationSubCategory": "After Effects plug-in (effect)",
+  "operatingSystem": "Windows 전용. Adobe After Effects 안에서 작동하며 macOS 버전은 없습니다.",
+  "softwareRequirements": "Adobe After Effects 2026 이상(26.5.4 및 27.0.1에서 테스트)",
+  "softwareVersion": "1.1.0",
+  "datePublished": "2027-01-03",
+  "dateModified": "2027-01-03",
+  "featureList": [
+    "OBJ 형식의 3D 모델을 불러옵니다. 정육면체, 구, 토러스, 원기둥이 내장되어 있습니다",
+    "5가지 스타일: 애니메이션, 만화, 플랫, 선화, 파스텔",
+    "2~5단 톤의 셀 셰이딩",
+    "외곽선, 모서리 선, 실루엣 선의 색상·두께·불투명도를 각각 설정",
+    "외곽선 부드럽게: 모델이 회전할 때 외곽선이 여러 프레임에 걸쳐 서서히 나타나고 사라집니다",
+    "내장 카메라(원근, 정사영, 등각) 또는 After Effects의 활성 카메라",
+    "3D 배열: 직선, 격자, 방사형, 무작위 복제",
+    "키프레임을 설정할 수 있는 나타나기 진행률이 있는 3D 슬라이스",
+    "투명 배경, 8, 16, 32 bpc, Multi-Frame Rendering(멀티 프레임 렌더링)",
+    "11개 언어 인터페이스"
+  ],
+  "url": "https://jinzoworks.github.io/ko/toon-mesh-3d/",
+  "image": "https://jinzoworks.github.io/img/tm-hero.jpg",
+  "screenshot": "https://jinzoworks.github.io/img/tm-camera.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "20.00",
+    "priceCurrency": "USD",
+    "url": "https://jinzo31.gumroad.com/l/dbxwus",
+    "availability": "https://schema.org/InStock",
+    "seller": {
+      "@type": "Organization",
+      "name": "Jinzo Works"
+    }
+  },
+  "inLanguage": "ko"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ko",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "After Effects 안에서 3D 모델을 툰 셰이딩이나 셀 셰이딩으로 렌더링하려면 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "After Effects에는 자체 툰 재질이 없습니다. Toon Mesh 3D를 사용하면 컴포지션 크기의 단색 레이어에 효과를 적용하고, OBJ 불러오기...(Load OBJ...)를 클릭해 모델을 선택한 뒤, 스타일(애니메이션(Anime), 만화(Comic), 플랫(Flat), 선화(Line Art), 파스텔(Pastel) 중 하나)을 고릅니다. 모델은 별도의 3D 프로그램이나 렌더 패스 없이 컴포지션 안에서 바로 투명 배경 위에 셀 셰이딩과 외곽선으로 그려집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "OBJ 파일을 After Effects로 가져와 만화처럼 그릴 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. Toon Mesh 3D는 OBJ 파일을 직접 읽어 2~5단 톤의 셀 셰이딩, 외곽선, 모서리 선, 실루엣 선으로 그립니다. OBJ의 재질과 텍스처는 읽지 않습니다. 색상은 효과에서 기본 색상 하나, 9가지 팔레트 중 하나, 또는 직접 지정한 5단 톤으로 설정합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Toon Mesh 3D를 쓰려면 3D 프로그램이나 GPU가 필요한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. OBJ 파일을 읽어 After Effects 안에서 CPU로 그립니다. 3D 또는 CAD 프로그램은 OBJ를 만들거나 내보낼 때만 필요합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "FBX, GLB 등 다른 형식도 쓸 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "직접은 안 됩니다. Toon Mesh 3D는 OBJ만 읽습니다. 대부분의 3D 및 CAD 프로그램은 OBJ로 내보낼 수 있습니다. Rhino나 CAD 프로그램의 모델이 옆으로 누워 있으면 위쪽 축(Up Axis)을 Z 위쪽(Z Up)으로 설정합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "After Effects 카메라와 함께 작동하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 카메라 소스(Camera Source)를 AE 활성 카메라(AE Active Camera)로 설정하고, 효과는 컴포지션 크기의 2D 단색 레이어에 적용한 상태로 둡니다. 여러 Toon Mesh 3D 레이어는 같은 배율 설정을 쓰면 하나의 공간을 공유할 수 있지만, 서로를 가리지는 않으며 앞뒤 순서는 레이어 순서를 따릅니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "애니메이션을 줄 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 모델 회전, 조명, 색상, 선 두께, 3D 배열, 슬라이스의 나타나기 진행률(Reveal Progress)에 키프레임을 설정할 수 있습니다. 스타일은 고를 때 값을 채우기만 하므로, 편집 중에 스타일을 바꾸려면 스타일마다 레이어를 따로 사용합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "선만, 또는 채우기만 얻을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 선만 원하면 면 채우기(Fill Faces)를 끄고, 채우기만 원하면 외곽선과 모서리 선을 끕니다. 배경이 투명하므로 어느 쪽이든 영상 위에 바로 얹을 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "모델이 회전할 때 외곽선이 갑자기 나타나거나 사라지는 이유와 막는 방법은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "외곽선은 면이 카메라를 향하다가 반대쪽을 향하게 되는 경계에 나타나므로, 모델이 회전하는 동안 일부 가장자리가 켜지거나 꺼집니다. 버전 1.1부터는 외곽선 부드럽게(Smooth Outline, 기본값 켬)가 이런 가장자리를 한 프레임이 아니라 여러 프레임에 걸쳐 서서히 바꿉니다. 딱딱하게 바뀌는 동작을 원하면 05 - 외곽선(05 - Outline)에서 끕니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "어떤 After Effects 버전과 시스템을 지원하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Windows와 Adobe After Effects 2026 이상을 지원합니다. Windows의 After Effects 2026(26.5.4)과 2027(27.0.1)에서 테스트했습니다. macOS 버전은 없으며, After Effects 2025 이하와 Premiere Pro에서는 작동하지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "상업용 작업에 사용할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. Toon Mesh 3D로 만든 이미지와 영상은 크레디트 표기나 로열티 없이 개인 작업과 상업용 작업에 자유롭게 사용할 수 있습니다. 라이선스는 1인 기준이므로, 스튜디오에서는 사용하는 사람마다 한 번씩 구매해야 합니다. zip에 포함된 샘플 모델도 작업에 사용할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "할 수 없는 것은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "서로 관통하는 별개의 부품이 만나는 곳에는 선을 그리지 않으며, 선 두께는 깊이에 따라 바뀌지 않습니다. 겹친 면이나 매우 얇은 판은 깜박일 수 있습니다. 3D 슬라이스의 단면 마감은 닫힌 메시를 전제로 하므로, 열린 메시는 절단면에 틈이 보일 수 있습니다. 렌더링이 CPU에서 실행되므로 면이 많은 모델과 복제본이 많은 배열은 렌더링 시간이 더 걸립니다."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-tm">
+
+<header class="site-header">
+  <div class="wrap lang-row">
+    <nav class="lang-nav" aria-label="언어">
+      <a href="../../toon-mesh-3d/" lang="en" hreflang="en">English</a>
+      <a href="../../ja/toon-mesh-3d/" lang="ja" hreflang="ja">日本語</a>
+      <a href="../../zh-Hans/toon-mesh-3d/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="../../ko/toon-mesh-3d/" lang="ko" hreflang="ko" aria-current="true">한국어</a>
+      <a href="../../de/toon-mesh-3d/" lang="de" hreflang="de">Deutsch</a>
+      <a href="../../fr/toon-mesh-3d/" lang="fr" hreflang="fr">Français</a>
+      <a href="../../es/toon-mesh-3d/" lang="es" hreflang="es">Español</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <a class="brand" href="../../ko/">Jinzo Works</a>
+    <nav class="site-nav" aria-label="사이트">
+      <a href="../../ko/sheet-metal-unfold/">Sheet Metal Unfold</a>
+      <a href="../../ko/tube-bend-exporter/">Tube Bend Exporter</a>
+      <a href="../../ko/toon-mesh-3d/" aria-current="page">Toon Mesh 3D</a>
+      <a href="../../ko/guides/">가이드</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">After Effects 플러그인 · 버전 1.1.0</p>
+  <h1>Toon Mesh 3D</h1>
+  <p class="lede">Toon Mesh 3D는 Adobe After Effects 2026 이상(Windows)용 플러그인으로, OBJ 형식의 3D 모델을 애니메이션·만화 스타일의 셀 셰이딩과 외곽선으로 컴포지션 안에서 바로 그립니다.</p>
+  <ul class="facts">
+    <li><b>입력</b> OBJ 파일</li>
+    <li><b>테스트 환경</b> After Effects 2026(26.5.4), 2027(27.0.1), Windows</li>
+    <li><b>비대응</b> macOS, After Effects 2025 이하, Premiere Pro</li>
+  </ul>
+  <div class="actions"><a class="btn" href="https://jinzo31.gumroad.com/l/dbxwus?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=tm">Gumroad에서 보기</a> <a class="btn btn-ghost" href="#looks">5가지 스타일 보기</a></div>
+  <figure class="hero-figure">
+    <img src="../../img/tm-hero.jpg" srcset="../../img/tm-hero-800.jpg 800w, ../../img/tm-hero.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1120px" width="1600" height="900" alt="The same robot model drawn five times by Toon Mesh 3D, labelled Anime, Comic, Flat, Pastel and Line Art.">
+  </figure>
+  <ul class="toc" aria-label="On this page">
+    <li><a href="#looks">스타일</a></li>
+    <li><a href="#what">기능</a></li>
+    <li><a href="#how">사용 방법</a></li>
+    <li><a href="#requirements">요구 사항</a></li>
+    <li><a href="#install">설치</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#limits">제한 사항</a></li>
+    <li><a href="#verification">테스트 방법</a></li>
+    <li><a href="#changelog">변경 이력</a></li>
+  </ul>
+</section>
+
+<section id="looks">
+  <h2>5가지 스타일</h2>
+  <p>스타일은 출발점입니다. 하나를 고르면 음영, 색상, 선 설정이 한 번에 채워지고, 그 뒤에 무엇이든 바꿀 수 있습니다. 자세, 카메라, 선 색상은 바뀌지 않습니다. 아래 5개의 이미지는 플러그인에 포함된 샘플 로봇 모델에 스타일만 고르고 아무것도 조정하지 않은 플러그인 자체의 출력입니다.</p>
+  <ul class="looks">
+    <li><figure><img src="../../img/tm-look-anime.jpg" width="480" height="624" loading="lazy" alt="Anime Look: an orange robot with two tones of shading, a thick black outline and a rim line."><figcaption><b>애니메이션(Anime)</b> 2단 톤, 두꺼운 외곽선, 형태를 두르는 테두리 선</figcaption></figure></li>
+    <li><figure><img src="../../img/tm-look-comic.jpg" width="480" height="624" loading="lazy" alt="Comic Look: the robot with three hard tones and a heavy black silhouette line around the whole shape."><figcaption><b>만화(Comic)</b> 딱딱한 3단 톤, 굵은 실루엣 선</figcaption></figure></li>
+    <li><figure><img src="../../img/tm-look-flat.jpg" width="480" height="624" loading="lazy" alt="Flat Look: the robot as one flat orange colour without shading or lines."><figcaption><b>플랫(Flat)</b> 음영 없는 단색, 선 없음</figcaption></figure></li>
+    <li><figure><img src="../../img/tm-look-line-art.jpg" width="480" height="624" loading="lazy" alt="Line Art Look: the robot drawn with thin black lines only, nothing filled."><figcaption><b>선화(Line Art)</b> 선만, 채우기 없음</figcaption></figure></li>
+    <li><figure><img src="../../img/tm-look-pastel.jpg" width="480" height="624" loading="lazy" alt="Pastel Look: the robot in light pink with soft tone borders and thin faint lines."><figcaption><b>파스텔(Pastel)</b> 밝은 색, 부드러운 톤 경계, 가늘고 옅은 선</figcaption></figure></li>
+  </ul>
+  <p class="small muted">여섯 번째 선택지인 사용자 정의(Custom)는 현재 설정을 그대로 유지합니다.</p>
+</section>
+
+<section id="what">
+  <h2>기능</h2>
+  <ul>
+    <li><strong>OBJ를 직접 불러옵니다.</strong> 효과 컨트롤 패널에서 <strong>OBJ 불러오기...</strong>(Load OBJ...)를 클릭합니다. 정육면체, 구, 토러스, 원기둥이 내장되어 있습니다.</li>
+    <li><strong>셀 셰이딩.</strong> 2~5단 톤, 명암 경계와 경계 부드러움, 조명 각도와 기울기를 설정합니다. 조명은 카메라, 월드, 모델 중 하나를 기준으로 따라가게 할 수 있습니다.</li>
+    <li><strong>색상.</strong> 기본 색상 하나를 고르면 그림자와 하이라이트가 따라가며, 9가지 팔레트 중 하나를 고르거나 5단 톤을 모두 직접 지정할 수도 있습니다.</li>
+    <li><strong>세 종류의 선</strong>: 외곽선, 날카로운 모서리의 모서리 선, 형태 전체를 같은 두께로 두르는 실루엣 선(바깥쪽, 가운데, 안쪽)입니다. 각각 색상, 두께, 불투명도를 따로 설정할 수 있습니다.</li>
+    <li><strong>외곽선 부드럽게</strong>(Smooth Outline, 1.1의 신기능, 기본값 켬). 모델이 회전하면서 면이 옆을 향하게 될 때, 외곽선이 한 프레임 만에 나타나거나 사라지지 않고 여러 프레임에 걸쳐 서서히 바뀝니다.</li>
+    <li><strong>카메라.</strong> 내장 카메라(원근, 정사영, 등각) 또는 After Effects의 활성 카메라를 사용합니다.</li>
+    <li><strong>3D 배열.</strong> 모델을 직선, 격자, 방사형, 무작위로 복제하며, 복제본마다 색상을 달리할 수도 있습니다.</li>
+    <li><strong>3D 슬라이스.</strong> 평면으로 모델을 자르고 <strong>나타나기 진행률</strong>(Reveal Progress)에 키프레임을 설정해 쌓아 올리는 연출을 만들거나, 단면 또는 한 조각만 표시할 수 있습니다.</li>
+    <li><strong>바로 합성할 수 있습니다.</strong> 투명 배경(또는 단색, 또는 레이어 자체의 이미지)을 지원합니다. 8, 16, 32 bpc 프로젝트와 Multi-Frame Rendering(멀티 프레임 렌더링)에 대응합니다.</li>
+    <li><strong>11개 인터페이스 언어.</strong> 매개변수 이름은 After Effects의 실행 언어를 따릅니다. 영어, 일본어, 독일어, 프랑스어, 스페인어, 이탈리아어, 브라질 포르투갈어, 러시아어, 한국어, 중국어 간체, 중국어 번체를 지원합니다.</li>
+  </ul>
+</section>
+
+<section id="how">
+  <h2>사용 방법</h2>
+  <ol class="steps">
+    <li>
+      <div>
+        <h3>단색 레이어에 효과 적용</h3>
+        <p>컴포지션 크기의 단색 레이어를 만들고(<strong>레이어 &gt; 새로 만들기 &gt; 단색</strong>) <strong>효과 &gt; Toon Mesh 3D &gt; Toon Mesh 3D</strong>를 적용합니다. 토러스가 나타나면 효과가 작동하는 것입니다.</p>
+      </div>
+      <figure>
+        <a href="../../img/tm-any-obj.jpg"><img src="../../img/tm-any-obj.jpg" srcset="../../img/tm-any-obj-800.jpg 800w, ../../img/tm-any-obj.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="A cup and saucer, a shoe and a pair of headphones, each loaded from an OBJ file and drawn with cel shading and outlines, under the title ANY OBJ."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>OBJ 불러오기</h3>
+        <p><strong>01 - 모델</strong>(01 - Model)에서 <strong>OBJ 불러오기...</strong>(Load OBJ...)를 클릭하고 <code>.obj</code> 파일을 선택합니다. 다른 프로그램에서 파일을 수정한 뒤에는 <strong>파일 다시 불러오기</strong>(Reload File)를 클릭합니다. Rhino나 CAD 모델이 옆으로 누워 있으면 <strong>위쪽 축</strong>(Up Axis)을 <strong>Z 위쪽</strong>(Z Up)으로 설정합니다. OBJ의 재질과 텍스처는 읽지 않으며, 색상은 효과에서 설정합니다.</p>
+      </div>
+      <figure>
+        <a href="../../img/tm-slice.jpg"><img src="../../img/tm-slice.jpg" srcset="../../img/tm-slice-800.jpg 800w, ../../img/tm-slice.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="A scooter model in blue cel shading with black outlines, under the title 3D SLICE."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>스타일을 고른 뒤 조정</h3>
+        <p>효과 맨 위의 <strong>스타일</strong>(Look)을 고른 뒤 색상, 선, 조명을 바꿉니다. <strong>회전 X / Y / Z</strong>(Rotation X / Y / Z), 조명, 색상, 선 두께, 배열, <strong>나타나기 진행률</strong>(Reveal Progress)에는 키프레임을 설정할 수 있습니다.</p>
+      </div>
+      <figure>
+        <a href="../../img/tm-array.jpg"><img src="../../img/tm-array.jpg" srcset="../../img/tm-array-800.jpg 800w, ../../img/tm-array.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Rows of robots in blue, orange, yellow, green and pink on a dark background, made with the 3D array, under the title 105 COPIES."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>After Effects 카메라 사용</h3>
+        <p><strong>02 - 카메라</strong>(02 - Camera) &gt; <strong>카메라 소스</strong>(Camera Source)를 <strong>AE 활성 카메라</strong>(AE Active Camera)로 설정하고, 효과는 컴포지션 크기의 2D 단색 레이어에 적용한 상태로 둡니다. 그러면 After Effects에서 애니메이션한 카메라에 맞춰 모델이 움직입니다.</p>
+      </div>
+      <figure>
+        <a href="../../img/tm-camera.jpg"><img src="../../img/tm-camera.jpg" srcset="../../img/tm-camera-800.jpg 800w, ../../img/tm-camera.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="A robot standing in a street of blue buildings, all drawn with cel shading and outlines, seen through a perspective camera, under the title 3D CAMERA."></a>
+      </figure>
+    </li>
+  </ol>
+  <p class="small muted">위의 4개 이미지는 After Effects에서 Toon Mesh 3D로 렌더링했습니다. 각 스타일을 고른 뒤 설정을 조정했으며, 제목은 After Effects에서 추가했습니다.</p>
+
+  <h3>자주 쓰는 조정</h3>
+  <div class="table-scroll narrow">
+    <table>
+      <thead><tr><th>하고 싶은 것</th><th>사용할 항목</th></tr></thead>
+      <tbody>
+        <tr><td>색 바꾸기</td><td><strong>04 - 색상</strong> &gt; <strong>기본 색상</strong>(그림자와 하이라이트가 따라감)</td></tr>
+        <tr><td>준비된 색 조합 쓰기</td><td><strong>팔레트</strong></td></tr>
+        <tr><td>그림자 늘리기/줄이기</td><td><strong>03 - 셀 셰이딩</strong> &gt; <strong>명암 경계</strong></td></tr>
+        <tr><td>그림자 가장자리 부드럽게</td><td><strong>경계 부드러움</strong></td></tr>
+        <tr><td>톤 단계 수</td><td><strong>음영 단계</strong>(2~5)</td></tr>
+        <tr><td>조명 옮기기</td><td><strong>조명 각도</strong>, <strong>조명 기울기</strong></td></tr>
+        <tr><td>외곽선 굵게/가늘게</td><td><strong>05 - 외곽선</strong> &gt; <strong>외곽선 두께</strong></td></tr>
+        <tr><td>회전할 때 딱딱한 외곽선</td><td><strong>05 - 외곽선</strong> &gt; <strong>외곽선 부드럽게</strong> 끄기</td></tr>
+        <tr><td>모서리의 선 줄이기</td><td><strong>06 - 모서리 선</strong> &gt; <strong>모서리 각도</strong>를 높임</td></tr>
+        <tr><td>모델 전체를 두르는 굵은 선</td><td><strong>07 - 실루엣 선</strong> &gt; <strong>실루엣 선 표시</strong></td></tr>
+        <tr><td>여러 개 복제</td><td><strong>08 - 3D 배열</strong> &gt; <strong>배열 모드</strong></td></tr>
+        <tr><td>아래에서부터 쌓아 올리기</td><td><strong>09 - 3D 슬라이스</strong>를 켜고 <strong>나타나기 진행률</strong>을 0에서 100%로 애니메이션</td></tr>
+        <tr><td>렌더링 속도 높이기</td><td><strong>10 - 출력</strong> &gt; <strong>앤티앨리어싱</strong>을 낮춤</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="requirements">
+  <h2>요구 사항</h2>
+  <ul>
+    <li><strong>Windows 전용.</strong> macOS 버전은 없습니다.</li>
+    <li><strong>Adobe After Effects 2026 이상.</strong> After Effects 2026(26.5.4)과 2027(27.0.1)에서 테스트했습니다. After Effects 2025 이하와 Premiere Pro에서는 사용할 수 없습니다.</li>
+    <li><strong>OBJ 형식의 모델.</strong> 사용하는 3D 또는 CAD 프로그램에서 OBJ로 내보냅니다. FBX, GLB 등 다른 형식은 읽지 않습니다.</li>
+    <li><strong>GPU가 필요 없습니다.</strong> 렌더링은 After Effects 안에서 CPU로 실행됩니다.</li>
+  </ul>
+</section>
+
+<section id="install">
+  <h2>설치</h2>
+  <ol>
+    <li>Gumroad 영수증에서 <code>ToonMesh3D-1.1.0-win.zip</code>을 다운로드하고 압축을 풉니다.</li>
+    <li>After Effects를 종료합니다.</li>
+    <li><code>ToonMesh3D.aex</code>를 <code>C:\Program Files\Adobe\Common\Plug-ins\7.0\MediaCore</code>에 복사합니다(관리자 확인 창에서 승인).</li>
+    <li>After Effects를 시작합니다. 효과는 <strong>효과 &gt; Toon Mesh 3D &gt; Toon Mesh 3D</strong>에 있습니다.</li>
+  </ol>
+  <p>제거하려면 After Effects를 종료하고 같은 폴더에서 <code>ToonMesh3D.aex</code>를 삭제합니다.</p>
+  <p>zip 파일에는 플러그인, 11개 인터페이스 언어로 된 빠른 시작 가이드, Jinzo Works가 만든 샘플 OBJ 모델 2개(로봇과 스쿠터, 작업에 사용 가능), 사용권 계약서, README가 들어 있습니다.</p>
+</section>
+
+<section id="faq" class="faq">
+  <h2>FAQ</h2>
+
+  <details open>
+    <summary>After Effects 안에서 3D 모델을 툰 셰이딩이나 셀 셰이딩으로 렌더링하려면 어떻게 하나요?</summary>
+    <div class="answer">
+      <p>After Effects에는 자체 툰 재질이 없습니다. Toon Mesh 3D를 사용하면 컴포지션 크기의 단색 레이어에 효과를 적용하고, OBJ 불러오기...(Load OBJ...)를 클릭해 모델을 선택한 뒤, 스타일(애니메이션(Anime), 만화(Comic), 플랫(Flat), 선화(Line Art), 파스텔(Pastel) 중 하나)을 고릅니다. 모델은 별도의 3D 프로그램이나 렌더 패스 없이 컴포지션 안에서 바로 투명 배경 위에 셀 셰이딩과 외곽선으로 그려집니다.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>OBJ 파일을 After Effects로 가져와 만화처럼 그릴 수 있나요?</summary>
+    <div class="answer">
+      <p>네. Toon Mesh 3D는 OBJ 파일을 직접 읽어 2~5단 톤의 셀 셰이딩, 외곽선, 모서리 선, 실루엣 선으로 그립니다. OBJ의 재질과 텍스처는 읽지 않습니다. 색상은 효과에서 기본 색상 하나, 9가지 팔레트 중 하나, 또는 직접 지정한 5단 톤으로 설정합니다.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Toon Mesh 3D를 쓰려면 3D 프로그램이나 GPU가 필요한가요?</summary>
+    <div class="answer">
+      <p>아니요. OBJ 파일을 읽어 After Effects 안에서 CPU로 그립니다. 3D 또는 CAD 프로그램은 OBJ를 만들거나 내보낼 때만 필요합니다.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>FBX, GLB 등 다른 형식도 쓸 수 있나요?</summary>
+    <div class="answer">
+      <p>직접은 안 됩니다. Toon Mesh 3D는 OBJ만 읽습니다. 대부분의 3D 및 CAD 프로그램은 OBJ로 내보낼 수 있습니다. Rhino나 CAD 프로그램의 모델이 옆으로 누워 있으면 위쪽 축(Up Axis)을 Z 위쪽(Z Up)으로 설정합니다.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>After Effects 카메라와 함께 작동하나요?</summary>
+    <div class="answer">
+      <p>네. 카메라 소스(Camera Source)를 AE 활성 카메라(AE Active Camera)로 설정하고, 효과는 컴포지션 크기의 2D 단색 레이어에 적용한 상태로 둡니다. 여러 Toon Mesh 3D 레이어는 같은 배율 설정을 쓰면 하나의 공간을 공유할 수 있지만, 서로를 가리지는 않으며 앞뒤 순서는 레이어 순서를 따릅니다.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>애니메이션을 줄 수 있나요?</summary>
+    <div class="answer">
+      <p>네. 모델 회전, 조명, 색상, 선 두께, 3D 배열, 슬라이스의 나타나기 진행률(Reveal Progress)에 키프레임을 설정할 수 있습니다. 스타일은 고를 때 값을 채우기만 하므로, 편집 중에 스타일을 바꾸려면 스타일마다 레이어를 따로 사용합니다.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>선만, 또는 채우기만 얻을 수 있나요?</summary>
+    <div class="answer">
+      <p>네. 선만 원하면 면 채우기(Fill Faces)를 끄고, 채우기만 원하면 외곽선과 모서리 선을 끕니다. 배경이 투명하므로 어느 쪽이든 영상 위에 바로 얹을 수 있습니다.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>모델이 회전할 때 외곽선이 갑자기 나타나거나 사라지는 이유와 막는 방법은 무엇인가요?</summary>
+    <div class="answer">
+      <p>외곽선은 면이 카메라를 향하다가 반대쪽을 향하게 되는 경계에 나타나므로, 모델이 회전하는 동안 일부 가장자리가 켜지거나 꺼집니다. 버전 1.1부터는 외곽선 부드럽게(Smooth Outline, 기본값 켬)가 이런 가장자리를 한 프레임이 아니라 여러 프레임에 걸쳐 서서히 바꿉니다. 딱딱하게 바뀌는 동작을 원하면 05 - 외곽선(05 - Outline)에서 끕니다.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>어떤 After Effects 버전과 시스템을 지원하나요?</summary>
+    <div class="answer">
+      <p>Windows와 Adobe After Effects 2026 이상을 지원합니다. Windows의 After Effects 2026(26.5.4)과 2027(27.0.1)에서 테스트했습니다. macOS 버전은 없으며, After Effects 2025 이하와 Premiere Pro에서는 작동하지 않습니다.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>상업용 작업에 사용할 수 있나요?</summary>
+    <div class="answer">
+      <p>네. Toon Mesh 3D로 만든 이미지와 영상은 크레디트 표기나 로열티 없이 개인 작업과 상업용 작업에 자유롭게 사용할 수 있습니다. 라이선스는 1인 기준이므로, 스튜디오에서는 사용하는 사람마다 한 번씩 구매해야 합니다. zip에 포함된 샘플 모델도 작업에 사용할 수 있습니다.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>할 수 없는 것은 무엇인가요?</summary>
+    <div class="answer">
+      <p>서로 관통하는 별개의 부품이 만나는 곳에는 선을 그리지 않으며, 선 두께는 깊이에 따라 바뀌지 않습니다. 겹친 면이나 매우 얇은 판은 깜박일 수 있습니다. 3D 슬라이스의 단면 마감은 닫힌 메시를 전제로 하므로, 열린 메시는 절단면에 틈이 보일 수 있습니다. 렌더링이 CPU에서 실행되므로 면이 많은 모델과 복제본이 많은 배열은 렌더링 시간이 더 걸립니다.</p>
+    </div>
+  </details>
+</section>
+
+<section id="limits">
+  <h2>제한 사항</h2>
+  <ul>
+    <li>Windows와 After Effects 2026 이상 전용입니다. macOS 버전은 없으며 Premiere Pro에서는 사용할 수 없습니다.</li>
+    <li>OBJ만 지원합니다. 재질과 텍스처는 읽지 않습니다.</li>
+    <li>렌더링은 CPU에서 실행됩니다. 면이 많은 모델과 복제본이 많은 배열은 렌더링 시간이 더 걸립니다.</li>
+    <li>서로 관통하는 별개의 부품이 만나는 곳에는 선을 그리지 않습니다. 겹친 면이나 매우 얇은 판은 깜박일 수 있습니다.</li>
+    <li>선 두께는 깊이에 따라 바뀌지 않습니다.</li>
+    <li>3D 슬라이스의 단면 마감은 닫힌 메시를 전제로 합니다. 열린 메시는 절단면에 틈이 보일 수 있습니다.</li>
+    <li>여러 Toon Mesh 3D 레이어는 서로를 가리지 않으며, 앞뒤 순서는 레이어 순서를 따릅니다.</li>
+  </ul>
+</section>
+
+<section id="verification">
+  <h2>테스트 방법</h2>
+  <p>버전 1.1.0은 판매 중인 zip과 같은 플러그인 파일(동일한 SHA-256)로 Windows의 After Effects 2026(26.5.4)과 2027(27.0.1)에서 확인했습니다. 효과 목록에 버전 1.1로 표시되고, 외곽선 부드럽게가 기본값으로 켜져 있으며, 매개변수 이름이 일본어, 영어, 독일어로 전환됩니다. After Effects의 명령줄 렌더러인 aerender로 두 버전에서 샘플 로봇과 스쿠터를 렌더링했으며, 2026과 2027의 프레임은 픽셀 단위로 동일합니다.</p>
+  <figure>
+    <a href="../../img/tm-aerender.jpg"><img src="../../img/tm-aerender.jpg" srcset="../../img/tm-aerender-800.jpg 800w, ../../img/tm-aerender.jpg 1200w" sizes="(max-width: 900px) 100vw, 800px" width="1200" height="544" loading="lazy" alt="Two identical renders of the orange robot seen from above, the left from After Effects 2026 and the right from After Effects 2027."></a>
+    <figcaption>After Effects 2026(왼쪽)과 2027(오른쪽)에서 aerender로 렌더링한 샘플 로봇(일부 확대). 두 프레임은 동일합니다.</figcaption>
+  </figure>
+  <p>그리기 핵심부는 15,171개의 자동 검사를 통과하며, 130개의 기준 이미지와 차이 없이 일치합니다. 이 검사는 스크립트로 실행했으며, Windows 화면에서 직접 설치하는 절차는 별도로 확인합니다.</p>
+</section>
+
+<section id="changelog">
+  <h2>버전과 변경 이력</h2>
+  <dl class="changelog">
+    <dt>1.1.0 — 2027년 1월 3일</dt>
+    <dd>Gumroad에서 첫 출시. 신기능: 외곽선 부드럽게(05 - 외곽선, 기본값 켬). 모델이 회전하는 동안 옆을 향하게 된 외곽선 가장자리가 한 프레임 만에 나타나거나 사라지지 않고 여러 프레임에 걸쳐 서서히 바뀝니다. 이전의 딱딱한 동작을 원하면 끕니다.</dd>
+  </dl>
+  <p class="updated">최종 업데이트: 2027년 1월 3일</p>
+</section>
+
+<section id="buy">
+  <h2>구매</h2>
+  <p>Toon Mesh 3D는 Gumroad에서 일회성 구매로 판매합니다. 현재 가격과 할인 여부는 Gumroad에 표시되어 있습니다. 플러그인, 가이드, 샘플 모델이 든 zip 파일을 받게 됩니다. 버그 신고는 영수증 메일에 회신해 주시면 환영합니다.</p>
+  <div class="actions"><a class="btn" href="https://jinzo31.gumroad.com/l/dbxwus?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=tm">Gumroad에서 보기</a></div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="../">모든 제품</a> · <a href="../sheet-metal-unfold/">Sheet Metal Unfold</a> · <a href="../tube-bend-exporter/">Tube Bend Exporter</a> · <a href="../../privacy/">개인정보 처리방침</a> · <a href="../../terms/">이용 약관</a></p>
+    <p><a href="../../privacy/" hreflang="en">개인정보 처리방침</a>과 <a href="../../terms/" hreflang="en">이용 약관</a>은 영어 원문을 기준으로 합니다.</p>
+    <p>이 페이지의 모든 이미지는 After Effects에서 Toon Mesh 3D로 렌더링했습니다.</p>
+    <p>Adobe 및 After Effects는 미국 및/또는 기타 국가에서 Adobe의 등록 상표 또는 상표입니다. Toon Mesh 3D는 Adobe가 제작, 후원 또는 보증한 제품이 아닙니다.</p>
+  </div>
+</footer>
+
+</body>
+</html>
