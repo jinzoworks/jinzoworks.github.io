@@ -61,9 +61,14 @@
     "Empezar una pieza desde un rectángulo nuevo o desde una cara plana de una malla existente (Plate from Selected Face)",
     "Ajustes de taller: Generic (manual entry), y SendCutSend (public guidelines) con el radio interior y el factor K de su tabla de doblado, sus comprobaciones y un DXF en su formato"
   ],
-  "video": {
-    "@id": "https://jinzoworks.github.io/es/sheet-metal-unfold/#video"
-  },
+  "video": [
+    {
+      "@id": "https://jinzoworks.github.io/es/sheet-metal-unfold/#video"
+    },
+    {
+      "@id": "https://jinzoworks.github.io/es/sheet-metal-unfold/#video-0-1-2"
+    }
+  ],
   "inLanguage": "es"
 }
 </script>
@@ -72,10 +77,30 @@
   "@context": "https://schema.org",
   "@type": "VideoObject",
   "@id": "https://jinzoworks.github.io/es/sheet-metal-unfold/#video",
+  "name": "Sheet Metal Unfold 1.3 para Blender: desarrollo en DXF con un ajuste de taller",
+  "description": "Demostración de Sheet Metal Unfold 1.3: una bandeja de 160 × 100 mm en acero dulce de 1.5 mm, con cuatro paredes de 25 mm y dos agujeros de 6 mm. Con el ajuste de taller de SendCutSend, una pared de 6 mm se marca porque el mínimo de la tabla es de 7.85 mm; con 12 mm, las comprobaciones no indican nada. El desarrollo mide 191.5 × 144.5 mm y se exporta como DXF, SVG, tabla de plegado CSV y JSON. Capturas de pantalla del complemento en Blender 5.2.6.",
+  "thumbnailUrl": "https://jinzoworks.github.io/img/smu130-video.jpg",
+  "uploadDate": "2027-01-02T18:29:04+09:00",
+  "duration": "PT1M19S",
+  "url": "https://www.youtube.com/watch?v=SY2RJqnBiOI",
+  "embedUrl": "https://www.youtube.com/embed/SY2RJqnBiOI",
+  "inLanguage": "en",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": "https://jinzoworks.github.io/es/sheet-metal-unfold/#video-0-1-2",
   "name": "Desplegar chapa metálica en Blender → desarrollo en DXF + tabla de doblado",
   "description": "Demostración de Sheet Metal Unfold: una bandeja de 180 × 120 mm con cuatro paredes y dos retornos, su desarrollo, la exportación del DXF y de la tabla de doblado, las comprobaciones y un chasis de 11 dobleces a partir de una placa de 6 lados. Capturas de pantalla reales del complemento en Blender.",
   "thumbnailUrl": "https://jinzoworks.github.io/img/smu-video.jpg",
-  "uploadDate": "2026-12-31",
+  "uploadDate": "2026-12-31T15:40:22+09:00",
   "duration": "PT2M24S",
   "url": "https://www.youtube.com/watch?v=0j5yHful-C4",
   "embedUrl": "https://www.youtube.com/embed/0j5yHful-C4",
@@ -290,7 +315,7 @@
     <li><b>Probado</b> Blender 5.2.6, Windows 11</li>
     <li><b>Licencia</b> GPL-3.0-or-later</li>
   </ul>
-  <div class="actions"><a class="btn" href="https://jinzo31.gumroad.com/l/lwyvvl?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=smu">Ver en Gumroad</a> <a class="btn btn-ghost" href="#video">Ver la demostración de 2:24</a></div>
+  <div class="actions"><a class="btn" href="https://jinzo31.gumroad.com/l/lwyvvl?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=smu">Ver en Gumroad</a> <a class="btn btn-ghost" href="#video">Ver la demostración de 1:19</a></div>
   <figure class="hero-figure">
     <img src="../../img/smu-complex.jpg" srcset="../../img/smu-complex-800.jpg 800w, ../../img/smu-complex.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1120px" width="1600" height="900" alt="A sheet metal chassis built with the add-on, shown folded on the left and as its flat pattern with dashed bend lines on the right. 11 bends, flat 343.5 by 269.8 mm, folded 240 by 170.5 by 60 mm.">
   </figure>
@@ -313,20 +338,19 @@
 <section id="video">
   <h2>Vídeo de demostración</h2>
   <div class="video">
-    <a class="video-link" href="https://www.youtube.com/watch?v=0j5yHful-C4"><img src="../../img/smu-video.jpg" srcset="../../img/smu-video-800.jpg 800w, ../../img/smu-video.jpg 1280w" sizes="(max-width: 900px) 100vw, 640px" width="1280" height="720" loading="lazy" alt="Miniatura del vídeo: un chasis de seis lados en Blender y su desarrollo, de 343.5 por 269.8 mm."><span class="play">Ver en YouTube · 2:24</span></a>
+    <a class="video-link" href="https://www.youtube.com/watch?v=SY2RJqnBiOI"><img src="../../img/smu130-video.jpg" srcset="../../img/smu130-video-800.jpg 800w, ../../img/smu130-video.jpg 1280w" sizes="(max-width: 900px) 100vw, 640px" width="1280" height="720" loading="lazy" alt="Miniatura del vídeo con el título Sheet Metal Unfold 1.3, Blender → flat pattern DXF, fabricator preset: una bandeja con cuatro paredes y dos agujeros en Blender y, al lado, su desarrollo con las líneas de plegado."><span class="play">Ver en YouTube · 1:19</span></a>
     <div>
-      <p>Capturas de pantalla reales del complemento en Blender, sin narración. Una bandeja de 180 × 120 mm con cuatro paredes y dos retornos, su desarrollo y la exportación, las comprobaciones y un chasis de 11 dobleces.</p>
+      <p>Versión 1.3, capturas de pantalla reales del complemento en Blender 5.2.6, sin narración. Una bandeja de 160 × 100 mm en acero dulce de 1.5 mm, con cuatro paredes de 25 mm y dos agujeros de 6 mm. Con el ajuste de SendCutSend, una pared de 6 mm se marca porque el mínimo de la tabla es de 7.85 mm; con 12 mm, las comprobaciones no indican nada. El desarrollo mide 191.5 × 144.5 mm y se exporta como DXF, SVG, tabla de plegado CSV y JSON.</p>
       <ol class="chapters">
-        <li><time>0:08</time> Construir la pieza</li>
-        <li><time>0:43</time> Desplegar / desarrollo</li>
-        <li><time>0:53</time> Exportar DXF + tabla de doblado</li>
-        <li><time>1:13</time> Comprobaciones y avisos</li>
-        <li><time>1:34</time> Ejemplo complejo</li>
-        <li><time>2:12</time> Límites</li>
+        <li><time>0:00</time> Construir la pieza</li>
+        <li><time>0:18</time> Ajuste de taller (novedad de la 1.3)</li>
+        <li><time>0:40</time> Desplegar y exportar el DXF</li>
+        <li><time>1:06</time> Conviene saber</li>
       </ol>
       <p class="small muted">Se abre en YouTube. Esta página no carga nada de YouTube.</p>
     </div>
   </div>
+  <p class="small">Demostración anterior, grabada con la versión 0.1.2, antes de los agujeros, el peso, el SVG y los ajustes de taller: <a href="https://www.youtube.com/watch?v=0j5yHful-C4">2:24 en YouTube</a>. Una bandeja de 180 × 120 mm con cuatro paredes y dos retornos, su desarrollo y la exportación, las comprobaciones y un chasis de 11 dobleces.</p>
 </section>
 
 <section id="shops">

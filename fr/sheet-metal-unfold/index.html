@@ -61,9 +61,14 @@
     "Commencer une pièce à partir d'un nouveau rectangle ou d'une face plane d'un maillage existant (Plate from Selected Face)",
     "Préréglages d'atelier : Generic (manual entry), et SendCutSend (public guidelines) avec le rayon intérieur et le facteur K de leur table de pliage, leurs vérifications et un DXF dans leur format"
   ],
-  "video": {
-    "@id": "https://jinzoworks.github.io/fr/sheet-metal-unfold/#video"
-  },
+  "video": [
+    {
+      "@id": "https://jinzoworks.github.io/fr/sheet-metal-unfold/#video"
+    },
+    {
+      "@id": "https://jinzoworks.github.io/fr/sheet-metal-unfold/#video-0-1-2"
+    }
+  ],
   "inLanguage": "fr"
 }
 </script>
@@ -72,10 +77,30 @@
   "@context": "https://schema.org",
   "@type": "VideoObject",
   "@id": "https://jinzoworks.github.io/fr/sheet-metal-unfold/#video",
+  "name": "Sheet Metal Unfold 1.3 pour Blender : développé en DXF avec un préréglage d'atelier",
+  "description": "Démo de Sheet Metal Unfold 1.3 : un bac de 160 × 100 mm en acier doux de 1.5 mm, avec quatre parois de 25 mm et deux trous de 6 mm. Avec le préréglage d'atelier SendCutSend, une paroi de 6 mm est signalée car le minimum du tableau est de 7.85 mm ; à 12 mm, les contrôles ne signalent plus rien. Le développé mesure 191.5 × 144.5 mm et il est exporté en DXF, SVG, tableau de pliage CSV et JSON. Captures d'écran de l'add-on dans Blender 5.2.6.",
+  "thumbnailUrl": "https://jinzoworks.github.io/img/smu130-video.jpg",
+  "uploadDate": "2027-01-02T18:29:04+09:00",
+  "duration": "PT1M19S",
+  "url": "https://www.youtube.com/watch?v=SY2RJqnBiOI",
+  "embedUrl": "https://www.youtube.com/embed/SY2RJqnBiOI",
+  "inLanguage": "en",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": "https://jinzoworks.github.io/fr/sheet-metal-unfold/#video-0-1-2",
   "name": "Déplier une tôle dans Blender → développé DXF + tableau de pliage",
   "description": "Démonstration de Sheet Metal Unfold : un bac de 180 × 120 mm à quatre parois et deux retours, son développé, l'export DXF et du tableau de pliage, les contrôles, et un châssis à 11 plis issu d'une plaque à 6 côtés. Captures d'écran réelles de l'add-on dans Blender.",
   "thumbnailUrl": "https://jinzoworks.github.io/img/smu-video.jpg",
-  "uploadDate": "2026-12-31",
+  "uploadDate": "2026-12-31T15:40:22+09:00",
   "duration": "PT2M24S",
   "url": "https://www.youtube.com/watch?v=0j5yHful-C4",
   "embedUrl": "https://www.youtube.com/embed/0j5yHful-C4",
@@ -290,7 +315,7 @@
     <li><b>Testé</b> Blender 5.2.6, Windows 11</li>
     <li><b>Licence</b> GPL-3.0-or-later</li>
   </ul>
-  <div class="actions"><a class="btn" href="https://jinzo31.gumroad.com/l/lwyvvl?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=smu">Voir sur Gumroad</a> <a class="btn btn-ghost" href="#video">Regarder la démo (2:24)</a></div>
+  <div class="actions"><a class="btn" href="https://jinzo31.gumroad.com/l/lwyvvl?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=smu">Voir sur Gumroad</a> <a class="btn btn-ghost" href="#video">Regarder la démo (1:19)</a></div>
   <figure class="hero-figure">
     <img src="../../img/smu-complex.jpg" srcset="../../img/smu-complex-800.jpg 800w, ../../img/smu-complex.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1120px" width="1600" height="900" alt="A sheet metal chassis built with the add-on, shown folded on the left and as its flat pattern with dashed bend lines on the right. 11 bends, flat 343.5 by 269.8 mm, folded 240 by 170.5 by 60 mm.">
   </figure>
@@ -313,20 +338,19 @@
 <section id="video">
   <h2>Vidéo de démonstration</h2>
   <div class="video">
-    <a class="video-link" href="https://www.youtube.com/watch?v=0j5yHful-C4"><img src="../../img/smu-video.jpg" srcset="../../img/smu-video-800.jpg 800w, ../../img/smu-video.jpg 1280w" sizes="(max-width: 900px) 100vw, 640px" width="1280" height="720" loading="lazy" alt="Miniature de la vidéo : un châssis à six côtés dans Blender et son développé de 343.5 par 269.8 mm."><span class="play">Regarder sur YouTube · 2:24</span></a>
+    <a class="video-link" href="https://www.youtube.com/watch?v=SY2RJqnBiOI"><img src="../../img/smu130-video.jpg" srcset="../../img/smu130-video-800.jpg 800w, ../../img/smu130-video.jpg 1280w" sizes="(max-width: 900px) 100vw, 640px" width="1280" height="720" loading="lazy" alt="Miniature de la vidéo intitulée Sheet Metal Unfold 1.3, Blender → flat pattern DXF, fabricator preset : un bac à quatre parois percé de deux trous dans Blender et, à côté, son développé avec les lignes de pliage."><span class="play">Regarder sur YouTube · 1:19</span></a>
     <div>
-      <p>Captures d'écran réelles de l'add-on dans Blender, sans commentaire audio. Un bac de 180 × 120 mm à quatre parois et deux retours, son développé et son export, les contrôles, et un châssis à 11 plis.</p>
+      <p>Version 1.3, captures d'écran réelles de l'add-on dans Blender 5.2.6, sans commentaire audio. Un bac de 160 × 100 mm en acier doux de 1.5 mm, avec quatre parois de 25 mm et deux trous de 6 mm. Avec le préréglage SendCutSend, une paroi de 6 mm est signalée car le minimum du tableau est de 7.85 mm ; à 12 mm, les contrôles ne signalent plus rien. Le développé mesure 191.5 × 144.5 mm et il est exporté en DXF, SVG, tableau de pliage CSV et JSON.</p>
       <ol class="chapters">
-        <li><time>0:08</time> Construire la pièce</li>
-        <li><time>0:43</time> Dépliage / développé</li>
-        <li><time>0:53</time> Export DXF + tableau de pliage</li>
-        <li><time>1:13</time> Contrôles et avertissements</li>
-        <li><time>1:34</time> Exemple complexe</li>
-        <li><time>2:12</time> Limites</li>
+        <li><time>0:00</time> Construire la pièce</li>
+        <li><time>0:18</time> Préréglage d'atelier (nouveau dans la 1.3)</li>
+        <li><time>0:40</time> Déplier et exporter le DXF</li>
+        <li><time>1:06</time> À savoir</li>
       </ol>
       <p class="small muted">S'ouvre sur YouTube. Rien n'est chargé depuis YouTube sur cette page.</p>
     </div>
   </div>
+  <p class="small">Démo précédente, réalisée avec la version 0.1.2, avant les trous, le poids, le SVG et les préréglages d'atelier : <a href="https://www.youtube.com/watch?v=0j5yHful-C4">2:24 sur YouTube</a>. Un bac de 180 × 120 mm à quatre parois et deux retours, son développé et son export, les contrôles, et un châssis à 11 plis.</p>
 </section>
 
 <section id="shops">
