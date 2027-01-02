@@ -34,9 +34,9 @@
   "applicationSubCategory": "Blender add-on",
   "operatingSystem": "Windows 11（已测试）。在 Blender 内运行；macOS 和 Linux 未测试。",
   "softwareRequirements": "Blender 4.2 或更高版本（已在 Blender 5.2.6 上测试）",
-  "softwareVersion": "1.2.0",
+  "softwareVersion": "1.3.0",
   "datePublished": "2026-12-31",
-  "dateModified": "2027-01-01",
+  "dateModified": "2027-01-02",
   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
   "url": "https://jinzoworks.github.io/zh-Hans/sheet-metal-unfold/",
   "image": "https://jinzoworks.github.io/img/smu-complex.jpg",
@@ -57,7 +57,9 @@
     "SVG 展开图，1:1，单位毫米，图层与 DXF 相同",
     "折弯表 CSV，每道折弯列出 BA、OSSB 和 BD",
     "英文和日文界面",
-    "面向脚本和 AI 助手的 Python API：可配合 Claude 和 blender-mcp 使用（每个函数都有 JSON Schema，结果以 JSON 返回）"
+    "面向脚本和 AI 助手的 Python API：可配合 Claude 和 blender-mcp 使用（每个函数都有 JSON Schema，结果以 JSON 返回）",
+    "从新建矩形或现有网格的一个平面开始创建零件（Plate from Selected Face）",
+    "加工厂预设：Generic (manual entry)，以及 SendCutSend (public guidelines)，后者使用对方折弯表中的内半径和 K 因子、按对方规则检查，并按对方的格式写出 DXF"
   ],
   "video": {
     "@id": "https://jinzoworks.github.io/zh-Hans/sheet-metal-unfold/#video"
@@ -157,18 +159,26 @@
     },
     {
       "@type": "Question",
-      "name": "应该用哪个 K 因子？",
+      "name": "应该用哪个 K 因子，如何设置？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "用你的加工厂实测的值。默认值来自一张通用的自由折弯表：R/T 小于 1 时，铝 / 钢 / 不锈钢分别为 0.33 / 0.38 / 0.40；R/T 在 1 到 3 之间时为 0.40 / 0.43 / 0.45；大于 3 时为 0.50。实际数值取决于设备、模具和材料批次。请向加工厂要他们的 K 值或折弯扣除，或折一条试片，再以固定 K 值或 BA 修正量的形式输入。插件还提供一个基于 DIN 6935 的模式，但尚未对照付费的标准原文核实。"
+        "text": "使用加工厂实测或公布的 K：在面板的 Part 区域中，把 K-factor 设为 Fixed value，然后在 K 字段中输入。如果没有这样的数值，默认模式 Table (rule of thumb) 会用一张通用的自由折弯表，根据材料和 R/T（内半径 ÷ 板厚）选取 K。 表中的数值：R/T 小于 1、在 1 到 3 之间、大于 3 时，5052 铝、铜和黄铜分别为 0.33 / 0.40 / 0.50，低碳钢为 0.38 / 0.43 / 0.50，不锈钢为 0.40 / 0.45 / 0.50。用线加热器折弯的亚克力使用 0.5（这是一个假定值），Custom 使用 0.44。 实际数值取决于设备、模具和材料批次，因此请向加工厂要他们的 K 值或折弯扣除，或折一条试片。也可以不改 K，而用 BA Adjust (mm) 给每一处折弯余量加上一个固定修正值。插件还提供一个基于 DIN 6935 的模式，但尚未对照付费的标准原文核实。 对于 SendCutSend，1.3 版的加工厂预设会替你填入其折弯表中的内半径和 K：在 Fabricator 区域选择它，然后点击 Apply Shop Values。"
       }
     },
     {
       "@type": "Question",
-      "name": "能展开我已经建好的网格或 STL 吗？",
+      "name": "如何通过试弯求出 K？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "不能。它只展开用自身的基板和法兰工具创建的零件。要在任意网格上可靠地识别板厚、折弯面以及内外表面的对应关系，是另一个问题；一旦判断错误，就会在没有任何警告的情况下得到错误的坯料。不过，你可以从现有网格的一个平面开始（Plate from Selected Face），再在上面添加法兰。"
+        "text": "用加工厂的模具把一条板条折成 90°，然后按 K = (BA / θ − R) / T 计算，θ 以弧度计。BA 由测量值求出：BA = 展开长度 − 边 1 − 边 2 + 2 · OSSB，其中两条边在折弯后从外侧测量，展开长度在折弯前测量，OSSB = tan(θ/2) · (R + T)。把结果作为 Fixed value 输入。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "能从我已经建好的网格开始吗？能展开 STL 吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以从它开始：在编辑模式下选中现有网格的一个平面，使用 Plate from Selected Face，该面就成为基板，你可以在上面添加法兰。原网格不会被修改。 它做不到的是展开用其他方式做成折弯形状的网格或 STL。要在任意网格上可靠地识别板厚、折弯面以及内外表面的对应关系，是另一个问题；一旦判断错误，就会在没有任何警告的情况下得到错误的坯料。"
       }
     },
     {
@@ -200,7 +210,7 @@
       "name": "支持哪些 Blender 版本？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "1.2.0 版已在 Windows 11 下的 Blender 5.2.6 上测试。扩展清单允许 Blender 4.2 及以上版本，但其他版本、macOS 和 Linux 尚未测试。"
+        "text": "1.3.0 版已在 Windows 11 下的 Blender 5.2.6 上测试。扩展清单允许 Blender 4.2 及以上版本，但其他版本、macOS 和 Linux 尚未测试。"
       }
     },
     {
@@ -216,7 +226,15 @@
       "name": "激光切割服务商会接受这个 DXF 吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "文件是单位为毫米、外轮廓闭合的普通 DXF R12，这是接受度最广的格式；同时还会写出一份 1:1、单位毫米的 SVG。R12 文件不带单位设置，如果软件在导入时询问单位，请选择毫米。该文件尚未上传到任何特定服务商的报价系统测试过，因此第一次下单时请与对方确认。如果对方只要外轮廓，请隐藏或删除 CUT 以外的所有图层。"
+        "text": "文件是单位为毫米、外轮廓闭合的普通 DXF R12，这是接受度最广的格式；同时还会写出一份 1:1、单位毫米的 SVG。R12 文件不带单位设置，如果软件在导入时询问单位，请选择毫米。该文件尚未上传到任何特定服务商的报价系统测试过，因此第一次下单时请与对方确认。如果对方只要外轮廓，请隐藏或删除 CUT 以外的所有图层。 对于 SendCutSend，1.3 版可以按对方规范写出 DXF：在 Fabricator 区域选择 SendCutSend 预设后导出。这样得到的文件所有内容都在一个图层上，折弯中心为虚线折弯线，不含蚀刻标记或文字。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "有没有针对特定加工厂的设置？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "有，从 1.3 版开始。Fabricator 区域有两个预设：与 1.2 行为相同的 Generic (manual entry)，以及 SendCutSend (public guidelines)。后者会从 SendCutSend 公开的折弯表中填入内半径和 K，按对方的最小法兰、折弯角和孔的规则检查零件，并按对方规范要求的格式写出 DXF。 该预设依据的是 2027 年 1 月 2 日查阅的对方公开页面；它并非由 SendCutSend 制作或认可，对方页面也可能变更。目前还没有其他加工厂的预设。其他加工厂请使用 Generic，并自行输入对方的半径和 K。"
       }
     }
   ]
@@ -250,7 +268,7 @@
 <main class="wrap">
 
 <section class="hero">
-  <p class="eyebrow">Blender 插件 · 版本 1.2.0</p>
+  <p class="eyebrow">Blender 插件 · 版本 1.3.0</p>
   <h1>Sheet Metal Unfold</h1>
   <p class="lede">Sheet Metal Unfold 是一款 Blender 插件，用于创建以法兰为基础、带孔和长圆孔的钣金件，并导出按 K 因子计算折弯余量的 DXF 或 SVG 展开图，以及供折弯机使用的折弯表（CSV）。</p>
   <ul class="highlights four" aria-label="What it does">
@@ -265,6 +283,9 @@
   </ul>
   <ul class="facts">
     <li><b>输出</b> DXF R12（mm）、SVG（1:1 mm）、折弯表 CSV、含重量的参数 JSON</li>
+    <li><b>起点</b> 新建矩形，或你已有网格上的一个平面</li>
+    <li><b>K 因子</b> 按材料和 R/T 自动选取，或把加工厂的数值作为固定 K 输入</li>
+    <li><b>加工厂预设</b> Generic，或按 SendCutSend 公开折弯规范设定的 SendCutSend（1.3 新增）</li>
     <li><b>AI 助手</b> 通过有文档说明的 Python API 配合 Claude 和 blender-mcp 使用</li>
     <li><b>已测试</b> Blender 5.2.6、Windows 11</li>
     <li><b>许可证</b> GPL-3.0-or-later</li>
@@ -275,6 +296,7 @@
   </figure>
   <ul class="toc" aria-label="On this page">
     <li><a href="#video">演示视频</a></li>
+    <li><a href="#shops">1.3 新增：加工厂预设</a></li>
     <li><a href="#ai">通过 AI 助手使用</a></li>
     <li><a href="#new">1.1 新增功能</a></li>
     <li><a href="#who">适用人群</a></li>
@@ -304,6 +326,39 @@
       </ol>
       <p class="small muted">在 YouTube 上打开。本页面不加载任何来自 YouTube 的内容。</p>
     </div>
+  </div>
+</section>
+
+<section id="shops">
+  <h2>1.3 新增：加工厂预设</h2>
+  <p>1.3 版在面板中新增了 <strong>Fabricator</strong> 区域。预设中保存着某家加工厂公布的折弯数值，用这些数值检查零件，并按该加工厂要求的格式写出 DXF。内置两个预设：</p>
+  <ul>
+    <li><strong>Generic (manual entry)</strong>：内半径、K 因子和 V 形槽宽由你自己输入，检查项目和五图层 DXF 与 1.2 相同。这是默认预设，1.2 创建的零件打开后也使用它。使用 Generic 时，导出的 DXF、SVG、CSV 和 JSON 与 1.2.0 逐字节相同。</li>
+    <li><strong>SendCutSend (public guidelines)</strong>：按 SendCutSend 公开的折弯规范和折弯表（2027 年 1 月 2 日查阅）<a href="#src-scs-bend">[3]</a> <a href="#src-scs-lines">[4]</a> 设定。折弯表涵盖低碳钢、304 不锈钢、5052 铝、铜和黄铜，仅限表中列出的板厚。</li>
+  </ul>
+  <ol class="steps plain">
+    <li>
+      <div>
+        <h3>套用加工厂的数值</h3>
+        <p>先设定材料和板厚，选择预设，然后点击 <strong>Apply Shop Values</strong>。它会把折弯表中该材料和板厚对应的内半径和 K 因子（作为固定 K）填入。旁边的按钮还会把板厚对齐到表中最接近的值。以 1.5 mm 低碳钢为例，对应的表行是 0.059 in（1.499 mm），填入的值为 R 1.600 mm、K 0.40。</p>
+        <p>代码以 <code>SHOP_</code> 开头的检查来自预设。错误：法兰短于表中的最小成形法兰长度、折弯角超出 5° 到 130°、表中注明不折弯的板厚。警告：R 或 K 与表不同、底边短于 2 × 法兰的 U 形槽、小于板厚 50 % 的孔、距折弯线不到模具宽度一半的孔。表中有对应行时，用加工厂的模具和最小法兰长度代替通用的 V 形槽规则。</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-shop.jpg"><img src="../../img/smu-shop.jpg" srcset="../../img/smu-shop-800.jpg 800w, ../../img/smu-shop.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Blender screenshots: the Fabricator section set to SendCutSend (public guidelines) with T 1.499 mm (0.059 in), K 0.40, R 1.600 mm and minimum flange 7.85 mm; a 6 mm flange, and the check ERROR F2 SendCutSend: flange 6.0 below min 7.85 mm (0.309 in)."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>按加工厂格式写出的 DXF</h3>
+        <p>使用 SendCutSend 预设时，导出会按对方规范写出 DXF：所有内容放在图层 <code>0</code> 上，外轮廓和孔为实线，每处折弯的中心画一条虚线（线型 <code>DASHED</code>，颜色 1），同一轴线上的折弯合并为一条线，不含蚀刻标记和文字（折弯角在下单时于对方网站输入），文件头写入 <code>$INSUNITS</code> = 4（毫米）。SVG、折弯表 CSV 和 JSON 与 Generic 相同。</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-shop-dxf.jpg"><img src="../../img/smu-shop-dxf.jpg" srcset="../../img/smu-shop-dxf-800.jpg 800w, ../../img/smu-shop-dxf.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="The flange set to 10 mm, the checks clean, and the exported tray_scs.dxf read back: everything on layer 0, 2 dashed bend lines at the bend centres, 1 closed outline, INSUNITS 4 (mm), no text, flat size 234.5 by 100 mm."></a>
+      </figure>
+    </li>
+  </ol>
+  <div class="note">
+    <p>SendCutSend 预设并非由 SendCutSend 制作、批准或认可，Jinzo Works 与其没有关联。对方的规范和折弯表可能变更，下单前请在对方网站上确认；最终以对方对你文件的审核为准。插件生成的文件尚未上传到对方的报价系统。未检查的项目：最大法兰长度、零件尺寸上限和折弯长度上限，因为所查阅的页面没有给出单一数值。</p>
   </div>
 </section>
 
@@ -365,7 +420,8 @@ print(smu.help())</code></pre>
 <section id="who">
   <h2>适用人群</h2>
   <p>已经在用 Blender 建模、需要把零件用板材切割并折弯的人：电子设备外壳、托盘或四面围边的箱体、支架、装置用的机箱面板。你把零件画成基板加法兰，插件就会给出激光或冲床要切割的展开坯料，折弯线位于正确位置，并附带一张告诉折弯机操作员在哪里、怎么折的表。</p>
-  <p>如果你已经在使用带钣金模块的 CAD 软件，或者需要展开用其他方式建模的网格（导入的 STL、雕刻模型、用修改器做出的形状），它可能不适合你。插件只展开它自己创建的零件，因为只有这样它才能确切知道板厚、折弯半径以及哪些面是折弯。</p>
+  <p>如果你已经有网格，可以从它的某个平面开始创建零件，再在插件中添加法兰。</p>
+  <p>如果你已经在使用带钣金模块的 CAD 软件，或者需要展开用其他方式建模成折弯形状的网格（导入的 STL、雕刻模型、用修改器做出的形状），它可能不适合你。插件只展开它自己创建的零件，因为只有这样它才能确切知道板厚、折弯半径以及哪些面是折弯。</p>
 </section>
 
 <section id="how">
@@ -373,9 +429,12 @@ print(smu.help())</code></pre>
   <ol class="steps">
     <li>
       <div>
-        <h3>创建基板</h3>
-        <p>在 3D 视图侧栏（<kbd>N</kbd>）中打开 <strong>Sheet Metal</strong> 选项卡。使用 <strong>New Rectangle Plate</strong>，或在编辑模式下选中现有网格的一个平面，然后使用 <strong>Plate from Selected Face</strong>。原网格不会被修改。</p>
+        <h3>创建基板：新建，或从你的网格开始</h3>
+        <p>你可以从已有的网格开始：在编辑模式下选中一个平面，然后点击 <strong>Plate from Selected Face</strong>。该面的轮廓（任意数量的直边均可）会成为新零件的基板，原网格不会被修改。如果该面略微不平，会被投影为平面，并给出警告。</p>
+        <p>这两个按钮都在 3D 视图侧栏（<kbd>N</kbd>）的 <strong>Sheet Metal</strong> 选项卡中；从矩形开始时使用 <strong>New Rectangle Plate</strong>。</p>
         <p>设置板厚、折弯内半径和材料。材料决定初始 K 因子和用于计算重量的密度（低碳钢、不锈钢 SUS304、铝 5052、铜 C1100、黄铜 C2600、用于线性热弯的亚克力，或自定义）。</p>
+        <p>K 因子也在同一个 <strong>Part</strong> 区域中设置。默认模式（<strong>K-factor: Table (rule of thumb)</strong>）根据材料以及内半径与板厚之比 R/T 选取 K，例如 R/T 在 1 到 3 之间的低碳钢为 0.43。要使用加工厂的数值，请选择 <strong>Fixed value</strong>，并在 <strong>K</strong> 字段中输入。<strong>BA Adjust (mm)</strong> 会给每一处折弯余量加上一个修正值。完整的表格见常见问题：<a href="#faq-k">应该用哪个 K 因子，如何设置？</a></p>
+        <p>使用加工厂预设时（1.3 新增），可改用 <strong>Apply Shop Values</strong> 填入该加工厂针对该材料和板厚公布的内半径和 K。</p>
       </div>
       <figure>
         <a href="../../img/smu-ui.jpg"><img src="../../img/smu-ui.jpg" srcset="../../img/smu-ui-800.jpg 800w, ../../img/smu-ui.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Blender screenshot: the Sheet Metal Unfold panel in the sidebar with material, thickness, inner radius, dimension mode, K-factor mode and relief settings, next to a tray and its flat preview."></a>
@@ -453,7 +512,7 @@ print(smu.help())</code></pre>
   <p class="small"><a href="../../samples/chassis.dxf" download>chassis.dxf</a> · <a href="../../samples/chassis_bends.csv" download>chassis_bends.csv</a></p>
 
   <div class="note">
-    <p>折弯公式在插件的单元测试中经过验证：一是 SendCutSend 公开的示例——5052 铝零件，6 in 基板加两个 2 in 法兰（BA 0.1326 in、BD 0.1274 in、展开长度 9.7452 in）；二是类似上文的手工计算。这只能说明算术是对的，并不能说明 K 值适合你的加工厂。参见<a href="#faq-k">应该用哪个 K 因子？</a></p>
+    <p>折弯公式在插件的单元测试中经过验证：一是 SendCutSend 公开的示例——5052 铝零件，6 in 基板加两个 2 in 法兰（BA 0.1326 in、BD 0.1274 in、展开长度 9.7452 in）；二是类似上文的手工计算。这只能说明算术是对的，并不能说明 K 值适合你的加工厂。参见<a href="#faq-k">应该用哪个 K 因子，如何设置？</a></p>
   </div>
 </section>
 
@@ -618,16 +677,27 @@ print(smu.help())</code></pre>
   </details>
 
   <details id="faq-k" open>
-    <summary>应该用哪个 K 因子？</summary>
+    <summary>应该用哪个 K 因子，如何设置？</summary>
     <div class="answer">
-      <p>用你的加工厂实测的值。默认值来自一张通用的自由折弯表：R/T 小于 1 时，铝 / 钢 / 不锈钢分别为 0.33 / 0.38 / 0.40；R/T 在 1 到 3 之间时为 0.40 / 0.43 / 0.45；大于 3 时为 0.50。实际数值取决于设备、模具和材料批次。请向加工厂要他们的 K 值或折弯扣除，或折一条试片，再以固定 K 值或 BA 修正量的形式输入。插件还提供一个基于 DIN 6935 的模式，但尚未对照付费的标准原文核实。</p>
+      <p>使用加工厂实测或公布的 K：在面板的 Part 区域中，把 K-factor 设为 Fixed value，然后在 K 字段中输入。如果没有这样的数值，默认模式 Table (rule of thumb) 会用一张通用的自由折弯表，根据材料和 R/T（内半径 ÷ 板厚）选取 K。</p>
+      <p>表中的数值：R/T 小于 1、在 1 到 3 之间、大于 3 时，5052 铝、铜和黄铜分别为 0.33 / 0.40 / 0.50，低碳钢为 0.38 / 0.43 / 0.50，不锈钢为 0.40 / 0.45 / 0.50。用线加热器折弯的亚克力使用 0.5（这是一个假定值），Custom 使用 0.44。</p>
+      <p>实际数值取决于设备、模具和材料批次，因此请向加工厂要他们的 K 值或折弯扣除，或折一条试片。也可以不改 K，而用 BA Adjust (mm) 给每一处折弯余量加上一个固定修正值。插件还提供一个基于 DIN 6935 的模式，但尚未对照付费的标准原文核实。</p>
+      <p>对于 SendCutSend，1.3 版的加工厂预设会替你填入其折弯表中的内半径和 K：在 Fabricator 区域选择它，然后点击 Apply Shop Values。</p>
+    </div>
+  </details>
+
+  <details id="faq-k-test" open>
+    <summary>如何通过试弯求出 K？</summary>
+    <div class="answer">
+      <p>用加工厂的模具把一条板条折成 90°，然后按 K = (BA / θ − R) / T 计算，θ 以弧度计。BA 由测量值求出：BA = 展开长度 − 边 1 − 边 2 + 2 · OSSB，其中两条边在折弯后从外侧测量，展开长度在折弯前测量，OSSB = tan(θ/2) · (R + T)。把结果作为 Fixed value 输入。</p>
     </div>
   </details>
 
   <details open>
-    <summary>能展开我已经建好的网格或 STL 吗？</summary>
+    <summary>能从我已经建好的网格开始吗？能展开 STL 吗？</summary>
     <div class="answer">
-      <p>不能。它只展开用自身的基板和法兰工具创建的零件。要在任意网格上可靠地识别板厚、折弯面以及内外表面的对应关系，是另一个问题；一旦判断错误，就会在没有任何警告的情况下得到错误的坯料。不过，你可以从现有网格的一个平面开始（Plate from Selected Face），再在上面添加法兰。</p>
+      <p>可以从它开始：在编辑模式下选中现有网格的一个平面，使用 Plate from Selected Face，该面就成为基板，你可以在上面添加法兰。原网格不会被修改。</p>
+      <p>它做不到的是展开用其他方式做成折弯形状的网格或 STL。要在任意网格上可靠地识别板厚、折弯面以及内外表面的对应关系，是另一个问题；一旦判断错误，就会在没有任何警告的情况下得到错误的坯料。</p>
     </div>
   </details>
 
@@ -655,7 +725,7 @@ print(smu.help())</code></pre>
   <details open>
     <summary>支持哪些 Blender 版本？</summary>
     <div class="answer">
-      <p>1.2.0 版已在 Windows 11 下的 Blender 5.2.6 上测试。扩展清单允许 Blender 4.2 及以上版本，但其他版本、macOS 和 Linux 尚未测试。</p>
+      <p>1.3.0 版已在 Windows 11 下的 Blender 5.2.6 上测试。扩展清单允许 Blender 4.2 及以上版本，但其他版本、macOS 和 Linux 尚未测试。</p>
     </div>
   </details>
 
@@ -670,6 +740,15 @@ print(smu.help())</code></pre>
     <summary>激光切割服务商会接受这个 DXF 吗？</summary>
     <div class="answer">
       <p>文件是单位为毫米、外轮廓闭合的普通 DXF R12，这是接受度最广的格式；同时还会写出一份 1:1、单位毫米的 SVG。R12 文件不带单位设置，如果软件在导入时询问单位，请选择毫米。该文件尚未上传到任何特定服务商的报价系统测试过，因此第一次下单时请与对方确认。如果对方只要外轮廓，请隐藏或删除 <code>CUT</code> 以外的所有图层。</p>
+      <p>对于 SendCutSend，1.3 版可以按对方规范写出 DXF：在 Fabricator 区域选择 SendCutSend 预设后导出。这样得到的文件所有内容都在一个图层上，折弯中心为虚线折弯线，不含蚀刻标记或文字。</p>
+    </div>
+  </details>
+
+  <details id="faq-shops" open>
+    <summary>有没有针对特定加工厂的设置？</summary>
+    <div class="answer">
+      <p>有，从 1.3 版开始。Fabricator 区域有两个预设：与 1.2 行为相同的 Generic (manual entry)，以及 SendCutSend (public guidelines)。后者会从 SendCutSend 公开的折弯表中填入内半径和 K，按对方的最小法兰、折弯角和孔的规则检查零件，并按对方规范要求的格式写出 DXF。</p>
+      <p>该预设依据的是 2027 年 1 月 2 日查阅的对方公开页面；它并非由 SendCutSend 制作或认可，对方页面也可能变更。目前还没有其他加工厂的预设。其他加工厂请使用 Generic，并自行输入对方的半径和 K。</p>
     </div>
   </details>
 </section>
@@ -679,20 +758,21 @@ print(smu.help())</code></pre>
   <ul>
     <li>默认 K 因子来自一张通用的经验值表。实际的折弯余量取决于加工厂的设备、模具和材料。请先与加工厂做一次试折，再输入校准后的 K 值或 BA 修正量，然后再订购零件。</li>
     <li>孔距和重量的数值分别基于经验规则和标称密度。请以你的加工厂自己的规定为准。</li>
-    <li>它只展开用插件创建的零件，不分析任意网格。</li>
+    <li>它只展开用插件创建的零件；零件可以从现有网格的一个平面开始。它不分析、也不展开任意网格。</li>
     <li>孔只能开在平面区域上。不支持沉头孔、螺纹、翻孔或百叶窗。</li>
     <li>不支持：压死边（180°）、宽度变化的折弯、圆锥、扭曲，以及在其他法兰侧面添加的法兰。不做回弹补偿，也不规划折弯顺序。</li>
     <li>3D 干涉检查只覆盖直段，不包括折弯圆弧。</li>
     <li>亚克力：没有找到可靠的、已公开的线性热弯折弯余量数据，因此 K = 0.5 只是假设值。请用试片校准。</li>
     <li>已在 Windows 11 下的 Blender 5.2.6 上测试。扩展清单允许 Blender 4.2+，但其他版本、macOS 和 Linux 未经测试。</li>
     <li>该 DXF 尚未在任何特定切割服务商的报价系统中测试过。</li>
+    <li>SendCutSend 预设依据的是 2027 年 1 月 2 日查阅的对方公开页面，可能会过时；它不检查最大法兰长度、零件尺寸和折弯长度上限。它未获得 SendCutSend 的认可。</li>
   </ul>
 </section>
 
 <section id="install">
   <h2>安装</h2>
   <ol>
-    <li>从 Gumroad 购买收据中下载 zip 文件（<code>sheet_metal_unfold-1.2.0.zip</code>）。不要解压。</li>
+    <li>从 Gumroad 购买收据中下载 zip 文件（<code>sheet_metal_unfold-1.3.0.zip</code>）。不要解压。</li>
     <li>在 Blender 中打开 <strong>Edit → Preferences → Get Extensions</strong>，点击右上角的菜单，选择 <strong>Install from Disk…</strong>，然后选中该 zip 文件。</li>
     <li>在 3D 视图中按 <kbd>N</kbd>，打开 <strong>Sheet Metal</strong> 选项卡。</li>
   </ol>
@@ -702,6 +782,8 @@ print(smu.help())</code></pre>
 <section id="changelog">
   <h2>版本与更新日志</h2>
   <dl class="changelog">
+    <dt>1.3.0 — 2027 年 1 月 2 日</dt>
+    <dd>新增 Fabricator 区域和加工厂预设：默认的 Generic (manual entry)，行为与 1.2 相同；以及 SendCutSend (public guidelines)，包含其折弯表中低碳钢、304 不锈钢、5052 铝、铜和黄铜的各行。Apply Shop Values 会填入表中的内半径和 K，并可选择把板厚对齐到表中数值。加工厂检查（<code>SHOP_</code> 代码）：最小成形法兰、折弯角 5° 到 130°、不折弯的板厚、R 或 K 与表不同、U 形槽比例、小孔、靠近折弯线的孔、同一轴线上的折弯。按 SendCutSend 格式写出的 DXF：单一图层、折弯中心为虚线、同轴折弯合并、无蚀刻标记或文字、<code>$INSUNITS</code> = 4。新增 API 函数 <code>smu.shops()</code> 和 <code>smu.apply_shop()</code>。使用 Generic 时，面板、计算和导出文件与 1.2.0 相同。</dd>
     <dt>1.2.0 — 2027 年 1 月 1 日</dt>
     <dd>新增面向脚本和 AI 助手的 Python API（<code>import bl_ext.user_default.sheet_metal_unfold.api as smu</code>）：长度单位为 mm，结果为 JSON，带 JSON Schema 校验、错误代码、内置说明（<code>smu.help()</code>，也有日文版），以及可查看每个 schema 的 <code>smu.describe()</code>。还为只能导入 <code>bpy</code> 的环境（例如 blender-mcp 的安全模式）提供了操作符：<code>bpy.ops.smu.api_call</code> 和 <code>bpy.ops.smu.api_help</code>。插件仍然不建立任何网络连接。面板、计算和导出的文件与 1.1.0 相同。</dd>
     <dt>1.1.0 — 2026 年 12 月 31 日</dt>
@@ -713,7 +795,7 @@ print(smu.help())</code></pre>
     <dt>0.1.0 — 2026 年 12 月 17 日</dt>
     <dd>第一个版本：以法兰创建零件、按 K 因子计算折弯余量、DXF R12 和折弯表 CSV、各项检查。</dd>
   </dl>
-  <p class="updated">最后更新：2027 年 1 月 1 日</p>
+  <p class="updated">最后更新：2027 年 1 月 2 日</p>
 </section>
 
 <section id="buy">
@@ -737,6 +819,8 @@ print(smu.help())</code></pre>
   <ol class="sources">
     <li id="src-wiki">Wikipedia，Bending (metalworking)。<a href="https://en.wikipedia.org/wiki/Bending_(metalworking)">https://en.wikipedia.org/wiki/Bending_(metalworking)</a></li>
     <li id="src-scs">SendCutSend，折弯余量与折弯扣除计算指南（5052 示例：T 0.080 in、R 0.050 in、K 0.43、BA 0.1326 in、BD 0.1274 in、展开长度 9.7452 in）。<a href="https://sendcutsend.com/blog/guide-to-calculating-bend-allowance-and-bend-deduction/">https://sendcutsend.com/blog/guide-to-calculating-bend-allowance-and-bend-deduction/</a></li>
+    <li id="src-scs-bend">SendCutSend，折弯规范（2027 年 1 月 2 日查阅），用于加工厂预设。<a href="https://sendcutsend.com/guidelines/bending/">https://sendcutsend.com/guidelines/bending/</a> — 折弯计算器和折弯表：<a href="https://sendcutsend.com/bending-calculator/">https://sendcutsend.com/bending-calculator/</a></li>
+    <li id="src-scs-lines">SendCutSend，常见问题“为什么我的折弯线没有显示”（2027 年 1 月 2 日查阅）。<a href="https://sendcutsend.com/faq/why-arent-my-bend-lines-showing-up">https://sendcutsend.com/faq/why-arent-my-bend-lines-showing-up</a></li>
   </ol>
 </section>
 
@@ -748,6 +832,7 @@ print(smu.help())</code></pre>
     <p><a href="../../privacy/" hreflang="en">隐私政策</a>和<a href="../../terms/" hreflang="en">使用条款</a>以英文原文为准。</p>
     <p>本页面上的所有零件、数值、DXF、SVG 和 CSV 都来自插件自身的输出。3D 图像是这些零件的渲染图；钢板上的虚线表示折弯中心线。</p>
     <p>Blender 是 Blender Foundation 的商标。Jinzo Works 与 Blender Foundation 无关联，也未获得其认可。Claude 是 Anthropic 的商标。blender-mcp 是一个独立的开源项目。Jinzo Works 与上述两者均无关联，也未获得其认可。</p>
+    <p>Jinzo Works 与 SendCutSend 没有关联，也未获得其认可。加工厂预设依据的是对方公开的规范。</p>
   </div>
 </footer>
 

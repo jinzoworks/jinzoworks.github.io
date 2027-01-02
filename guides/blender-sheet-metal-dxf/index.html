@@ -51,7 +51,7 @@
       "name": "Is there a Blender add-on that unfolds sheet metal and exports a DXF flat pattern?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Sheet Metal Unfold, by Jinzo Works, builds flange-based sheet metal parts in Blender and exports a DXF R12 flat pattern in millimetres with K-factor bend allowance, a 1:1 SVG and a bend table CSV. Version 1.2.0 was tested on Blender 5.2.6 under Windows 11 and is sold on Gumroad as a one-time purchase."
+        "text": "Yes. Sheet Metal Unfold, by Jinzo Works, builds flange-based sheet metal parts in Blender and exports a DXF R12 flat pattern in millimetres with K-factor bend allowance, a 1:1 SVG and a bend table CSV. Version 1.3.0 was tested on Blender 5.2.6 under Windows 11 and is sold on Gumroad as a one-time purchase. Version 1.3 adds a preset that enters SendCutSend's published bend radius and K-factor and writes the DXF the way their guidelines ask."
       }
     },
     {
@@ -64,18 +64,10 @@
     },
     {
       "@type": "Question",
-      "name": "Can it unfold a mesh I already modelled, or an STL?",
+      "name": "Can I start from a mesh I already modelled, or unfold an STL?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. It unfolds parts built with its own base plate and flange tools, because only then does it know the thickness, the radius and which faces are bends. You can start from one flat face of an existing mesh with Plate from Selected Face and add flanges to it."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is there a cheaper alternative to Fusion sheet metal for Blender users?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "For parts that are plates with straight flanges, Sheet Metal Unfold does the flat pattern, DXF and bend table inside Blender for a one-time price on Gumroad. It saves moving the model out of Blender only to get the flat blank."
+        "text": "You can start from it: select one flat face of the existing mesh and use Plate from Selected Face, then add flanges to that base plate. What it does not do is unfold a folded mesh made some other way, because only for parts built with its own base plate and flange tools does it know the thickness, the radius and which faces are bends."
       }
     },
     {
@@ -121,7 +113,7 @@
   <h1>How do I unfold sheet metal in Blender and export a DXF flat pattern?</h1>
   <p class="lede">Blender has no sheet metal tools of its own, so the flat pattern has to come from an add-on that knows the thickness, the bend radius and the K-factor. Sheet Metal Unfold is a Blender add-on that builds flange-based parts and exports the flat pattern as a DXF R12 (or a 1:1 SVG) in millimetres with K-factor bend allowance, plus a bend table CSV for the press brake. It unfolds parts built with its own base plate and flange tools, not imported meshes or STL files.</p>
   <ul class="facts">
-    <li><b>Add-on</b> <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a> 1.2.0</li>
+    <li><b>Add-on</b> <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a> 1.3.0</li>
     <li><b>Output</b> DXF R12 (mm), SVG (1:1 mm), bend table CSV</li>
     <li><b>Tested</b> Blender 5.2.6, Windows 11</li>
   </ul>
@@ -175,7 +167,7 @@ flat, long way: 12 + 40 + 120 + 40 + 12 − 4 × 2.1045 = 215.58 mm</div>
   <details open>
     <summary>Is there a Blender add-on that unfolds sheet metal and exports a DXF flat pattern?</summary>
     <div class="answer">
-      <p>Yes. Sheet Metal Unfold, by Jinzo Works, builds flange-based sheet metal parts in Blender and exports a DXF R12 flat pattern in millimetres with K-factor bend allowance, a 1:1 SVG and a bend table CSV. Version 1.2.0 was tested on Blender 5.2.6 under Windows 11 and is sold on Gumroad as a one-time purchase.</p>
+      <p>Yes. Sheet Metal Unfold, by Jinzo Works, builds flange-based sheet metal parts in Blender and exports a DXF R12 flat pattern in millimetres with K-factor bend allowance, a 1:1 SVG and a bend table CSV. Version 1.3.0 was tested on Blender 5.2.6 under Windows 11 and is sold on Gumroad as a one-time purchase. Version 1.3 adds a preset that enters SendCutSend's published bend radius and K-factor and writes the DXF the way their guidelines ask.</p>
     </div>
   </details>
 
@@ -187,16 +179,9 @@ flat, long way: 12 + 40 + 120 + 40 + 12 − 4 × 2.1045 = 215.58 mm</div>
   </details>
 
   <details open>
-    <summary>Can it unfold a mesh I already modelled, or an STL?</summary>
+    <summary>Can I start from a mesh I already modelled, or unfold an STL?</summary>
     <div class="answer">
-      <p>No. It unfolds parts built with its own base plate and flange tools, because only then does it know the thickness, the radius and which faces are bends. You can start from one flat face of an existing mesh with Plate from Selected Face and add flanges to it.</p>
-    </div>
-  </details>
-
-  <details open>
-    <summary>Is there a cheaper alternative to Fusion sheet metal for Blender users?</summary>
-    <div class="answer">
-      <p>For parts that are plates with straight flanges, Sheet Metal Unfold does the flat pattern, DXF and bend table inside Blender for a one-time price on Gumroad. It saves moving the model out of Blender only to get the flat blank.</p>
+      <p>You can start from it: select one flat face of the existing mesh and use Plate from Selected Face, then add flanges to that base plate. What it does not do is unfold a folded mesh made some other way, because only for parts built with its own base plate and flange tools does it know the thickness, the radius and which faces are bends.</p>
     </div>
   </details>
 

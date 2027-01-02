@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Envoyer une pièce de tôlerie de Blender à SendCutSend en DXF | Jinzo Works</title>
-<meta name="description" content="Envoyez le développé, pas le modèle plié. Comment obtenir depuis Blender, avec Sheet Metal Unfold, un flan développé DXF à l&#x27;échelle 1:1 avec les axes de pliage, le régler sur les valeurs de pliage de SendCutSend et ranger les calques avant le téléversement.">
+<meta name="description" content="Envoyez le développé, pas le modèle plié. Comment obtenir depuis Blender, avec Sheet Metal Unfold, un flan DXF à l&#x27;échelle 1:1 avec les axes de pliage : son préréglage SendCutSend (version 1.3) saisit leur rayon de pliage et leur facteur K et écrit le DXF comme leurs consignes le demandent.">
 <link rel="canonical" href="https://jinzoworks.github.io/fr/guides/sendcutsend-dxf-from-blender/">
 <link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/sendcutsend-dxf-from-blender/">
 <link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/sendcutsend-dxf-from-blender/">
@@ -29,7 +29,7 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Envoyer une pièce de tôlerie de Blender à SendCutSend en DXF",
-  "description": "Envoyez le développé, pas le modèle plié. Comment obtenir depuis Blender, avec Sheet Metal Unfold, un flan développé DXF à l'échelle 1:1 avec les axes de pliage, le régler sur les valeurs de pliage de SendCutSend et ranger les calques avant le téléversement.",
+  "description": "Envoyez le développé, pas le modèle plié. Comment obtenir depuis Blender, avec Sheet Metal Unfold, un flan DXF à l'échelle 1:1 avec les axes de pliage : son préréglage SendCutSend (version 1.3) saisit leur rayon de pliage et leur facteur K et écrit le DXF comme leurs consignes le demandent.",
   "inLanguage": "fr",
   "datePublished": "2027-01-02",
   "dateModified": "2027-01-02",
@@ -71,7 +71,7 @@
       "name": "Quel facteur K utiliser pour SendCutSend ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Celui qu'indique leur calculateur de pliage pour votre matériau et votre épaisseur, avec leur rayon intérieur de pliage. Saisissez-le dans Sheet Metal Unfold comme K fixe. Avec un K générique, le flan développé risque de ne pas correspondre à ce que produit leur presse plieuse."
+        "text": "Celui qu'indique leur table de pliage pour votre matériau et votre épaisseur, avec leur rayon intérieur de pliage. Dans Sheet Metal Unfold 1.3, choisissez le préréglage SendCutSend et cliquez sur Apply Shop Values : les deux sont saisis pour vous ; sinon, saisissez-les à la main comme K fixe. Avec un K générique, le flan développé risque de ne pas correspondre à ce que produit leur presse plieuse."
       }
     },
     {
@@ -79,7 +79,7 @@
       "name": "Est-ce la même chose pour les autres prestataires de découpe laser ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Le principe est le même : un flan développé à l'échelle 1:1 avec un contour de découpe fermé et les axes de pliage, calculé avec le K ou la déduction de pli de l'atelier. Les règles de calques, de couleurs et de types de ligne varient d'un atelier à l'autre : lisez les siennes. Si un atelier ne veut que le contour, supprimez tous les calques sauf CUT."
+        "text": "Le principe est le même : un flan développé à l'échelle 1:1 avec un contour de découpe fermé et les axes de pliage, calculé avec le K ou la déduction de pli de l'atelier. Sheet Metal Unfold n'a de préréglage que pour SendCutSend ; pour les autres ateliers, utilisez le préréglage Generic et saisissez vous-même leur rayon et leur K. Les règles de calques, de couleurs et de types de ligne varient d'un atelier à l'autre : lisez les siennes. Si un atelier ne veut que le contour, supprimez tous les calques sauf CUT."
       }
     },
     {
@@ -123,9 +123,9 @@
 <section class="hero">
   <p class="eyebrow">Guide · prestataires de découpe laser et de pliage</p>
   <h1>Comment envoyer une pièce de tôlerie de Blender à SendCutSend en DXF ?</h1>
-  <p class="lede">Envoyez le développé, pas le modèle plié : les consignes de pliage de SendCutSend demandent un fichier 2D du flan développé à l'échelle 1:1, avec les lignes de coupe en trait continu et une ligne de pliage tiretée au milieu de chaque pli. Sheet Metal Unfold écrit ce flan développé depuis Blender en DXF R12 en millimètres, avec les axes de pliage placés d'après le facteur K. Réglez d'abord l'épaisseur, le rayon intérieur et le K sur les valeurs que SendCutSend indique pour votre matériau, et rangez les calques avant le téléversement.</p>
+  <p class="lede">Envoyez le développé, pas le modèle plié : les consignes de pliage de SendCutSend demandent un fichier 2D du flan à l'échelle 1:1, avec les lignes de découpe en trait continu et une ligne de pliage tiretée au centre de chaque pli. Sheet Metal Unfold écrit ce flan depuis Blender en DXF R12 en millimètres, avec les axes de pliage placés d'après le facteur K. Depuis la version 1.3, son préréglage SendCutSend saisit le rayon intérieur et le K de la table de pliage de SendCutSend pour votre matière et votre épaisseur, vérifie la pièce selon leurs règles et écrit le DXF comme leurs consignes le demandent : un seul calque, des lignes de pliage tiretées au centre des plis, sans repères ni texte superflus.</p>
   <ul class="facts">
-    <li><b>Add-on</b> <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a> 1.2.0</li>
+    <li><b>Add-on</b> <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a> 1.3.0</li>
     <li><b>Consignes consultées le</b> 2 janvier 2027</li>
   </ul>
 </section>
@@ -133,32 +133,40 @@
 <section id="steps">
   <h2>Étape par étape</h2>
   <ol>
-    <li><strong>Choisissez un matériau et une épaisseur proposés par le prestataire.</strong> SendCutSend ne plie que les épaisseurs figurant dans son tableau de pliage et ne propose pas de rayons de pliage sur mesure. Cherchez votre matériau et votre épaisseur dans son calculateur de pliage, et notez le rayon intérieur de pliage et le facteur K.</li>
-    <li><strong>Saisissez ces valeurs dans l'add-on.</strong> Dans le panneau Sheet Metal, réglez l'épaisseur et le rayon intérieur, et passez le mode du facteur K sur une valeur fixe avec leur K. Le K par défaut de l'add-on provient d'une table générique de règles empiriques, qui n'est pas celle de l'atelier.</li>
-    <li><strong>Construisez la pièce et lisez les contrôles.</strong> Ajoutez les bords tombés, les trous et les trous oblongs, cliquez sur Show Flat Pattern et corrigez ce que signalent les contrôles. Gardez des angles de pliage dans la plage que plie le prestataire (de 5° à 130° selon ses consignes).</li>
-    <li><strong>Exportez.</strong> Export DXF + Bend Table écrit <code>part.dxf</code> (et <code>part.svg</code>) à l'échelle 1:1 en millimètres.</li>
-    <li><strong>Adaptez le fichier à leurs règles</strong> (tableau ci-dessous), téléversez-le en millimètres et comparez les dimensions du développé avec leur calculateur de pliage.</li>
+    <li><strong>Choisissez une matière et une épaisseur proposées par le prestataire.</strong> SendCutSend ne plie que les épaisseurs de sa table de pliage et ne propose pas de rayons de pliage sur mesure. Le préréglage contient leur table pour l'acier doux, l'inox 304, l'aluminium 5052, le cuivre et le laiton.</li>
+    <li><strong>Choisissez le préréglage et appliquez ses valeurs.</strong> Dans le panneau Sheet Metal, réglez la matière et l'épaisseur, choisissez <strong>SendCutSend (public guidelines)</strong> dans la section <strong>Fabricator</strong> et cliquez sur <strong>Apply Shop Values</strong>. Leur rayon intérieur et leur K sont saisis en K fixe ; le bouton voisin ajuste aussi l'épaisseur sur la valeur la plus proche de leur table. Pour de l'acier doux de 1.5 mm, cela donne 0.059 in (1.499 mm), R 1.600 mm et K 0.40.</li>
+    <li><strong>Construisez la pièce et lisez les vérifications.</strong> Ajoutez les bords tombés, les trous et les oblongs, cliquez sur Show Flat Pattern et corrigez ce que signalent les vérifications. Les vérifications dont le code commence par <code>SHOP_</code> viennent de leurs consignes : un bord tombé plus court que leur minimum et un angle de pliage hors de 5° à 130° sont des erreurs ; les trous trop petits ou trop proches d'une ligne de pliage donnent un avertissement.</li>
+    <li><strong>Exportez.</strong> Export DXF + Bend Table écrit <code>part.dxf</code> dans leur format (tableau ci-dessous), <code>part.svg</code> et le tableau de pliage, à l'échelle 1:1 en millimètres.</li>
+    <li><strong>Téléversez-le en millimètres</strong>, saisissez les angles de pliage sur leur site à la commande, et vérifiez la taille du flan avec leur calculateur de pliage.</li>
   </ol>
 </section>
 
 <section id="match">
   <h2>Ce que demandent leurs consignes, et ce qu'écrit l'add-on</h2>
-  <p>Les consignes de SendCutSend telles que consultées le 2 janvier 2027 <a href="#src-scs-bend">[1]</a> <a href="#src-scs-lines">[2]</a>, comparées au DXF de Sheet Metal Unfold 1.2 :</p>
-  <div class="table-scroll">
+  <p>Les consignes de SendCutSend telles que consultées le 2 janvier 2027 <a href="#src-scs-bend">[1]</a> <a href="#src-scs-lines">[2]</a>, comparées au DXF que Sheet Metal Unfold 1.3 écrit avec le préréglage SendCutSend et avec le préréglage Generic :</p>
+  <div class="table-scroll narrow">
     <table>
-      <thead><tr><th>Leur consigne</th><th>Sheet Metal Unfold 1.2 DXF</th><th>Que faire</th></tr></thead>
+      <thead><tr><th>Leur consigne</th><th>Préréglage SendCutSend (1.3)</th></tr></thead>
       <tbody>
-        <tr><td>Flan développé à l'échelle 1:1, en pouces ou en millimètres</td><td>1:1, millimètres (le R12 n'a pas de réglage d'unité)</td><td>Choisir les millimètres au téléversement</td></tr>
-        <tr><td>Lignes de coupe en trait continu</td><td>Contour, trous et trous oblongs sur <code>CUT</code>, en trait continu</td><td>Rien</td></tr>
-        <tr><td>Une ligne de pliage tiretée au milieu de chaque pli</td><td>Axes de pliage sur <code>BEND_UP</code> (tireté) et <code>BEND_DOWN</code> (trait-point)</td><td>Passer les lignes <code>BEND_DOWN</code> en type de ligne tireté</td></tr>
-        <tr><td>Uniquement des lignes de coupe et des lignes de pliage</td><td>Aussi <code>ETCH</code> (repères aux extrémités des lignes de pliage) et <code>TEXT</code> (une annotation par pli)</td><td>Supprimer les calques <code>ETCH</code> et <code>TEXT</code></td></tr>
-        <tr><td>Tous les objets sur le même calque</td><td>Cinq calques</td><td>Regrouper les lignes restantes sur un seul calque</td></tr>
+        <tr><td>Flan développé à l'échelle 1:1, en pouces ou en millimètres</td><td>1:1, millimètres, avec <code>$INSUNITS</code> = 4 (mm) dans l'en-tête</td></tr>
+        <tr><td>Lignes de coupe en trait continu</td><td>Contour, trous et oblongs en trait continu</td></tr>
+        <tr><td>Une ligne de pliage tiretée au milieu de chaque pli</td><td>Une ligne <code>DASHED</code> au centre de chaque pli ; plis sur un axe commun réunis en une seule ligne</td></tr>
+        <tr><td>Uniquement des lignes de coupe et des lignes de pliage</td><td>Uniquement des lignes de coupe et des lignes de pliage</td></tr>
+        <tr><td>Tous les objets sur le même calque</td><td>Tout sur le calque <code>0</code></td></tr>
       </tbody>
     </table>
   </div>
-  <p>Ces modifications peuvent se faire dans n'importe quel logiciel de CAO 2D qui ouvre le DXF. Conservez l'export d'origine : les annotations de pli du calque <code>TEXT</code> et le tableau de pliage CSV restent utiles pour vérifier la commande. La prise en charge des réglages propres aux ateliers est prévue pour la prochaine version (en préparation).</p>
+  <p>Avec le préréglage Generic, le DXF standard à cinq calques demande ces modifications avant le téléversement :</p>
+  <ul>
+    <li>Passer les lignes <code>BEND_DOWN</code> en type de ligne tireté</li>
+    <li>Supprimer les calques <code>ETCH</code> et <code>TEXT</code></li>
+    <li>Regrouper les lignes restantes sur un seul calque</li>
+    <li>Choisir les millimètres au téléversement</li>
+  </ul>
+  <p>Avec le préréglage SendCutSend, le fichier n'a pas besoin d'être modifié. Avec Generic, les modifications ci-dessus se font dans n'importe quel logiciel de CAO 2D qui ouvre le DXF ; gardez l'export d'origine, car les annotations de pli de <code>TEXT</code> et le tableau de pliage CSV restent utiles pour vérifier la commande.</p>
+  <p>Le préréglage ne vérifie pas leur longueur maximale de bord tombé, leurs limites de taille des pièces ni leurs limites de longueur de pli, que les pages consultées ne donnent pas sous forme d'un seul chiffre.</p>
   <div class="note">
-    <p>Nous n'avons pas encore téléversé de fichier produit par l'add-on dans le système de devis de SendCutSend : considérez donc la première commande comme une vérification. Leurs consignes peuvent changer ; lisez la page actuelle avant de commander. SendCutSend n'est pas affilié à Jinzo Works et n'a pas examiné cet add-on.</p>
+    <p>Nous n'avons pas encore envoyé de fichier de l'add-on dans le système de devis de SendCutSend : considérez donc la première commande comme un essai. Le préréglage suit leurs pages publiques consultées le 2 janvier 2027, et leurs consignes peuvent changer ; lisez la page actuelle avant de commander. SendCutSend n'est pas affilié à Jinzo Works et n'a ni examiné ni cautionné cet add-on.</p>
   </div>
 </section>
 
@@ -175,14 +183,14 @@
   <details open>
     <summary>Quel facteur K utiliser pour SendCutSend ?</summary>
     <div class="answer">
-      <p>Celui qu'indique leur calculateur de pliage pour votre matériau et votre épaisseur, avec leur rayon intérieur de pliage. Saisissez-le dans Sheet Metal Unfold comme K fixe. Avec un K générique, le flan développé risque de ne pas correspondre à ce que produit leur presse plieuse.</p>
+      <p>Celui qu'indique leur table de pliage pour votre matériau et votre épaisseur, avec leur rayon intérieur de pliage. Dans Sheet Metal Unfold 1.3, choisissez le préréglage SendCutSend et cliquez sur Apply Shop Values : les deux sont saisis pour vous ; sinon, saisissez-les à la main comme K fixe. Avec un K générique, le flan développé risque de ne pas correspondre à ce que produit leur presse plieuse.</p>
     </div>
   </details>
 
   <details open>
     <summary>Est-ce la même chose pour les autres prestataires de découpe laser ?</summary>
     <div class="answer">
-      <p>Le principe est le même : un flan développé à l'échelle 1:1 avec un contour de découpe fermé et les axes de pliage, calculé avec le K ou la déduction de pli de l'atelier. Les règles de calques, de couleurs et de types de ligne varient d'un atelier à l'autre : lisez les siennes. Si un atelier ne veut que le contour, supprimez tous les calques sauf <code>CUT</code>.</p>
+      <p>Le principe est le même : un flan développé à l'échelle 1:1 avec un contour de découpe fermé et les axes de pliage, calculé avec le K ou la déduction de pli de l'atelier. Sheet Metal Unfold n'a de préréglage que pour SendCutSend ; pour les autres ateliers, utilisez le préréglage Generic et saisissez vous-même leur rayon et leur K. Les règles de calques, de couleurs et de types de ligne varient d'un atelier à l'autre : lisez les siennes. Si un atelier ne veut que le contour, supprimez tous les calques sauf <code>CUT</code>.</p>
     </div>
   </details>
 

@@ -34,9 +34,9 @@
   "applicationSubCategory": "Blender add-on",
   "operatingSystem": "Windows 11 (getestet). Läuft innerhalb von Blender; macOS und Linux nicht getestet.",
   "softwareRequirements": "Blender 4.2 oder neuer (getestet mit Blender 5.2.6)",
-  "softwareVersion": "1.2.0",
+  "softwareVersion": "1.3.0",
   "datePublished": "2026-12-31",
-  "dateModified": "2027-01-01",
+  "dateModified": "2027-01-02",
   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
   "url": "https://jinzoworks.github.io/de/sheet-metal-unfold/",
   "image": "https://jinzoworks.github.io/img/smu-complex.jpg",
@@ -57,7 +57,9 @@
     "Abwicklung als SVG im Maßstab 1:1 in Millimetern mit denselben Layern",
     "Biegetabelle als CSV mit BA, OSSB und BD je Biegung",
     "Oberfläche auf Englisch und Japanisch",
-    "Python-API für Skripte und KI-Assistenten: mit Claude und blender-mcp nutzbar (JSON Schema je Funktion, Ergebnisse als JSON)"
+    "Python-API für Skripte und KI-Assistenten: mit Claude und blender-mcp nutzbar (JSON Schema je Funktion, Ergebnisse als JSON)",
+    "Ein Teil von einem neuen Rechteck oder von einer ebenen Fläche eines vorhandenen Meshs aus beginnen (Plate from Selected Face)",
+    "Voreinstellungen für Fertiger: Generic (manual entry) sowie SendCutSend (public guidelines) mit Innenradius und K-Faktor aus deren Biegetabelle, deren Prüfungen und einer DXF in deren Format"
   ],
   "video": {
     "@id": "https://jinzoworks.github.io/de/sheet-metal-unfold/#video"
@@ -157,18 +159,26 @@
     },
     {
       "@type": "Question",
-      "name": "Welchen K-Faktor sollte ich verwenden?",
+      "name": "Welchen K-Faktor sollte ich verwenden, und wie stelle ich ihn ein?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Den, den Ihr Betrieb gemessen hat. Der Standardwert stammt aus einer allgemeinen Tabelle für das Freibiegen: 0.33 / 0.38 / 0.40 für Aluminium / Stahl / Edelstahl bei R/T unter 1, 0.40 / 0.43 / 0.45 bei R/T von 1 bis 3 und 0.50 darüber. Die tatsächlichen Werte hängen von Maschine, Werkzeug und Materialcharge ab. Fragen Sie den Betrieb nach seinem K oder seiner Biegeverkürzung oder biegen Sie einen Probestreifen, und geben Sie den Wert als festes K oder als BA-Korrektur ein. Ein Modus nach DIN 6935 ist enthalten, wurde aber nicht gegen den kostenpflichtigen Normtext geprüft."
+        "text": "Verwenden Sie das K, das Ihr Betrieb gemessen hat oder veröffentlicht: Stellen Sie im Abschnitt Part des Panels K-factor auf Fixed value und tragen Sie den Wert im Feld K ein. Ohne einen solchen Wert wählt der Standardmodus Table (rule of thumb) K nach Material und R/T (Innenradius ÷ Blechdicke) aus einer allgemeinen Tabelle für das Freibiegen. Die Tabelle: Für R/T unter 1, von 1 bis 3 und über 3 gelten für Aluminium 5052, Kupfer und Messing 0.33 / 0.40 / 0.50, für Baustahl 0.38 / 0.43 / 0.50 und für Edelstahl 0.40 / 0.45 / 0.50. Acryl für das Biegen mit dem Heizdraht verwendet 0.5, eine Annahme, und Custom verwendet 0.44. Die tatsächlichen Werte hängen von Maschine, Werkzeug und Materialcharge ab; fragen Sie daher den Betrieb nach seinem K oder seiner Biegeverkürzung, oder biegen Sie einen Probestreifen. Statt K zu ändern, können Sie mit BA Adjust (mm) auch eine feste Korrektur zu jeder Biegezugabe addieren. Ein Modus nach DIN 6935 ist enthalten, wurde aber nicht gegen den kostenpflichtigen Normtext geprüft. Für SendCutSend übernimmt die Voreinstellung für Fertiger in Version 1.3 Innenradius und K aus deren Biegetabelle für Sie: Wählen Sie sie im Abschnitt Fabricator und klicken Sie auf Apply Shop Values."
       }
     },
     {
       "@type": "Question",
-      "name": "Kann es ein Mesh abwickeln, das ich bereits modelliert habe, oder eine STL-Datei?",
+      "name": "Wie ermittle ich K aus einer Probebiegung?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nein. Es wickelt Teile ab, die mit seinen eigenen Werkzeugen für Grundplatte und Flansche aufgebaut wurden. Blechdicke, Biegeflächen und zusammengehörige Innen- und Außenflächen in einem beliebigen Mesh zuverlässig zu erkennen, ist ein eigenes Problem, und eine falsche Annahme würde ohne Warnung einen falschen Zuschnitt liefern. Sie können aber von einer ebenen Fläche eines vorhandenen Meshs ausgehen (Plate from Selected Face) und daran Flansche anfügen."
+        "text": "Biegen Sie mit dem Werkzeug des Betriebs einen Streifen auf 90°, dann gilt K = (BA / θ − R) / T, mit θ im Bogenmaß. BA ergibt sich aus Ihren Messungen: BA = gestreckte Länge − Schenkel 1 − Schenkel 2 + 2 · OSSB, wobei die Schenkel nach dem Biegen außen gemessen werden, die gestreckte Länge vorher, und OSSB = tan(θ/2) · (R + T). Tragen Sie das Ergebnis als Fixed value ein."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann ich von einem bereits modellierten Mesh ausgehen, oder eine STL-Datei abwickeln?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ausgehen können Sie davon: Wählen Sie im Edit Mode eine ebene Fläche des vorhandenen Meshs und verwenden Sie Plate from Selected Face; diese Fläche wird zur Grundplatte, an die Sie Flansche anfügen. Das Ausgangsmesh bleibt unverändert. Was es nicht kann, ist ein bereits gebogenes Mesh oder eine STL-Datei abzuwickeln, die auf anderem Weg entstanden ist. Blechdicke, Biegeflächen und zusammengehörige Innen- und Außenflächen in einem beliebigen Mesh zuverlässig zu erkennen, ist ein eigenes Problem, und eine falsche Annahme würde ohne Warnung einen falschen Zuschnitt liefern."
       }
     },
     {
@@ -200,7 +210,7 @@
       "name": "Mit welchen Blender-Versionen funktioniert es?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Version 1.2.0 wurde mit Blender 5.2.6 unter Windows 11 getestet. Laut Extension-Manifest ist Blender 4.2 oder neuer zulässig, andere Versionen, macOS und Linux wurden aber noch nicht getestet."
+        "text": "Version 1.3.0 wurde mit Blender 5.2.6 unter Windows 11 getestet. Laut Extension-Manifest ist Blender 4.2 oder neuer zulässig, andere Versionen, macOS und Linux wurden aber noch nicht getestet."
       }
     },
     {
@@ -216,7 +226,15 @@
       "name": "Akzeptiert mein Laserschneid-Dienstleister die DXF?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Die Datei ist einfaches DXF R12 in Millimetern mit geschlossener Außenkontur, die am weitesten akzeptierte Form; daneben wird ein SVG im Maßstab 1:1 in Millimetern geschrieben. R12-Dateien enthalten keine Einheiteneinstellung; fragt Ihre Software beim Import nach der Einheit, wählen Sie Millimeter. Die Datei wurde noch nicht in das Angebotssystem eines bestimmten Dienstleisters hochgeladen; prüfen Sie die erste Bestellung deshalb mit ihm. Will er nur die Außenkontur, blenden Sie alle Layer außer CUT aus oder löschen Sie sie."
+        "text": "Die Datei ist einfaches DXF R12 in Millimetern mit geschlossener Außenkontur, die am weitesten akzeptierte Form; daneben wird ein SVG im Maßstab 1:1 in Millimetern geschrieben. R12-Dateien enthalten keine Einheiteneinstellung; fragt Ihre Software beim Import nach der Einheit, wählen Sie Millimeter. Die Datei wurde noch nicht in das Angebotssystem eines bestimmten Dienstleisters hochgeladen; prüfen Sie die erste Bestellung deshalb mit ihm. Will er nur die Außenkontur, blenden Sie alle Layer außer CUT aus oder löschen Sie sie. Für SendCutSend kann Version 1.3 die DXF so schreiben, wie deren Richtlinien es verlangen: Wählen Sie im Abschnitt Fabricator die SendCutSend-Voreinstellung und exportieren Sie. Die Datei hat dann alles auf einem Layer, gestrichelte Biegelinien in den Biegemitten und keine Ätzmarken oder Texte."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Gibt es Einstellungen für einen bestimmten Fertiger?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja, seit Version 1.3. Der Abschnitt Fabricator hat zwei Voreinstellungen: Generic (manual entry), das wie in 1.2 arbeitet, und SendCutSend (public guidelines), das Innenradius und K aus der öffentlichen Biegetabelle von SendCutSend übernimmt, das Teil gegen deren Regeln für minimalen Flansch, Biegewinkel und Löcher prüft und die DXF in dem Format schreibt, das deren Richtlinien verlangen. Die Voreinstellung folgt deren öffentlichen Seiten, gelesen am 2. Januar 2027; sie wurde von SendCutSend weder erstellt noch unterstützt, und deren Seiten können sich ändern. Andere Fertiger sind noch nicht enthalten. Für jeden anderen Betrieb verwenden Sie Generic und tragen dessen Radius und K selbst ein."
       }
     }
   ]
@@ -250,7 +268,7 @@
 <main class="wrap">
 
 <section class="hero">
-  <p class="eyebrow">Blender-Add-on · Version 1.2.0</p>
+  <p class="eyebrow">Blender-Add-on · Version 1.3.0</p>
   <h1>Sheet Metal Unfold</h1>
   <p class="lede">Sheet Metal Unfold ist ein Blender-Add-on, das Blechteile aus Grundplatte und Flanschen mit Bohrungen und Langlöchern aufbaut und eine Abwicklung als DXF oder SVG mit Biegezugabe nach K-Faktor exportiert, dazu eine Biegetabelle (CSV) für die Abkantpresse.</p>
   <ul class="highlights four" aria-label="What it does">
@@ -265,6 +283,9 @@
   </ul>
   <ul class="facts">
     <li><b>Ausgabe</b> DXF R12 (mm), SVG (1:1, mm), Biegetabelle als CSV, Parameter-JSON mit Gewicht</li>
+    <li><b>Ausgangspunkt</b> ein neues Rechteck oder eine ebene Fläche eines vorhandenen Meshs</li>
+    <li><b>K-Faktor</b> nach Material und R/T gewählt, oder der Wert Ihres Betriebs als festes K</li>
+    <li><b>Voreinstellungen für Fertiger</b> Generic, oder SendCutSend nach dessen öffentlichen Biegerichtlinien (neu in 1.3)</li>
     <li><b>KI-Assistenten</b> Mit Claude und blender-mcp über eine dokumentierte Python-API nutzbar</li>
     <li><b>Getestet</b> Blender 5.2.6, Windows 11</li>
     <li><b>Lizenz</b> GPL-3.0-or-later</li>
@@ -275,6 +296,7 @@
   </figure>
   <ul class="toc" aria-label="On this page">
     <li><a href="#video">Demovideo</a></li>
+    <li><a href="#shops">Neu in 1.3: Voreinstellungen für Fertiger</a></li>
     <li><a href="#ai">Nutzung mit einem KI-Assistenten</a></li>
     <li><a href="#new">Neu in 1.1</a></li>
     <li><a href="#who">Für wen es gedacht ist</a></li>
@@ -304,6 +326,39 @@
       </ol>
       <p class="small muted">Öffnet sich auf YouTube. Auf dieser Seite wird nichts von YouTube geladen.</p>
     </div>
+  </div>
+</section>
+
+<section id="shops">
+  <h2>Neu in 1.3: Voreinstellungen für Fertiger</h2>
+  <p>Version 1.3 ergänzt das Panel um einen Abschnitt <strong>Fabricator</strong>. Eine Voreinstellung enthält die veröffentlichten Biegewerte eines Fertigers, prüft das Teil dagegen und schreibt die DXF so, wie dieser Fertiger sie verlangt. Zwei Voreinstellungen sind enthalten:</p>
+  <ul>
+    <li><strong>Generic (manual entry)</strong>: eigener Innenradius, K-Faktor und eigene V-Öffnung, dieselben Prüfungen und dieselbe DXF mit fünf Layern wie in 1.2. Sie ist die Standardeinstellung, und Teile aus 1.2 öffnen sich damit. Mit Generic sind die exportierten DXF-, SVG-, CSV- und JSON-Dateien byteweise identisch mit 1.2.0.</li>
+    <li><strong>SendCutSend (public guidelines)</strong>: Einstellungen nach den öffentlichen Biegerichtlinien und der Biegetabelle von SendCutSend, gelesen am 2. Januar 2027 <a href="#src-scs-bend">[3]</a> <a href="#src-scs-lines">[4]</a>. Die Tabelle umfasst Baustahl, Edelstahl 304, Aluminium 5052, Kupfer und Messing in den dort aufgeführten Blechdicken.</li>
+  </ul>
+  <ol class="steps plain">
+    <li>
+      <div>
+        <h3>Die Werte des Fertigers übernehmen</h3>
+        <p>Legen Sie Material und Blechdicke fest, wählen Sie die Voreinstellung und klicken Sie auf <strong>Apply Shop Values</strong>. Damit werden Innenradius und K-Faktor (als festes K) aus der Tabelle für dieses Material und diese Blechdicke übernommen. Die Schaltfläche daneben setzt zusätzlich die Blechdicke auf den nächstgelegenen aufgeführten Wert. Für Baustahl mit 1.5 mm ist die Tabellenzeile 0.059 in (1.499 mm), und übernommen werden R 1.600 mm und K 0.40.</p>
+        <p>Prüfungen, deren Code mit <code>SHOP_</code> beginnt, stammen aus der Voreinstellung. Fehler: ein Flansch, der kürzer ist als die minimale Flanschlänge der Tabelle, ein Biegewinkel außerhalb von 5° bis 130°, eine Blechdicke, die laut Tabelle nicht gebogen wird. Warnungen: R oder K weichen von der Tabelle ab, ein U-Profil, dessen Grundfläche kürzer ist als 2 × der Flansch, ein Loch kleiner als 50 % der Blechdicke, ein Loch näher als die halbe Gesenkbreite an einer Biegelinie. Gibt es eine Tabellenzeile, ersetzen Gesenk und minimaler Flansch des Fertigers die allgemeinen Regeln für die V-Öffnung.</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-shop.jpg"><img src="../../img/smu-shop.jpg" srcset="../../img/smu-shop-800.jpg 800w, ../../img/smu-shop.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Blender screenshots: the Fabricator section set to SendCutSend (public guidelines) with T 1.499 mm (0.059 in), K 0.40, R 1.600 mm and minimum flange 7.85 mm; a 6 mm flange, and the check ERROR F2 SendCutSend: flange 6.0 below min 7.85 mm (0.309 in)."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>DXF im Format des Fertigers</h3>
+        <p>Mit der SendCutSend-Voreinstellung schreibt Export die DXF so, wie deren Richtlinien es verlangen: alles auf Layer <code>0</code>, Schnittkontur und Löcher durchgezogen, eine gestrichelte Linie (Linientyp <code>DASHED</code>, Farbe 1) in der Mitte jeder Biegung, Biegungen auf einer gemeinsamen Achse zu einer Linie zusammengefasst, keine Ätzmarken und kein Text (der Biegewinkel wird bei der Bestellung auf deren Website eingegeben) und <code>$INSUNITS</code> = 4 (Millimeter) im Header. SVG, Biegetabelle (CSV) und JSON sind dieselben wie mit Generic.</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-shop-dxf.jpg"><img src="../../img/smu-shop-dxf.jpg" srcset="../../img/smu-shop-dxf-800.jpg 800w, ../../img/smu-shop-dxf.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="The flange set to 10 mm, the checks clean, and the exported tray_scs.dxf read back: everything on layer 0, 2 dashed bend lines at the bend centres, 1 closed outline, INSUNITS 4 (mm), no text, flat size 234.5 by 100 mm."></a>
+      </figure>
+    </li>
+  </ol>
+  <div class="note">
+    <p>Die SendCutSend-Voreinstellung wurde von SendCutSend weder erstellt noch genehmigt oder unterstützt, und Jinzo Works steht in keiner Verbindung zu SendCutSend. Deren Richtlinien und Tabelle können sich ändern; prüfen Sie daher vor der Bestellung deren Website. Maßgeblich ist deren eigene Prüfung Ihrer Datei. Eine Datei aus dem Add-on wurde noch nicht in deren Angebotssystem hochgeladen. Nicht geprüft: maximale Flanschlänge, Größengrenzen für Teile und Grenzen für die Biegelänge, die auf den gelesenen Seiten nicht als einzelne Zahl angegeben sind.</p>
   </div>
 </section>
 
@@ -365,7 +420,8 @@ print(smu.help())</code></pre>
 <section id="who">
   <h2>Für wen es gedacht ist</h2>
   <p>Für alle, die bereits in Blender modellieren und ein Teil brauchen, das aus Blech geschnitten und gekantet wird: ein Elektronikgehäuse, eine Wanne oder ein Kasten mit Wänden an allen vier Seiten, ein Halter, eine Gehäuseplatte für eine Installation. Sie zeichnen das Teil als Grundplatte mit Flanschen, und das Add-on liefert den ebenen Zuschnitt, den ein Laser oder eine Stanze schneidet, mit den Biegelinien an der richtigen Stelle, dazu eine Tabelle, die dem Bediener der Abkantpresse sagt, was wo zu kanten ist.</p>
-  <p>Eher nichts für Sie ist es, wenn Sie bereits in einem CAD-Programm mit Blechmodul arbeiten oder ein Mesh abwickeln müssen, das auf anderem Weg modelliert wurde (ein importiertes STL, ein Sculpt, eine mit Modifiern aufgebaute Form). Das Add-on wickelt nur Teile ab, die es selbst aufgebaut hat, denn nur so kennt es die Blechdicke, den Biegeradius und weiß, welche Flächen Biegungen sind.</p>
+  <p>Wenn Sie bereits ein Mesh haben, können Sie das Teil von einer seiner ebenen Flächen aus beginnen und die Flansche im Add-on hinzufügen.</p>
+  <p>Eher nichts für Sie ist es, wenn Sie bereits in einem CAD-Programm mit Blechmodul arbeiten oder ein bereits gebogenes Mesh abwickeln müssen, das auf anderem Weg modelliert wurde (ein importiertes STL, ein Sculpt, eine mit Modifiern aufgebaute Form). Das Add-on wickelt nur Teile ab, die es selbst aufgebaut hat, denn nur so kennt es die Blechdicke, den Biegeradius und weiß, welche Flächen Biegungen sind.</p>
 </section>
 
 <section id="how">
@@ -373,9 +429,12 @@ print(smu.help())</code></pre>
   <ol class="steps">
     <li>
       <div>
-        <h3>Grundplatte anlegen</h3>
-        <p>Öffnen Sie den Reiter <strong>Sheet Metal</strong> in der Seitenleiste des 3D Viewport (<kbd>N</kbd>). Verwenden Sie <strong>New Rectangle Plate</strong>, oder wählen Sie im Edit Mode eine ebene Fläche eines vorhandenen Meshs und verwenden Sie <strong>Plate from Selected Face</strong>. Das Ausgangsmesh bleibt unverändert.</p>
+        <h3>Grundplatte anlegen: neu oder aus Ihrem Mesh</h3>
+        <p>Sie können von einem vorhandenen Mesh ausgehen: Wählen Sie im Edit Mode eine ebene Fläche und klicken Sie auf <strong>Plate from Selected Face</strong>. Der Umriss dieser Fläche, mit beliebig vielen geraden Kanten, wird zur Grundplatte eines neuen Teils; das Ausgangsmesh bleibt unverändert. Eine Fläche, die leicht von der Ebene abweicht, wird mit einer Warnung in die Ebene projiziert.</p>
+        <p>Beide Schaltflächen befinden sich im Reiter <strong>Sheet Metal</strong> der Seitenleiste des 3D Viewport (<kbd>N</kbd>); <strong>New Rectangle Plate</strong> beginnt stattdessen mit einem Rechteck.</p>
         <p>Legen Sie Blechdicke, Innenbiegeradius und Werkstoff fest. Der Werkstoff bestimmt einen Start-K-Faktor und die Dichte für das Gewicht (Baustahl, Edelstahl SUS304, Aluminium 5052, Kupfer C1100, Messing C2600, Acryl zum Biegen mit Heizdraht oder benutzerdefiniert).</p>
+        <p>Der K-Faktor wird im selben Abschnitt <strong>Part</strong> eingestellt. Standardmäßig (<strong>K-factor: Table (rule of thumb)</strong>) wird er nach Material und dem Verhältnis von Innenradius zu Blechdicke, R/T, gewählt, zum Beispiel 0.43 für Baustahl bei R/T von 1 bis 3. Um den Wert Ihres Betriebs zu verwenden, wählen Sie <strong>Fixed value</strong> und tragen ihn im Feld <strong>K</strong> ein. <strong>BA Adjust (mm)</strong> addiert eine Korrektur zu jeder Biegezugabe. Die vollständige Tabelle steht in den FAQ: <a href="#faq-k">Welchen K-Faktor sollte ich verwenden, und wie stelle ich ihn ein?</a></p>
+        <p>Mit einer Voreinstellung für Fertiger (neu in 1.3) übernimmt <strong>Apply Shop Values</strong> stattdessen den veröffentlichten Innenradius und das K des Fertigers für Material und Blechdicke.</p>
       </div>
       <figure>
         <a href="../../img/smu-ui.jpg"><img src="../../img/smu-ui.jpg" srcset="../../img/smu-ui-800.jpg 800w, ../../img/smu-ui.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Blender screenshot: the Sheet Metal Unfold panel in the sidebar with material, thickness, inner radius, dimension mode, K-factor mode and relief settings, next to a tray and its flat preview."></a>
@@ -453,7 +512,7 @@ print(smu.help())</code></pre>
   <p class="small"><a href="../../samples/chassis.dxf" download>chassis.dxf</a> · <a href="../../samples/chassis_bends.csv" download>chassis_bends.csv</a></p>
 
   <div class="note">
-    <p>Die Biegeformeln werden in den Unit-Tests des Add-ons gegen das von SendCutSend veröffentlichte Beispiel geprüft, ein Teil aus Aluminium 5052 mit 6 in Grundfläche und zwei 2-in-Flanschen (BA 0.1326 in, BD 0.1274 in, gestreckte Länge 9.7452 in), sowie gegen Handrechnungen wie die obigen. Damit stimmt die Rechnung; ob K für Ihren Betrieb stimmt, ist damit nicht gesagt. Siehe <a href="#faq-k">Welchen K-Faktor sollte ich verwenden?</a></p>
+    <p>Die Biegeformeln werden in den Unit-Tests des Add-ons gegen das von SendCutSend veröffentlichte Beispiel geprüft, ein Teil aus Aluminium 5052 mit 6 in Grundfläche und zwei 2-in-Flanschen (BA 0.1326 in, BD 0.1274 in, gestreckte Länge 9.7452 in), sowie gegen Handrechnungen wie die obigen. Damit stimmt die Rechnung; ob K für Ihren Betrieb stimmt, ist damit nicht gesagt. Siehe <a href="#faq-k">Welchen K-Faktor sollte ich verwenden, und wie stelle ich ihn ein?</a></p>
   </div>
 </section>
 
@@ -618,16 +677,27 @@ print(smu.help())</code></pre>
   </details>
 
   <details id="faq-k" open>
-    <summary>Welchen K-Faktor sollte ich verwenden?</summary>
+    <summary>Welchen K-Faktor sollte ich verwenden, und wie stelle ich ihn ein?</summary>
     <div class="answer">
-      <p>Den, den Ihr Betrieb gemessen hat. Der Standardwert stammt aus einer allgemeinen Tabelle für das Freibiegen: 0.33 / 0.38 / 0.40 für Aluminium / Stahl / Edelstahl bei R/T unter 1, 0.40 / 0.43 / 0.45 bei R/T von 1 bis 3 und 0.50 darüber. Die tatsächlichen Werte hängen von Maschine, Werkzeug und Materialcharge ab. Fragen Sie den Betrieb nach seinem K oder seiner Biegeverkürzung oder biegen Sie einen Probestreifen, und geben Sie den Wert als festes K oder als BA-Korrektur ein. Ein Modus nach DIN 6935 ist enthalten, wurde aber nicht gegen den kostenpflichtigen Normtext geprüft.</p>
+      <p>Verwenden Sie das K, das Ihr Betrieb gemessen hat oder veröffentlicht: Stellen Sie im Abschnitt Part des Panels K-factor auf Fixed value und tragen Sie den Wert im Feld K ein. Ohne einen solchen Wert wählt der Standardmodus Table (rule of thumb) K nach Material und R/T (Innenradius ÷ Blechdicke) aus einer allgemeinen Tabelle für das Freibiegen.</p>
+      <p>Die Tabelle: Für R/T unter 1, von 1 bis 3 und über 3 gelten für Aluminium 5052, Kupfer und Messing 0.33 / 0.40 / 0.50, für Baustahl 0.38 / 0.43 / 0.50 und für Edelstahl 0.40 / 0.45 / 0.50. Acryl für das Biegen mit dem Heizdraht verwendet 0.5, eine Annahme, und Custom verwendet 0.44.</p>
+      <p>Die tatsächlichen Werte hängen von Maschine, Werkzeug und Materialcharge ab; fragen Sie daher den Betrieb nach seinem K oder seiner Biegeverkürzung, oder biegen Sie einen Probestreifen. Statt K zu ändern, können Sie mit BA Adjust (mm) auch eine feste Korrektur zu jeder Biegezugabe addieren. Ein Modus nach DIN 6935 ist enthalten, wurde aber nicht gegen den kostenpflichtigen Normtext geprüft.</p>
+      <p>Für SendCutSend übernimmt die Voreinstellung für Fertiger in Version 1.3 Innenradius und K aus deren Biegetabelle für Sie: Wählen Sie sie im Abschnitt Fabricator und klicken Sie auf Apply Shop Values.</p>
+    </div>
+  </details>
+
+  <details id="faq-k-test" open>
+    <summary>Wie ermittle ich K aus einer Probebiegung?</summary>
+    <div class="answer">
+      <p>Biegen Sie mit dem Werkzeug des Betriebs einen Streifen auf 90°, dann gilt K = (BA / θ − R) / T, mit θ im Bogenmaß. BA ergibt sich aus Ihren Messungen: BA = gestreckte Länge − Schenkel 1 − Schenkel 2 + 2 · OSSB, wobei die Schenkel nach dem Biegen außen gemessen werden, die gestreckte Länge vorher, und OSSB = tan(θ/2) · (R + T). Tragen Sie das Ergebnis als Fixed value ein.</p>
     </div>
   </details>
 
   <details open>
-    <summary>Kann es ein Mesh abwickeln, das ich bereits modelliert habe, oder eine STL-Datei?</summary>
+    <summary>Kann ich von einem bereits modellierten Mesh ausgehen, oder eine STL-Datei abwickeln?</summary>
     <div class="answer">
-      <p>Nein. Es wickelt Teile ab, die mit seinen eigenen Werkzeugen für Grundplatte und Flansche aufgebaut wurden. Blechdicke, Biegeflächen und zusammengehörige Innen- und Außenflächen in einem beliebigen Mesh zuverlässig zu erkennen, ist ein eigenes Problem, und eine falsche Annahme würde ohne Warnung einen falschen Zuschnitt liefern. Sie können aber von einer ebenen Fläche eines vorhandenen Meshs ausgehen (Plate from Selected Face) und daran Flansche anfügen.</p>
+      <p>Ausgehen können Sie davon: Wählen Sie im Edit Mode eine ebene Fläche des vorhandenen Meshs und verwenden Sie Plate from Selected Face; diese Fläche wird zur Grundplatte, an die Sie Flansche anfügen. Das Ausgangsmesh bleibt unverändert.</p>
+      <p>Was es nicht kann, ist ein bereits gebogenes Mesh oder eine STL-Datei abzuwickeln, die auf anderem Weg entstanden ist. Blechdicke, Biegeflächen und zusammengehörige Innen- und Außenflächen in einem beliebigen Mesh zuverlässig zu erkennen, ist ein eigenes Problem, und eine falsche Annahme würde ohne Warnung einen falschen Zuschnitt liefern.</p>
     </div>
   </details>
 
@@ -655,7 +725,7 @@ print(smu.help())</code></pre>
   <details open>
     <summary>Mit welchen Blender-Versionen funktioniert es?</summary>
     <div class="answer">
-      <p>Version 1.2.0 wurde mit Blender 5.2.6 unter Windows 11 getestet. Laut Extension-Manifest ist Blender 4.2 oder neuer zulässig, andere Versionen, macOS und Linux wurden aber noch nicht getestet.</p>
+      <p>Version 1.3.0 wurde mit Blender 5.2.6 unter Windows 11 getestet. Laut Extension-Manifest ist Blender 4.2 oder neuer zulässig, andere Versionen, macOS und Linux wurden aber noch nicht getestet.</p>
     </div>
   </details>
 
@@ -670,6 +740,15 @@ print(smu.help())</code></pre>
     <summary>Akzeptiert mein Laserschneid-Dienstleister die DXF?</summary>
     <div class="answer">
       <p>Die Datei ist einfaches DXF R12 in Millimetern mit geschlossener Außenkontur, die am weitesten akzeptierte Form; daneben wird ein SVG im Maßstab 1:1 in Millimetern geschrieben. R12-Dateien enthalten keine Einheiteneinstellung; fragt Ihre Software beim Import nach der Einheit, wählen Sie Millimeter. Die Datei wurde noch nicht in das Angebotssystem eines bestimmten Dienstleisters hochgeladen; prüfen Sie die erste Bestellung deshalb mit ihm. Will er nur die Außenkontur, blenden Sie alle Layer außer <code>CUT</code> aus oder löschen Sie sie.</p>
+      <p>Für SendCutSend kann Version 1.3 die DXF so schreiben, wie deren Richtlinien es verlangen: Wählen Sie im Abschnitt Fabricator die SendCutSend-Voreinstellung und exportieren Sie. Die Datei hat dann alles auf einem Layer, gestrichelte Biegelinien in den Biegemitten und keine Ätzmarken oder Texte.</p>
+    </div>
+  </details>
+
+  <details id="faq-shops" open>
+    <summary>Gibt es Einstellungen für einen bestimmten Fertiger?</summary>
+    <div class="answer">
+      <p>Ja, seit Version 1.3. Der Abschnitt Fabricator hat zwei Voreinstellungen: Generic (manual entry), das wie in 1.2 arbeitet, und SendCutSend (public guidelines), das Innenradius und K aus der öffentlichen Biegetabelle von SendCutSend übernimmt, das Teil gegen deren Regeln für minimalen Flansch, Biegewinkel und Löcher prüft und die DXF in dem Format schreibt, das deren Richtlinien verlangen.</p>
+      <p>Die Voreinstellung folgt deren öffentlichen Seiten, gelesen am 2. Januar 2027; sie wurde von SendCutSend weder erstellt noch unterstützt, und deren Seiten können sich ändern. Andere Fertiger sind noch nicht enthalten. Für jeden anderen Betrieb verwenden Sie Generic und tragen dessen Radius und K selbst ein.</p>
     </div>
   </details>
 </section>
@@ -679,20 +758,21 @@ print(smu.help())</code></pre>
   <ul>
     <li>Der Standard-K-Faktor stammt aus einer allgemeinen Faustwerttabelle. Die tatsächlichen Zugaben hängen von Maschine, Werkzeug und Material Ihres Betriebs ab. Machen Sie mit Ihrem Betrieb eine Probebiegung und geben Sie vor der Bestellung von Teilen das kalibrierte K oder eine BA-Korrektur ein.</li>
     <li>Die Werte für Bohrungsabstände und Gewicht sind Faustwerte und nominelle Dichten. Die Regeln Ihres Betriebs haben Vorrang.</li>
-    <li>Es wickelt Teile ab, die mit dem Add-on aufgebaut wurden. Beliebige Meshes analysiert es nicht.</li>
+    <li>Es wickelt Teile ab, die mit dem Add-on aufgebaut wurden; ein Teil kann von einer ebenen Fläche eines vorhandenen Meshs ausgehen. Beliebige Meshes analysiert es nicht, und es wickelt sie auch nicht ab.</li>
     <li>Bohrungen nur in ebenen Flächen. Keine Senkungen, Gewinde, Durchzüge oder Kiemen.</li>
     <li>Nicht unterstützt: Umschläge (180°), Biegungen mit sich ändernder Breite, Kegel, Verwindungen und seitlich an andere Flansche angesetzte Flansche. Keine Kompensation der Rückfederung und keine Planung der Biegefolge.</li>
     <li>Die 3D-Kollisionsprüfung umfasst nur gerade Abschnitte, nicht die Biegebögen.</li>
     <li>Acryl: Für das Biegen mit Heizdraht wurde keine verlässliche veröffentlichte Zugabe gefunden, daher ist K = 0.5 eine Annahme. Kalibrieren Sie mit einem Probestreifen.</li>
     <li>Getestet unter Windows 11 mit Blender 5.2.6. Laut Extension-Manifest ist Blender 4.2+ zulässig, andere Versionen, macOS und Linux wurden aber nicht getestet.</li>
     <li>Die DXF wurde noch nicht durch das Angebotssystem eines bestimmten Schneiddienstleisters geschickt.</li>
+    <li>Die SendCutSend-Voreinstellung folgt deren öffentlichen Seiten, gelesen am 2. Januar 2027, und kann veralten; sie prüft weder maximale Flanschlänge noch Teilegröße oder Grenzen der Biegelänge. Sie wird von SendCutSend nicht unterstützt.</li>
   </ul>
 </section>
 
 <section id="install">
   <h2>Installation</h2>
   <ol>
-    <li>Laden Sie die ZIP-Datei (<code>sheet_metal_unfold-1.2.0.zip</code>) über Ihre Gumroad-Kaufbestätigung herunter. Entpacken Sie sie nicht.</li>
+    <li>Laden Sie die ZIP-Datei (<code>sheet_metal_unfold-1.3.0.zip</code>) über Ihre Gumroad-Kaufbestätigung herunter. Entpacken Sie sie nicht.</li>
     <li>Öffnen Sie in Blender <strong>Edit → Preferences → Get Extensions</strong>, öffnen Sie oben rechts das Menü, wählen Sie <strong>Install from Disk…</strong> und wählen Sie die ZIP-Datei aus.</li>
     <li>Drücken Sie im 3D Viewport <kbd>N</kbd> und öffnen Sie den Reiter <strong>Sheet Metal</strong>.</li>
   </ol>
@@ -702,6 +782,8 @@ print(smu.help())</code></pre>
 <section id="changelog">
   <h2>Version und Änderungsprotokoll</h2>
   <dl class="changelog">
+    <dt>1.3.0 — 2. Januar 2027</dt>
+    <dd>Voreinstellungen für Fertiger in einem neuen Abschnitt Fabricator: Generic (manual entry), das Verhalten von 1.2 und die Standardeinstellung, und SendCutSend (public guidelines) mit Zeilen aus deren Biegetabelle für Baustahl, Edelstahl 304, Aluminium 5052, Kupfer und Messing. Apply Shop Values übernimmt Innenradius und K aus der Tabelle und passt auf Wunsch die Blechdicke an. Prüfungen des Fertigers (<code>SHOP_</code>-Codes): minimale Flanschlänge, Biegewinkel 5° bis 130°, nicht gebogene Blechdicken, R oder K abweichend von der Tabelle, Proportionen von U-Profilen, kleine Löcher, Löcher nahe einer Biegelinie, Biegungen auf einer gemeinsamen Achse. Eine DXF im Format von SendCutSend: ein Layer, gestrichelte Biegelinien in den Biegemitten, Biegungen auf gemeinsamer Achse zusammengefasst, keine Ätzmarken oder Texte, <code>$INSUNITS</code> = 4. Neue API-Funktionen <code>smu.shops()</code> und <code>smu.apply_shop()</code>. Mit Generic sind Panel, Berechnungen und exportierte Dateien dieselben wie in 1.2.0.</dd>
     <dt>1.2.0 — 1. Januar 2027</dt>
     <dd>Eine Python-API für Skripte und KI-Assistenten (<code>import bl_ext.user_default.sheet_metal_unfold.api as smu</code>): Längen in mm, Ergebnisse als JSON, Prüfung per JSON Schema, Fehlercodes, eine eingebaute Anleitung (<code>smu.help()</code>, auch auf Japanisch) und <code>smu.describe()</code> für jedes Schema. Operatoren für Umgebungen, in denen sich nur <code>bpy</code> importieren lässt, etwa den abgesicherten Modus von blender-mcp: <code>bpy.ops.smu.api_call</code> und <code>bpy.ops.smu.api_help</code>. Das Add-on baut weiterhin keine Netzwerkverbindung auf. Panel, Berechnungen und exportierte Dateien sind dieselben wie in 1.1.0.</dd>
     <dt>1.1.0 — 31. Dezember 2026</dt>
@@ -713,7 +795,7 @@ print(smu.help())</code></pre>
     <dt>0.1.0 — 17. Dezember 2026</dt>
     <dd>Erste Version: aus Flanschen aufgebaute Teile, Biegezugabe nach K-Faktor, DXF R12 und Biegetabelle als CSV, Prüfungen.</dd>
   </dl>
-  <p class="updated">Zuletzt aktualisiert: 1. Januar 2027</p>
+  <p class="updated">Zuletzt aktualisiert: 2. Januar 2027</p>
 </section>
 
 <section id="buy">
@@ -737,6 +819,8 @@ print(smu.help())</code></pre>
   <ol class="sources">
     <li id="src-wiki">Wikipedia, Bending (metalworking). <a href="https://en.wikipedia.org/wiki/Bending_(metalworking)">https://en.wikipedia.org/wiki/Bending_(metalworking)</a></li>
     <li id="src-scs">SendCutSend, Leitfaden zur Berechnung von Biegezugabe und Biegeverkürzung (Beispiel 5052: T 0.080 in, R 0.050 in, K 0.43, BA 0.1326 in, BD 0.1274 in, gestreckt 9.7452 in). <a href="https://sendcutsend.com/blog/guide-to-calculating-bend-allowance-and-bend-deduction/">https://sendcutsend.com/blog/guide-to-calculating-bend-allowance-and-bend-deduction/</a></li>
+    <li id="src-scs-bend">SendCutSend, Biegerichtlinien (gelesen am 2. Januar 2027), verwendet für die Voreinstellung für Fertiger. <a href="https://sendcutsend.com/guidelines/bending/">https://sendcutsend.com/guidelines/bending/</a> — Biegerechner und Biegetabelle: <a href="https://sendcutsend.com/bending-calculator/">https://sendcutsend.com/bending-calculator/</a></li>
+    <li id="src-scs-lines">SendCutSend, Why aren't my bend lines showing up (gelesen am 2. Januar 2027). <a href="https://sendcutsend.com/faq/why-arent-my-bend-lines-showing-up">https://sendcutsend.com/faq/why-arent-my-bend-lines-showing-up</a></li>
   </ol>
 </section>
 
@@ -748,6 +832,7 @@ print(smu.help())</code></pre>
     <p>Für die <a href="../../privacy/" hreflang="en">Datenschutzerklärung</a> und die <a href="../../terms/" hreflang="en">Nutzungsbedingungen</a> ist allein die englische Fassung maßgeblich.</p>
     <p>Alle Teile, Zahlen, DXF-, SVG- und CSV-Dateien auf dieser Seite sind echte Ausgaben des Add-ons. Die 3D-Bilder sind Renderings dieser Teile; die gestrichelten Linien auf dem Stahl markieren die Biegemittellinien.</p>
     <p>Blender ist eine Marke der Blender Foundation. Jinzo Works steht in keiner Verbindung zur Blender Foundation und wird von ihr nicht unterstützt. Claude ist eine Marke von Anthropic. blender-mcp ist ein unabhängiges Open-Source-Projekt. Jinzo Works steht mit keinem der beiden in Verbindung und wird von keinem der beiden unterstützt.</p>
+    <p>Jinzo Works steht in keiner Verbindung zu SendCutSend und wird von SendCutSend nicht unterstützt. Die Voreinstellung für Fertiger folgt deren öffentlichen Richtlinien.</p>
   </div>
 </footer>
 

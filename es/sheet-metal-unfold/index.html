@@ -34,9 +34,9 @@
   "applicationSubCategory": "Blender add-on",
   "operatingSystem": "Windows 11 (probado). Funciona dentro de Blender; macOS y Linux no se han probado.",
   "softwareRequirements": "Blender 4.2 o posterior (probado en Blender 5.2.6)",
-  "softwareVersion": "1.2.0",
+  "softwareVersion": "1.3.0",
   "datePublished": "2026-12-31",
-  "dateModified": "2027-01-01",
+  "dateModified": "2027-01-02",
   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
   "url": "https://jinzoworks.github.io/es/sheet-metal-unfold/",
   "image": "https://jinzoworks.github.io/img/smu-complex.jpg",
@@ -57,7 +57,9 @@
     "Desarrollo en SVG a escala 1:1 en milímetros con las mismas capas",
     "Tabla de doblado en CSV con BA, OSSB y BD para cada doblez",
     "Interfaz en inglés y japonés",
-    "API de Python para scripts y asistentes de IA: úsela con Claude y blender-mcp (JSON Schema para cada función, resultados en JSON)"
+    "API de Python para scripts y asistentes de IA: úsela con Claude y blender-mcp (JSON Schema para cada función, resultados en JSON)",
+    "Empezar una pieza desde un rectángulo nuevo o desde una cara plana de una malla existente (Plate from Selected Face)",
+    "Ajustes de taller: Generic (manual entry), y SendCutSend (public guidelines) con el radio interior y el factor K de su tabla de doblado, sus comprobaciones y un DXF en su formato"
   ],
   "video": {
     "@id": "https://jinzoworks.github.io/es/sheet-metal-unfold/#video"
@@ -157,18 +159,26 @@
     },
     {
       "@type": "Question",
-      "name": "¿Qué factor K debo usar?",
+      "name": "¿Qué factor K debo usar y cómo lo configuro?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "El que haya medido su taller. El valor por defecto procede de una tabla genérica de plegado al aire: 0.33 / 0.38 / 0.40 para aluminio / acero / acero inoxidable cuando R/T es menor que 1, 0.40 / 0.43 / 0.45 para R/T de 1 a 3, y 0.50 por encima. Los valores reales dependen de la máquina, la matriz y el lote de material. Pida al taller su K o su deducción de doblado, o doble una tira de prueba, e introdúzcalo como K fijo o como ajuste de BA. Se incluye un modo basado en DIN 6935, pero no se ha contrastado con el texto de la norma, que es de pago."
+        "text": "Use el K que su taller haya medido o publique: en la sección Part del panel, ponga K-factor en Fixed value y escríbalo en el campo K. Si no tiene ninguno, el modo por defecto, Table (rule of thumb), elige K según el material y R/T (radio interior ÷ espesor) con una tabla genérica de plegado al aire. La tabla: para R/T menor que 1, de 1 a 3 y mayor que 3, el aluminio 5052, el cobre y el latón usan 0.33 / 0.40 / 0.50, el acero dulce 0.38 / 0.43 / 0.50 y el acero inoxidable 0.40 / 0.45 / 0.50. El acrílico doblado con resistencia lineal usa 0.5, que es una suposición, y Custom usa 0.44. Los valores reales dependen de la máquina, la matriz y el lote de material, así que pida al taller su K o su deducción de doblado, o doble una tira de prueba. En lugar de cambiar K, BA Adjust (mm) también puede sumar una corrección fija a cada margen de doblado. Se incluye un modo basado en DIN 6935, pero no se ha contrastado con el texto de la norma, que es de pago. Para SendCutSend, el ajuste de taller de la versión 1.3 introduce por usted el radio interior y el K de su tabla de doblado: elíjalo en la sección Fabricator y pulse Apply Shop Values."
       }
     },
     {
       "@type": "Question",
-      "name": "¿Puede desplegar una malla que ya modelé, o un STL?",
+      "name": "¿Cómo obtengo K a partir de un doblado de prueba?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Despliega piezas construidas con sus propias herramientas de placa base y pestañas. Detectar de forma fiable el espesor, las caras de doblez y los pares interior/exterior en una malla cualquiera es un problema aparte, y una suposición errónea daría una pieza plana incorrecta sin ningún aviso. Sin embargo, puede partir de una cara plana de una malla existente (Plate from Selected Face) y añadirle pestañas."
+        "text": "Doble una tira a 90° con las herramientas del taller; entonces K = (BA / θ − R) / T, con θ en radianes. BA sale de sus mediciones: BA = longitud desarrollada − ala 1 − ala 2 + 2 · OSSB, donde las alas se miden por fuera después de doblar, la longitud desarrollada antes, y OSSB = tan(θ/2) · (R + T). Introduzca el resultado como Fixed value."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puedo empezar desde una malla que ya modelé, o desplegar un STL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Puede empezar desde ella: seleccione una cara plana de la malla existente en Edit Mode y use Plate from Selected Face; esa cara se convierte en la placa base a la que añade pestañas. La malla de origen no se modifica. Lo que no puede hacer es desplegar una malla ya doblada o un STL creados de otra forma. Detectar de forma fiable el espesor, las caras de doblez y los pares interior/exterior en una malla cualquiera es un problema aparte, y una suposición errónea daría una pieza plana incorrecta sin ningún aviso."
       }
     },
     {
@@ -200,7 +210,7 @@
       "name": "¿Con qué versiones de Blender funciona?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "La versión 1.2.0 se probó en Blender 5.2.6 con Windows 11. El manifiesto de la extensión admite Blender 4.2 y posteriores, pero otras versiones, macOS y Linux aún no se han probado."
+        "text": "La versión 1.3.0 se probó en Blender 5.2.6 con Windows 11. El manifiesto de la extensión admite Blender 4.2 y posteriores, pero otras versiones, macOS y Linux aún no se han probado."
       }
     },
     {
@@ -216,7 +226,15 @@
       "name": "¿Aceptará el DXF mi servicio de corte láser?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "El archivo es un DXF R12 sencillo en milímetros con un contorno cerrado, que es la forma más aceptada; junto a él se escribe un SVG a escala 1:1 en milímetros. Los archivos R12 no guardan la unidad, así que si su programa la pregunta al importar, elija milímetros. Todavía no se ha subido al sistema de presupuestos de ningún servicio concreto, así que verifique el primer pedido con ellos. Si solo quieren el contorno, oculte o elimine todas las capas excepto CUT."
+        "text": "El archivo es un DXF R12 sencillo en milímetros con un contorno cerrado, que es la forma más aceptada; junto a él se escribe un SVG a escala 1:1 en milímetros. Los archivos R12 no guardan la unidad, así que si su programa la pregunta al importar, elija milímetros. Todavía no se ha subido al sistema de presupuestos de ningún servicio concreto, así que verifique el primer pedido con ellos. Si solo quieren el contorno, oculte o elimine todas las capas excepto CUT. Para SendCutSend, la versión 1.3 puede escribir el DXF como piden sus directrices: elija el ajuste SendCutSend en la sección Fabricator y exporte. El archivo tendrá entonces todo en una sola capa, líneas de doblez discontinuas en el centro de los dobleces y ninguna marca de grabado ni texto."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Tiene ajustes para un taller concreto?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí, desde la versión 1.3. La sección Fabricator tiene dos ajustes: Generic (manual entry), que funciona como en la 1.2, y SendCutSend (public guidelines), que introduce el radio interior y el K de la tabla de doblado pública de SendCutSend, comprueba la pieza con sus reglas de pestaña mínima, ángulo de doblado y agujeros, y escribe el DXF en el formato que piden sus directrices. El ajuste sigue sus páginas públicas consultadas el 2 de enero de 2027; no lo ha creado ni respaldado SendCutSend, y sus páginas pueden cambiar. Todavía no se incluyen otros talleres. Para cualquier otro taller, use Generic e introduzca usted mismo su radio y su K."
       }
     }
   ]
@@ -250,7 +268,7 @@
 <main class="wrap">
 
 <section class="hero">
-  <p class="eyebrow">Complemento de Blender · versión 1.2.0</p>
+  <p class="eyebrow">Complemento de Blender · versión 1.3.0</p>
   <h1>Sheet Metal Unfold</h1>
   <p class="lede">Sheet Metal Unfold es un complemento de Blender que construye piezas de chapa metálica a base de pestañas, con agujeros y ranuras, y exporta el desarrollo (patrón plano) en DXF o SVG con el margen de doblado calculado a partir del factor K, además de una tabla de doblado (CSV) para la plegadora.</p>
   <ul class="highlights four" aria-label="What it does">
@@ -265,6 +283,9 @@
   </ul>
   <ul class="facts">
     <li><b>Salida</b> DXF R12 (mm), SVG (1:1 mm), tabla de doblado en CSV, JSON de parámetros con el peso</li>
+    <li><b>Punto de partida</b> un rectángulo nuevo, o una cara plana de una malla que ya tiene</li>
+    <li><b>Factor K</b> elegido según el material y R/T, o el valor de su taller como K fijo</li>
+    <li><b>Ajustes de taller</b> Generic, o SendCutSend según sus directrices públicas de doblado (novedad de la 1.3)</li>
     <li><b>Asistentes de IA</b> Úselo con Claude y blender-mcp mediante una API de Python documentada</li>
     <li><b>Probado</b> Blender 5.2.6, Windows 11</li>
     <li><b>Licencia</b> GPL-3.0-or-later</li>
@@ -275,6 +296,7 @@
   </figure>
   <ul class="toc" aria-label="On this page">
     <li><a href="#video">Vídeo de demostración</a></li>
+    <li><a href="#shops">Novedad de la 1.3: ajustes de taller</a></li>
     <li><a href="#ai">Uso desde un asistente de IA</a></li>
     <li><a href="#new">Novedades de la 1.1</a></li>
     <li><a href="#who">Para quién es</a></li>
@@ -304,6 +326,39 @@
       </ol>
       <p class="small muted">Se abre en YouTube. Esta página no carga nada de YouTube.</p>
     </div>
+  </div>
+</section>
+
+<section id="shops">
+  <h2>Novedad de la 1.3: ajustes de taller</h2>
+  <p>La versión 1.3 añade al panel una sección <strong>Fabricator</strong>. Un ajuste contiene los valores de doblado que publica un taller, comprueba la pieza con ellos y escribe el DXF como ese taller lo pide. Se incluyen dos ajustes:</p>
+  <ul>
+    <li><strong>Generic (manual entry)</strong>: su propio radio interior, factor K y abertura de V, las mismas comprobaciones y el mismo DXF de cinco capas que en la 1.2. Es el ajuste por defecto, y las piezas de la 1.2 se abren con él. Con Generic, los archivos DXF, SVG, CSV y JSON exportados son idénticos byte a byte a los de la 1.2.0.</li>
+    <li><strong>SendCutSend (public guidelines)</strong>: ajustes adaptados a las directrices públicas de doblado y a la tabla de doblado de SendCutSend, consultadas el 2 de enero de 2027 <a href="#src-scs-bend">[3]</a> <a href="#src-scs-lines">[4]</a>. La tabla cubre acero dulce, acero inoxidable 304, aluminio 5052, cobre y latón en los espesores que indica.</li>
+  </ul>
+  <ol class="steps plain">
+    <li>
+      <div>
+        <h3>Aplicar los valores del taller</h3>
+        <p>Defina el material y el espesor, elija el ajuste y pulse <strong>Apply Shop Values</strong>. Se introducen el radio interior y el factor K (como K fijo) de la tabla para ese material y espesor. El botón de al lado también ajusta el espesor al valor más cercano de la tabla. Para acero dulce de 1.5 mm, la fila de la tabla es 0.059 in (1.499 mm), y los valores introducidos son R 1.600 mm y K 0.40.</p>
+        <p>Las comprobaciones cuyo código empieza por <code>SHOP_</code> proceden del ajuste. Errores: una pestaña más corta que la longitud mínima de pestaña de la tabla, un ángulo de doblado fuera de 5° a 130°, un espesor que la tabla indica como no doblado. Avisos: R o K distintos de la tabla, un perfil en U cuya base es más corta que 2 × la pestaña, un agujero menor que el 50 % del espesor, un agujero más cerca de una línea de doblez que la mitad del ancho de la matriz. Cuando la tabla tiene una fila, la matriz y la pestaña mínima del taller sustituyen a las reglas genéricas de abertura de V.</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-shop.jpg"><img src="../../img/smu-shop.jpg" srcset="../../img/smu-shop-800.jpg 800w, ../../img/smu-shop.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Blender screenshots: the Fabricator section set to SendCutSend (public guidelines) with T 1.499 mm (0.059 in), K 0.40, R 1.600 mm and minimum flange 7.85 mm; a 6 mm flange, and the check ERROR F2 SendCutSend: flange 6.0 below min 7.85 mm (0.309 in)."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>DXF en el formato del taller</h3>
+        <p>Con el ajuste SendCutSend, Export escribe el DXF como piden sus directrices: todo en la capa <code>0</code>, el contorno y los agujeros en trazo continuo, una línea discontinua (tipo de línea <code>DASHED</code>, color 1) en el centro de cada doblez, los dobleces sobre un eje común unidos en una sola línea, sin marcas de grabado ni texto (el ángulo de doblado se introduce en su web al hacer el pedido) y <code>$INSUNITS</code> = 4 (milímetros) en la cabecera. El SVG, la tabla de doblado CSV y el JSON son los mismos que con Generic.</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-shop-dxf.jpg"><img src="../../img/smu-shop-dxf.jpg" srcset="../../img/smu-shop-dxf-800.jpg 800w, ../../img/smu-shop-dxf.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="The flange set to 10 mm, the checks clean, and the exported tray_scs.dxf read back: everything on layer 0, 2 dashed bend lines at the bend centres, 1 closed outline, INSUNITS 4 (mm), no text, flat size 234.5 by 100 mm."></a>
+      </figure>
+    </li>
+  </ol>
+  <div class="note">
+    <p>El ajuste SendCutSend no lo ha creado, aprobado ni respaldado SendCutSend, y Jinzo Works no está afiliada a SendCutSend. Sus directrices y su tabla pueden cambiar, así que compruebe su web antes de hacer el pedido; lo que decide es su propia revisión de su archivo. Todavía no se ha subido ningún archivo del complemento a su sistema de presupuestos. No se comprueban: la longitud máxima de pestaña, los límites de tamaño de pieza ni los límites de longitud de doblez, que las páginas consultadas no dan como una sola cifra.</p>
   </div>
 </section>
 
@@ -365,7 +420,8 @@ print(smu.help())</code></pre>
 <section id="who">
   <h2>Para quién es</h2>
   <p>Para quien ya modela en Blender y necesita una pieza cortada de chapa y plegada: una envolvente para electrónica, una bandeja o una caja con paredes en los cuatro lados, una escuadra, un panel de chasis para una instalación. Usted dibuja la pieza como una placa base con pestañas, y el complemento le entrega la pieza plana que corta un láser o una punzonadora, con las líneas de doblez en su sitio, y una tabla que indica al operario de la plegadora qué doblar y dónde.</p>
-  <p>Probablemente no es para usted si ya trabaja con un programa CAD que tiene un entorno de chapa metálica, o si necesita desplegar una malla modelada de otra forma (un STL importado, una escultura, una forma construida con modificadores). El complemento solo despliega piezas que ha construido él mismo, porque es la única manera de conocer el espesor, el radio de doblado y qué caras son dobleces.</p>
+  <p>Si ya tiene una malla, puede empezar la pieza desde una de sus caras planas y añadir las pestañas en el complemento.</p>
+  <p>Probablemente no es para usted si ya trabaja con un programa CAD que tiene un entorno de chapa metálica, o si necesita desplegar una malla ya doblada que se modeló de otra forma (un STL importado, una escultura, una forma construida con modificadores). El complemento solo despliega piezas que ha construido él mismo, porque es la única manera de conocer el espesor, el radio de doblado y qué caras son dobleces.</p>
 </section>
 
 <section id="how">
@@ -373,9 +429,12 @@ print(smu.help())</code></pre>
   <ol class="steps">
     <li>
       <div>
-        <h3>Crear una placa base</h3>
-        <p>Abra la pestaña <strong>Sheet Metal</strong> en la barra lateral del 3D Viewport (<kbd>N</kbd>). Use <strong>New Rectangle Plate</strong>, o seleccione una cara plana de una malla existente en Edit Mode y use <strong>Plate from Selected Face</strong>. La malla de origen no se modifica.</p>
+        <h3>Crear una placa base, nueva o desde su malla</h3>
+        <p>Puede empezar desde una malla que ya tiene: seleccione una cara plana en Edit Mode y pulse <strong>Plate from Selected Face</strong>. El contorno de esa cara, con cualquier número de aristas rectas, se convierte en la placa base de una pieza nueva, y la malla de origen no se modifica. Una cara ligeramente fuera de plano se proyecta a plano, con un aviso.</p>
+        <p>Los dos botones están en la pestaña <strong>Sheet Metal</strong> de la barra lateral del 3D Viewport (<kbd>N</kbd>); <strong>New Rectangle Plate</strong> empieza desde un rectángulo.</p>
         <p>Defina el espesor, el radio interior de doblado y el material. El material determina un factor K inicial y la densidad para el peso (acero dulce, acero inoxidable SUS304, aluminio 5052, cobre C1100, latón C2600, acrílico para doblado en caliente con resistencia lineal, o personalizado).</p>
+        <p>El factor K se define en la misma sección <strong>Part</strong>. Por defecto (<strong>K-factor: Table (rule of thumb)</strong>) se elige según el material y la relación entre radio interior y espesor, R/T: por ejemplo, 0.43 para acero dulce con R/T de 1 a 3. Para usar el valor de su taller, elija <strong>Fixed value</strong> y escríbalo en el campo <strong>K</strong>. <strong>BA Adjust (mm)</strong> suma una corrección a cada margen de doblado. La tabla completa está en las preguntas frecuentes: <a href="#faq-k">¿Qué factor K debo usar y cómo lo configuro?</a></p>
+        <p>Con un ajuste de taller (novedad de la 1.3), <strong>Apply Shop Values</strong> introduce en su lugar el radio interior y el K que publica el taller para el material y el espesor.</p>
       </div>
       <figure>
         <a href="../../img/smu-ui.jpg"><img src="../../img/smu-ui.jpg" srcset="../../img/smu-ui-800.jpg 800w, ../../img/smu-ui.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Blender screenshot: the Sheet Metal Unfold panel in the sidebar with material, thickness, inner radius, dimension mode, K-factor mode and relief settings, next to a tray and its flat preview."></a>
@@ -453,7 +512,7 @@ print(smu.help())</code></pre>
   <p class="small"><a href="../../samples/chassis.dxf" download>chassis.dxf</a> · <a href="../../samples/chassis_bends.csv" download>chassis_bends.csv</a></p>
 
   <div class="note">
-    <p>Las fórmulas de doblado se verifican en las pruebas unitarias del complemento frente al ejemplo publicado por SendCutSend para una pieza de aluminio 5052 con una base de 6 in y dos pestañas de 2 in (BA 0.1326 in, BD 0.1274 in, longitud desarrollada 9.7452 in), y frente a cálculos a mano como los anteriores. Eso garantiza que la aritmética es correcta, no que K sea el adecuado para su taller. Consulte <a href="#faq-k">¿Qué factor K debo usar?</a></p>
+    <p>Las fórmulas de doblado se verifican en las pruebas unitarias del complemento frente al ejemplo publicado por SendCutSend para una pieza de aluminio 5052 con una base de 6 in y dos pestañas de 2 in (BA 0.1326 in, BD 0.1274 in, longitud desarrollada 9.7452 in), y frente a cálculos a mano como los anteriores. Eso garantiza que la aritmética es correcta, no que K sea el adecuado para su taller. Consulte <a href="#faq-k">¿Qué factor K debo usar y cómo lo configuro?</a></p>
   </div>
 </section>
 
@@ -618,16 +677,27 @@ print(smu.help())</code></pre>
   </details>
 
   <details id="faq-k" open>
-    <summary>¿Qué factor K debo usar?</summary>
+    <summary>¿Qué factor K debo usar y cómo lo configuro?</summary>
     <div class="answer">
-      <p>El que haya medido su taller. El valor por defecto procede de una tabla genérica de plegado al aire: 0.33 / 0.38 / 0.40 para aluminio / acero / acero inoxidable cuando R/T es menor que 1, 0.40 / 0.43 / 0.45 para R/T de 1 a 3, y 0.50 por encima. Los valores reales dependen de la máquina, la matriz y el lote de material. Pida al taller su K o su deducción de doblado, o doble una tira de prueba, e introdúzcalo como K fijo o como ajuste de BA. Se incluye un modo basado en DIN 6935, pero no se ha contrastado con el texto de la norma, que es de pago.</p>
+      <p>Use el K que su taller haya medido o publique: en la sección Part del panel, ponga K-factor en Fixed value y escríbalo en el campo K. Si no tiene ninguno, el modo por defecto, Table (rule of thumb), elige K según el material y R/T (radio interior ÷ espesor) con una tabla genérica de plegado al aire.</p>
+      <p>La tabla: para R/T menor que 1, de 1 a 3 y mayor que 3, el aluminio 5052, el cobre y el latón usan 0.33 / 0.40 / 0.50, el acero dulce 0.38 / 0.43 / 0.50 y el acero inoxidable 0.40 / 0.45 / 0.50. El acrílico doblado con resistencia lineal usa 0.5, que es una suposición, y Custom usa 0.44.</p>
+      <p>Los valores reales dependen de la máquina, la matriz y el lote de material, así que pida al taller su K o su deducción de doblado, o doble una tira de prueba. En lugar de cambiar K, BA Adjust (mm) también puede sumar una corrección fija a cada margen de doblado. Se incluye un modo basado en DIN 6935, pero no se ha contrastado con el texto de la norma, que es de pago.</p>
+      <p>Para SendCutSend, el ajuste de taller de la versión 1.3 introduce por usted el radio interior y el K de su tabla de doblado: elíjalo en la sección Fabricator y pulse Apply Shop Values.</p>
+    </div>
+  </details>
+
+  <details id="faq-k-test" open>
+    <summary>¿Cómo obtengo K a partir de un doblado de prueba?</summary>
+    <div class="answer">
+      <p>Doble una tira a 90° con las herramientas del taller; entonces K = (BA / θ − R) / T, con θ en radianes. BA sale de sus mediciones: BA = longitud desarrollada − ala 1 − ala 2 + 2 · OSSB, donde las alas se miden por fuera después de doblar, la longitud desarrollada antes, y OSSB = tan(θ/2) · (R + T). Introduzca el resultado como Fixed value.</p>
     </div>
   </details>
 
   <details open>
-    <summary>¿Puede desplegar una malla que ya modelé, o un STL?</summary>
+    <summary>¿Puedo empezar desde una malla que ya modelé, o desplegar un STL?</summary>
     <div class="answer">
-      <p>No. Despliega piezas construidas con sus propias herramientas de placa base y pestañas. Detectar de forma fiable el espesor, las caras de doblez y los pares interior/exterior en una malla cualquiera es un problema aparte, y una suposición errónea daría una pieza plana incorrecta sin ningún aviso. Sin embargo, puede partir de una cara plana de una malla existente (Plate from Selected Face) y añadirle pestañas.</p>
+      <p>Puede empezar desde ella: seleccione una cara plana de la malla existente en Edit Mode y use Plate from Selected Face; esa cara se convierte en la placa base a la que añade pestañas. La malla de origen no se modifica.</p>
+      <p>Lo que no puede hacer es desplegar una malla ya doblada o un STL creados de otra forma. Detectar de forma fiable el espesor, las caras de doblez y los pares interior/exterior en una malla cualquiera es un problema aparte, y una suposición errónea daría una pieza plana incorrecta sin ningún aviso.</p>
     </div>
   </details>
 
@@ -655,7 +725,7 @@ print(smu.help())</code></pre>
   <details open>
     <summary>¿Con qué versiones de Blender funciona?</summary>
     <div class="answer">
-      <p>La versión 1.2.0 se probó en Blender 5.2.6 con Windows 11. El manifiesto de la extensión admite Blender 4.2 y posteriores, pero otras versiones, macOS y Linux aún no se han probado.</p>
+      <p>La versión 1.3.0 se probó en Blender 5.2.6 con Windows 11. El manifiesto de la extensión admite Blender 4.2 y posteriores, pero otras versiones, macOS y Linux aún no se han probado.</p>
     </div>
   </details>
 
@@ -670,6 +740,15 @@ print(smu.help())</code></pre>
     <summary>¿Aceptará el DXF mi servicio de corte láser?</summary>
     <div class="answer">
       <p>El archivo es un DXF R12 sencillo en milímetros con un contorno cerrado, que es la forma más aceptada; junto a él se escribe un SVG a escala 1:1 en milímetros. Los archivos R12 no guardan la unidad, así que si su programa la pregunta al importar, elija milímetros. Todavía no se ha subido al sistema de presupuestos de ningún servicio concreto, así que verifique el primer pedido con ellos. Si solo quieren el contorno, oculte o elimine todas las capas excepto <code>CUT</code>.</p>
+      <p>Para SendCutSend, la versión 1.3 puede escribir el DXF como piden sus directrices: elija el ajuste SendCutSend en la sección Fabricator y exporte. El archivo tendrá entonces todo en una sola capa, líneas de doblez discontinuas en el centro de los dobleces y ninguna marca de grabado ni texto.</p>
+    </div>
+  </details>
+
+  <details id="faq-shops" open>
+    <summary>¿Tiene ajustes para un taller concreto?</summary>
+    <div class="answer">
+      <p>Sí, desde la versión 1.3. La sección Fabricator tiene dos ajustes: Generic (manual entry), que funciona como en la 1.2, y SendCutSend (public guidelines), que introduce el radio interior y el K de la tabla de doblado pública de SendCutSend, comprueba la pieza con sus reglas de pestaña mínima, ángulo de doblado y agujeros, y escribe el DXF en el formato que piden sus directrices.</p>
+      <p>El ajuste sigue sus páginas públicas consultadas el 2 de enero de 2027; no lo ha creado ni respaldado SendCutSend, y sus páginas pueden cambiar. Todavía no se incluyen otros talleres. Para cualquier otro taller, use Generic e introduzca usted mismo su radio y su K.</p>
     </div>
   </details>
 </section>
@@ -679,20 +758,21 @@ print(smu.help())</code></pre>
   <ul>
     <li>El factor K por defecto procede de una tabla genérica orientativa. Los márgenes reales dependen de la máquina, el utillaje y el material de su taller. Haga un doblez de prueba con su taller y después introduzca el K calibrado o un ajuste de BA antes de encargar piezas.</li>
     <li>Las distancias de los agujeros y las cifras de peso son reglas orientativas y densidades nominales. Las normas de su taller tienen prioridad.</li>
-    <li>Despliega piezas construidas con el complemento. No analiza mallas cualesquiera.</li>
+    <li>Despliega piezas construidas con el complemento; una pieza puede empezar desde una cara plana de una malla existente. No analiza ni despliega mallas cualesquiera.</li>
     <li>Los agujeros solo van en zonas planas. No hay avellanados, roscas, agujeros embutidos ni persianas de ventilación.</li>
     <li>No se admiten: dobladillos (180°), dobleces de anchura variable, conos, torsiones ni pestañas añadidas lateralmente sobre otras pestañas. No compensa la recuperación elástica ni planifica la secuencia de doblado.</li>
     <li>Las comprobaciones de colisiones en 3D solo cubren los tramos rectos, no los arcos de doblez.</li>
     <li>Acrílico: no se encontró ningún margen publicado fiable para el doblado en caliente con resistencia lineal, así que K = 0.5 es una suposición. Calíbrelo con una tira de prueba.</li>
     <li>Probado en Windows 11 con Blender 5.2.6. El manifiesto de la extensión admite Blender 4.2+, pero otras versiones, macOS y Linux no se han probado.</li>
     <li>El DXF todavía no se ha pasado por el sistema de presupuestos de ningún servicio de corte concreto.</li>
+    <li>El ajuste SendCutSend sigue sus páginas públicas consultadas el 2 de enero de 2027 y puede quedar desactualizado; no comprueba la longitud máxima de pestaña, el tamaño de pieza ni los límites de longitud de doblez. No cuenta con el respaldo de SendCutSend.</li>
   </ul>
 </section>
 
 <section id="install">
   <h2>Instalación</h2>
   <ol>
-    <li>Descargue el zip (<code>sheet_metal_unfold-1.2.0.zip</code>) desde su recibo de Gumroad. No lo descomprima.</li>
+    <li>Descargue el zip (<code>sheet_metal_unfold-1.3.0.zip</code>) desde su recibo de Gumroad. No lo descomprima.</li>
     <li>En Blender, abra <strong>Edit → Preferences → Get Extensions</strong>, abra el menú de la esquina superior derecha, elija <strong>Install from Disk…</strong> y seleccione el zip.</li>
     <li>En el 3D Viewport pulse <kbd>N</kbd> y abra la pestaña <strong>Sheet Metal</strong>.</li>
   </ol>
@@ -702,6 +782,8 @@ print(smu.help())</code></pre>
 <section id="changelog">
   <h2>Versión e historial de cambios</h2>
   <dl class="changelog">
+    <dt>1.3.0 — 2 de enero de 2027</dt>
+    <dd>Ajustes de taller en una nueva sección Fabricator: Generic (manual entry), el comportamiento de la 1.2 y el ajuste por defecto, y SendCutSend (public guidelines), con filas de su tabla de doblado para acero dulce, acero inoxidable 304, aluminio 5052, cobre y latón. Apply Shop Values introduce el radio interior y el K de la tabla y, si se quiere, ajusta el espesor. Comprobaciones del taller (códigos <code>SHOP_</code>): pestaña mínima, ángulo de doblado de 5° a 130°, espesores que no se doblan, R o K distintos de la tabla, proporciones de perfiles en U, agujeros pequeños, agujeros cerca de una línea de doblez, dobleces sobre un eje común. Un DXF en el formato de SendCutSend: una sola capa, líneas de doblez discontinuas en el centro de los dobleces, dobleces de eje común unidos, sin marcas de grabado ni texto, <code>$INSUNITS</code> = 4. Nuevas funciones de la API <code>smu.shops()</code> y <code>smu.apply_shop()</code>. Con Generic, el panel, los cálculos y los archivos exportados son los mismos que en la 1.2.0.</dd>
     <dt>1.2.0 — 1 de enero de 2027</dt>
     <dd>Una API de Python para scripts y asistentes de IA (<code>import bl_ext.user_default.sheet_metal_unfold.api as smu</code>): longitudes en mm, resultados en JSON, validación con JSON Schema, códigos de error, una guía integrada (<code>smu.help()</code>, también en japonés) y <code>smu.describe()</code> para cada esquema. Operadores para los entornos donde solo se puede importar <code>bpy</code>, como el modo seguro de blender-mcp: <code>bpy.ops.smu.api_call</code> y <code>bpy.ops.smu.api_help</code>. El complemento sigue sin abrir ninguna conexión de red. El panel, los cálculos y los archivos exportados son los mismos que en la 1.1.0.</dd>
     <dt>1.1.0 — 31 de diciembre de 2026</dt>
@@ -713,7 +795,7 @@ print(smu.help())</code></pre>
     <dt>0.1.0 — 17 de diciembre de 2026</dt>
     <dd>Primera versión: piezas construidas con pestañas, margen de doblado con factor K, DXF R12 y tabla de doblado en CSV, comprobaciones.</dd>
   </dl>
-  <p class="updated">Última actualización: 1 de enero de 2027</p>
+  <p class="updated">Última actualización: 2 de enero de 2027</p>
 </section>
 
 <section id="buy">
@@ -737,6 +819,8 @@ print(smu.help())</code></pre>
   <ol class="sources">
     <li id="src-wiki">Wikipedia, Bending (metalworking). <a href="https://en.wikipedia.org/wiki/Bending_(metalworking)">https://en.wikipedia.org/wiki/Bending_(metalworking)</a></li>
     <li id="src-scs">SendCutSend, guía para calcular el margen de doblado y la deducción de doblado (ejemplo en 5052: T 0.080 in, R 0.050 in, K 0.43, BA 0.1326 in, BD 0.1274 in, desarrollo 9.7452 in). <a href="https://sendcutsend.com/blog/guide-to-calculating-bend-allowance-and-bend-deduction/">https://sendcutsend.com/blog/guide-to-calculating-bend-allowance-and-bend-deduction/</a></li>
+    <li id="src-scs-bend">SendCutSend, directrices de doblado (consultadas el 2 de enero de 2027), usadas para el ajuste de taller. <a href="https://sendcutsend.com/guidelines/bending/">https://sendcutsend.com/guidelines/bending/</a> — calculadora de doblado y tabla de doblado: <a href="https://sendcutsend.com/bending-calculator/">https://sendcutsend.com/bending-calculator/</a></li>
+    <li id="src-scs-lines">SendCutSend, por qué no aparecen mis líneas de doblez (consultado el 2 de enero de 2027). <a href="https://sendcutsend.com/faq/why-arent-my-bend-lines-showing-up">https://sendcutsend.com/faq/why-arent-my-bend-lines-showing-up</a></li>
   </ol>
 </section>
 
@@ -748,6 +832,7 @@ print(smu.help())</code></pre>
     <p>Para la <a href="../../privacy/" hreflang="en">política de privacidad</a> y las <a href="../../terms/" hreflang="en">condiciones de uso</a>, prevalece la versión original en inglés.</p>
     <p>Todas las piezas, números, DXF, SVG y CSV de esta página proceden de la salida real del complemento. Las imágenes 3D son renders de esas piezas; las líneas discontinuas dibujadas sobre el acero marcan las líneas centrales de doblez.</p>
     <p>Blender es una marca registrada de la Blender Foundation. Jinzo Works no está afiliada a la Blender Foundation ni cuenta con su respaldo. Claude es una marca registrada de Anthropic. blender-mcp es un proyecto de código abierto independiente. Jinzo Works no está afiliada a ninguno de los dos ni cuenta con su respaldo.</p>
+    <p>Jinzo Works no está afiliada a SendCutSend ni cuenta con su respaldo. El ajuste de taller sigue sus directrices públicas.</p>
   </div>
 </footer>
 

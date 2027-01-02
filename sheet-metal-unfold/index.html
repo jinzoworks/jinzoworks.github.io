@@ -34,9 +34,9 @@
   "applicationSubCategory": "Blender add-on",
   "operatingSystem": "Windows 11 (tested). Runs inside Blender; macOS and Linux not tested.",
   "softwareRequirements": "Blender 4.2 or later (tested on Blender 5.2.6)",
-  "softwareVersion": "1.2.0",
+  "softwareVersion": "1.3.0",
   "datePublished": "2026-12-31",
-  "dateModified": "2027-01-01",
+  "dateModified": "2027-01-02",
   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
   "url": "https://jinzoworks.github.io/sheet-metal-unfold/",
   "image": "https://jinzoworks.github.io/img/smu-complex.jpg",
@@ -53,7 +53,9 @@
     "SVG flat pattern at 1:1 in millimetres with the same layers",
     "Bend table CSV with BA, OSSB and BD per bend",
     "English and Japanese interface",
-    "Python API for scripts and AI assistants: use it with Claude and blender-mcp (JSON Schema per function, JSON results)"
+    "Python API for scripts and AI assistants: use it with Claude and blender-mcp (JSON Schema per function, JSON results)",
+    "Start a part from a new rectangle or from one flat face of an existing mesh (Plate from Selected Face)",
+    "Fabricator presets: Generic (manual entry), and SendCutSend (public guidelines) with the inner radius and K-factor from their bend chart, their checks and a DXF in their style"
   ],
   "video": { "@id": "https://jinzoworks.github.io/sheet-metal-unfold/#video" }
 }
@@ -146,18 +148,26 @@
     },
     {
       "@type": "Question",
-      "name": "Which K-factor should I use?",
+      "name": "Which K-factor should I use, and how do I set it?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The one your shop measured. The default comes from a generic air-bending table: 0.33 / 0.38 / 0.40 for aluminium / steel / stainless when R/T is below 1, 0.40 / 0.43 / 0.45 for R/T from 1 to 3, and 0.50 above that. Real values depend on the machine, the die and the material batch. Ask the shop for their K or bend deduction, or bend a test strip, and enter it as a fixed K or as a BA adjustment. A DIN 6935 based mode is included but has not been checked against the paid standard text."
+        "text": "Use the K your shop measured or publishes: in the Part section of the panel, set K-factor to Fixed value and enter it in the K field. Without one, the default mode, Table (rule of thumb), picks K from the material and R/T (inner radius ÷ thickness) using a generic air-bending table. The table: for R/T below 1, from 1 to 3, and above 3, aluminium 5052, copper and brass use 0.33 / 0.40 / 0.50, mild steel 0.38 / 0.43 / 0.50, and stainless 0.40 / 0.45 / 0.50. Acrylic for line-heater bending uses 0.5, which is an assumption, and Custom uses 0.44. Real values depend on the machine, the die and the material batch, so ask the shop for their K or bend deduction, or bend a test strip. BA Adjust (mm) adds a fixed correction to every bend allowance instead. A DIN 6935 based mode is included but has not been checked against the paid standard text. For SendCutSend, the fabricator preset in version 1.3 enters the inner radius and K from their bend chart for you: choose it in the Fabricator section and press Apply Shop Values."
       }
     },
     {
       "@type": "Question",
-      "name": "Can it unfold a mesh I already modelled, or an STL?",
+      "name": "How do I work out K from a test bend?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. It unfolds parts built with its own base plate and flange tools. Detecting thickness, bend faces and inner/outer pairs on an arbitrary mesh reliably is a separate problem, and a wrong guess would give a wrong blank without warning. You can, however, start from one flat face of an existing mesh (Plate from Selected Face) and add flanges to it."
+        "text": "Bend one strip to 90° with the shop's tooling, then K = (BA / θ − R) / T, with θ in radians. Get BA from your measurements: BA = flat length − leg 1 − leg 2 + 2 · OSSB, where the legs are measured on the outside after bending, the flat length before, and OSSB = tan(θ/2) · (R + T). Enter the result as a Fixed value."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I start from a mesh I already modelled, or unfold an STL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can start from one: select a flat face of the existing mesh in Edit Mode and use Plate from Selected Face, and that face becomes the base plate you add flanges to. The source mesh is not changed. What it cannot do is unfold a folded mesh or an STL made some other way. Detecting thickness, bend faces and inner/outer pairs on an arbitrary mesh reliably is a separate problem, and a wrong guess would give a wrong blank without warning."
       }
     },
     {
@@ -189,7 +199,7 @@
       "name": "Which Blender versions does it work with?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Version 1.2.0 was tested on Blender 5.2.6 under Windows 11. The extension manifest allows Blender 4.2 and later, but other versions, macOS and Linux have not been tested yet."
+        "text": "Version 1.3.0 was tested on Blender 5.2.6 under Windows 11. The extension manifest allows Blender 4.2 and later, but other versions, macOS and Linux have not been tested yet."
       }
     },
     {
@@ -205,7 +215,15 @@
       "name": "Will my laser cutting service accept the DXF?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The file is plain DXF R12 in millimetres with a closed outline, which is the most widely accepted form; an SVG at 1:1 in millimetres is written alongside. R12 files carry no unit setting, so if your software asks for units on import, choose millimetres. It has not yet been uploaded to a specific service's quoting system, so check the first order with them. If they want the outline only, hide or delete every layer except CUT."
+        "text": "The file is plain DXF R12 in millimetres with a closed outline, which is the most widely accepted form; an SVG at 1:1 in millimetres is written alongside. R12 files carry no unit setting, so if your software asks for units on import, choose millimetres. It has not yet been uploaded to a specific service's quoting system, so check the first order with them. If they want the outline only, hide or delete every layer except CUT. For SendCutSend, version 1.3 can write the DXF the way their guidelines ask: choose the SendCutSend preset in the Fabricator section and export. The file then has everything on one layer, dashed bend lines at the bend centres, and no etch marks or text."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it have settings for a specific fabricator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, since version 1.3. The Fabricator section has two presets: Generic (manual entry), which works as in 1.2, and SendCutSend (public guidelines), which enters the inner radius and K from SendCutSend's public bend chart, checks the part against their minimum flange, bend angle and hole rules, and writes the DXF in the style their guidelines ask for. The preset follows their public pages as read on 2 January 2027; it is not made or endorsed by SendCutSend, and their pages can change. Other fabricators are not included yet. For any other shop, use Generic and enter their radius and K yourself."
       }
     }
   ]
@@ -239,7 +257,7 @@
 <main class="wrap">
 
 <section class="hero">
-  <p class="eyebrow">Blender add-on · version 1.2.0</p>
+  <p class="eyebrow">Blender add-on · version 1.3.0</p>
   <h1>Sheet Metal Unfold</h1>
   <p class="lede">Sheet Metal Unfold is a Blender add-on that builds flange-based sheet metal parts with holes and slots, and exports a DXF or SVG flat pattern with K-factor bend allowance, plus a bend table (CSV) for the press brake.</p>
   <ul class="highlights four" aria-label="What it does">
@@ -254,6 +272,9 @@
   </ul>
   <ul class="facts">
     <li><b>Output</b> DXF R12 (mm), SVG (1:1 mm), bend table CSV, parameters JSON with weight</li>
+    <li><b>Start from</b> a new rectangle, or one flat face of a mesh you already have</li>
+    <li><b>K-factor</b> picked by material and R/T, or your shop's value as a fixed K</li>
+    <li><b>Fabricator presets</b> Generic, or SendCutSend from its public bending guidelines (new in 1.3)</li>
     <li><b>AI assistants</b> Use it with Claude and blender-mcp through a documented Python API</li>
     <li><b>Tested</b> Blender 5.2.6, Windows 11</li>
     <li><b>License</b> GPL-3.0-or-later</li>
@@ -267,6 +288,7 @@
   </figure>
   <ul class="toc" aria-label="On this page">
     <li><a href="#video">Demo video</a></li>
+    <li><a href="#shops">New in 1.3: fabricator presets</a></li>
     <li><a href="#ai">Use it from an AI assistant</a></li>
     <li><a href="#new">New in 1.1</a></li>
     <li><a href="#who">Who it is for</a></li>
@@ -296,6 +318,39 @@
       </ol>
       <p class="small muted">Opens on YouTube. Nothing from YouTube is loaded on this page.</p>
     </div>
+  </div>
+</section>
+
+<section id="shops">
+  <h2>New in 1.3: fabricator presets</h2>
+  <p>Version 1.3 adds a <strong>Fabricator</strong> section to the panel. A preset holds a shop's published bending values, checks the part against them, and writes the DXF the way that shop asks for it. Two presets are included:</p>
+  <ul>
+    <li><strong>Generic (manual entry)</strong>: your own inner radius, K-factor and V-die, the same checks and the same five-layer DXF as 1.2. It is the default, and parts from 1.2 open with it. With Generic, the exported DXF, SVG, CSV and JSON are byte-identical to 1.2.0.</li>
+    <li><strong>SendCutSend (public guidelines)</strong>: settings matched to SendCutSend's public bending guidelines and bend chart as read on 2 January 2027 <a href="#src-scs-bend">[3]</a> <a href="#src-scs-lines">[4]</a>. The chart covers mild steel, 304 stainless, 5052 aluminium, copper and brass at the thicknesses it lists.</li>
+  </ul>
+  <ol class="steps plain">
+    <li>
+      <div>
+        <h3>Apply the shop's values</h3>
+        <p>Set the material and thickness, choose the preset, and press <strong>Apply Shop Values</strong>. It copies the chart's inner radius and K-factor (as a fixed K) for that material and thickness. The button next to it also snaps the thickness to the closest listed one. For 1.5 mm mild steel the chart row is 0.059 in (1.499 mm), and the values entered are R 1.600 mm and K 0.40.</p>
+        <p>Checks whose code starts with <code>SHOP_</code> come from the preset. Errors: a flange shorter than the chart's minimum formed flange, a bend angle outside 5° to 130°, a thickness the chart lists as not bent. Warnings: R or K not the chart's, a U-channel whose base is shorter than 2 × the flange, a hole smaller than 50 % of the thickness, a hole closer than half the die width to a bend line. With a chart row, the shop's die and minimum flange replace the generic V-die rules.</p>
+      </div>
+      <figure>
+        <a href="../img/smu-shop.jpg"><img src="../img/smu-shop.jpg" srcset="../img/smu-shop-800.jpg 800w, ../img/smu-shop.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Blender screenshots: the Fabricator section set to SendCutSend (public guidelines) with T 1.499 mm (0.059 in), K 0.40, R 1.600 mm and minimum flange 7.85 mm; a 6 mm flange, and the check ERROR F2 SendCutSend: flange 6.0 below min 7.85 mm (0.309 in)."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>DXF in the shop's style</h3>
+        <p>With the SendCutSend preset, Export writes the DXF as their guidelines ask: everything on layer <code>0</code>, the cut outline and holes continuous, one dashed line (linetype <code>DASHED</code>, colour 1) at the centre of each bend, bends on a common axis joined into one line, no etch marks and no text (the bend angle is entered on their site when ordering), and <code>$INSUNITS</code> = 4 (millimetres) in the header. The SVG, the bend table CSV and the JSON are the same as with Generic.</p>
+      </div>
+      <figure>
+        <a href="../img/smu-shop-dxf.jpg"><img src="../img/smu-shop-dxf.jpg" srcset="../img/smu-shop-dxf-800.jpg 800w, ../img/smu-shop-dxf.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="The flange set to 10 mm, the checks clean, and the exported tray_scs.dxf read back: everything on layer 0, 2 dashed bend lines at the bend centres, 1 closed outline, INSUNITS 4 (mm), no text, flat size 234.5 by 100 mm."></a>
+      </figure>
+    </li>
+  </ol>
+  <div class="note">
+    <p>The SendCutSend preset is not made, approved or endorsed by SendCutSend, and Jinzo Works is not affiliated with them. Their guidelines and chart can change, so check their site before you order; their own review of your file decides. A file from the add-on has not yet been uploaded to their quoting system. Not checked: maximum flange length, part size limits and bend length limits, which the pages read do not give as a single number.</p>
   </div>
 </section>
 
@@ -357,7 +412,8 @@ print(smu.help())</code></pre>
 <section id="who">
   <h2>Who it is for</h2>
   <p>People who already model in Blender and need a part cut from sheet and bent: an electronics enclosure, a tray or a box with walls on all four sides, a bracket, a chassis panel for an installation. You draw the part as a base plate with flanges, and the add-on gives you the flat blank that a laser or punch cuts, with the bend lines in the right places, and a table that tells the press-brake operator what to bend and where.</p>
-  <p>It is probably not for you if you already work in a CAD program with a sheet metal environment, or if you need to unfold a mesh that was modelled some other way (an imported STL, a sculpt, a shape built with modifiers). The add-on only unfolds parts it built itself, because that is the only way it can know the thickness, the bend radius and which faces are bends.</p>
+  <p>If you already have a mesh, you can start the part from one of its flat faces and add the flanges in the add-on.</p>
+  <p>It is probably not for you if you already work in a CAD program with a sheet metal environment, or if you need to unfold a folded mesh that was modelled some other way (an imported STL, a sculpt, a shape built with modifiers). The add-on only unfolds parts it built itself, because that is the only way it can know the thickness, the bend radius and which faces are bends.</p>
 </section>
 
 <section id="how">
@@ -365,9 +421,12 @@ print(smu.help())</code></pre>
   <ol class="steps">
     <li>
       <div>
-        <h3>Start a base plate</h3>
-        <p>Open the <strong>Sheet Metal</strong> tab in the 3D Viewport sidebar (<kbd>N</kbd>). Use <strong>New Rectangle Plate</strong>, or select one flat face of an existing mesh in Edit Mode and use <strong>Plate from Selected Face</strong>. The source mesh is not changed.</p>
+        <h3>Start a base plate, new or from your mesh</h3>
+        <p>You can start from a mesh you already have: select one flat face in Edit Mode and press <strong>Plate from Selected Face</strong>. The outline of that face, with any number of straight edges, becomes the base plate of a new part, and the source mesh is not changed. A face that is slightly out of plane is projected flat, with a warning.</p>
+        <p>Both buttons are in the <strong>Sheet Metal</strong> tab of the 3D Viewport sidebar (<kbd>N</kbd>); <strong>New Rectangle Plate</strong> starts from a rectangle instead.</p>
         <p>Set the thickness, the inner bend radius and the material. The material picks a starting K-factor and the density for the weight (mild steel, stainless SUS304, aluminium 5052, copper C1100, brass C2600, acrylic for line-heater bending, or custom).</p>
+        <p>The K-factor is set in the same <strong>Part</strong> section. By default (<strong>K-factor: Table (rule of thumb)</strong>) it is picked from the material and the ratio of inner radius to thickness, R/T: for example 0.43 for mild steel with R/T from 1 to 3. To use your shop's value, choose <strong>Fixed value</strong> and type it in the <strong>K</strong> field. <strong>BA Adjust (mm)</strong> adds a correction to every bend allowance. The full table is in the FAQ: <a href="#faq-k">Which K-factor should I use, and how do I set it?</a></p>
+        <p>With a fabricator preset (new in 1.3), <strong>Apply Shop Values</strong> enters the shop's published inner radius and K for the material and thickness instead.</p>
       </div>
       <figure>
         <a href="../img/smu-ui.jpg"><img src="../img/smu-ui.jpg" srcset="../img/smu-ui-800.jpg 800w, ../img/smu-ui.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Blender screenshot: the Sheet Metal Unfold panel in the sidebar with material, thickness, inner radius, dimension mode, K-factor mode and relief settings, next to a tray and its flat preview."></a>
@@ -449,7 +508,7 @@ side to side: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
   <p class="small"><a href="../samples/chassis.dxf" download>chassis.dxf</a> · <a href="../samples/chassis_bends.csv" download>chassis_bends.csv</a></p>
 
   <div class="note">
-    <p>The bend formulas are checked in the add-on's unit tests against SendCutSend's published example for a 5052 aluminium part with a 6 in base and two 2 in flanges (BA 0.1326 in, BD 0.1274 in, flat length 9.7452 in), and against hand calculations like the ones above. That makes the arithmetic right; it does not make K right for your shop. See <a href="#faq-k">Which K-factor should I use?</a></p>
+    <p>The bend formulas are checked in the add-on's unit tests against SendCutSend's published example for a 5052 aluminium part with a 6 in base and two 2 in flanges (BA 0.1326 in, BD 0.1274 in, flat length 9.7452 in), and against hand calculations like the ones above. That makes the arithmetic right; it does not make K right for your shop. See <a href="#faq-k">Which K-factor should I use, and how do I set it?</a></p>
   </div>
 </section>
 
@@ -614,16 +673,27 @@ side to side: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
   </details>
 
   <details id="faq-k" open>
-    <summary>Which K-factor should I use?</summary>
+    <summary>Which K-factor should I use, and how do I set it?</summary>
     <div class="answer">
-      <p>The one your shop measured. The default comes from a generic air-bending table: 0.33 / 0.38 / 0.40 for aluminium / steel / stainless when R/T is below 1, 0.40 / 0.43 / 0.45 for R/T from 1 to 3, and 0.50 above that. Real values depend on the machine, the die and the material batch. Ask the shop for their K or bend deduction, or bend a test strip, and enter it as a fixed K or as a BA adjustment. A DIN 6935 based mode is included but has not been checked against the paid standard text.</p>
+      <p>Use the K your shop measured or publishes: in the Part section of the panel, set K-factor to Fixed value and enter it in the K field. Without one, the default mode, Table (rule of thumb), picks K from the material and R/T (inner radius ÷ thickness) using a generic air-bending table.</p>
+      <p>The table: for R/T below 1, from 1 to 3, and above 3, aluminium 5052, copper and brass use 0.33 / 0.40 / 0.50, mild steel 0.38 / 0.43 / 0.50, and stainless 0.40 / 0.45 / 0.50. Acrylic for line-heater bending uses 0.5, which is an assumption, and Custom uses 0.44.</p>
+      <p>Real values depend on the machine, the die and the material batch, so ask the shop for their K or bend deduction, or bend a test strip. BA Adjust (mm) adds a fixed correction to every bend allowance instead. A DIN 6935 based mode is included but has not been checked against the paid standard text.</p>
+      <p>For SendCutSend, the fabricator preset in version 1.3 enters the inner radius and K from their bend chart for you: choose it in the Fabricator section and press Apply Shop Values.</p>
+    </div>
+  </details>
+
+  <details id="faq-k-test" open>
+    <summary>How do I work out K from a test bend?</summary>
+    <div class="answer">
+      <p>Bend one strip to 90° with the shop's tooling, then K = (BA / θ − R) / T, with θ in radians. Get BA from your measurements: BA = flat length − leg 1 − leg 2 + 2 · OSSB, where the legs are measured on the outside after bending, the flat length before, and OSSB = tan(θ/2) · (R + T). Enter the result as a Fixed value.</p>
     </div>
   </details>
 
   <details open>
-    <summary>Can it unfold a mesh I already modelled, or an STL?</summary>
+    <summary>Can I start from a mesh I already modelled, or unfold an STL?</summary>
     <div class="answer">
-      <p>No. It unfolds parts built with its own base plate and flange tools. Detecting thickness, bend faces and inner/outer pairs on an arbitrary mesh reliably is a separate problem, and a wrong guess would give a wrong blank without warning. You can, however, start from one flat face of an existing mesh (Plate from Selected Face) and add flanges to it.</p>
+      <p>You can start from one: select a flat face of the existing mesh in Edit Mode and use Plate from Selected Face, and that face becomes the base plate you add flanges to. The source mesh is not changed.</p>
+      <p>What it cannot do is unfold a folded mesh or an STL made some other way. Detecting thickness, bend faces and inner/outer pairs on an arbitrary mesh reliably is a separate problem, and a wrong guess would give a wrong blank without warning.</p>
     </div>
   </details>
 
@@ -651,7 +721,7 @@ side to side: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
   <details open>
     <summary>Which Blender versions does it work with?</summary>
     <div class="answer">
-      <p>Version 1.2.0 was tested on Blender 5.2.6 under Windows 11. The extension manifest allows Blender 4.2 and later, but other versions, macOS and Linux have not been tested yet.</p>
+      <p>Version 1.3.0 was tested on Blender 5.2.6 under Windows 11. The extension manifest allows Blender 4.2 and later, but other versions, macOS and Linux have not been tested yet.</p>
     </div>
   </details>
 
@@ -666,6 +736,15 @@ side to side: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
     <summary>Will my laser cutting service accept the DXF?</summary>
     <div class="answer">
       <p>The file is plain DXF R12 in millimetres with a closed outline, which is the most widely accepted form; an SVG at 1:1 in millimetres is written alongside. R12 files carry no unit setting, so if your software asks for units on import, choose millimetres. It has not yet been uploaded to a specific service's quoting system, so check the first order with them. If they want the outline only, hide or delete every layer except <code>CUT</code>.</p>
+      <p>For SendCutSend, version 1.3 can write the DXF the way their guidelines ask: choose the SendCutSend preset in the Fabricator section and export. The file then has everything on one layer, dashed bend lines at the bend centres, and no etch marks or text.</p>
+    </div>
+  </details>
+
+  <details id="faq-shops" open>
+    <summary>Does it have settings for a specific fabricator?</summary>
+    <div class="answer">
+      <p>Yes, since version 1.3. The Fabricator section has two presets: Generic (manual entry), which works as in 1.2, and SendCutSend (public guidelines), which enters the inner radius and K from SendCutSend's public bend chart, checks the part against their minimum flange, bend angle and hole rules, and writes the DXF in the style their guidelines ask for.</p>
+      <p>The preset follows their public pages as read on 2 January 2027; it is not made or endorsed by SendCutSend, and their pages can change. Other fabricators are not included yet. For any other shop, use Generic and enter their radius and K yourself.</p>
     </div>
   </details>
 </section>
@@ -675,20 +754,21 @@ side to side: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
   <ul>
     <li>The default K-factor comes from a generic rule-of-thumb table. Real allowances depend on your shop's machine, tooling and material. Do a test bend with your shop, then enter the calibrated K or a BA adjustment before ordering parts.</li>
     <li>The hole-distance and weight figures are rules of thumb and nominal densities. Your shop's own rules come first.</li>
-    <li>It unfolds parts built with the add-on. It does not analyse arbitrary meshes.</li>
+    <li>It unfolds parts built with the add-on; a part can start from one flat face of an existing mesh. It does not analyse or unfold arbitrary meshes.</li>
     <li>Holes go on flat areas only. There are no countersinks, threads, extruded holes or louvres.</li>
     <li>Not supported: hems (180°), bends that change width, cones, twists and flanges added sideways on other flanges. It does no springback compensation and no bend sequence planning.</li>
     <li>3D collision checks cover straight sections only, not the bend arcs.</li>
     <li>Acrylic: no reliable published allowance for line-heater bending was found, so K = 0.5 is an assumption. Calibrate with a test strip.</li>
     <li>Tested on Windows 11 with Blender 5.2.6. The extension manifest allows Blender 4.2+, but other versions, macOS and Linux have not been tested.</li>
     <li>The DXF has not yet been run through a specific cutting service's quoting system.</li>
+    <li>The SendCutSend preset follows their public pages as read on 2 January 2027 and can go out of date; it does not check maximum flange length, part size or bend length limits. It is not endorsed by SendCutSend.</li>
   </ul>
 </section>
 
 <section id="install">
   <h2>Install</h2>
   <ol>
-    <li>Download the zip (<code>sheet_metal_unfold-1.2.0.zip</code>) from your Gumroad receipt. Do not unzip it.</li>
+    <li>Download the zip (<code>sheet_metal_unfold-1.3.0.zip</code>) from your Gumroad receipt. Do not unzip it.</li>
     <li>In Blender, open <strong>Edit → Preferences → Get Extensions</strong>, open the menu at the top right, choose <strong>Install from Disk…</strong> and pick the zip.</li>
     <li>In the 3D Viewport press <kbd>N</kbd> and open the <strong>Sheet Metal</strong> tab.</li>
   </ol>
@@ -698,6 +778,8 @@ side to side: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
 <section id="changelog">
   <h2>Version and changelog</h2>
   <dl class="changelog">
+    <dt>1.3.0 — 2 January 2027</dt>
+    <dd>Fabricator presets in a new Fabricator section: Generic (manual entry), the 1.2 behaviour and the default, and SendCutSend (public guidelines), with rows of their bend chart for mild steel, 304 stainless, 5052 aluminium, copper and brass. Apply Shop Values copies the chart's inner radius and K, optionally snapping the thickness. Shop checks (<code>SHOP_</code> codes): minimum formed flange, bend angle 5° to 130°, thicknesses not bent, R or K not the chart's, U-channel proportions, small holes, holes near a bend line, bends on a common axis. A DXF in SendCutSend's style: one layer, dashed bend lines at the bend centres, common-axis bends joined, no etch marks or text, <code>$INSUNITS</code> = 4. New API functions <code>smu.shops()</code> and <code>smu.apply_shop()</code>. With Generic, the panel, the calculations and the exported files are the same as in 1.2.0.</dd>
     <dt>1.2.0 — 1 January 2027</dt>
     <dd>A Python API for scripts and AI assistants (<code>import bl_ext.user_default.sheet_metal_unfold.api as smu</code>): lengths in mm, JSON results, JSON Schema checks, error codes, a built-in guide (<code>smu.help()</code>, also in Japanese) and <code>smu.describe()</code> for every schema. Operators for places where only <code>bpy</code> can be imported, such as blender-mcp's safe mode: <code>bpy.ops.smu.api_call</code> and <code>bpy.ops.smu.api_help</code>. The add-on still opens no network connection. The panel, the calculations and the exported files are the same as in 1.1.0.</dd>
     <dt>1.1.0 — 31 December 2026</dt>
@@ -709,7 +791,7 @@ side to side: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
     <dt>0.1.0 — 17 December 2026</dt>
     <dd>First version: flange-built parts, K-factor bend allowance, DXF R12 and bend table CSV, checks.</dd>
   </dl>
-  <p class="updated">Last updated: 1 January 2027</p>
+  <p class="updated">Last updated: 2 January 2027</p>
 </section>
 
 <section id="buy">
@@ -735,6 +817,8 @@ side to side: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
   <ol class="sources">
     <li id="src-wiki">Wikipedia, Bending (metalworking). <a href="https://en.wikipedia.org/wiki/Bending_(metalworking)">https://en.wikipedia.org/wiki/Bending_(metalworking)</a></li>
     <li id="src-scs">SendCutSend, guide to calculating bend allowance and bend deduction (5052 example: T 0.080 in, R 0.050 in, K 0.43, BA 0.1326 in, BD 0.1274 in, flat 9.7452 in). <a href="https://sendcutsend.com/blog/guide-to-calculating-bend-allowance-and-bend-deduction/">https://sendcutsend.com/blog/guide-to-calculating-bend-allowance-and-bend-deduction/</a></li>
+    <li id="src-scs-bend">SendCutSend, bending guidelines (read 2 January 2027), used for the fabricator preset. <a href="https://sendcutsend.com/guidelines/bending/">https://sendcutsend.com/guidelines/bending/</a> — bending calculator and bend chart: <a href="https://sendcutsend.com/bending-calculator/">https://sendcutsend.com/bending-calculator/</a></li>
+    <li id="src-scs-lines">SendCutSend, why aren't my bend lines showing up (read 2 January 2027). <a href="https://sendcutsend.com/faq/why-arent-my-bend-lines-showing-up">https://sendcutsend.com/faq/why-arent-my-bend-lines-showing-up</a></li>
   </ol>
 </section>
 
@@ -745,6 +829,7 @@ side to side: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
     <p>Jinzo Works · <a href="../">All add-ons</a> · <a href="../tube-bend-exporter/">Tube Bend Exporter</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a></p>
     <p>All parts, numbers, DXF, SVG and CSV on this page come from the add-on's own output. The 3D images are renders of those parts; the dashed lines drawn on the steel mark the bend centre lines.</p>
     <p>Blender is a trademark of the Blender Foundation. Jinzo Works is not affiliated with or endorsed by the Blender Foundation. Claude is a trademark of Anthropic. blender-mcp is an independent open-source project. Jinzo Works is not affiliated with or endorsed by either.</p>
+    <p>Jinzo Works is not affiliated with or endorsed by SendCutSend. The fabricator preset follows their public guidelines.</p>
   </div>
 </footer>
 

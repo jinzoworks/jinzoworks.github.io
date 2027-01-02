@@ -36,7 +36,7 @@
   "softwareRequirements": "Blender 4.2 o posterior (probado en Blender 5.2.6)",
   "softwareVersion": "0.1.3",
   "datePublished": "2026-12-31",
-  "dateModified": "2026-12-31",
+  "dateModified": "2027-01-02",
   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
   "url": "https://jinzoworks.github.io/es/tube-bend-exporter/",
   "image": "https://jinzoworks.github.io/img/tube-complex.jpg",
@@ -148,6 +148,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Realiza una prueba aproximada de autointersección (el tubo contra sí mismo: tramos de la línea central más cercanos que el diámetro, ignorando los vecinos a lo largo de la trayectoria). No conoce la máquina, las matrices, el suelo ni la mordaza, así que no se comprueban las colisiones durante el curvado."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo sé que los datos de curvado son correctos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Los números se comprueban con cálculos a mano y con un recálculo independiente, pero los datos exportados todavía no se han probado en una curvadora de tubos real. La pata de mesa de dos curvas coincide exactamente con el cálculo a mano (longitud de corte 1901.372 mm), y al recalcular el armazón de silla de ocho curvas a partir de su archivo XYZ, con un script que no usa el código del complemento, se obtienen los mismos avances, rotaciones, ángulos y longitud de corte hasta 0.001. La recuperación elástica, el alargamiento y el sentido de rotación de su máquina siguen necesitando una curva de prueba."
       }
     },
     {
@@ -339,8 +347,10 @@
   <p>Longitud de corte de <strong>3945.090 mm</strong> frente a una trayectoria de esquinas vivas de 4103.327 mm; masa estimada de 2.992 kg. No se detectó autocolisión.</p>
   <p class="small"><a href="../../samples/ChairFrame_lra.csv" download>ChairFrame_lra.csv</a> · <a href="../../samples/ChairFrame_xyz.csv" download>ChairFrame_xyz.csv</a> · <a href="../../samples/ChairFrame_report_en.txt" download>ChairFrame_report_en.txt</a></p>
 
-  <div class="note">
-    <p>El núcleo de cálculo tiene 33 pruebas unitarias, y el complemento superó una prueba de humo de 42 pasos dentro de Blender 5.2.6 en Windows 11. Todavía no se ha probado en una curvadora de tubos real. Verifique la primera pieza con una curva de prueba o con la simulación de la propia máquina.</p>
+  <div class="note" id="verification">
+    <p><strong>Cómo se comprueban los números.</strong> La pata de mesa de arriba se puede calcular a mano, y la exportación coincide exactamente con el cálculo a mano. Para el armazón de silla, recalculamos cada avance, rotación y ángulo y la longitud de corte a partir de su archivo XYZ con un script independiente que no usa el código del complemento: las 8 curvas, el último tramo recto y la longitud de corte de 3945.090 mm coinciden hasta 0.001.</p>
+    <p>Las 33 pruebas unitarias del núcleo de cálculo incluyen casos calculados a mano (una L de 90°, una curva de 45°, formas en U y en S, una rotación de +90° entre planos) y una ida y vuelta con tubos aleatorios: los puntos de esquina reconstruidos a partir de los datos LRA coinciden con los XYZ hasta 6 decimales. El complemento también superó una prueba de humo de 42 pasos dentro de Blender 5.2.6 en Windows 11.</p>
+    <p><strong>Lo que aún no está comprobado.</strong> Todavía no se ha probado en una curvadora de tubos real, así que la recuperación elástica, el alargamiento del tubo y el sentido de rotación de su máquina no están cubiertos por estas comprobaciones. Verifique la primera pieza con una curva de prueba o con la simulación de la propia máquina.</p>
   </div>
 </section>
 
@@ -462,6 +472,13 @@ Checks:
     </div>
   </details>
 
+  <details id="faq-verified" open>
+    <summary>¿Cómo sé que los datos de curvado son correctos?</summary>
+    <div class="answer">
+      <p>Los números se comprueban con cálculos a mano y con un recálculo independiente, pero los datos exportados todavía no se han probado en una curvadora de tubos real. La pata de mesa de dos curvas coincide exactamente con el cálculo a mano (longitud de corte 1901.372 mm), y al recalcular el armazón de silla de ocho curvas a partir de su archivo XYZ, con un script que no usa el código del complemento, se obtienen los mismos avances, rotaciones, ángulos y longitud de corte hasta 0.001. La recuperación elástica, el alargamiento y el sentido de rotación de su máquina siguen necesitando una curva de prueba.</p>
+    </div>
+  </details>
+
   <details open>
     <summary>¿Con qué versiones de Blender funciona?</summary>
     <div class="answer">
@@ -486,7 +503,7 @@ Checks:
     <li>Las curvas suaves no se ajustan; solo se usan los puntos de control o de anclaje, como esquinas.</li>
     <li>No hay orientación absoluta para la primera curva; en las máquinas que necesitan el giro inicial de la pieza hay que ajustarlo a mano.</li>
     <li>La comprobación de autointersección es sencilla. No se comprueban las colisiones con la máquina ni con el utillaje.</li>
-    <li>Probado en Windows 11 con Blender 5.2.6. Otras versiones de Blender, macOS y Linux no se han probado. Todavía no se ha probado en una curvadora real.</li>
+    <li>Probado en Windows 11 con Blender 5.2.6. Otras versiones de Blender, macOS y Linux no se han probado. Todavía no se ha probado en una curvadora real; los números se comprueban con cálculos a mano y un recálculo independiente (<a href="#verification">véase arriba</a>).</li>
   </ul>
 </section>
 
@@ -512,7 +529,7 @@ Checks:
     <dt>0.1.0 — 17 de diciembre de 2026</dt>
     <dd>Primera versión: LRA, XYZ, longitud de corte, comprobaciones, vista previa, informe en inglés y japonés.</dd>
   </dl>
-  <p class="updated">Última actualización: 31 de diciembre de 2026</p>
+  <p class="updated">Última actualización: 2 de enero de 2027</p>
 </section>
 
 <section id="buy">

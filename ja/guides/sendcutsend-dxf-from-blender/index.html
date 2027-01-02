@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blender で作った板金部品を DXF で SendCutSend に入稿する | Jinzo Works</title>
-<meta name="description" content="送るのは展開図で、曲げた状態のモデルではありません。Sheet Metal Unfold で Blender から曲げの中心線つきの原寸（1:1）の DXF の展開図を出し、SendCutSend の曲げの値に合わせ、アップロードの前に画層を整理する方法。">
+<meta name="description" content="送るのは曲げた形のモデルではなく展開図です。Sheet Metal Unfold で、曲げの中心線の入った原寸（1:1）の DXF の展開図を Blender から出す方法。バージョン 1.3 の SendCutSend の設定は、先方の曲げ半径と K 係数を入れ、先方の手引きどおりに DXF を書き出します。">
 <link rel="canonical" href="https://jinzoworks.github.io/ja/guides/sendcutsend-dxf-from-blender/">
 <link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/sendcutsend-dxf-from-blender/">
 <link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/sendcutsend-dxf-from-blender/">
@@ -29,7 +29,7 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Blender で作った板金部品を DXF で SendCutSend に入稿する",
-  "description": "送るのは展開図で、曲げた状態のモデルではありません。Sheet Metal Unfold で Blender から曲げの中心線つきの原寸（1:1）の DXF の展開図を出し、SendCutSend の曲げの値に合わせ、アップロードの前に画層を整理する方法。",
+  "description": "送るのは曲げた形のモデルではなく展開図です。Sheet Metal Unfold で、曲げの中心線の入った原寸（1:1）の DXF の展開図を Blender から出す方法。バージョン 1.3 の SendCutSend の設定は、先方の曲げ半径と K 係数を入れ、先方の手引きどおりに DXF を書き出します。",
   "inLanguage": "ja",
   "datePublished": "2027-01-02",
   "dateModified": "2027-01-02",
@@ -71,7 +71,7 @@
       "name": "SendCutSend に出すとき、K 係数はどの値を使えばよい？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "先方の曲げの計算ツールに載っている、その材料と板厚の値を、先方の内側の曲げ半径と一緒に使います。Sheet Metal Unfold には固定の K として入れます。一般的な K のままだと、展開図が先方のプレスブレーキで曲げた結果と合わないことがあります。"
+        "text": "先方の曲げの表に載っている、その材料と板厚の値を、先方の内側の曲げ半径と一緒に使います。Sheet Metal Unfold 1.3 では、SendCutSend の設定を選んで「業者の値を入れる」（Apply Shop Values）を押すと両方が入ります。それ以外の場合は、固定の K として手で入れます。一般的な K のままだと、展開図が先方のプレスブレーキで曲げた結果と合わないことがあります。"
       }
     },
     {
@@ -79,7 +79,7 @@
       "name": "ほかのレーザー加工の業者でも同じ？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "考え方は同じです。加工先の K か曲げ控除を使い、閉じた切断の外形と曲げの中心線を入れた原寸（1:1）の展開図を送ります。画層、色、線種の規則は業者ごとに違うので、先方の規則を読んでください。外形だけが必要な業者なら、CUT 以外の画層をすべて削除します。"
+        "text": "考え方は同じです。加工先の K か曲げ控除を使い、閉じた切断の外形と曲げの中心線を入れた原寸（1:1）の展開図を送ります。Sheet Metal Unfold の加工業者の設定は SendCutSend の分だけなので、ほかの業者には「汎用」を使い、先方の曲げ半径と K を自分で入れてください。画層、色、線種の規則は業者ごとに違うので、先方の規則を読んでください。外形だけが必要な業者なら、CUT 以外の画層をすべて削除します。"
       }
     },
     {
@@ -123,9 +123,9 @@
 <section class="hero">
   <p class="eyebrow">ガイド · レーザー切断と曲げの加工サービス</p>
   <h1>Blender で作った板金部品を DXF で SendCutSend に入稿するには？</h1>
-  <p class="lede">送るのは展開図で、曲げた状態のモデルではありません。SendCutSend の曲げ加工の手引きは、原寸（1:1）の展開図の 2D ファイルで、切断線を実線にし、各曲げの中心に破線の曲げ線を入れることを求めています。Sheet Metal Unfold は、その展開図を Blender から mm 単位の DXF R12 で書き出し、曲げの中心線を K 係数から求めた位置に配置します。先に、板厚、内側の曲げ半径、K を、SendCutSend がその材料について載せている値に合わせ、アップロードの前に画層を整理してください。</p>
+  <p class="lede">送るのは曲げた形のモデルではなく展開図です。SendCutSend の曲げの手引きは、原寸（1:1）の展開図の 2D ファイルで、切断線は実線、曲げごとにその中心に破線の曲げ線を入れるよう求めています。Sheet Metal Unfold は、その展開図を Blender から mm 単位の DXF R12 で書き出し、曲げの中心線は K 係数から位置を決めます。バージョン 1.3 からは、SendCutSend の設定を選ぶと、材料と板厚に応じて先方の曲げの表の内側の曲げ半径と K が入り、部品を先方の規則で検査し、先方の手引きどおりの DXF（1 画層、曲げの中心に破線の曲げ線、余計な印や文字なし）を書き出します。</p>
   <ul class="facts">
-    <li><b>アドオン</b> <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a> 1.2.0</li>
+    <li><b>アドオン</b> <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a> 1.3.0</li>
     <li><b>手引きを確認した日</b> 2027 年 1 月 2 日</li>
   </ul>
 </section>
@@ -133,32 +133,40 @@
 <section id="steps">
   <h2>手順</h2>
   <ol>
-    <li><strong>加工サービスが扱っている材料と板厚を選ぶ。</strong>SendCutSend が曲げるのは曲げ加工の表に載っている板厚だけで、曲げ半径の指定には対応していません。その材料と板厚を先方の曲げの計算ツールで調べ、内側の曲げ半径と K 係数を控えます。</li>
-    <li><strong>その値をアドオンに入れる。</strong>「板金」（Sheet Metal）のパネルで板厚と内側の曲げ半径を設定し、K 係数の決め方を「固定値」（Fixed value）にして先方の K を入れます。アドオンの既定の K は一般的な目安の表から取った値で、加工先の値ではありません。</li>
-    <li><strong>部品を作り、チェックを読む。</strong>フランジ、穴、長穴を加え、「展開図を表示」（Show Flat Pattern）を押し、チェックで指摘された点を直します。曲げ角は、加工サービスが曲げられる範囲（先方の手引きでは 5°〜130°）に収めます。</li>
-    <li><strong>書き出す。</strong>「DXF と曲げ表を書き出し」（Export DXF + Bend Table）で、mm で原寸（1:1）の <code>part.dxf</code>（と <code>part.svg</code>）を書き出します。</li>
-    <li><strong>先方の規則に合わせてファイルを整え</strong>（下の表）、mm でアップロードし、展開の寸法を先方の曲げの計算ツールと照らし合わせます。</li>
+    <li><strong>先方が扱う材料と板厚を選ぶ。</strong>SendCutSend が曲げるのは曲げの表に載っている板厚だけで、曲げ半径の指定には対応していません。設定には、軟鋼、304 ステンレス、5052 アルミ、銅、真鍮の表が入っています。</li>
+    <li><strong>設定を選び、値を入れる。</strong>「板金」（Sheet Metal）のパネルで材料と板厚を決め、<strong>加工業者</strong>（Fabricator）の欄で<strong>SendCutSend（公開の手引き）</strong>（SendCutSend (public guidelines)）を選び、<strong>業者の値を入れる</strong>（Apply Shop Values）を押します。先方の内側の曲げ半径と K が固定の K として入ります。隣のボタンでは、板厚も表にあるいちばん近い値に合わせます。板厚 1.5 mm の軟鋼なら 0.059 in（1.499 mm）、R 1.600 mm、K 0.40 です。</li>
+    <li><strong>部品を作り、検査の結果を読む。</strong>フランジ、穴、長穴を足し、「展開図を表示」（Show Flat Pattern）を押して、検査で出た点を直します。コードが <code>SHOP_</code> で始まる検査は先方の手引きによる物で、先方の最小フランジ長より短いフランジと、5° から 130° の範囲外の曲げ角はエラー、小さすぎる穴や曲げ線に近すぎる穴は警告になります。</li>
+    <li><strong>書き出す。</strong>「DXF と曲げ表を書き出し」（Export DXF + Bend Table）で、先方の書き方（下の表）の <code>part.dxf</code>、<code>part.svg</code>、曲げ表を、mm で原寸（1:1）で書き出します。</li>
+    <li><strong>mm 単位でアップロードし</strong>、注文のときに先方のサイトで曲げ角を入れ、展開の寸法を先方の曲げの計算ツールで確かめます。</li>
   </ol>
 </section>
 
 <section id="match">
   <h2>先方の手引きが求めることと、アドオンが書き出すもの</h2>
-  <p>2027 年 1 月 2 日に確認した SendCutSend の手引き <a href="#src-scs-bend">[1]</a> <a href="#src-scs-lines">[2]</a> と、Sheet Metal Unfold 1.2 の DXF の比較：</p>
-  <div class="table-scroll">
+  <p>2027 年 1 月 2 日に確認した SendCutSend の手引き <a href="#src-scs-bend">[1]</a> <a href="#src-scs-lines">[2]</a> と、Sheet Metal Unfold 1.3 が SendCutSend の設定と汎用の設定で書き出す DXF の比較：</p>
+  <div class="table-scroll narrow">
     <table>
-      <thead><tr><th>先方の手引き</th><th>Sheet Metal Unfold 1.2 DXF</th><th>すること</th></tr></thead>
+      <thead><tr><th>先方の手引き</th><th>SendCutSend の設定（1.3）</th></tr></thead>
       <tbody>
-        <tr><td>原寸（1:1）の展開図、インチか mm</td><td>原寸（1:1）、mm（R12 には単位の設定がない）</td><td>アップロードのときに mm を選ぶ</td></tr>
-        <tr><td>切断線は実線</td><td>外形、穴、長穴は <code>CUT</code> の画層に実線で</td><td>なし</td></tr>
-        <tr><td>各曲げの中心に破線の曲げ線</td><td>曲げの中心線は <code>BEND_UP</code>（破線）と <code>BEND_DOWN</code>（一点鎖線）に</td><td><code>BEND_DOWN</code> の線を破線の線種にする</td></tr>
-        <tr><td>切断線と曲げ線だけ</td><td><code>ETCH</code>（曲げ線の両端のマーク）と <code>TEXT</code>（曲げごとの注記）もある</td><td><code>ETCH</code> と <code>TEXT</code> の画層を削除する</td></tr>
-        <tr><td>すべての図形を同じ画層に</td><td>画層が 5 つ</td><td>残った線を 1 つの画層に移す</td></tr>
+        <tr><td>原寸（1:1）の展開図、インチか mm</td><td>原寸（1:1）、ミリメートル。ヘッダーに <code>$INSUNITS</code> = 4（mm）</td></tr>
+        <tr><td>切断線は実線</td><td>外形、穴、長穴は実線</td></tr>
+        <tr><td>各曲げの中心に破線の曲げ線</td><td>曲げごとにその中心に <code>DASHED</code> の線を 1 本。同じ軸の上の曲げは 1 本の線にまとめる</td></tr>
+        <tr><td>切断線と曲げ線だけ</td><td>切断線と曲げ線だけ</td></tr>
+        <tr><td>すべての図形を同じ画層に</td><td>すべて画層 <code>0</code></td></tr>
       </tbody>
     </table>
   </div>
-  <p>これらの編集は、DXF を開ける 2D CAD ならどれでもできます。元の書き出しのファイルは残しておいてください。<code>TEXT</code> の曲げの注記と曲げ表の CSV は、注文の確認に引き続き役立ちます。加工業者ごとの設定への対応は、次のバージョンで予定しています（準備中）。</p>
+  <p>汎用の設定の場合、標準の 5 画層の DXF は、アップロードの前に次のように直します。</p>
+  <ul>
+    <li><code>BEND_DOWN</code> の線を破線の線種にする</li>
+    <li><code>ETCH</code> と <code>TEXT</code> の画層を削除する</li>
+    <li>残った線を 1 つの画層に移す</li>
+    <li>アップロードのときに mm を選ぶ</li>
+  </ul>
+  <p>SendCutSend の設定なら、ファイルを直す必要はありません。汎用の場合は、DXF を開ける 2D CAD で上の直しができます。書き出した元のファイルは残しておきましょう。<code>TEXT</code> の曲げの注記と曲げ表の CSV は、注文の確認に役立ちます。</p>
+  <p>この設定は、先方のフランジの最大長、部品の大きさの上限、曲げの長さの上限は検査しません。読んだページに 1 つの数値として書かれていなかったためです。</p>
   <div class="note">
-    <p>アドオンで作ったファイルを SendCutSend の見積もりシステムにアップロードしたことはまだないので、最初の注文は確認のつもりで扱ってください。先方の手引きは変わることがあります。注文の前に最新のページを読んでください。SendCutSend は Jinzo Works と提携しておらず、このアドオンを審査してもいません。</p>
+    <p>アドオンで作ったファイルを SendCutSend の見積もりのシステムに上げたことはまだないので、最初の注文は確認のつもりで出してください。この設定は 2027 年 1 月 2 日に確認した先方の公開のページに沿った物で、手引きは変わることがあります。注文の前に最新のページを読んでください。SendCutSend は Jinzo Works と提携しておらず、このアドオンを確認も推奨もしていません。</p>
   </div>
 </section>
 
@@ -175,14 +183,14 @@
   <details open>
     <summary>SendCutSend に出すとき、K 係数はどの値を使えばよい？</summary>
     <div class="answer">
-      <p>先方の曲げの計算ツールに載っている、その材料と板厚の値を、先方の内側の曲げ半径と一緒に使います。Sheet Metal Unfold には固定の K として入れます。一般的な K のままだと、展開図が先方のプレスブレーキで曲げた結果と合わないことがあります。</p>
+      <p>先方の曲げの表に載っている、その材料と板厚の値を、先方の内側の曲げ半径と一緒に使います。Sheet Metal Unfold 1.3 では、SendCutSend の設定を選んで「業者の値を入れる」（Apply Shop Values）を押すと両方が入ります。それ以外の場合は、固定の K として手で入れます。一般的な K のままだと、展開図が先方のプレスブレーキで曲げた結果と合わないことがあります。</p>
     </div>
   </details>
 
   <details open>
     <summary>ほかのレーザー加工の業者でも同じ？</summary>
     <div class="answer">
-      <p>考え方は同じです。加工先の K か曲げ控除を使い、閉じた切断の外形と曲げの中心線を入れた原寸（1:1）の展開図を送ります。画層、色、線種の規則は業者ごとに違うので、先方の規則を読んでください。外形だけが必要な業者なら、<code>CUT</code> 以外の画層をすべて削除します。</p>
+      <p>考え方は同じです。加工先の K か曲げ控除を使い、閉じた切断の外形と曲げの中心線を入れた原寸（1:1）の展開図を送ります。Sheet Metal Unfold の加工業者の設定は SendCutSend の分だけなので、ほかの業者には「汎用」を使い、先方の曲げ半径と K を自分で入れてください。画層、色、線種の規則は業者ごとに違うので、先方の規則を読んでください。外形だけが必要な業者なら、<code>CUT</code> 以外の画層をすべて削除します。</p>
     </div>
   </details>
 

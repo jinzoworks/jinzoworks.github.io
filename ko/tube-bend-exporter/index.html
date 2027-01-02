@@ -36,7 +36,7 @@
   "softwareRequirements": "Blender 4.2 이상(Blender 5.2.6에서 테스트)",
   "softwareVersion": "0.1.3",
   "datePublished": "2026-12-31",
-  "dateModified": "2026-12-31",
+  "dateModified": "2027-01-02",
   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
   "url": "https://jinzoworks.github.io/ko/tube-bend-exporter/",
   "image": "https://jinzoworks.github.io/img/tube-complex.jpg",
@@ -148,6 +148,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "간이 자기 교차 검사를 실행합니다(파이프와 파이프 자신, 지름보다 가까운 중심선 구간을 확인하며, 경로상 이웃한 구간은 무시). 기계, 금형, 바닥, 클램프는 알지 못하므로 굽힘 작업 중의 간섭은 검사하지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "굽힘 데이터가 맞는지 어떻게 알 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "수치는 손 계산과 별도의 재계산으로 확인했지만, 출력 데이터를 실제 파이프 벤더에서 돌려 본 적은 아직 없습니다. 굽힘 2곳의 테이블 다리는 손 계산과 정확히 일치하고(절단 길이 1901.372 mm), 굽힘 8곳의 의자 프레임을 애드온의 코드를 쓰지 않는 스크립트로 XYZ 파일에서 다시 계산하면 이송, 회전, 각도, 절단 길이가 0.001까지 일치합니다. 스프링백, 늘어남, 기계의 회전 방향은 여전히 시험 굽힘으로 확인해야 합니다."
       }
     },
     {
@@ -339,8 +347,10 @@
   <p>절단 길이 <strong>3945.090 mm</strong>, 날카로운 모서리의 경로는 4103.327 mm, 추정 질량 2.992 kg. 자기 간섭은 발견되지 않았습니다.</p>
   <p class="small"><a href="../../samples/ChairFrame_lra.csv" download>ChairFrame_lra.csv</a> · <a href="../../samples/ChairFrame_xyz.csv" download>ChairFrame_xyz.csv</a> · <a href="../../samples/ChairFrame_report_en.txt" download>ChairFrame_report_en.txt</a></p>
 
-  <div class="note">
-    <p>계산 코어에는 단위 테스트 33개가 있으며, 애드온은 Windows 11의 Blender 5.2.6 안에서 42단계 스모크 테스트를 통과했습니다. 아직 실제 파이프 벤더에서 돌려 본 적은 없습니다. 첫 부품은 시험 굽힘이나 기계 자체의 시뮬레이션으로 확인하십시오.</p>
+  <div class="note" id="verification">
+    <p><strong>수치를 확인한 방법.</strong> 위의 테이블 다리는 손으로 계산할 수 있으며, 출력값은 손 계산과 정확히 일치합니다. 의자 프레임은 애드온의 코드를 쓰지 않는 별도의 스크립트로 XYZ 파일에서 모든 이송, 회전, 각도와 절단 길이를 다시 계산했습니다. 굽힘 8곳, 마지막 직선부, 절단 길이 3945.090 mm가 모두 0.001까지 일치합니다.</p>
+    <p>계산 코어의 단위 테스트 33개에는 손 계산 사례(90° L자, 45° 굽힘, U자와 S자, 평면 사이의 +90° 회전)와, 무작위 파이프로 하는 왕복 테스트가 들어 있습니다. LRA에서 다시 만든 꼭짓점이 XYZ와 소수점 6자리까지 일치합니다. 애드온은 Windows 11의 Blender 5.2.6 안에서 42단계 스모크 테스트도 통과했습니다.</p>
+    <p><strong>아직 확인하지 않은 것.</strong> 아직 실제 파이프 벤더에서 돌려 본 적이 없으므로, 스프링백, 파이프의 늘어남, 기계의 회전 방향은 이 확인에 포함되지 않습니다. 첫 부품은 시험 굽힘이나 기계 자체의 시뮬레이션으로 확인하십시오.</p>
   </div>
 </section>
 
@@ -462,6 +472,13 @@ Checks:
     </div>
   </details>
 
+  <details id="faq-verified" open>
+    <summary>굽힘 데이터가 맞는지 어떻게 알 수 있나요?</summary>
+    <div class="answer">
+      <p>수치는 손 계산과 별도의 재계산으로 확인했지만, 출력 데이터를 실제 파이프 벤더에서 돌려 본 적은 아직 없습니다. 굽힘 2곳의 테이블 다리는 손 계산과 정확히 일치하고(절단 길이 1901.372 mm), 굽힘 8곳의 의자 프레임을 애드온의 코드를 쓰지 않는 스크립트로 XYZ 파일에서 다시 계산하면 이송, 회전, 각도, 절단 길이가 0.001까지 일치합니다. 스프링백, 늘어남, 기계의 회전 방향은 여전히 시험 굽힘으로 확인해야 합니다.</p>
+    </div>
+  </details>
+
   <details open>
     <summary>어떤 Blender 버전에서 작동하나요?</summary>
     <div class="answer">
@@ -486,7 +503,7 @@ Checks:
     <li>매끄러운 커브는 근사하지 않으며, 제어점이나 앵커 포인트만 꺾인 점으로 사용합니다.</li>
     <li>첫 굽힘에 대한 절대 방향은 없습니다. 부품의 초기 회전이 필요한 기계에서는 손으로 설정해야 합니다.</li>
     <li>자기 교차 검사는 단순합니다. 기계나 금형과의 간섭은 검사하지 않습니다.</li>
-    <li>Windows 11의 Blender 5.2.6에서 테스트했습니다. 다른 Blender 버전과 macOS, Linux는 테스트하지 않았습니다. 아직 실제 벤더에서 돌려 본 적은 없습니다.</li>
+    <li>Windows 11의 Blender 5.2.6에서 테스트했습니다. 다른 Blender 버전과 macOS, Linux는 테스트하지 않았습니다. 아직 실제 벤더에서 돌려 본 적은 없지만, 수치는 손 계산과 별도의 재계산으로 확인했습니다(<a href="#verification">위 참조</a>).</li>
   </ul>
 </section>
 
@@ -512,7 +529,7 @@ Checks:
     <dt>0.1.0 — 2026년 12월 17일</dt>
     <dd>첫 버전: LRA, XYZ, 절단 길이, 검사, 미리 보기, 영어·일본어 보고서.</dd>
   </dl>
-  <p class="updated">최종 업데이트: 2026년 12월 31일</p>
+  <p class="updated">최종 업데이트: 2027년 1월 2일</p>
 </section>
 
 <section id="buy">

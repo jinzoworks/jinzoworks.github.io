@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ein Blechteil aus Blender als DXF an SendCutSend schicken | Jinzo Works</title>
-<meta name="description" content="Schicken Sie die Abwicklung, nicht das gekantete Modell. So erhalten Sie mit Sheet Metal Unfold aus Blender einen ebenen DXF-Zuschnitt im Maßstab 1:1 mit Biegemittellinien, stellen ihn auf die Biegewerte von SendCutSend ein und bereinigen die Layer vor dem Hochladen.">
+<meta name="description" content="Schicken Sie die Abwicklung, nicht das gebogene Modell. So erhalten Sie mit Sheet Metal Unfold aus Blender einen ebenen Zuschnitt als DXF im Maßstab 1:1 mit Biegemittellinien: Die SendCutSend-Voreinstellung (Version 1.3) übernimmt deren Biegeradius und K-Faktor und schreibt die DXF so, wie deren Richtlinien es verlangen.">
 <link rel="canonical" href="https://jinzoworks.github.io/de/guides/sendcutsend-dxf-from-blender/">
 <link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/sendcutsend-dxf-from-blender/">
 <link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/sendcutsend-dxf-from-blender/">
@@ -29,7 +29,7 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Ein Blechteil aus Blender als DXF an SendCutSend schicken",
-  "description": "Schicken Sie die Abwicklung, nicht das gekantete Modell. So erhalten Sie mit Sheet Metal Unfold aus Blender einen ebenen DXF-Zuschnitt im Maßstab 1:1 mit Biegemittellinien, stellen ihn auf die Biegewerte von SendCutSend ein und bereinigen die Layer vor dem Hochladen.",
+  "description": "Schicken Sie die Abwicklung, nicht das gebogene Modell. So erhalten Sie mit Sheet Metal Unfold aus Blender einen ebenen Zuschnitt als DXF im Maßstab 1:1 mit Biegemittellinien: Die SendCutSend-Voreinstellung (Version 1.3) übernimmt deren Biegeradius und K-Faktor und schreibt die DXF so, wie deren Richtlinien es verlangen.",
   "inLanguage": "de",
   "datePublished": "2027-01-02",
   "dateModified": "2027-01-02",
@@ -71,7 +71,7 @@
       "name": "Welchen K-Faktor sollte ich für SendCutSend verwenden?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Den aus deren Biegerechner für Ihren Werkstoff und Ihre Blechdicke, zusammen mit deren Innenbiegeradius. Geben Sie ihn in Sheet Metal Unfold als festes K ein. Mit einem allgemeinen K passt der ebene Zuschnitt möglicherweise nicht zu dem, was deren Abkantpresse fertigt."
+        "text": "Den aus deren Biegetabelle für Ihren Werkstoff und Ihre Blechdicke, zusammen mit deren Innenbiegeradius. In Sheet Metal Unfold 1.3 wählen Sie die SendCutSend-Voreinstellung und klicken auf Apply Shop Values, dann werden beide für Sie eingetragen; andernfalls geben Sie sie von Hand als festes K ein. Mit einem allgemeinen K passt der ebene Zuschnitt möglicherweise nicht zu dem, was deren Abkantpresse fertigt."
       }
     },
     {
@@ -79,7 +79,7 @@
       "name": "Gilt das auch für andere Laserschneid-Dienstleister?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Das Prinzip ist dasselbe: ein ebener Zuschnitt im Maßstab 1:1 mit geschlossener Schnittkontur und Biegemittellinien, mit dem K oder der Biegeverkürzung des jeweiligen Betriebs. Die Regeln für Layer, Farben und Linientypen unterscheiden sich von Betrieb zu Betrieb; lesen Sie die jeweiligen Vorgaben. Will ein Betrieb nur die Außenkontur, löschen Sie alle Layer außer CUT."
+        "text": "Das Prinzip ist dasselbe: ein ebener Zuschnitt im Maßstab 1:1 mit geschlossener Schnittkontur und Biegemittellinien, mit dem K oder der Biegeverkürzung des jeweiligen Betriebs. Sheet Metal Unfold hat nur für SendCutSend eine Voreinstellung; für andere Betriebe verwenden Sie die Generic-Voreinstellung und tragen deren Radius und K selbst ein. Die Regeln für Layer, Farben und Linientypen unterscheiden sich von Betrieb zu Betrieb; lesen Sie die jeweiligen Vorgaben. Will ein Betrieb nur die Außenkontur, löschen Sie alle Layer außer CUT."
       }
     },
     {
@@ -123,9 +123,9 @@
 <section class="hero">
   <p class="eyebrow">Anleitung · Laserschneid- und Biegedienstleister</p>
   <h1>Wie schicke ich ein Blechteil aus Blender als DXF an SendCutSend?</h1>
-  <p class="lede">Schicken Sie die Abwicklung, nicht das gekantete Modell: Die Biegerichtlinien von SendCutSend verlangen eine 2D-Datei des ebenen Zuschnitts im Maßstab 1:1 mit durchgezogenen Schnittlinien und einer gestrichelten Biegelinie in der Mitte jeder Biegung. Sheet Metal Unfold schreibt diesen ebenen Zuschnitt aus Blender als DXF R12 in Millimetern, mit den aus dem K-Faktor platzierten Biegemittellinien. Stellen Sie zuerst Blechdicke, Innenradius und K auf die Werte ein, die SendCutSend für Ihren Werkstoff angibt, und bereinigen Sie die Layer vor dem Hochladen.</p>
+  <p class="lede">Schicken Sie die Abwicklung, nicht das gebogene Modell: Die Biegerichtlinien von SendCutSend verlangen eine 2D-Datei des ebenen Zuschnitts im Maßstab 1:1, mit durchgezogenen Schnittlinien und einer gestrichelten Biegelinie in der Mitte jeder Biegung. Sheet Metal Unfold schreibt diesen Zuschnitt aus Blender als DXF R12 in Millimetern, die Biegemittellinien werden über den K-Faktor platziert. Seit Version 1.3 übernimmt die SendCutSend-Voreinstellung Innenradius und K aus der Biegetabelle von SendCutSend für Ihr Material und Ihre Blechdicke, prüft das Teil gegen deren Regeln und schreibt die DXF so, wie deren Richtlinien es verlangen: ein Layer, gestrichelte Biegelinien in den Biegemitten, keine zusätzlichen Marken oder Texte.</p>
   <ul class="facts">
-    <li><b>Add-on</b> <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a> 1.2.0</li>
+    <li><b>Add-on</b> <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a> 1.3.0</li>
     <li><b>Richtlinien gelesen am</b> 2. Januar 2027</li>
   </ul>
 </section>
@@ -133,32 +133,40 @@
 <section id="steps">
   <h2>Schritt für Schritt</h2>
   <ol>
-    <li><strong>Wählen Sie einen Werkstoff und eine Blechdicke, die der Dienstleister anbietet.</strong> SendCutSend biegt nur die Blechdicken aus seiner Biegetabelle und bietet keine individuellen Biegeradien an. Suchen Sie Ihren Werkstoff und Ihre Blechdicke in deren Biegerechner und notieren Sie Innenbiegeradius und K-Faktor.</li>
-    <li><strong>Geben Sie diese Werte im Add-on ein.</strong> Stellen Sie im Panel Sheet Metal Blechdicke und Innenradius ein und setzen Sie den K-Faktor-Modus auf einen festen Wert mit deren K. Der Standard-K-Wert des Add-ons stammt aus einer allgemeinen Faustwerttabelle, nicht aus der des Betriebs.</li>
-    <li><strong>Bauen Sie das Teil auf und lesen Sie die Prüfungen.</strong> Fügen Sie Flansche, Bohrungen und Langlöcher hinzu, klicken Sie auf Show Flat Pattern und beheben Sie, was die Prüfungen melden. Halten Sie die Biegewinkel in dem Bereich, den der Dienstleister biegt (laut Richtlinien 5° bis 130°).</li>
-    <li><strong>Exportieren.</strong> Export DXF + Bend Table schreibt <code>part.dxf</code> (und <code>part.svg</code>) im Maßstab 1:1 in Millimetern.</li>
-    <li><strong>Bereinigen Sie die Datei nach deren Regeln</strong> (Tabelle unten), laden Sie sie in Millimetern hoch und prüfen Sie die Abwicklungsgröße mit deren Biegerechner.</li>
+    <li><strong>Wählen Sie ein Material und eine Blechdicke, die der Dienstleister anbietet.</strong> SendCutSend biegt nur die Blechdicken aus seiner Biegetabelle und bietet keine individuellen Biegeradien an. Die Voreinstellung enthält deren Tabelle für Baustahl, Edelstahl 304, Aluminium 5052, Kupfer und Messing.</li>
+    <li><strong>Wählen Sie die Voreinstellung und übernehmen Sie deren Werte.</strong> Legen Sie im Panel Sheet Metal Material und Blechdicke fest, wählen Sie im Abschnitt <strong>Fabricator</strong> die Einstellung <strong>SendCutSend (public guidelines)</strong> und klicken Sie auf <strong>Apply Shop Values</strong>. Damit werden deren Innenradius und K als festes K übernommen; die Schaltfläche daneben setzt zusätzlich die Blechdicke auf den nächstgelegenen Wert aus deren Tabelle. Für Baustahl mit 1.5 mm sind das 0.059 in (1.499 mm), R 1.600 mm und K 0.40.</li>
+    <li><strong>Bauen Sie das Teil auf und lesen Sie die Prüfungen.</strong> Fügen Sie Flansche, Löcher und Langlöcher hinzu, klicken Sie auf Show Flat Pattern und beheben Sie, was die Prüfungen melden. Prüfungen, deren Code mit <code>SHOP_</code> beginnt, stammen aus deren Richtlinien: Ein Flansch, der kürzer ist als deren minimale Flanschlänge, und ein Biegewinkel außerhalb von 5° bis 130° sind Fehler; zu kleine oder zu nah an einer Biegelinie liegende Löcher erhalten eine Warnung.</li>
+    <li><strong>Exportieren.</strong> Export DXF + Bend Table schreibt <code>part.dxf</code> in deren Format (Tabelle unten), <code>part.svg</code> und die Biegetabelle im Maßstab 1:1 in Millimetern.</li>
+    <li><strong>Laden Sie die Datei in Millimetern hoch</strong>, geben Sie bei der Bestellung die Biegewinkel auf deren Website ein und prüfen Sie das Zuschnittmaß mit deren Biegerechner.</li>
   </ol>
 </section>
 
 <section id="match">
   <h2>Was die Richtlinien verlangen und was das Add-on schreibt</h2>
-  <p>Die Richtlinien von SendCutSend, gelesen am 2. Januar 2027 <a href="#src-scs-bend">[1]</a> <a href="#src-scs-lines">[2]</a>, im Vergleich mit der DXF aus Sheet Metal Unfold 1.2:</p>
-  <div class="table-scroll">
+  <p>Die Richtlinien von SendCutSend, gelesen am 2. Januar 2027 <a href="#src-scs-bend">[1]</a> <a href="#src-scs-lines">[2]</a>, im Vergleich mit der DXF, die Sheet Metal Unfold 1.3 mit der SendCutSend-Voreinstellung und mit der Generic-Voreinstellung schreibt:</p>
+  <div class="table-scroll narrow">
     <table>
-      <thead><tr><th>Deren Richtlinie</th><th>Sheet Metal Unfold 1.2 DXF</th><th>Was zu tun ist</th></tr></thead>
+      <thead><tr><th>Deren Richtlinie</th><th>SendCutSend-Voreinstellung (1.3)</th></tr></thead>
       <tbody>
-        <tr><td>Ebener Zuschnitt im Maßstab 1:1, in Zoll oder Millimetern</td><td>1:1, Millimeter (R12 hat keine Einheiteneinstellung)</td><td>Beim Hochladen Millimeter wählen</td></tr>
-        <tr><td>Schnittlinien durchgezogen</td><td>Außenkontur, Bohrungen und Langlöcher auf <code>CUT</code>, durchgezogen</td><td>Nichts</td></tr>
-        <tr><td>Eine gestrichelte Biegelinie in der Mitte jeder Biegung</td><td>Biegemittellinien auf <code>BEND_UP</code> (gestrichelt) und <code>BEND_DOWN</code> (strichpunktiert)</td><td>Die Linien auf <code>BEND_DOWN</code> auf einen gestrichelten Linientyp umstellen</td></tr>
-        <tr><td>Nur Schnitt- und Biegelinien</td><td>Zusätzlich <code>ETCH</code> (Marken an den Enden der Biegelinien) und <code>TEXT</code> (eine Beschriftung je Biegung)</td><td>Die Layer <code>ETCH</code> und <code>TEXT</code> löschen</td></tr>
-        <tr><td>Alle Objekte auf demselben Layer</td><td>Fünf Layer</td><td>Die verbleibenden Linien auf einen Layer verschieben</td></tr>
+        <tr><td>Ebener Zuschnitt im Maßstab 1:1, in Zoll oder Millimetern</td><td>1:1, Millimeter, mit <code>$INSUNITS</code> = 4 (mm) im Header</td></tr>
+        <tr><td>Schnittlinien durchgezogen</td><td>Kontur, Löcher und Langlöcher durchgezogen</td></tr>
+        <tr><td>Eine gestrichelte Biegelinie in der Mitte jeder Biegung</td><td>Eine <code>DASHED</code>-Linie in der Mitte jeder Biegung; Biegungen auf einer gemeinsamen Achse zu einer Linie zusammengefasst</td></tr>
+        <tr><td>Nur Schnitt- und Biegelinien</td><td>Nur Schnitt- und Biegelinien</td></tr>
+        <tr><td>Alle Objekte auf demselben Layer</td><td>Alles auf Layer <code>0</code></td></tr>
       </tbody>
     </table>
   </div>
-  <p>Diese Änderungen lassen sich in jedem 2D-CAD-Programm vornehmen, das DXF öffnet. Behalten Sie den Originalexport: Die Biegebeschriftungen in <code>TEXT</code> und die Biegetabelle (CSV) sind für die Prüfung der Bestellung weiterhin nützlich. Die Unterstützung eigener Einstellungen von Fertigungsbetrieben ist für die nächste Version geplant (in Vorbereitung).</p>
+  <p>Mit der Generic-Voreinstellung braucht die Standard-DXF mit fünf Layern vor dem Hochladen diese Änderungen:</p>
+  <ul>
+    <li>Die Linien auf <code>BEND_DOWN</code> auf einen gestrichelten Linientyp umstellen</li>
+    <li>Die Layer <code>ETCH</code> und <code>TEXT</code> löschen</li>
+    <li>Die verbleibenden Linien auf einen Layer verschieben</li>
+    <li>Beim Hochladen Millimeter wählen</li>
+  </ul>
+  <p>Mit der SendCutSend-Voreinstellung muss die Datei nicht bearbeitet werden. Mit Generic lassen sich die Änderungen oben in jedem 2D-CAD-Programm vornehmen, das DXF öffnet; behalten Sie den ursprünglichen Export, denn die Biegebeschriftungen auf <code>TEXT</code> und die Biegetabelle (CSV) sind zur Kontrolle der Bestellung weiterhin nützlich.</p>
+  <p>Die Voreinstellung prüft weder deren maximale Flanschlänge noch Größengrenzen für Teile oder Grenzen für die Biegelänge, die auf den gelesenen Seiten nicht als einzelne Zahl angegeben sind.</p>
   <div class="note">
-    <p>Wir haben noch keine Datei aus dem Add-on in das Angebotssystem von SendCutSend hochgeladen; betrachten Sie die erste Bestellung deshalb als Test. Die Richtlinien können sich ändern; lesen Sie vor der Bestellung die aktuelle Seite. SendCutSend steht in keiner Verbindung zu Jinzo Works und hat dieses Add-on nicht geprüft.</p>
+    <p>Wir haben noch keine Datei aus dem Add-on in das Angebotssystem von SendCutSend hochgeladen; betrachten Sie die erste Bestellung daher als Probe. Die Voreinstellung folgt deren öffentlichen Seiten, gelesen am 2. Januar 2027, und deren Richtlinien können sich ändern; lesen Sie vor der Bestellung die aktuelle Seite. SendCutSend steht in keiner Verbindung zu Jinzo Works und hat dieses Add-on weder geprüft noch unterstützt.</p>
   </div>
 </section>
 
@@ -175,14 +183,14 @@
   <details open>
     <summary>Welchen K-Faktor sollte ich für SendCutSend verwenden?</summary>
     <div class="answer">
-      <p>Den aus deren Biegerechner für Ihren Werkstoff und Ihre Blechdicke, zusammen mit deren Innenbiegeradius. Geben Sie ihn in Sheet Metal Unfold als festes K ein. Mit einem allgemeinen K passt der ebene Zuschnitt möglicherweise nicht zu dem, was deren Abkantpresse fertigt.</p>
+      <p>Den aus deren Biegetabelle für Ihren Werkstoff und Ihre Blechdicke, zusammen mit deren Innenbiegeradius. In Sheet Metal Unfold 1.3 wählen Sie die SendCutSend-Voreinstellung und klicken auf Apply Shop Values, dann werden beide für Sie eingetragen; andernfalls geben Sie sie von Hand als festes K ein. Mit einem allgemeinen K passt der ebene Zuschnitt möglicherweise nicht zu dem, was deren Abkantpresse fertigt.</p>
     </div>
   </details>
 
   <details open>
     <summary>Gilt das auch für andere Laserschneid-Dienstleister?</summary>
     <div class="answer">
-      <p>Das Prinzip ist dasselbe: ein ebener Zuschnitt im Maßstab 1:1 mit geschlossener Schnittkontur und Biegemittellinien, mit dem K oder der Biegeverkürzung des jeweiligen Betriebs. Die Regeln für Layer, Farben und Linientypen unterscheiden sich von Betrieb zu Betrieb; lesen Sie die jeweiligen Vorgaben. Will ein Betrieb nur die Außenkontur, löschen Sie alle Layer außer <code>CUT</code>.</p>
+      <p>Das Prinzip ist dasselbe: ein ebener Zuschnitt im Maßstab 1:1 mit geschlossener Schnittkontur und Biegemittellinien, mit dem K oder der Biegeverkürzung des jeweiligen Betriebs. Sheet Metal Unfold hat nur für SendCutSend eine Voreinstellung; für andere Betriebe verwenden Sie die Generic-Voreinstellung und tragen deren Radius und K selbst ein. Die Regeln für Layer, Farben und Linientypen unterscheiden sich von Betrieb zu Betrieb; lesen Sie die jeweiligen Vorgaben. Will ein Betrieb nur die Außenkontur, löschen Sie alle Layer außer <code>CUT</code>.</p>
     </div>
   </details>
 

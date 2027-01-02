@@ -63,7 +63,7 @@
       "name": "Gibt es ein Blender-Add-on, das die Biegezugabe mit dem K-Faktor berechnet?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja. Sheet Metal Unfold berechnet die Biegezugabe für jede Biegung aus Blechdicke, Innenradius und K-Faktor (aus einer Tabelle, als fester Wert oder in einem Modus nach DIN 6935), legt den ebenen Zuschnitt an und exportiert ihn als DXF und SVG mit einer Biegetabelle als CSV. Version 1.2.0 wurde mit Blender 5.2.6 unter Windows 11 getestet."
+        "text": "Ja. Sheet Metal Unfold berechnet die Biegezugabe für jede Biegung aus Blechdicke, Innenradius und K-Faktor (aus einer Tabelle, als fester Wert oder in einem Modus nach DIN 6935), legt den ebenen Zuschnitt an und exportiert ihn als DXF und SVG mit einer Biegetabelle als CSV. Version 1.3.0 wurde mit Blender 5.2.6 unter Windows 11 getestet."
       }
     },
     {
@@ -125,7 +125,7 @@
   <h1>Wie berechne ich die Biegezugabe mit dem K-Faktor?</h1>
   <p class="lede">Die Biegezugabe ist die Länge der neutralen Faser im Biegebereich: BA = θ · (R + K·T), mit dem Biegewinkel θ im Bogenmaß, dem Innenradius R, der Blechdicke T und dem K-Faktor K. Für eine 90°-Biegung in 1.2 mm Baustahl mit R = 1.2 mm und K = 0.43 ist BA = 2.6955 mm, und die Biegeverkürzung beträgt 2.1045 mm. In Blender berechnet das Add-on Sheet Metal Unfold dies für jede Biegung und schreibt Biegezugabe, äußeren Rücksprung und Biegeverkürzung je Biegung in eine Biegetabelle (CSV).</p>
   <ul class="facts">
-    <li><b>Add-on</b> <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a> 1.2.0</li>
+    <li><b>Add-on</b> <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a> 1.3.0</li>
     <li><b>Geprüft gegen</b> das veröffentlichte Beispiel von SendCutSend und Handrechnungen</li>
   </ul>
 </section>
@@ -161,10 +161,10 @@
 
 <section id="k">
   <h2>Welcher K-Faktor zu verwenden ist</h2>
-  <p>Der, den Ihr Betrieb gemessen hat, oder der, den der Dienstleister für Ihren Werkstoff und Ihre Blechdicke veröffentlicht. Die tatsächlichen Werte hängen von Maschine, Werkzeug und Materialcharge ab. Liegt keiner vor, startet Sheet Metal Unfold mit einer allgemeinen Tabelle für das Freibiegen (ein Faustwert):</p>
+  <p>Den, den Ihr Betrieb gemessen hat, oder den, den der Dienstleister für Ihr Material und Ihre Blechdicke veröffentlicht. In Sheet Metal Unfold tragen Sie ihn im Abschnitt Part des Panels ein: Stellen Sie <strong>K-factor</strong> auf <strong>Fixed value</strong> und tragen Sie den Wert im Feld <strong>K</strong> ein. Die tatsächlichen Werte hängen von Maschine, Werkzeug und Materialcharge ab. Ohne einen solchen Wert wählt der Standardmodus des Add-ons, <strong>Table (rule of thumb)</strong>, K nach Material und R/T aus einer allgemeinen Tabelle für das Freibiegen:</p>
   <div class="table-scroll narrow">
     <table>
-      <thead><tr><th>R / T</th><th class="num">Aluminium</th><th class="num">Stahl</th><th class="num">Edelstahl</th></tr></thead>
+      <thead><tr><th>R / T</th><th class="num">Aluminium, Kupfer, Messing</th><th class="num">Stahl</th><th class="num">Edelstahl</th></tr></thead>
       <tbody>
         <tr><td>unter 1</td><td class="num">0.33</td><td class="num">0.38</td><td class="num">0.40</td></tr>
         <tr><td>1 bis 3</td><td class="num">0.40</td><td class="num">0.43</td><td class="num">0.45</td></tr>
@@ -172,7 +172,9 @@
       </tbody>
     </table>
   </div>
-  <p>Sie können ihn je Teil durch ein festes K oder eine BA-Korrektur ersetzen. Ein Modus nach DIN 6935 ist enthalten, wurde aber nicht gegen den kostenpflichtigen Normtext geprüft.</p>
+  <p>Acryl für das Biegen mit dem Heizdraht verwendet 0.5, eine Annahme, und Custom verwendet 0.44. <strong>BA Adjust (mm)</strong> addiert eine feste Korrektur zu jeder Biegezugabe, statt K zu ändern. Ein Modus nach DIN 6935 ist enthalten, wurde aber nicht gegen den kostenpflichtigen Normtext geprüft.</p>
+  <p>Seit Version 1.3 kann stattdessen eine Voreinstellung für Fertiger die veröffentlichten Werte eines Betriebs eintragen. Ist im Abschnitt <strong>Fabricator</strong> die Einstellung <strong>SendCutSend (public guidelines)</strong> gewählt, übernimmt <strong>Apply Shop Values</strong> Innenradius und K für Material und Blechdicke aus der Biegetabelle von SendCutSend, gelesen am 2. Januar 2027. Für Baustahl mit 1.5 mm (deren Zeile 0.059 in, 1.499 mm) sind das R 1.600 mm und K 0.40; werden R oder K später von der Tabelle abweichend geändert, erscheint eine Warnung. Die Voreinstellung wird von SendCutSend nicht unterstützt, und deren Tabelle kann sich ändern.</p>
+  <p>K aus einer Probebiegung: Biegen Sie mit dem Werkzeug des Betriebs einen Streifen auf 90°, messen Sie die gestreckte Länge vorher und beide Schenkel außen nachher; dann ist BA = gestreckte Länge − Schenkel 1 − Schenkel 2 + 2 · OSSB und K = (BA / θ − R) / T.</p>
 </section>
 
 <section id="table">
@@ -186,7 +188,7 @@
   <details open>
     <summary>Gibt es ein Blender-Add-on, das die Biegezugabe mit dem K-Faktor berechnet?</summary>
     <div class="answer">
-      <p>Ja. Sheet Metal Unfold berechnet die Biegezugabe für jede Biegung aus Blechdicke, Innenradius und K-Faktor (aus einer Tabelle, als fester Wert oder in einem Modus nach DIN 6935), legt den ebenen Zuschnitt an und exportiert ihn als DXF und SVG mit einer Biegetabelle als CSV. Version 1.2.0 wurde mit Blender 5.2.6 unter Windows 11 getestet.</p>
+      <p>Ja. Sheet Metal Unfold berechnet die Biegezugabe für jede Biegung aus Blechdicke, Innenradius und K-Faktor (aus einer Tabelle, als fester Wert oder in einem Modus nach DIN 6935), legt den ebenen Zuschnitt an und exportiert ihn als DXF und SVG mit einer Biegetabelle als CSV. Version 1.3.0 wurde mit Blender 5.2.6 unter Windows 11 getestet.</p>
     </div>
   </details>
 

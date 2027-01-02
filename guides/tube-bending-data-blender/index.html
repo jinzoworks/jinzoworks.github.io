@@ -111,7 +111,7 @@
 <section class="hero">
   <p class="eyebrow">Guide · bent tube from Blender</p>
   <h1>How do I get tube bending data (LRA, XYZ) and the cut length from Blender?</h1>
-  <p class="lede">Model the tube as a centreline with sharp corners, then convert it: for every bend a tube bender needs the feed length, the rotation between bend planes and the bend angle (LRA), and the tube is cut to the straights plus each bend's arc, CLR × angle in radians. Tube Bend Exporter is a Blender add-on that reads the centreline and exports LRA and XYZ bend data as CSV, with the cut length and a text report. It has not yet been run on a real tube bender, so prove the first part with a test bend.</p>
+  <p class="lede">Model the tube as a centreline with sharp corners, then convert it: for every bend a tube bender needs the feed length, the rotation between bend planes and the bend angle (LRA), and the tube is cut to the straights plus each bend's arc, CLR × angle in radians. Tube Bend Exporter is a Blender add-on that reads the centreline and exports LRA and XYZ bend data as CSV, with the cut length and a text report. It has not yet been run on a real tube bender, so prove the first part with a test bend. The numbers themselves are checked: the worked example below matches a hand calculation exactly.</p>
   <ul class="facts">
     <li><b>Add-on</b> <a href="../../tube-bend-exporter/">Tube Bend Exporter</a> 0.1.3</li>
     <li><b>Output</b> LRA CSV, XYZ CSV, report (mm or inch)</li>
@@ -137,7 +137,7 @@
 arc = CLR · A[rad] = 45 × 1.5708 = 70.686 mm<br>
 feeds: 720 − 45 = 675.000 · 500 − 45 − 45 = 410.000 · last straight 675.000<br>
 cut length = 675 + 70.686 + 410 + 70.686 + 675 = 1901.372 mm</div>
-  <p>The exported LRA file has two rows of L 675.000 / 410.000, R 0, A 90, an END row of 675.000, and <code># CUT_LENGTH,1901.372</code> (<a href="../../samples/LegA_lra.csv" download>LegA_lra.csv</a>, <a href="../../samples/LegA_xyz.csv" download>LegA_xyz.csv</a>). For a chair frame with eight bends in different planes, where the rotations are the hard part by hand, the add-on gives a cut length of 3945.090 mm (<a href="../../samples/ChairFrame_lra.csv" download>ChairFrame_lra.csv</a>).</p>
+  <p>The exported LRA file has two rows of L 675.000 / 410.000, R 0, A 90, an END row of 675.000, and <code># CUT_LENGTH,1901.372</code> (<a href="../../samples/LegA_lra.csv" download>LegA_lra.csv</a>, <a href="../../samples/LegA_xyz.csv" download>LegA_xyz.csv</a>). For a chair frame with eight bends in different planes, where the rotations are the hard part by hand, the add-on gives a cut length of 3945.090 mm (<a href="../../samples/ChairFrame_lra.csv" download>ChairFrame_lra.csv</a>). Recomputing that frame from its XYZ points with a separate script, not the add-on's code, gives the same feeds, rotations, angles and cut length to 0.001.</p>
   <figure>
     <a href="../../img/tube-cutlength.jpg"><img src="../../img/tube-cutlength.jpg" srcset="../../img/tube-cutlength-800.jpg 800w, ../../img/tube-cutlength.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1120px" width="1600" height="900" loading="lazy" alt="Cut length breakdown for the table leg: straights 675, 410 and 675 mm and two bend arcs of 70.686 mm, total 1901.372 mm."></a>
   </figure>

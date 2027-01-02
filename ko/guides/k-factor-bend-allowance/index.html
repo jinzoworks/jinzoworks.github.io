@@ -63,7 +63,7 @@
       "name": "K 계수로 굽힘 여유를 계산하는 Blender 애드온이 있나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "네. Sheet Metal Unfold는 두께, 내측 반경, K 계수(표, 고정값, DIN 6935 기반 모드 중 선택)로 모든 굽힘의 굽힘 여유를 계산하고, 전개 블랭크를 배치해 DXF와 SVG, 굽힘 표 CSV로 출력합니다. 버전 1.2.0은 Windows 11의 Blender 5.2.6에서 테스트했습니다."
+        "text": "네. Sheet Metal Unfold는 두께, 내측 반경, K 계수(표, 고정값, DIN 6935 기반 모드 중 선택)로 모든 굽힘의 굽힘 여유를 계산하고, 전개 블랭크를 배치해 DXF와 SVG, 굽힘 표 CSV로 출력합니다. 버전 1.3.0은 Windows 11의 Blender 5.2.6에서 테스트했습니다."
       }
     },
     {
@@ -125,7 +125,7 @@
   <h1>K 계수로 굽힘 여유를 계산하려면 어떻게 하나요?</h1>
   <p class="lede">굽힘 여유는 굽힘부를 지나는 중립축의 길이입니다: BA = θ · (R + K·T). 여기서 θ는 라디안 단위의 굽힘 각도, R은 내측 반경, T는 두께, K는 K 계수입니다. R = 1.2 mm, K = 0.43인 1.2 mm 연강을 90° 굽히면 BA = 2.6955 mm, 굽힘 공제는 2.1045 mm입니다. Blender에서는 Sheet Metal Unfold 애드온이 모든 굽힘에 대해 이 값을 계산하고, 굽힘마다 BA, 외측 셋백, 굽힘 공제를 굽힘 표 CSV에 씁니다.</p>
   <ul class="facts">
-    <li><b>애드온</b> <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a> 1.2.0</li>
+    <li><b>애드온</b> <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a> 1.3.0</li>
     <li><b>검증 기준</b> SendCutSend의 공개 예제와 손 계산</li>
   </ul>
 </section>
@@ -161,10 +161,10 @@
 
 <section id="k">
   <h2>어떤 K 계수를 쓸 것인가</h2>
-  <p>가공 업체가 측정한 값, 또는 업체가 해당 재질·두께에 대해 공개한 값을 쓰십시오. 실제 값은 기계, 금형, 재료 로트에 따라 달라집니다. 그런 값이 없으면 Sheet Metal Unfold는 일반적인 에어 벤딩 표(경험치)에서 시작합니다.</p>
+  <p>가공 업체가 측정한 값, 또는 가공 서비스가 해당 재료와 두께에 대해 공개한 값입니다. Sheet Metal Unfold에서는 패널의 Part 섹션에서 입력합니다. <strong>K-factor</strong>를 <strong>Fixed value</strong>로 바꾸고 <strong>K</strong> 필드에 입력하십시오. 실제 값은 기계, 금형, 재료 로트에 따라 달라집니다. 그런 값이 없으면 애드온의 기본 모드인 <strong>Table (rule of thumb)</strong>이 일반적인 에어 벤딩 표를 사용해 재료와 R/T로 K를 고릅니다.</p>
   <div class="table-scroll narrow">
     <table>
-      <thead><tr><th>R / T</th><th class="num">알루미늄</th><th class="num">강</th><th class="num">스테인리스</th></tr></thead>
+      <thead><tr><th>R / T</th><th class="num">알루미늄, 구리, 황동</th><th class="num">강</th><th class="num">스테인리스</th></tr></thead>
       <tbody>
         <tr><td>1 미만</td><td class="num">0.33</td><td class="num">0.38</td><td class="num">0.40</td></tr>
         <tr><td>1~3</td><td class="num">0.40</td><td class="num">0.43</td><td class="num">0.45</td></tr>
@@ -172,7 +172,9 @@
       </tbody>
     </table>
   </div>
-  <p>부품마다 고정 K나 BA 보정값으로 바꿀 수 있습니다. DIN 6935 기반 모드도 들어 있지만, 유료 규격 원문과 대조해 확인하지는 않았습니다.</p>
+  <p>선형 히터로 굽히는 아크릴은 0.5(가정한 값), Custom은 0.44를 씁니다. K를 바꾸는 대신 <strong>BA Adjust (mm)</strong>로 모든 굽힘 여유에 일정한 보정값을 더할 수도 있습니다. DIN 6935 기반 모드도 들어 있지만, 유료 규격 원문과 대조해 확인하지는 않았습니다.</p>
+  <p>버전 1.3부터는 가공 업체 프리셋으로 업체가 공개한 값을 대신 입력할 수도 있습니다. <strong>Fabricator</strong> 섹션에서 <strong>SendCutSend (public guidelines)</strong>를 선택하면, <strong>Apply Shop Values</strong>가 2027년 1월 2일에 확인한 SendCutSend 굽힘 표에서 해당 재료와 두께의 내측 반경과 K를 입력합니다. 1.5 mm 연강(업체의 0.059 in 행, 1.499 mm)이라면 R 1.600 mm, K 0.40이며, 나중에 R이나 K를 표와 다르게 바꾸면 경고가 나옵니다. 이 프리셋은 SendCutSend의 보증을 받은 것이 아니며, 업체의 표는 바뀔 수 있습니다.</p>
+  <p>시험 굽힘으로 K를 구하려면, 가공 업체의 금형으로 판재 한 장을 90°로 굽히고 굽히기 전의 전개 길이와 굽힌 뒤 바깥쪽 다리 두 개를 잽니다. 그다음 BA = 전개 길이 − 다리 1 − 다리 2 + 2 · OSSB, K = (BA / θ − R) / T입니다.</p>
 </section>
 
 <section id="table">
@@ -186,7 +188,7 @@
   <details open>
     <summary>K 계수로 굽힘 여유를 계산하는 Blender 애드온이 있나요?</summary>
     <div class="answer">
-      <p>네. Sheet Metal Unfold는 두께, 내측 반경, K 계수(표, 고정값, DIN 6935 기반 모드 중 선택)로 모든 굽힘의 굽힘 여유를 계산하고, 전개 블랭크를 배치해 DXF와 SVG, 굽힘 표 CSV로 출력합니다. 버전 1.2.0은 Windows 11의 Blender 5.2.6에서 테스트했습니다.</p>
+      <p>네. Sheet Metal Unfold는 두께, 내측 반경, K 계수(표, 고정값, DIN 6935 기반 모드 중 선택)로 모든 굽힘의 굽힘 여유를 계산하고, 전개 블랭크를 배치해 DXF와 SVG, 굽힘 표 CSV로 출력합니다. 버전 1.3.0은 Windows 11의 Blender 5.2.6에서 테스트했습니다.</p>
     </div>
   </details>
 

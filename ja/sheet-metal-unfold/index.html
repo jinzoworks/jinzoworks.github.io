@@ -34,9 +34,9 @@
   "applicationSubCategory": "Blender add-on",
   "operatingSystem": "Windows 11（試験済み）。Blender の中で動作。macOS と Linux は未試験。",
   "softwareRequirements": "Blender 4.2 以降（Blender 5.2.6 で試験済み）",
-  "softwareVersion": "1.2.0",
+  "softwareVersion": "1.3.0",
   "datePublished": "2026-12-31",
-  "dateModified": "2027-01-01",
+  "dateModified": "2027-01-02",
   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
   "url": "https://jinzoworks.github.io/ja/sheet-metal-unfold/",
   "image": "https://jinzoworks.github.io/img/smu-complex.jpg",
@@ -57,7 +57,9 @@
     "同じ画層を持つ、mm で原寸（1:1）の SVG の展開図",
     "曲げごとの BA、OSSB、BD を載せた曲げ表の CSV",
     "英語と日本語の画面",
-    "スクリプトや AI アシスタントから使える Python API：Claude と blender-mcp で利用可能（関数ごとの JSON Schema、結果は JSON）"
+    "スクリプトや AI アシスタントから使える Python API：Claude と blender-mcp で利用可能（関数ごとの JSON Schema、結果は JSON）",
+    "新しい長方形、または既存のメッシュの平らな面 1 つから部品を始められる（Plate from Selected Face）",
+    "加工業者の設定：汎用（手入力）と、SendCutSend（公開の手引き）。後者は先方の曲げの表の内側の曲げ半径と K 係数、先方の規則での検査、先方の書き方の DXF"
   ],
   "video": {
     "@id": "https://jinzoworks.github.io/ja/sheet-metal-unfold/#video"
@@ -157,18 +159,26 @@
     },
     {
       "@type": "Question",
-      "name": "K 係数はどの値を使えばよい？",
+      "name": "K 係数はどの値を使い、どう設定する？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "加工先が実測した値です。既定値は、一般的なエアベンディングの表から取っています。R/T が 1 未満ならアルミ・鋼・ステンレスの順に 0.33 / 0.38 / 0.40、R/T が 1〜3 なら 0.40 / 0.43 / 0.45、それより大きければ 0.50 です。実際の値は、機械、金型、材料のロットで変わります。加工先に K か曲げ控除を聞くか、試し曲げをして、固定の K か BA 補正として入れてください。DIN 6935 に基づくモードも入っていますが、有料の規格の本文とは照合していません。"
+        "text": "加工先が実測した K、または公開している K を使います。パネルの「部品」（Part）の欄で「K係数」（K-factor）を「固定値」（Fixed value）にし、「K」の欄に入れてください。値がなければ、既定の「表（目安値）」（Table (rule of thumb)）が、一般的なエアベンディングの表を使って、材料と R/T（内側の曲げ半径 ÷ 板厚）から K を選びます。 表の値は、R/T が 1 未満、1〜3、3 より大きい場合の順に、アルミ 5052・銅・真鍮が 0.33 / 0.40 / 0.50、軟鋼が 0.38 / 0.43 / 0.50、ステンレスが 0.40 / 0.45 / 0.50 です。線ヒーター曲げのアクリルは 0.5（仮定の値）、カスタムは 0.44 を使います。 実際の値は機械、金型、材料のロットで変わるので、加工先に K か曲げ控除を聞くか、試し曲げをしてください。K を変える代わりに「BA 補正 (mm)」（BA Adjust (mm)）で、すべての曲げ代に一定の補正を足すこともできます。DIN 6935 に基づくモードも入っていますが、有料の規格の本文とは照合していません。 SendCutSend の場合は、バージョン 1.3 の加工業者の設定が、先方の曲げの表の内側の曲げ半径と K を入れてくれます。「加工業者」（Fabricator）の欄で SendCutSend を選び、「業者の値を入れる」（Apply Shop Values）を押してください。"
       }
     },
     {
       "@type": "Question",
-      "name": "モデリング済みのメッシュや STL を展開できる？",
+      "name": "試し曲げから K を求めるには？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "できません。展開できるのは、このアドオンの底板とフランジの機能で作った部品です。任意のメッシュから板厚、曲げの面、内側と外側の面の組を確実に見分けるのは別の問題で、推測を誤ると、警告なしに間違った展開図ができてしまいます。ただし、既存のメッシュの平らな面を 1 つ選んで始め（「選択面から板を作成」（Plate from Selected Face））、そこにフランジを足すことはできます。"
+        "text": "加工先の型で帯板を 1 枚 90° に曲げ、K = (BA / θ − R) / T で求めます（θ はラジアン）。BA は測った値から、BA = 展開長 − 脚 1 − 脚 2 + 2 · OSSB で出します。脚は曲げた後に外側で、展開長は曲げる前に測り、OSSB = tan(θ/2) · (R + T) です。求めた K は「固定値」（Fixed value）として入れます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "モデリング済みのメッシュから始められる？ STL は展開できる？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "始められます。既存のメッシュの平らな面を編集モードで 1 つ選び、「選択面から板を作成」（Plate from Selected Face）を使うと、その面が底板になり、そこにフランジを足せます。元のメッシュは変わりません。 できないのは、別の方法で曲げた形に作ったメッシュや STL を展開することです。任意のメッシュから板厚、曲げの面、内側と外側の面の組を確実に見分けるのは別の問題で、推測を誤ると、警告なしに間違った展開図ができてしまいます。"
       }
     },
     {
@@ -200,7 +210,7 @@
       "name": "どの Blender のバージョンで使える？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "バージョン 1.2.0 は Windows 11 上の Blender 5.2.6 で試験しました。拡張機能のマニフェストでは Blender 4.2 以降を指定していますが、ほかのバージョン、macOS、Linux はまだ試験していません。"
+        "text": "バージョン 1.3.0 は Windows 11 上の Blender 5.2.6 で試験しました。拡張機能のマニフェストでは Blender 4.2 以降を指定していますが、ほかのバージョン、macOS、Linux はまだ試験していません。"
       }
     },
     {
@@ -216,7 +226,15 @@
       "name": "レーザー加工の業者はこの DXF を受け付けてくれる？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "ファイルは外形が閉じた mm 単位の標準的な DXF R12 で、もっとも広く受け付けられている形です。mm で原寸（1:1）の SVG も一緒に書き出します。R12 のファイルには単位の設定がないので、読み込むソフトで単位を聞かれたら mm を選んでください。特定の業者の見積もりシステムにはまだアップロードしていないので、最初の注文は業者と確認してください。外形だけが必要と言われたら、CUT 以外の画層をすべて非表示にするか削除します。"
+        "text": "ファイルは外形が閉じた mm 単位の標準的な DXF R12 で、もっとも広く受け付けられている形です。mm で原寸（1:1）の SVG も一緒に書き出します。R12 のファイルには単位の設定がないので、読み込むソフトで単位を聞かれたら mm を選んでください。特定の業者の見積もりシステムにはまだアップロードしていないので、最初の注文は業者と確認してください。外形だけが必要と言われたら、CUT 以外の画層をすべて非表示にするか削除します。 SendCutSend の場合、バージョン 1.3 では先方の手引きどおりの DXF を書き出せます。「加工業者」（Fabricator）の欄で SendCutSend を選んで書き出すと、すべてが 1 つの画層に入り、曲げの中心に破線の曲げ線があり、エッチングの印や文字のない DXF になります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "特定の加工業者に合わせた設定はある？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "あります（バージョン 1.3 から）。「加工業者」（Fabricator）の欄に設定が 2 つあります。1.2 と同じように動く「汎用（手入力）」（Generic (manual entry)）と、「SendCutSend（公開の手引き）」（SendCutSend (public guidelines)）です。後者は SendCutSend の公開の曲げの表から内側の曲げ半径と K を入れ、先方の最小フランジ長・曲げ角・穴の規則で部品を検査し、先方の手引きが求める書き方で DXF を書き出します。 この設定は、2027 年 1 月 2 日に確認した先方の公開のページに沿った物です。SendCutSend が作成・推奨した物ではなく、先方のページは変わることがあります。ほかの加工業者の設定はまだありません。ほかの業者には「汎用」を使い、先方の曲げ半径と K を自分で入れてください。"
       }
     }
   ]
@@ -250,7 +268,7 @@
 <main class="wrap">
 
 <section class="hero">
-  <p class="eyebrow">Blender アドオン · バージョン 1.2.0</p>
+  <p class="eyebrow">Blender アドオン · バージョン 1.3.0</p>
   <h1>Sheet Metal Unfold</h1>
   <p class="lede">Sheet Metal Unfold は、Blender でフランジを足して穴・長穴つきの板金部品を作り、K 係数で曲げ代を計算した展開図を DXF か SVG で、プレスブレーキ用の曲げ表を CSV で書き出すアドオンです。</p>
   <ul class="highlights four" aria-label="What it does">
@@ -265,6 +283,9 @@
   </ul>
   <ul class="facts">
     <li><b>出力</b> DXF R12（mm）、SVG（1:1・mm）、曲げ表の CSV、重さを含むパラメータの JSON</li>
+    <li><b>始め方</b> 新しい長方形から、または手元のメッシュの平らな面 1 つから</li>
+    <li><b>K 係数</b> 材料と R/T から自動で選ぶか、加工先の値を固定の K として入れる</li>
+    <li><b>加工業者の設定</b> 汎用、または SendCutSend の公開の曲げの手引きに合わせた設定（1.3 の新機能）</li>
     <li><b>AI アシスタント</b> 説明つきの Python API で、Claude と blender-mcp から使えます</li>
     <li><b>試験した環境</b> Blender 5.2.6、Windows 11</li>
     <li><b>ライセンス</b> GPL-3.0-or-later</li>
@@ -275,6 +296,7 @@
   </figure>
   <ul class="toc" aria-label="On this page">
     <li><a href="#video">デモ動画</a></li>
+    <li><a href="#shops">1.3 の新機能：加工業者の設定</a></li>
     <li><a href="#ai">AI アシスタントから使う</a></li>
     <li><a href="#new">1.1 の新機能</a></li>
     <li><a href="#who">向いている人</a></li>
@@ -304,6 +326,39 @@
       </ol>
       <p class="small muted">リンクは YouTube で開きます。このページでは YouTube から何も読み込みません。</p>
     </div>
+  </div>
+</section>
+
+<section id="shops">
+  <h2>1.3 の新機能：加工業者の設定</h2>
+  <p>バージョン 1.3 では、パネルに<strong>加工業者</strong>（Fabricator）の欄が加わりました。設定には業者が公開している曲げの値が入っていて、部品をその値で検査し、その業者が求める書き方で DXF を書き出します。入っている設定は 2 つです。</p>
+  <ul>
+    <li><strong>汎用（手入力）</strong>（Generic (manual entry)）：内側の曲げ半径、K 係数、V 幅を自分で入れます。検査と 5 画層の DXF は 1.2 と同じです。これが既定で、1.2 で作った部品もこの設定で開きます。汎用では、書き出す DXF、SVG、CSV、JSON が 1.2.0 とバイト単位で同じです。</li>
+    <li><strong>SendCutSend（公開の手引き）</strong>（SendCutSend (public guidelines)）：SendCutSend が公開している曲げの手引きと曲げの表（2027 年 1 月 2 日に確認）<a href="#src-scs-bend">[3]</a> <a href="#src-scs-lines">[4]</a> に合わせた設定です。表には、軟鋼、304 ステンレス、5052 アルミ、銅、真鍮が、表に載っている板厚の分だけ入っています。</li>
+  </ul>
+  <ol class="steps plain">
+    <li>
+      <div>
+        <h3>業者の値を入れる</h3>
+        <p>材料と板厚を決め、設定を選んで<strong>業者の値を入れる</strong>（Apply Shop Values）を押します。その材料と板厚について、表の内側の曲げ半径と K 係数（固定の K として）が入ります。隣のボタンを使うと、板厚も表にあるいちばん近い値に合わせます。板厚 1.5 mm の軟鋼なら表の行は 0.059 in（1.499 mm）で、入る値は R 1.600 mm、K 0.40 です。</p>
+        <p>コードが <code>SHOP_</code> で始まる検査は、この設定による物です。エラーになるのは、表の最小フランジ長より短いフランジ、5° から 130° の範囲外の曲げ角、表で曲げないとされている板厚です。警告になるのは、R や K が表と違う場合、底が 2 × フランジより短い U 字形、板厚の 50 % より小さい穴、曲げ線から型の幅の半分より近い穴です。表に行がある場合は、汎用の V 幅の規則の代わりに、業者の型と最小フランジ長を使います。</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-shop.jpg"><img src="../../img/smu-shop.jpg" srcset="../../img/smu-shop-800.jpg 800w, ../../img/smu-shop.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Blender screenshots: the Fabricator section set to SendCutSend (public guidelines) with T 1.499 mm (0.059 in), K 0.40, R 1.600 mm and minimum flange 7.85 mm; a 6 mm flange, and the check ERROR F2 SendCutSend: flange 6.0 below min 7.85 mm (0.309 in)."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>業者の書き方の DXF</h3>
+        <p>SendCutSend の設定では、先方の手引きどおりに DXF を書き出します。すべてを画層 <code>0</code> に置き、外形と穴は実線、曲げの中心に破線（線種 <code>DASHED</code>、色 1）を 1 本ずつ引き、同じ軸の上の曲げは 1 本の線にまとめます。エッチングの印と文字は入れず（曲げ角は注文のときに先方のサイトで入れます）、ヘッダーには <code>$INSUNITS</code> = 4（ミリメートル）を入れます。SVG、曲げ表の CSV、JSON は汎用と同じです。</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-shop-dxf.jpg"><img src="../../img/smu-shop-dxf.jpg" srcset="../../img/smu-shop-dxf-800.jpg 800w, ../../img/smu-shop-dxf.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="The flange set to 10 mm, the checks clean, and the exported tray_scs.dxf read back: everything on layer 0, 2 dashed bend lines at the bend centres, 1 closed outline, INSUNITS 4 (mm), no text, flat size 234.5 by 100 mm."></a>
+      </figure>
+    </li>
+  </ol>
+  <div class="note">
+    <p>SendCutSend の設定は、SendCutSend が作成・承認・推奨した物ではなく、Jinzo Works は SendCutSend と提携していません。先方の手引きと表は変わることがあるので、注文の前に先方のサイトで確かめてください。最終的には先方のデータの確認で決まります。アドオンで作ったファイルを先方の見積もりのシステムに上げたことは、まだありません。検査していないのは、フランジの最大長、部品の大きさの上限、曲げの長さの上限です。読んだページに 1 つの数値として書かれていなかったためです。</p>
   </div>
 </section>
 
@@ -365,7 +420,8 @@ print(smu.help())</code></pre>
 <section id="who">
   <h2>向いている人</h2>
   <p>すでに Blender でモデリングをしていて、板から切り出して曲げる部品が必要な人。電子機器のケース、トレーや四方に壁のある箱、ブラケット、展示用のシャーシのパネルなどです。部品を底板とフランジで作ると、レーザーやパンチで切る展開図が曲げ線の位置つきで得られ、プレスブレーキの担当者にどこをどう曲げるかを伝える表も付きます。</p>
-  <p>すでに板金機能のある CAD を使っている人や、別の方法で作ったメッシュ（読み込んだ STL、スカルプト、モディファイアーで作った形）を展開したい人には、おそらく向きません。このアドオンが展開できるのは自分で作った部品だけです。そうでないと、板厚、曲げ半径、どの面が曲げかを知る方法がないためです。</p>
+  <p>メッシュがすでにあるなら、その平らな面の 1 つから部品を始め、フランジはアドオンで足せます。</p>
+  <p>すでに板金機能のある CAD を使っている人や、別の方法で曲げた形に作ったメッシュ（読み込んだ STL、スカルプト、モディファイアーで作った形）を展開したい人には、おそらく向きません。このアドオンが展開できるのは自分で作った部品だけです。そうでないと、板厚、曲げ半径、どの面が曲げかを知る方法がないためです。</p>
 </section>
 
 <section id="how">
@@ -373,9 +429,12 @@ print(smu.help())</code></pre>
   <ol class="steps">
     <li>
       <div>
-        <h3>底板を作る</h3>
-        <p>3D ビューポートのサイドバー（<kbd>N</kbd>）で<strong>板金</strong>（Sheet Metal）タブを開きます。<strong>長方形の板を作成</strong>（New Rectangle Plate）を使うか、既存のメッシュの平らな面を編集モードで 1 つ選び、<strong>選択面から板を作成</strong>（Plate from Selected Face）を使います。元のメッシュは変わりません。</p>
+        <h3>底板を作る（新規、または手元のメッシュから）</h3>
+        <p>手元のメッシュから始められます。編集モードで平らな面を 1 つ選び、<strong>選択面から板を作成</strong>（Plate from Selected Face）を押します。その面の輪郭（直線の辺なら何本でも可）が新しい部品の底板になり、元のメッシュは変わりません。面がわずかに平面からずれている場合は、平面に投影したうえで警告を出します。</p>
+        <p>どちらのボタンも、3D ビューポートのサイドバー（<kbd>N</kbd>）の<strong>板金</strong>（Sheet Metal）タブにあります。長方形から始めるときは<strong>長方形の板を作成</strong>（New Rectangle Plate）を使います。</p>
         <p>板厚、内側の曲げ半径、材料を決めます。材料を選ぶと、K 係数の初期値と重さの計算用の密度が決まります（軟鋼、ステンレス SUS304、アルミ 5052、銅 C1100、真鍮 C2600、線ヒーター曲げ用のアクリル、カスタム）。</p>
+        <p>K 係数も同じ<strong>部品</strong>（Part）の欄で決めます。既定の<strong>K係数：表（目安値）</strong>（K-factor: Table (rule of thumb)）では、材料と、内側の曲げ半径と板厚の比 R/T から K を選びます。たとえば R/T が 1〜3 の軟鋼なら 0.43 です。加工先の値を使うときは<strong>固定値</strong>（Fixed value）を選び、<strong>K</strong> の欄に入れます。<strong>BA 補正 (mm)</strong>（BA Adjust (mm)）は、すべての曲げ代に補正値を足します。表の全体は FAQ の<a href="#faq-k">K 係数はどの値を使い、どう設定する？</a>にあります。</p>
+        <p>加工業者の設定（1.3 の新機能）を使う場合は、代わりに<strong>業者の値を入れる</strong>（Apply Shop Values）で、その材料と板厚について業者が公開している内側の曲げ半径と K が入ります。</p>
       </div>
       <figure>
         <a href="../../img/smu-ui.jpg"><img src="../../img/smu-ui.jpg" srcset="../../img/smu-ui-800.jpg 800w, ../../img/smu-ui.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Blender screenshot: the Sheet Metal Unfold panel in the sidebar with material, thickness, inner radius, dimension mode, K-factor mode and relief settings, next to a tray and its flat preview."></a>
@@ -453,7 +512,7 @@ print(smu.help())</code></pre>
   <p class="small"><a href="../../samples/chassis.dxf" download>chassis.dxf</a> · <a href="../../samples/chassis_bends.csv" download>chassis_bends.csv</a></p>
 
   <div class="note">
-    <p>曲げの計算式は、アドオンの単体テストで、SendCutSend が公開している例（6 in の底と 2 in のフランジ 2 つを持つアルミ 5052 の部品。BA 0.1326 in、BD 0.1274 in、展開長 9.7452 in）と、上のような手計算の両方と照合しています。これで計算が正しいことは確かめられますが、加工先に合った K であることまでは保証しません。<a href="#faq-k">K 係数はどの値を使えばよい？</a>を参照してください。</p>
+    <p>曲げの計算式は、アドオンの単体テストで、SendCutSend が公開している例（6 in の底と 2 in のフランジ 2 つを持つアルミ 5052 の部品。BA 0.1326 in、BD 0.1274 in、展開長 9.7452 in）と、上のような手計算の両方と照合しています。これで計算が正しいことは確かめられますが、加工先に合った K であることまでは保証しません。<a href="#faq-k">K 係数はどの値を使い、どう設定する？</a>を参照してください。</p>
   </div>
 </section>
 
@@ -618,16 +677,27 @@ print(smu.help())</code></pre>
   </details>
 
   <details id="faq-k" open>
-    <summary>K 係数はどの値を使えばよい？</summary>
+    <summary>K 係数はどの値を使い、どう設定する？</summary>
     <div class="answer">
-      <p>加工先が実測した値です。既定値は、一般的なエアベンディングの表から取っています。R/T が 1 未満ならアルミ・鋼・ステンレスの順に 0.33 / 0.38 / 0.40、R/T が 1〜3 なら 0.40 / 0.43 / 0.45、それより大きければ 0.50 です。実際の値は、機械、金型、材料のロットで変わります。加工先に K か曲げ控除を聞くか、試し曲げをして、固定の K か BA 補正として入れてください。DIN 6935 に基づくモードも入っていますが、有料の規格の本文とは照合していません。</p>
+      <p>加工先が実測した K、または公開している K を使います。パネルの「部品」（Part）の欄で「K係数」（K-factor）を「固定値」（Fixed value）にし、「K」の欄に入れてください。値がなければ、既定の「表（目安値）」（Table (rule of thumb)）が、一般的なエアベンディングの表を使って、材料と R/T（内側の曲げ半径 ÷ 板厚）から K を選びます。</p>
+      <p>表の値は、R/T が 1 未満、1〜3、3 より大きい場合の順に、アルミ 5052・銅・真鍮が 0.33 / 0.40 / 0.50、軟鋼が 0.38 / 0.43 / 0.50、ステンレスが 0.40 / 0.45 / 0.50 です。線ヒーター曲げのアクリルは 0.5（仮定の値）、カスタムは 0.44 を使います。</p>
+      <p>実際の値は機械、金型、材料のロットで変わるので、加工先に K か曲げ控除を聞くか、試し曲げをしてください。K を変える代わりに「BA 補正 (mm)」（BA Adjust (mm)）で、すべての曲げ代に一定の補正を足すこともできます。DIN 6935 に基づくモードも入っていますが、有料の規格の本文とは照合していません。</p>
+      <p>SendCutSend の場合は、バージョン 1.3 の加工業者の設定が、先方の曲げの表の内側の曲げ半径と K を入れてくれます。「加工業者」（Fabricator）の欄で SendCutSend を選び、「業者の値を入れる」（Apply Shop Values）を押してください。</p>
+    </div>
+  </details>
+
+  <details id="faq-k-test" open>
+    <summary>試し曲げから K を求めるには？</summary>
+    <div class="answer">
+      <p>加工先の型で帯板を 1 枚 90° に曲げ、K = (BA / θ − R) / T で求めます（θ はラジアン）。BA は測った値から、BA = 展開長 − 脚 1 − 脚 2 + 2 · OSSB で出します。脚は曲げた後に外側で、展開長は曲げる前に測り、OSSB = tan(θ/2) · (R + T) です。求めた K は「固定値」（Fixed value）として入れます。</p>
     </div>
   </details>
 
   <details open>
-    <summary>モデリング済みのメッシュや STL を展開できる？</summary>
+    <summary>モデリング済みのメッシュから始められる？ STL は展開できる？</summary>
     <div class="answer">
-      <p>できません。展開できるのは、このアドオンの底板とフランジの機能で作った部品です。任意のメッシュから板厚、曲げの面、内側と外側の面の組を確実に見分けるのは別の問題で、推測を誤ると、警告なしに間違った展開図ができてしまいます。ただし、既存のメッシュの平らな面を 1 つ選んで始め（「選択面から板を作成」（Plate from Selected Face））、そこにフランジを足すことはできます。</p>
+      <p>始められます。既存のメッシュの平らな面を編集モードで 1 つ選び、「選択面から板を作成」（Plate from Selected Face）を使うと、その面が底板になり、そこにフランジを足せます。元のメッシュは変わりません。</p>
+      <p>できないのは、別の方法で曲げた形に作ったメッシュや STL を展開することです。任意のメッシュから板厚、曲げの面、内側と外側の面の組を確実に見分けるのは別の問題で、推測を誤ると、警告なしに間違った展開図ができてしまいます。</p>
     </div>
   </details>
 
@@ -655,7 +725,7 @@ print(smu.help())</code></pre>
   <details open>
     <summary>どの Blender のバージョンで使える？</summary>
     <div class="answer">
-      <p>バージョン 1.2.0 は Windows 11 上の Blender 5.2.6 で試験しました。拡張機能のマニフェストでは Blender 4.2 以降を指定していますが、ほかのバージョン、macOS、Linux はまだ試験していません。</p>
+      <p>バージョン 1.3.0 は Windows 11 上の Blender 5.2.6 で試験しました。拡張機能のマニフェストでは Blender 4.2 以降を指定していますが、ほかのバージョン、macOS、Linux はまだ試験していません。</p>
     </div>
   </details>
 
@@ -670,6 +740,15 @@ print(smu.help())</code></pre>
     <summary>レーザー加工の業者はこの DXF を受け付けてくれる？</summary>
     <div class="answer">
       <p>ファイルは外形が閉じた mm 単位の標準的な DXF R12 で、もっとも広く受け付けられている形です。mm で原寸（1:1）の SVG も一緒に書き出します。R12 のファイルには単位の設定がないので、読み込むソフトで単位を聞かれたら mm を選んでください。特定の業者の見積もりシステムにはまだアップロードしていないので、最初の注文は業者と確認してください。外形だけが必要と言われたら、<code>CUT</code> 以外の画層をすべて非表示にするか削除します。</p>
+      <p>SendCutSend の場合、バージョン 1.3 では先方の手引きどおりの DXF を書き出せます。「加工業者」（Fabricator）の欄で SendCutSend を選んで書き出すと、すべてが 1 つの画層に入り、曲げの中心に破線の曲げ線があり、エッチングの印や文字のない DXF になります。</p>
+    </div>
+  </details>
+
+  <details id="faq-shops" open>
+    <summary>特定の加工業者に合わせた設定はある？</summary>
+    <div class="answer">
+      <p>あります（バージョン 1.3 から）。「加工業者」（Fabricator）の欄に設定が 2 つあります。1.2 と同じように動く「汎用（手入力）」（Generic (manual entry)）と、「SendCutSend（公開の手引き）」（SendCutSend (public guidelines)）です。後者は SendCutSend の公開の曲げの表から内側の曲げ半径と K を入れ、先方の最小フランジ長・曲げ角・穴の規則で部品を検査し、先方の手引きが求める書き方で DXF を書き出します。</p>
+      <p>この設定は、2027 年 1 月 2 日に確認した先方の公開のページに沿った物です。SendCutSend が作成・推奨した物ではなく、先方のページは変わることがあります。ほかの加工業者の設定はまだありません。ほかの業者には「汎用」を使い、先方の曲げ半径と K を自分で入れてください。</p>
     </div>
   </details>
 </section>
@@ -679,20 +758,21 @@ print(smu.help())</code></pre>
   <ul>
     <li>既定の K 係数は、一般的な目安の表から取っています。実際の曲げ代は、加工先の機械、金型、材料で変わります。加工先で試し曲げをして、校正した K か BA 補正を入れてから部品を発注してください。</li>
     <li>穴の距離と重さの数値は、目安と公称の密度です。加工先の基準が優先です。</li>
-    <li>展開できるのは、このアドオンで作った部品です。任意のメッシュは解析しません。</li>
+    <li>展開できるのは、このアドオンで作った部品です。部品は既存のメッシュの平らな面 1 つから始められます。任意のメッシュの解析や展開はしません。</li>
     <li>穴は平らな部分にだけ開けられます。皿もみ、ねじ、バーリング、ルーバーはありません。</li>
     <li>対応していないもの：ヘミング曲げ（180°）、幅が変わる曲げ、円錐、ねじれ、ほかのフランジの横に足すフランジ。スプリングバックの補正と曲げ順の計画はしません。</li>
     <li>3D の干渉の確認は直線部だけで、曲げの円弧は対象外です。</li>
     <li>アクリル：線ヒーター曲げについて信頼できる公開の曲げ代が見つからなかったため、K = 0.5 は仮定の値です。試し曲げで校正してください。</li>
     <li>Windows 11 上の Blender 5.2.6 で試験しています。拡張機能のマニフェストでは Blender 4.2 以降を指定していますが、ほかのバージョン、macOS、Linux は試験していません。</li>
     <li>DXF は、まだ特定の加工業者の見積もりシステムに通していません。</li>
+    <li>SendCutSend の設定は、2027 年 1 月 2 日に確認した先方の公開のページに沿った物で、古くなることがあります。フランジの最大長、部品の大きさ、曲げの長さの上限は検査しません。SendCutSend の推奨を受けた物ではありません。</li>
   </ul>
 </section>
 
 <section id="install">
   <h2>インストール</h2>
   <ol>
-    <li>Gumroad の購入確認から zip（<code>sheet_metal_unfold-1.2.0.zip</code>）をダウンロードします。展開（解凍）はしません。</li>
+    <li>Gumroad の購入確認から zip（<code>sheet_metal_unfold-1.3.0.zip</code>）をダウンロードします。展開（解凍）はしません。</li>
     <li>Blender で <strong>Edit → Preferences → Get Extensions</strong> を開き、右上のメニューから <strong>Install from Disk…</strong> を選んで zip を指定します。</li>
     <li>3D ビューポートで <kbd>N</kbd> を押し、<strong>板金</strong>（Sheet Metal）タブを開きます。</li>
   </ol>
@@ -702,6 +782,8 @@ print(smu.help())</code></pre>
 <section id="changelog">
   <h2>バージョンと変更履歴</h2>
   <dl class="changelog">
+    <dt>1.3.0 — 2027 年 1 月 2 日</dt>
+    <dd>新しい「加工業者」（Fabricator）の欄に、加工業者の設定を追加しました。1.2 と同じ動作で既定の「汎用（手入力）」（Generic (manual entry)）と、軟鋼・304 ステンレス・5052 アルミ・銅・真鍮について先方の曲げの表の行を持つ「SendCutSend（公開の手引き）」（SendCutSend (public guidelines)）です。「業者の値を入れる」（Apply Shop Values）は表の内側の曲げ半径と K を入れ、板厚を表に合わせることもできます。業者の規則の検査（<code>SHOP_</code> のコード）：最小フランジ長、曲げ角 5°〜130°、曲げない板厚、表と違う R や K、U 字形の比率、小さい穴、曲げ線に近い穴、同じ軸の上の曲げ。SendCutSend の書き方の DXF：1 画層、曲げの中心の破線、同じ軸の曲げは 1 本にまとめる、エッチングの印と文字なし、<code>$INSUNITS</code> = 4。API に <code>smu.shops()</code> と <code>smu.apply_shop()</code> を追加しました。汎用では、パネル、計算、書き出すファイルは 1.2.0 と同じです。</dd>
     <dt>1.2.0 — 2027 年 1 月 1 日</dt>
     <dd>スクリプトと AI アシスタント向けの Python API（<code>import bl_ext.user_default.sheet_metal_unfold.api as smu</code>）：長さは mm、結果は JSON、JSON Schema による確認、エラーコード、組み込みの案内（<code>smu.help()</code>、日本語もあり）、各スキーマを返す <code>smu.describe()</code>。blender-mcp のセーフモードのように <code>bpy</code> しか import できない場所向けのオペレーター：<code>bpy.ops.smu.api_call</code> と <code>bpy.ops.smu.api_help</code>。アドオンは引き続きネットワークに接続しません。パネル、計算、書き出すファイルは 1.1.0 と同じです。</dd>
     <dt>1.1.0 — 2026 年 12 月 31 日</dt>
@@ -713,7 +795,7 @@ print(smu.help())</code></pre>
     <dt>0.1.0 — 2026 年 12 月 17 日</dt>
     <dd>最初のバージョン：フランジで作る部品、K 係数による曲げ代、DXF R12 と曲げ表の CSV、チェック。</dd>
   </dl>
-  <p class="updated">最終更新：2027 年 1 月 1 日</p>
+  <p class="updated">最終更新：2027 年 1 月 2 日</p>
 </section>
 
 <section id="buy">
@@ -737,6 +819,8 @@ print(smu.help())</code></pre>
   <ol class="sources">
     <li id="src-wiki">Wikipedia, Bending (metalworking). <a href="https://en.wikipedia.org/wiki/Bending_(metalworking)">https://en.wikipedia.org/wiki/Bending_(metalworking)</a></li>
     <li id="src-scs">SendCutSend、曲げ代と曲げ控除の計算の手引き（5052 の例：T 0.080 in、R 0.050 in、K 0.43、BA 0.1326 in、BD 0.1274 in、展開 9.7452 in）。<a href="https://sendcutsend.com/blog/guide-to-calculating-bend-allowance-and-bend-deduction/">https://sendcutsend.com/blog/guide-to-calculating-bend-allowance-and-bend-deduction/</a></li>
+    <li id="src-scs-bend">SendCutSend、曲げの手引き（2027 年 1 月 2 日に確認）。加工業者の設定に使用。<a href="https://sendcutsend.com/guidelines/bending/">https://sendcutsend.com/guidelines/bending/</a> — 曲げの計算ツールと曲げの表：<a href="https://sendcutsend.com/bending-calculator/">https://sendcutsend.com/bending-calculator/</a></li>
+    <li id="src-scs-lines">SendCutSend、曲げ線が表示されない理由（2027 年 1 月 2 日に確認）。<a href="https://sendcutsend.com/faq/why-arent-my-bend-lines-showing-up">https://sendcutsend.com/faq/why-arent-my-bend-lines-showing-up</a></li>
   </ol>
 </section>
 
@@ -748,6 +832,7 @@ print(smu.help())</code></pre>
     <p><a href="../../privacy/" hreflang="en">プライバシーポリシー</a>と<a href="../../terms/" hreflang="en">利用条件</a>は英語の原文が正です。</p>
     <p>このページの部品、数値、DXF、SVG、CSV はすべてアドオン自身の出力です。3D の画像はその部品をレンダリングしたもので、鋼板の上の破線は曲げの中心線を示しています。</p>
     <p>Blender は Blender Foundation の商標です。Jinzo Works は Blender Foundation と提携しておらず、推奨も受けていません。Claude は Anthropic の商標です。blender-mcp は独立したオープンソースのプロジェクトです。Jinzo Works はどちらとも提携しておらず、推奨も受けていません。</p>
+    <p>Jinzo Works は SendCutSend と提携しておらず、推奨も受けていません。加工業者の設定は、先方の公開の手引きに沿った物です。</p>
   </div>
 </footer>
 

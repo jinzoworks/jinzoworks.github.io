@@ -34,9 +34,9 @@
   "applicationSubCategory": "Blender add-on",
   "operatingSystem": "Windows 11 (testé). Fonctionne dans Blender ; macOS et Linux non testés.",
   "softwareRequirements": "Blender 4.2 ou ultérieur (testé sur Blender 5.2.6)",
-  "softwareVersion": "1.2.0",
+  "softwareVersion": "1.3.0",
   "datePublished": "2026-12-31",
-  "dateModified": "2027-01-01",
+  "dateModified": "2027-01-02",
   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
   "url": "https://jinzoworks.github.io/fr/sheet-metal-unfold/",
   "image": "https://jinzoworks.github.io/img/smu-complex.jpg",
@@ -57,7 +57,9 @@
     "Développé SVG à l'échelle 1:1 en millimètres avec les mêmes calques",
     "Tableau de pliage CSV avec BA, OSSB et BD pour chaque pli",
     "Interface en anglais et en japonais",
-    "API Python pour scripts et assistants IA : utilisable avec Claude et blender-mcp (JSON Schema par fonction, résultats en JSON)"
+    "API Python pour scripts et assistants IA : utilisable avec Claude et blender-mcp (JSON Schema par fonction, résultats en JSON)",
+    "Commencer une pièce à partir d'un nouveau rectangle ou d'une face plane d'un maillage existant (Plate from Selected Face)",
+    "Préréglages d'atelier : Generic (manual entry), et SendCutSend (public guidelines) avec le rayon intérieur et le facteur K de leur table de pliage, leurs vérifications et un DXF dans leur format"
   ],
   "video": {
     "@id": "https://jinzoworks.github.io/fr/sheet-metal-unfold/#video"
@@ -157,18 +159,26 @@
     },
     {
       "@type": "Question",
-      "name": "Quel facteur K utiliser ?",
+      "name": "Quel facteur K utiliser, et comment le régler ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Celui que votre atelier a mesuré. La valeur par défaut provient d'une table générique de pliage en l'air : 0.33 / 0.38 / 0.40 pour aluminium / acier / inox quand R/T est inférieur à 1, 0.40 / 0.43 / 0.45 pour R/T de 1 à 3, et 0.50 au-delà. Les valeurs réelles dépendent de la machine, de l'outillage et du lot de matière. Demandez à l'atelier son facteur K ou sa déduction de pli, ou pliez une éprouvette, et saisissez-le comme K fixe ou comme correction de BA. Un mode basé sur la DIN 6935 est inclus, mais il n'a pas été vérifié par rapport au texte payant de la norme."
+        "text": "Utilisez le K que votre atelier a mesuré ou publie : dans la section Part du panneau, réglez K-factor sur Fixed value et saisissez-le dans le champ K. Sans valeur de ce type, le mode par défaut, Table (rule of thumb), choisit K selon la matière et R/T (rayon intérieur ÷ épaisseur) dans une table générique de pliage en l'air. La table : pour R/T inférieur à 1, de 1 à 3 et supérieur à 3, l'aluminium 5052, le cuivre et le laiton utilisent 0.33 / 0.40 / 0.50, l'acier doux 0.38 / 0.43 / 0.50 et l'inox 0.40 / 0.45 / 0.50. L'acrylique plié au fil chauffant utilise 0.5, qui est une hypothèse, et Custom utilise 0.44. Les valeurs réelles dépendent de la machine, de l'outillage et du lot de matière : demandez donc à l'atelier son facteur K ou sa déduction de pli, ou pliez une éprouvette. Au lieu de modifier K, BA Adjust (mm) peut aussi ajouter une correction fixe à chaque longueur de pli. Un mode basé sur la DIN 6935 est inclus, mais il n'a pas été vérifié par rapport au texte payant de la norme. Pour SendCutSend, le préréglage d'atelier de la version 1.3 saisit pour vous le rayon intérieur et le K de leur table de pliage : choisissez-le dans la section Fabricator et cliquez sur Apply Shop Values."
       }
     },
     {
       "@type": "Question",
-      "name": "Peut-il déplier un maillage que j'ai déjà modélisé, ou un STL ?",
+      "name": "Comment déterminer K à partir d'un pli d'essai ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Non. Il déplie les pièces construites avec ses propres outils de plaque de base et de bord tombé. Détecter de façon fiable l'épaisseur, les faces de pli et les paires intérieur/extérieur sur un maillage quelconque est un problème à part, et une mauvaise estimation donnerait un flan faux sans avertissement. Vous pouvez en revanche partir d'une face plane d'un maillage existant (Plate from Selected Face) et y ajouter des bords tombés."
+        "text": "Pliez une bande à 90° avec l'outillage de l'atelier, puis K = (BA / θ − R) / T, avec θ en radians. BA se déduit de vos mesures : BA = longueur développée − aile 1 − aile 2 + 2 · OSSB, où les ailes sont mesurées à l'extérieur après pliage, la longueur développée avant, et OSSB = tan(θ/2) · (R + T). Saisissez le résultat comme Fixed value."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puis-je partir d'un maillage que j'ai déjà modélisé, ou déplier un STL ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vous pouvez en partir : sélectionnez une face plane du maillage existant en Edit Mode et utilisez Plate from Selected Face ; cette face devient la plaque de base à laquelle vous ajoutez des bords tombés. Le maillage d'origine n'est pas modifié. Ce qu'il ne peut pas faire, c'est déplier un maillage déjà plié ou un STL créé autrement. Détecter de façon fiable l'épaisseur, les faces de pli et les paires intérieur/extérieur sur un maillage quelconque est un problème à part, et une mauvaise estimation donnerait un flan faux sans avertissement."
       }
     },
     {
@@ -200,7 +210,7 @@
       "name": "Avec quelles versions de Blender fonctionne-t-il ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "La version 1.2.0 a été testée sur Blender 5.2.6 sous Windows 11. Le manifeste d'extension autorise Blender 4.2 et versions ultérieures, mais les autres versions, macOS et Linux n'ont pas encore été testés."
+        "text": "La version 1.3.0 a été testée sur Blender 5.2.6 sous Windows 11. Le manifeste d'extension autorise Blender 4.2 et versions ultérieures, mais les autres versions, macOS et Linux n'ont pas encore été testés."
       }
     },
     {
@@ -216,7 +226,15 @@
       "name": "Mon prestataire de découpe laser acceptera-t-il le DXF ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Le fichier est un DXF R12 simple en millimètres avec un contour fermé, la forme la plus largement acceptée ; un SVG à l'échelle 1:1 en millimètres est écrit à côté. Les fichiers R12 ne contiennent pas de réglage d'unité : si votre logiciel demande l'unité à l'import, choisissez les millimètres. Il n'a pas encore été chargé dans le système de devis d'un prestataire en particulier : vérifiez donc la première commande avec lui. S'il ne veut que le contour, masquez ou supprimez tous les calques sauf CUT."
+        "text": "Le fichier est un DXF R12 simple en millimètres avec un contour fermé, la forme la plus largement acceptée ; un SVG à l'échelle 1:1 en millimètres est écrit à côté. Les fichiers R12 ne contiennent pas de réglage d'unité : si votre logiciel demande l'unité à l'import, choisissez les millimètres. Il n'a pas encore été chargé dans le système de devis d'un prestataire en particulier : vérifiez donc la première commande avec lui. S'il ne veut que le contour, masquez ou supprimez tous les calques sauf CUT. Pour SendCutSend, la version 1.3 peut écrire le DXF comme leurs consignes le demandent : choisissez le préréglage SendCutSend dans la section Fabricator et exportez. Le fichier a alors tout sur un seul calque, des lignes de pliage tiretées au centre des plis, et ni repères de gravure ni texte."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Existe-t-il des réglages pour un atelier précis ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, depuis la version 1.3. La section Fabricator propose deux préréglages : Generic (manual entry), qui fonctionne comme en 1.2, et SendCutSend (public guidelines), qui saisit le rayon intérieur et le K à partir de la table de pliage publique de SendCutSend, vérifie la pièce selon leurs règles de bord tombé minimal, d'angle de pliage et de trous, et écrit le DXF au format que demandent leurs consignes. Le préréglage suit leurs pages publiques consultées le 2 janvier 2027 ; il n'a été ni créé ni cautionné par SendCutSend, et leurs pages peuvent changer. D'autres ateliers ne sont pas encore inclus. Pour tout autre atelier, utilisez Generic et saisissez vous-même son rayon et son K."
       }
     }
   ]
@@ -250,7 +268,7 @@
 <main class="wrap">
 
 <section class="hero">
-  <p class="eyebrow">Add-on Blender · version 1.2.0</p>
+  <p class="eyebrow">Add-on Blender · version 1.3.0</p>
   <h1>Sheet Metal Unfold</h1>
   <p class="lede">Sheet Metal Unfold est un add-on Blender qui construit des pièces de tôlerie à bords tombés, avec trous et trous oblongs, et exporte un développé DXF ou SVG calculé avec la longueur développée des plis selon le facteur K, ainsi qu'un tableau de pliage (CSV) pour la presse plieuse.</p>
   <ul class="highlights four" aria-label="What it does">
@@ -265,6 +283,9 @@
   </ul>
   <ul class="facts">
     <li><b>Sorties</b> DXF R12 (mm), SVG (1:1 mm), tableau de pliage CSV, JSON des paramètres avec la masse</li>
+    <li><b>Point de départ</b> un nouveau rectangle, ou une face plane d'un maillage que vous avez déjà</li>
+    <li><b>Facteur K</b> choisi selon la matière et R/T, ou la valeur de votre atelier en K fixe</li>
+    <li><b>Préréglages d'atelier</b> Generic, ou SendCutSend d'après ses consignes de pliage publiques (nouveau dans la 1.3)</li>
     <li><b>Assistants IA</b> Utilisable avec Claude et blender-mcp via une API Python documentée</li>
     <li><b>Testé</b> Blender 5.2.6, Windows 11</li>
     <li><b>Licence</b> GPL-3.0-or-later</li>
@@ -275,6 +296,7 @@
   </figure>
   <ul class="toc" aria-label="On this page">
     <li><a href="#video">Vidéo de démonstration</a></li>
+    <li><a href="#shops">Nouveau dans la 1.3 : préréglages d'atelier</a></li>
     <li><a href="#ai">Utilisation depuis un assistant IA</a></li>
     <li><a href="#new">Nouveautés de la 1.1</a></li>
     <li><a href="#who">À qui s'adresse-t-il</a></li>
@@ -304,6 +326,39 @@
       </ol>
       <p class="small muted">S'ouvre sur YouTube. Rien n'est chargé depuis YouTube sur cette page.</p>
     </div>
+  </div>
+</section>
+
+<section id="shops">
+  <h2>Nouveau dans la 1.3 : préréglages d'atelier</h2>
+  <p>La version 1.3 ajoute au panneau une section <strong>Fabricator</strong>. Un préréglage contient les valeurs de pliage publiées par un atelier, vérifie la pièce par rapport à elles et écrit le DXF comme cet atelier le demande. Deux préréglages sont inclus :</p>
+  <ul>
+    <li><strong>Generic (manual entry)</strong> : votre propre rayon intérieur, facteur K et ouverture de V, les mêmes vérifications et le même DXF à cinq calques qu'en 1.2. C'est le réglage par défaut, et les pièces de la 1.2 s'ouvrent avec lui. Avec Generic, les fichiers DXF, SVG, CSV et JSON exportés sont identiques octet pour octet à ceux de la 1.2.0.</li>
+    <li><strong>SendCutSend (public guidelines)</strong> : réglages alignés sur les consignes de pliage publiques et la table de pliage de SendCutSend, consultées le 2 janvier 2027 <a href="#src-scs-bend">[3]</a> <a href="#src-scs-lines">[4]</a>. La table couvre l'acier doux, l'inox 304, l'aluminium 5052, le cuivre et le laiton, aux épaisseurs qu'elle indique.</li>
+  </ul>
+  <ol class="steps plain">
+    <li>
+      <div>
+        <h3>Appliquer les valeurs de l'atelier</h3>
+        <p>Réglez la matière et l'épaisseur, choisissez le préréglage et cliquez sur <strong>Apply Shop Values</strong>. Le rayon intérieur et le facteur K (en K fixe) de la table sont alors saisis pour cette matière et cette épaisseur. Le bouton voisin ajuste aussi l'épaisseur sur la valeur la plus proche de la table. Pour de l'acier doux de 1.5 mm, la ligne de la table est 0.059 in (1.499 mm), et les valeurs saisies sont R 1.600 mm et K 0.40.</p>
+        <p>Les vérifications dont le code commence par <code>SHOP_</code> viennent du préréglage. Erreurs : un bord tombé plus court que la longueur minimale de la table, un angle de pliage hors de 5° à 130°, une épaisseur que la table indique comme non pliée. Avertissements : R ou K différent de la table, un profil en U dont la base est plus courte que 2 × le bord tombé, un trou plus petit que 50 % de l'épaisseur, un trou plus proche d'une ligne de pliage que la moitié de la largeur de matrice. Quand la table a une ligne correspondante, la matrice et le bord tombé minimal de l'atelier remplacent les règles génériques d'ouverture de V.</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-shop.jpg"><img src="../../img/smu-shop.jpg" srcset="../../img/smu-shop-800.jpg 800w, ../../img/smu-shop.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Blender screenshots: the Fabricator section set to SendCutSend (public guidelines) with T 1.499 mm (0.059 in), K 0.40, R 1.600 mm and minimum flange 7.85 mm; a 6 mm flange, and the check ERROR F2 SendCutSend: flange 6.0 below min 7.85 mm (0.309 in)."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>Un DXF au format de l'atelier</h3>
+        <p>Avec le préréglage SendCutSend, Export écrit le DXF comme leurs consignes le demandent : tout sur le calque <code>0</code>, contour et trous en trait continu, une ligne tiretée (type de ligne <code>DASHED</code>, couleur 1) au centre de chaque pli, plis sur un axe commun réunis en une seule ligne, ni repères de gravure ni texte (l'angle de pliage se saisit sur leur site à la commande), et <code>$INSUNITS</code> = 4 (millimètres) dans l'en-tête. Le SVG, le tableau de pliage CSV et le JSON sont les mêmes qu'avec Generic.</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-shop-dxf.jpg"><img src="../../img/smu-shop-dxf.jpg" srcset="../../img/smu-shop-dxf-800.jpg 800w, ../../img/smu-shop-dxf.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="The flange set to 10 mm, the checks clean, and the exported tray_scs.dxf read back: everything on layer 0, 2 dashed bend lines at the bend centres, 1 closed outline, INSUNITS 4 (mm), no text, flat size 234.5 by 100 mm."></a>
+      </figure>
+    </li>
+  </ol>
+  <div class="note">
+    <p>Le préréglage SendCutSend n'a été ni créé, ni approuvé, ni cautionné par SendCutSend, et Jinzo Works n'est pas affilié à SendCutSend. Leurs consignes et leur table peuvent changer : vérifiez leur site avant de commander ; c'est leur propre contrôle de votre fichier qui fait foi. Aucun fichier de l'add-on n'a encore été envoyé dans leur système de devis. Non vérifié : longueur maximale de bord tombé, limites de taille des pièces et limites de longueur de pli, que les pages consultées ne donnent pas sous forme d'un seul chiffre.</p>
   </div>
 </section>
 
@@ -365,7 +420,8 @@ print(smu.help())</code></pre>
 <section id="who">
   <h2>À qui s'adresse-t-il</h2>
   <p>Aux personnes qui modélisent déjà dans Blender et ont besoin d'une pièce découpée dans la tôle puis pliée : un boîtier électronique, un bac ou une boîte avec des parois sur les quatre côtés, une équerre, un panneau de châssis pour une installation. Vous dessinez la pièce comme une plaque de base avec des bords tombés, et l'add-on vous donne le flan développé que découpe un laser ou une poinçonneuse, avec les lignes de pliage au bon endroit, et un tableau qui indique au plieur quoi plier et où.</p>
-  <p>Il ne vous conviendra probablement pas si vous travaillez déjà dans un logiciel de CAO doté d'un module de tôlerie, ou si vous devez déplier un maillage modélisé autrement (un STL importé, une sculpture, une forme construite avec des modificateurs). L'add-on ne déplie que les pièces qu'il a lui-même construites, car c'est la seule façon pour lui de connaître l'épaisseur, le rayon de pliage et les faces qui sont des plis.</p>
+  <p>Si vous avez déjà un maillage, vous pouvez partir de l'une de ses faces planes et ajouter les bords tombés dans l'add-on.</p>
+  <p>Il ne vous conviendra probablement pas si vous travaillez déjà dans un logiciel de CAO doté d'un module de tôlerie, ou si vous devez déplier un maillage déjà plié modélisé autrement (un STL importé, une sculpture, une forme construite avec des modificateurs). L'add-on ne déplie que les pièces qu'il a lui-même construites, car c'est la seule façon pour lui de connaître l'épaisseur, le rayon de pliage et les faces qui sont des plis.</p>
 </section>
 
 <section id="how">
@@ -373,9 +429,12 @@ print(smu.help())</code></pre>
   <ol class="steps">
     <li>
       <div>
-        <h3>Créer une plaque de base</h3>
-        <p>Ouvrez l'onglet <strong>Sheet Metal</strong> dans la barre latérale de la 3D Viewport (<kbd>N</kbd>). Utilisez <strong>New Rectangle Plate</strong>, ou sélectionnez une face plane d'un maillage existant en Edit Mode et utilisez <strong>Plate from Selected Face</strong>. Le maillage d'origine n'est pas modifié.</p>
+        <h3>Créer une plaque de base, nouvelle ou à partir de votre maillage</h3>
+        <p>Vous pouvez partir d'un maillage existant : sélectionnez une face plane en Edit Mode et cliquez sur <strong>Plate from Selected Face</strong>. Le contour de cette face, avec un nombre quelconque d'arêtes droites, devient la plaque de base d'une nouvelle pièce, et le maillage d'origine n'est pas modifié. Une face légèrement hors plan est projetée à plat, avec un avertissement.</p>
+        <p>Les deux boutons se trouvent dans l'onglet <strong>Sheet Metal</strong> de la barre latérale de la 3D Viewport (<kbd>N</kbd>) ; <strong>New Rectangle Plate</strong> part d'un rectangle.</p>
         <p>Réglez l'épaisseur, le rayon intérieur de pliage et le matériau. Le matériau fixe un facteur K de départ et la masse volumique utilisée pour la masse (acier doux, inox SUS304, aluminium 5052, cuivre C1100, laiton C2600, acrylique pour le pliage à la résistance chauffante, ou personnalisé).</p>
+        <p>Le facteur K se règle dans la même section <strong>Part</strong>. Par défaut (<strong>K-factor: Table (rule of thumb)</strong>), il est choisi selon la matière et le rapport entre rayon intérieur et épaisseur, R/T : par exemple 0.43 pour l'acier doux avec R/T de 1 à 3. Pour utiliser la valeur de votre atelier, choisissez <strong>Fixed value</strong> et saisissez-la dans le champ <strong>K</strong>. <strong>BA Adjust (mm)</strong> ajoute une correction à chaque longueur de pli. La table complète se trouve dans la FAQ : <a href="#faq-k">Quel facteur K utiliser, et comment le régler ?</a></p>
+        <p>Avec un préréglage d'atelier (nouveau dans la 1.3), <strong>Apply Shop Values</strong> saisit à la place le rayon intérieur et le K publiés par l'atelier pour la matière et l'épaisseur.</p>
       </div>
       <figure>
         <a href="../../img/smu-ui.jpg"><img src="../../img/smu-ui.jpg" srcset="../../img/smu-ui-800.jpg 800w, ../../img/smu-ui.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Blender screenshot: the Sheet Metal Unfold panel in the sidebar with material, thickness, inner radius, dimension mode, K-factor mode and relief settings, next to a tray and its flat preview."></a>
@@ -453,7 +512,7 @@ print(smu.help())</code></pre>
   <p class="small"><a href="../../samples/chassis.dxf" download>chassis.dxf</a> · <a href="../../samples/chassis_bends.csv" download>chassis_bends.csv</a></p>
 
   <div class="note">
-    <p>Les formules de pliage sont vérifiées dans les tests unitaires de l'add-on, par rapport à l'exemple publié par SendCutSend pour une pièce en aluminium 5052 avec une base de 6 in et deux bords tombés de 2 in (BA 0.1326 in, BD 0.1274 in, longueur développée 9.7452 in), et par rapport à des calculs manuels comme ceux ci-dessus. Cela garantit l'exactitude du calcul ; cela ne garantit pas que K soit juste pour votre atelier. Voir <a href="#faq-k">Quel facteur K utiliser ?</a></p>
+    <p>Les formules de pliage sont vérifiées dans les tests unitaires de l'add-on, par rapport à l'exemple publié par SendCutSend pour une pièce en aluminium 5052 avec une base de 6 in et deux bords tombés de 2 in (BA 0.1326 in, BD 0.1274 in, longueur développée 9.7452 in), et par rapport à des calculs manuels comme ceux ci-dessus. Cela garantit l'exactitude du calcul ; cela ne garantit pas que K soit juste pour votre atelier. Voir <a href="#faq-k">Quel facteur K utiliser, et comment le régler ?</a></p>
   </div>
 </section>
 
@@ -618,16 +677,27 @@ print(smu.help())</code></pre>
   </details>
 
   <details id="faq-k" open>
-    <summary>Quel facteur K utiliser ?</summary>
+    <summary>Quel facteur K utiliser, et comment le régler ?</summary>
     <div class="answer">
-      <p>Celui que votre atelier a mesuré. La valeur par défaut provient d'une table générique de pliage en l'air : 0.33 / 0.38 / 0.40 pour aluminium / acier / inox quand R/T est inférieur à 1, 0.40 / 0.43 / 0.45 pour R/T de 1 à 3, et 0.50 au-delà. Les valeurs réelles dépendent de la machine, de l'outillage et du lot de matière. Demandez à l'atelier son facteur K ou sa déduction de pli, ou pliez une éprouvette, et saisissez-le comme K fixe ou comme correction de BA. Un mode basé sur la DIN 6935 est inclus, mais il n'a pas été vérifié par rapport au texte payant de la norme.</p>
+      <p>Utilisez le K que votre atelier a mesuré ou publie : dans la section Part du panneau, réglez K-factor sur Fixed value et saisissez-le dans le champ K. Sans valeur de ce type, le mode par défaut, Table (rule of thumb), choisit K selon la matière et R/T (rayon intérieur ÷ épaisseur) dans une table générique de pliage en l'air.</p>
+      <p>La table : pour R/T inférieur à 1, de 1 à 3 et supérieur à 3, l'aluminium 5052, le cuivre et le laiton utilisent 0.33 / 0.40 / 0.50, l'acier doux 0.38 / 0.43 / 0.50 et l'inox 0.40 / 0.45 / 0.50. L'acrylique plié au fil chauffant utilise 0.5, qui est une hypothèse, et Custom utilise 0.44.</p>
+      <p>Les valeurs réelles dépendent de la machine, de l'outillage et du lot de matière : demandez donc à l'atelier son facteur K ou sa déduction de pli, ou pliez une éprouvette. Au lieu de modifier K, BA Adjust (mm) peut aussi ajouter une correction fixe à chaque longueur de pli. Un mode basé sur la DIN 6935 est inclus, mais il n'a pas été vérifié par rapport au texte payant de la norme.</p>
+      <p>Pour SendCutSend, le préréglage d'atelier de la version 1.3 saisit pour vous le rayon intérieur et le K de leur table de pliage : choisissez-le dans la section Fabricator et cliquez sur Apply Shop Values.</p>
+    </div>
+  </details>
+
+  <details id="faq-k-test" open>
+    <summary>Comment déterminer K à partir d'un pli d'essai ?</summary>
+    <div class="answer">
+      <p>Pliez une bande à 90° avec l'outillage de l'atelier, puis K = (BA / θ − R) / T, avec θ en radians. BA se déduit de vos mesures : BA = longueur développée − aile 1 − aile 2 + 2 · OSSB, où les ailes sont mesurées à l'extérieur après pliage, la longueur développée avant, et OSSB = tan(θ/2) · (R + T). Saisissez le résultat comme Fixed value.</p>
     </div>
   </details>
 
   <details open>
-    <summary>Peut-il déplier un maillage que j'ai déjà modélisé, ou un STL ?</summary>
+    <summary>Puis-je partir d'un maillage que j'ai déjà modélisé, ou déplier un STL ?</summary>
     <div class="answer">
-      <p>Non. Il déplie les pièces construites avec ses propres outils de plaque de base et de bord tombé. Détecter de façon fiable l'épaisseur, les faces de pli et les paires intérieur/extérieur sur un maillage quelconque est un problème à part, et une mauvaise estimation donnerait un flan faux sans avertissement. Vous pouvez en revanche partir d'une face plane d'un maillage existant (Plate from Selected Face) et y ajouter des bords tombés.</p>
+      <p>Vous pouvez en partir : sélectionnez une face plane du maillage existant en Edit Mode et utilisez Plate from Selected Face ; cette face devient la plaque de base à laquelle vous ajoutez des bords tombés. Le maillage d'origine n'est pas modifié.</p>
+      <p>Ce qu'il ne peut pas faire, c'est déplier un maillage déjà plié ou un STL créé autrement. Détecter de façon fiable l'épaisseur, les faces de pli et les paires intérieur/extérieur sur un maillage quelconque est un problème à part, et une mauvaise estimation donnerait un flan faux sans avertissement.</p>
     </div>
   </details>
 
@@ -655,7 +725,7 @@ print(smu.help())</code></pre>
   <details open>
     <summary>Avec quelles versions de Blender fonctionne-t-il ?</summary>
     <div class="answer">
-      <p>La version 1.2.0 a été testée sur Blender 5.2.6 sous Windows 11. Le manifeste d'extension autorise Blender 4.2 et versions ultérieures, mais les autres versions, macOS et Linux n'ont pas encore été testés.</p>
+      <p>La version 1.3.0 a été testée sur Blender 5.2.6 sous Windows 11. Le manifeste d'extension autorise Blender 4.2 et versions ultérieures, mais les autres versions, macOS et Linux n'ont pas encore été testés.</p>
     </div>
   </details>
 
@@ -670,6 +740,15 @@ print(smu.help())</code></pre>
     <summary>Mon prestataire de découpe laser acceptera-t-il le DXF ?</summary>
     <div class="answer">
       <p>Le fichier est un DXF R12 simple en millimètres avec un contour fermé, la forme la plus largement acceptée ; un SVG à l'échelle 1:1 en millimètres est écrit à côté. Les fichiers R12 ne contiennent pas de réglage d'unité : si votre logiciel demande l'unité à l'import, choisissez les millimètres. Il n'a pas encore été chargé dans le système de devis d'un prestataire en particulier : vérifiez donc la première commande avec lui. S'il ne veut que le contour, masquez ou supprimez tous les calques sauf <code>CUT</code>.</p>
+      <p>Pour SendCutSend, la version 1.3 peut écrire le DXF comme leurs consignes le demandent : choisissez le préréglage SendCutSend dans la section Fabricator et exportez. Le fichier a alors tout sur un seul calque, des lignes de pliage tiretées au centre des plis, et ni repères de gravure ni texte.</p>
+    </div>
+  </details>
+
+  <details id="faq-shops" open>
+    <summary>Existe-t-il des réglages pour un atelier précis ?</summary>
+    <div class="answer">
+      <p>Oui, depuis la version 1.3. La section Fabricator propose deux préréglages : Generic (manual entry), qui fonctionne comme en 1.2, et SendCutSend (public guidelines), qui saisit le rayon intérieur et le K à partir de la table de pliage publique de SendCutSend, vérifie la pièce selon leurs règles de bord tombé minimal, d'angle de pliage et de trous, et écrit le DXF au format que demandent leurs consignes.</p>
+      <p>Le préréglage suit leurs pages publiques consultées le 2 janvier 2027 ; il n'a été ni créé ni cautionné par SendCutSend, et leurs pages peuvent changer. D'autres ateliers ne sont pas encore inclus. Pour tout autre atelier, utilisez Generic et saisissez vous-même son rayon et son K.</p>
     </div>
   </details>
 </section>
@@ -679,20 +758,21 @@ print(smu.help())</code></pre>
   <ul>
     <li>Le facteur K par défaut provient d'une table générique de règles empiriques. Les longueurs développées réelles dépendent de la machine, de l'outillage et de la matière de votre atelier. Faites un pli d'essai avec votre atelier, puis saisissez le K étalonné ou une correction de BA avant de commander des pièces.</li>
     <li>Les distances des trous et les valeurs de masse reposent sur des règles empiriques et des masses volumiques nominales. Les règles de votre atelier priment.</li>
-    <li>Il déplie les pièces construites avec l'add-on. Il n'analyse pas les maillages quelconques.</li>
+    <li>Il déplie les pièces construites avec l'add-on ; une pièce peut partir d'une face plane d'un maillage existant. Il n'analyse ni ne déplie les maillages quelconques.</li>
     <li>Les trous se placent uniquement sur les zones planes. Pas de fraisurages, taraudages, trous à collerette ni persiennes.</li>
     <li>Non pris en charge : ourlets (180°), plis à largeur variable, cônes, plis vrillés et bords tombés ajoutés latéralement sur d'autres bords tombés. Pas de compensation du retour élastique ni de planification de l'ordre de pliage.</li>
     <li>Les contrôles de collision 3D ne portent que sur les parties planes, pas sur les arcs de pli.</li>
     <li>Acrylique : aucune valeur publiée fiable n'a été trouvée pour le pliage à la résistance chauffante, donc K = 0.5 est une hypothèse. Étalonnez avec une éprouvette.</li>
     <li>Testé sous Windows 11 avec Blender 5.2.6. Le manifeste d'extension autorise Blender 4.2+, mais les autres versions, macOS et Linux n'ont pas été testés.</li>
     <li>Le DXF n'a pas encore été passé dans le système de devis d'un prestataire de découpe en particulier.</li>
+    <li>Le préréglage SendCutSend suit leurs pages publiques consultées le 2 janvier 2027 et peut devenir obsolète ; il ne vérifie ni la longueur maximale de bord tombé, ni la taille des pièces, ni les limites de longueur de pli. Il n'est pas cautionné par SendCutSend.</li>
   </ul>
 </section>
 
 <section id="install">
   <h2>Installation</h2>
   <ol>
-    <li>Téléchargez le zip (<code>sheet_metal_unfold-1.2.0.zip</code>) depuis votre reçu Gumroad. Ne le décompressez pas.</li>
+    <li>Téléchargez le zip (<code>sheet_metal_unfold-1.3.0.zip</code>) depuis votre reçu Gumroad. Ne le décompressez pas.</li>
     <li>Dans Blender, ouvrez <strong>Edit → Preferences → Get Extensions</strong>, ouvrez le menu en haut à droite, choisissez <strong>Install from Disk…</strong> et sélectionnez le zip.</li>
     <li>Dans la 3D Viewport, appuyez sur <kbd>N</kbd> et ouvrez l'onglet <strong>Sheet Metal</strong>.</li>
   </ol>
@@ -702,6 +782,8 @@ print(smu.help())</code></pre>
 <section id="changelog">
   <h2>Version et historique des versions</h2>
   <dl class="changelog">
+    <dt>1.3.0 — 2 janvier 2027</dt>
+    <dd>Préréglages d'atelier dans une nouvelle section Fabricator : Generic (manual entry), le comportement de la 1.2 et le réglage par défaut, et SendCutSend (public guidelines), avec les lignes de leur table de pliage pour l'acier doux, l'inox 304, l'aluminium 5052, le cuivre et le laiton. Apply Shop Values saisit le rayon intérieur et le K de la table, et peut ajuster l'épaisseur. Vérifications de l'atelier (codes <code>SHOP_</code>) : bord tombé minimal, angle de pliage de 5° à 130°, épaisseurs non pliées, R ou K différent de la table, proportions des profils en U, petits trous, trous proches d'une ligne de pliage, plis sur un axe commun. Un DXF au format de SendCutSend : un seul calque, lignes de pliage tiretées au centre des plis, plis sur un axe commun réunis, ni repères de gravure ni texte, <code>$INSUNITS</code> = 4. Nouvelles fonctions d'API <code>smu.shops()</code> et <code>smu.apply_shop()</code>. Avec Generic, le panneau, les calculs et les fichiers exportés sont les mêmes qu'en 1.2.0.</dd>
     <dt>1.2.0 — 1er janvier 2027</dt>
     <dd>Une API Python pour les scripts et les assistants IA (<code>import bl_ext.user_default.sheet_metal_unfold.api as smu</code>) : longueurs en mm, résultats en JSON, validation par JSON Schema, codes d'erreur, un guide intégré (<code>smu.help()</code>, aussi en japonais) et <code>smu.describe()</code> pour chaque schéma. Des opérateurs pour les contextes où seul <code>bpy</code> peut être importé, comme le mode sécurisé de blender-mcp : <code>bpy.ops.smu.api_call</code> et <code>bpy.ops.smu.api_help</code>. L'add-on n'ouvre toujours aucune connexion réseau. Le panneau, les calculs et les fichiers exportés sont identiques à ceux de la 1.1.0.</dd>
     <dt>1.1.0 — 31 décembre 2026</dt>
@@ -713,7 +795,7 @@ print(smu.help())</code></pre>
     <dt>0.1.0 — 17 décembre 2026</dt>
     <dd>Première version : pièces construites par bords tombés, longueur développée des plis selon le facteur K, DXF R12 et tableau de pliage CSV, contrôles.</dd>
   </dl>
-  <p class="updated">Dernière mise à jour : 1er janvier 2027</p>
+  <p class="updated">Dernière mise à jour : 2 janvier 2027</p>
 </section>
 
 <section id="buy">
@@ -737,6 +819,8 @@ print(smu.help())</code></pre>
   <ol class="sources">
     <li id="src-wiki">Wikipedia, Bending (metalworking). <a href="https://en.wikipedia.org/wiki/Bending_(metalworking)">https://en.wikipedia.org/wiki/Bending_(metalworking)</a></li>
     <li id="src-scs">SendCutSend, guide de calcul de la longueur développée et de la déduction de pli (exemple en 5052 : T 0.080 in, R 0.050 in, K 0.43, BA 0.1326 in, BD 0.1274 in, développé 9.7452 in). <a href="https://sendcutsend.com/blog/guide-to-calculating-bend-allowance-and-bend-deduction/">https://sendcutsend.com/blog/guide-to-calculating-bend-allowance-and-bend-deduction/</a></li>
+    <li id="src-scs-bend">SendCutSend, consignes de pliage (consultées le 2 janvier 2027), utilisées pour le préréglage d'atelier. <a href="https://sendcutsend.com/guidelines/bending/">https://sendcutsend.com/guidelines/bending/</a> — calculateur de pliage et table de pliage : <a href="https://sendcutsend.com/bending-calculator/">https://sendcutsend.com/bending-calculator/</a></li>
+    <li id="src-scs-lines">SendCutSend, « why aren't my bend lines showing up » (consulté le 2 janvier 2027). <a href="https://sendcutsend.com/faq/why-arent-my-bend-lines-showing-up">https://sendcutsend.com/faq/why-arent-my-bend-lines-showing-up</a></li>
   </ol>
 </section>
 
@@ -748,6 +832,7 @@ print(smu.help())</code></pre>
     <p>Pour la <a href="../../privacy/" hreflang="en">politique de confidentialité</a> et les <a href="../../terms/" hreflang="en">conditions d’utilisation</a>, seule la version anglaise fait foi.</p>
     <p>Toutes les pièces, valeurs, DXF, SVG et CSV de cette page sont produits par l'add-on lui-même. Les images 3D sont des rendus de ces pièces ; les lignes tiretées tracées sur l'acier marquent les axes de pliage.</p>
     <p>Blender est une marque déposée de la Blender Foundation. Jinzo Works n'est ni affilié à la Blender Foundation ni approuvé par elle. Claude est une marque d'Anthropic. blender-mcp est un projet open source indépendant. Jinzo Works n'est affilié à aucun des deux ni approuvé par eux.</p>
+    <p>Jinzo Works n'est ni affilié à SendCutSend ni cautionné par lui. Le préréglage d'atelier suit leurs consignes publiques.</p>
   </div>
 </footer>
 

@@ -51,7 +51,7 @@
       "name": "Is there a Blender add-on that calculates bend allowance with a K-factor?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Sheet Metal Unfold computes the bend allowance for every bend from the thickness, the inner radius and the K-factor (from a table, a fixed value or a DIN 6935 based mode), lays out the flat blank, and exports it as DXF and SVG with a bend table CSV. Version 1.2.0 was tested on Blender 5.2.6 under Windows 11."
+        "text": "Yes. Sheet Metal Unfold computes the bend allowance for every bend from the thickness, the inner radius and the K-factor (from a table, a fixed value or a DIN 6935 based mode), lays out the flat blank, and exports it as DXF and SVG with a bend table CSV. Version 1.3.0 was tested on Blender 5.2.6 under Windows 11."
       }
     },
     {
@@ -113,7 +113,7 @@
   <h1>How do I calculate bend allowance with a K-factor?</h1>
   <p class="lede">Bend allowance is the length of the neutral axis through the bend: BA = θ · (R + K·T), with the bend angle θ in radians, the inner radius R, the thickness T and the K-factor K. For a 90° bend in 1.2 mm mild steel with R = 1.2 mm and K = 0.43, BA = 2.6955 mm and the bend deduction is 2.1045 mm. In Blender, the Sheet Metal Unfold add-on computes this for every bend and writes BA, outside setback and bend deduction per bend to a bend table CSV.</p>
   <ul class="facts">
-    <li><b>Add-on</b> <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a> 1.2.0</li>
+    <li><b>Add-on</b> <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a> 1.3.0</li>
     <li><b>Checked against</b> SendCutSend's published example and hand calculations</li>
   </ul>
 </section>
@@ -153,10 +153,10 @@ side to side: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
 
 <section id="k">
   <h2>Which K-factor to use</h2>
-  <p>The one your shop measured, or the one the service publishes for your material and thickness. Real values depend on the machine, the die and the material batch. Without one, Sheet Metal Unfold starts from a generic air-bending table (a rule of thumb):</p>
+  <p>The one your shop measured, or the one the service publishes for your material and thickness. In Sheet Metal Unfold you enter it in the Part section of the panel: set <strong>K-factor</strong> to <strong>Fixed value</strong> and type it in the <strong>K</strong> field. Real values depend on the machine, the die and the material batch. Without one, the add-on's default mode, <strong>Table (rule of thumb)</strong>, picks K from the material and R/T using a generic air-bending table:</p>
   <div class="table-scroll narrow">
     <table>
-      <thead><tr><th>R / T</th><th class="num">Aluminium</th><th class="num">Steel</th><th class="num">Stainless</th></tr></thead>
+      <thead><tr><th>R / T</th><th class="num">Aluminium, copper, brass</th><th class="num">Steel</th><th class="num">Stainless</th></tr></thead>
       <tbody>
         <tr><td>below 1</td><td class="num">0.33</td><td class="num">0.38</td><td class="num">0.40</td></tr>
         <tr><td>1 to 3</td><td class="num">0.40</td><td class="num">0.43</td><td class="num">0.45</td></tr>
@@ -164,7 +164,9 @@ side to side: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
       </tbody>
     </table>
   </div>
-  <p>You can replace it with a fixed K or a BA adjustment per part. A DIN 6935 based mode is included but has not been checked against the paid standard text.</p>
+  <p>Acrylic for line-heater bending uses 0.5, which is an assumption, and Custom uses 0.44. <strong>BA Adjust (mm)</strong> adds a fixed correction to every bend allowance instead of changing K. A DIN 6935 based mode is included but has not been checked against the paid standard text.</p>
+  <p>Since version 1.3, a fabricator preset can enter a shop's published values instead. With <strong>SendCutSend (public guidelines)</strong> selected in the <strong>Fabricator</strong> section, <strong>Apply Shop Values</strong> copies the inner radius and K from SendCutSend's bend chart for the material and thickness, as read on 2 January 2027. For 1.5 mm mild steel (their 0.059 in row, 1.499 mm) that is R 1.600 mm and K 0.40; a warning appears if R or K are later changed away from the chart. The preset is not endorsed by SendCutSend, and their chart can change.</p>
+  <p>To get K from a test bend: bend one strip to 90° with the shop's tooling, measure the flat length before and both outside legs after, then BA = flat length − leg 1 − leg 2 + 2 · OSSB and K = (BA / θ − R) / T.</p>
 </section>
 
 <section id="table">
@@ -178,7 +180,7 @@ side to side: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
   <details open>
     <summary>Is there a Blender add-on that calculates bend allowance with a K-factor?</summary>
     <div class="answer">
-      <p>Yes. Sheet Metal Unfold computes the bend allowance for every bend from the thickness, the inner radius and the K-factor (from a table, a fixed value or a DIN 6935 based mode), lays out the flat blank, and exports it as DXF and SVG with a bend table CSV. Version 1.2.0 was tested on Blender 5.2.6 under Windows 11.</p>
+      <p>Yes. Sheet Metal Unfold computes the bend allowance for every bend from the thickness, the inner radius and the K-factor (from a table, a fixed value or a DIN 6935 based mode), lays out the flat blank, and exports it as DXF and SVG with a bend table CSV. Version 1.3.0 was tested on Blender 5.2.6 under Windows 11.</p>
     </div>
   </details>
 

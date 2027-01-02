@@ -63,7 +63,7 @@
       "name": "K 係数で曲げ代を計算できる Blender アドオンはある？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "あります。Sheet Metal Unfold は、板厚、内側の曲げ半径、K 係数（表、固定値、DIN 6935 に基づくモードのいずれか）から曲げごとに曲げ代を計算し、展開図を作って、DXF と SVG で曲げ表の CSV とともに書き出します。バージョン 1.2.0 は Windows 11 上の Blender 5.2.6 で試験しています。"
+        "text": "あります。Sheet Metal Unfold は、板厚、内側の曲げ半径、K 係数（表、固定値、DIN 6935 に基づくモードのいずれか）から曲げごとに曲げ代を計算し、展開図を作って、DXF と SVG で曲げ表の CSV とともに書き出します。バージョン 1.3.0 は Windows 11 上の Blender 5.2.6 で試験しています。"
       }
     },
     {
@@ -125,7 +125,7 @@
   <h1>K 係数で曲げ代を計算するには？</h1>
   <p class="lede">曲げ代は、曲げの中を通る中立軸の長さで、BA = θ · (R + K·T) です（θ は曲げ角をラジアンで、R は内側の曲げ半径、T は板厚、K は K 係数）。板厚 1.2 mm の軟鋼を R = 1.2 mm、K = 0.43 で 90° 曲げると、BA = 2.6955 mm、曲げ控除は 2.1045 mm になります。Blender では、Sheet Metal Unfold アドオンがこれを曲げごとに計算し、曲げごとの BA、外側セットバック、曲げ控除を曲げ表の CSV に書き出します。</p>
   <ul class="facts">
-    <li><b>アドオン</b> <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a> 1.2.0</li>
+    <li><b>アドオン</b> <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a> 1.3.0</li>
     <li><b>照合の対象</b> SendCutSend が公開している例と手計算</li>
   </ul>
 </section>
@@ -161,10 +161,10 @@
 
 <section id="k">
   <h2>どの K 係数を使うか</h2>
-  <p>加工先が実測した値か、加工サービスがその材料と板厚について公開している値です。実際の値は、機械、金型、材料のロットで変わります。値がない場合、Sheet Metal Unfold は一般的なエアベンディングの表（目安）から始めます。</p>
+  <p>加工先が実測した値か、加工サービスがその材料と板厚について公開している値です。Sheet Metal Unfold では、パネルの「部品」（Part）の欄で入れます。<strong>K係数</strong>（K-factor）を<strong>固定値</strong>（Fixed value）にして、<strong>K</strong> の欄に入れてください。実際の値は機械、金型、材料のロットで変わります。値がない場合は、アドオンの既定の<strong>表（目安値）</strong>（Table (rule of thumb)）が、一般的なエアベンディングの表を使って材料と R/T から K を選びます。</p>
   <div class="table-scroll narrow">
     <table>
-      <thead><tr><th>R / T</th><th class="num">アルミ</th><th class="num">鋼</th><th class="num">ステンレス</th></tr></thead>
+      <thead><tr><th>R / T</th><th class="num">アルミ・銅・真鍮</th><th class="num">鋼</th><th class="num">ステンレス</th></tr></thead>
       <tbody>
         <tr><td>1 未満</td><td class="num">0.33</td><td class="num">0.38</td><td class="num">0.40</td></tr>
         <tr><td>1〜3</td><td class="num">0.40</td><td class="num">0.43</td><td class="num">0.45</td></tr>
@@ -172,7 +172,9 @@
       </tbody>
     </table>
   </div>
-  <p>部品ごとに、固定の K か BA 補正に置き換えられます。DIN 6935 に基づくモードも入っていますが、有料の規格の本文とは照合していません。</p>
+  <p>線ヒーター曲げのアクリルは 0.5（仮定の値）、カスタムは 0.44 を使います。K を変える代わりに、<strong>BA 補正 (mm)</strong>（BA Adjust (mm)）ですべての曲げ代に一定の補正を足すこともできます。DIN 6935 に基づくモードも入っていますが、有料の規格の本文とは照合していません。</p>
+  <p>バージョン 1.3 からは、加工業者の設定で、業者が公開している値を代わりに入れることもできます。<strong>加工業者</strong>（Fabricator）の欄で<strong>SendCutSend（公開の手引き）</strong>（SendCutSend (public guidelines)）を選ぶと、<strong>業者の値を入れる</strong>（Apply Shop Values）が、SendCutSend の曲げの表（2027 年 1 月 2 日に確認）から、その材料と板厚の内側の曲げ半径と K を入れます。板厚 1.5 mm の軟鋼（先方の 0.059 in の行、1.499 mm）なら R 1.600 mm、K 0.40 です。あとで R や K を表の値から変えると警告が出ます。この設定は SendCutSend の推奨を受けた物ではなく、先方の表は変わることがあります。</p>
+  <p>試し曲げから K を求めるには、加工先の型で帯板を 1 枚 90° に曲げ、曲げる前の展開長と、曲げた後の外側の脚 2 本を測ります。BA = 展開長 − 脚 1 − 脚 2 + 2 · OSSB、K = (BA / θ − R) / T です。</p>
 </section>
 
 <section id="table">
@@ -186,7 +188,7 @@
   <details open>
     <summary>K 係数で曲げ代を計算できる Blender アドオンはある？</summary>
     <div class="answer">
-      <p>あります。Sheet Metal Unfold は、板厚、内側の曲げ半径、K 係数（表、固定値、DIN 6935 に基づくモードのいずれか）から曲げごとに曲げ代を計算し、展開図を作って、DXF と SVG で曲げ表の CSV とともに書き出します。バージョン 1.2.0 は Windows 11 上の Blender 5.2.6 で試験しています。</p>
+      <p>あります。Sheet Metal Unfold は、板厚、内側の曲げ半径、K 係数（表、固定値、DIN 6935 に基づくモードのいずれか）から曲げごとに曲げ代を計算し、展開図を作って、DXF と SVG で曲げ表の CSV とともに書き出します。バージョン 1.3.0 は Windows 11 上の Blender 5.2.6 で試験しています。</p>
     </div>
   </details>
 

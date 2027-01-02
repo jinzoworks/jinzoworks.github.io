@@ -36,7 +36,7 @@
   "softwareRequirements": "Blender 4.2 oder neuer (getestet mit Blender 5.2.6)",
   "softwareVersion": "0.1.3",
   "datePublished": "2026-12-31",
-  "dateModified": "2026-12-31",
+  "dateModified": "2027-01-02",
   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
   "url": "https://jinzoworks.github.io/de/tube-bend-exporter/",
   "image": "https://jinzoworks.github.io/img/tube-complex.jpg",
@@ -148,6 +148,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Es führt eine grobe Prüfung auf Selbstdurchdringung durch (das Rohr gegen sich selbst: Abschnitte der Mittellinie, die näher als der Durchmesser beieinander liegen, ohne die Nachbarn entlang des Pfads). Maschine, Biegeformen, Boden und Spannbacke kennt es nicht, daher werden Kollisionen während des Biegens nicht geprüft."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Woher weiß ich, dass die Biegedaten stimmen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Die Zahlen sind gegen Handrechnungen und eine unabhängige Neuberechnung geprüft, die Ausgabe wurde aber noch nicht auf einer echten Rohrbiegemaschine eingesetzt. Das Tischbein mit zwei Biegungen stimmt exakt mit der Handrechnung überein (Zuschnittlänge 1901.372 mm), und die Neuberechnung des Stuhlrahmens mit acht Biegungen aus seiner XYZ-Datei, mit einem Skript ohne den Code des Add-ons, ergibt dieselben Vorschübe, Drehungen, Winkel und dieselbe Zuschnittlänge auf 0.001. Rückfederung, Längung und die Drehrichtung Ihrer Maschine erfordern weiterhin eine Probebiegung."
       }
     },
     {
@@ -339,8 +347,10 @@
   <p>Zuschnittlänge <strong>3945.090 mm</strong> gegenüber einem scharfeckigen Pfad von 4103.327 mm; geschätzte Masse 2.992 kg. Keine Selbstkollision gefunden.</p>
   <p class="small"><a href="../../samples/ChairFrame_lra.csv" download>ChairFrame_lra.csv</a> · <a href="../../samples/ChairFrame_xyz.csv" download>ChairFrame_xyz.csv</a> · <a href="../../samples/ChairFrame_report_en.txt" download>ChairFrame_report_en.txt</a></p>
 
-  <div class="note">
-    <p>Der Rechenkern hat 33 Unit-Tests, und das Add-on hat in Blender 5.2.6 unter Windows 11 einen Smoke-Test mit 42 Schritten bestanden. Auf einer echten Rohrbiegemaschine wurde es noch nicht eingesetzt. Sichern Sie das erste Teil mit einer Probebiegung oder der maschineneigenen Simulation ab.</p>
+  <div class="note" id="verification">
+    <p><strong>So werden die Zahlen geprüft.</strong> Das Tischbein oben lässt sich von Hand rechnen, und der Export stimmt exakt mit der Handrechnung überein. Für den Stuhlrahmen haben wir jeden Vorschub, jede Drehung und jeden Winkel sowie die Zuschnittlänge mit einem separaten Skript, das den Code des Add-ons nicht verwendet, aus seiner XYZ-Datei neu berechnet: Alle 8 Biegungen, die letzte Gerade und die Zuschnittlänge von 3945.090 mm stimmen auf 0.001 überein.</p>
+    <p>Die 33 Unit-Tests des Rechenkerns enthalten von Hand gerechnete Fälle (ein 90°-L, eine 45°-Biegung, U- und S-Formen, eine Drehung von +90° zwischen Ebenen) und eine Hin- und Rückrechnung mit zufälligen Rohren: Die aus den LRA-Daten rekonstruierten Eckpunkte stimmen auf 6 Nachkommastellen mit den XYZ-Daten überein. Außerdem hat das Add-on in Blender 5.2.6 unter Windows 11 einen Smoke-Test mit 42 Schritten bestanden.</p>
+    <p><strong>Was noch nicht geprüft ist.</strong> Auf einer echten Rohrbiegemaschine wurde es noch nicht eingesetzt; Rückfederung, Längung des Rohrs und die Drehrichtung Ihrer Maschine sind von diesen Prüfungen daher nicht abgedeckt. Sichern Sie das erste Teil mit einer Probebiegung oder der maschineneigenen Simulation ab.</p>
   </div>
 </section>
 
@@ -462,6 +472,13 @@ Checks:
     </div>
   </details>
 
+  <details id="faq-verified" open>
+    <summary>Woher weiß ich, dass die Biegedaten stimmen?</summary>
+    <div class="answer">
+      <p>Die Zahlen sind gegen Handrechnungen und eine unabhängige Neuberechnung geprüft, die Ausgabe wurde aber noch nicht auf einer echten Rohrbiegemaschine eingesetzt. Das Tischbein mit zwei Biegungen stimmt exakt mit der Handrechnung überein (Zuschnittlänge 1901.372 mm), und die Neuberechnung des Stuhlrahmens mit acht Biegungen aus seiner XYZ-Datei, mit einem Skript ohne den Code des Add-ons, ergibt dieselben Vorschübe, Drehungen, Winkel und dieselbe Zuschnittlänge auf 0.001. Rückfederung, Längung und die Drehrichtung Ihrer Maschine erfordern weiterhin eine Probebiegung.</p>
+    </div>
+  </details>
+
   <details open>
     <summary>Mit welchen Blender-Versionen funktioniert es?</summary>
     <div class="answer">
@@ -486,7 +503,7 @@ Checks:
     <li>Glatte Kurven werden nicht angenähert; nur Kontroll- oder Ankerpunkte werden verwendet, als Ecken.</li>
     <li>Keine absolute Ausrichtung für die erste Biegung; bei Maschinen, die die Anfangslage des Teils um die Rohrachse benötigen, muss sie von Hand eingestellt werden.</li>
     <li>Die Prüfung auf Selbstdurchdringung ist einfach. Kollisionen mit der Maschine oder den Werkzeugen werden nicht geprüft.</li>
-    <li>Getestet unter Windows 11 mit Blender 5.2.6. Andere Blender-Versionen, macOS und Linux wurden nicht getestet. Auf einer echten Biegemaschine wurde es noch nicht eingesetzt.</li>
+    <li>Getestet unter Windows 11 mit Blender 5.2.6. Andere Blender-Versionen, macOS und Linux wurden nicht getestet. Auf einer echten Biegemaschine wurde es noch nicht eingesetzt; die Zahlen sind gegen Handrechnungen und eine unabhängige Neuberechnung geprüft (<a href="#verification">siehe oben</a>).</li>
   </ul>
 </section>
 
@@ -512,7 +529,7 @@ Checks:
     <dt>0.1.0 — 17. Dezember 2026</dt>
     <dd>Erste Version: LRA, XYZ, Zuschnittlänge, Prüfungen, Vorschau, Bericht auf Englisch und Japanisch.</dd>
   </dl>
-  <p class="updated">Zuletzt aktualisiert: 31. Dezember 2026</p>
+  <p class="updated">Zuletzt aktualisiert: 2. Januar 2027</p>
 </section>
 
 <section id="buy">

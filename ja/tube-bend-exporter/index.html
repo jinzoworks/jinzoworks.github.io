@@ -36,7 +36,7 @@
   "softwareRequirements": "Blender 4.2 以降（Blender 5.2.6 で試験済み）",
   "softwareVersion": "0.1.3",
   "datePublished": "2026-12-31",
-  "dateModified": "2026-12-31",
+  "dateModified": "2027-01-02",
   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
   "url": "https://jinzoworks.github.io/ja/tube-bend-exporter/",
   "image": "https://jinzoworks.github.io/img/tube-complex.jpg",
@@ -148,6 +148,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "簡易的な自己交差の確認はします（パイプどうし。径より近い中心線の部分を調べ、経路上で隣り合う部分は除く）。機械、曲げ型、床、クランプのことは知らないので、曲げている最中の干渉は確認しません。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "曲げデータが正しいことは、どう確かめてある？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "数値は手計算と、別に計算し直した結果で確かめていますが、書き出したデータはまだ実機のパイプベンダーで試していません。2 か所で曲げるテーブルの脚は手計算と完全に一致し（切断長 1901.372 mm）、8 か所で曲げる椅子の枠を、アドオンのコードを使わないスクリプトで XYZ のファイルから計算し直すと、送り・回転・曲げ角・切断長が 0.001 の桁まで一致します。スプリングバック、伸び、機械の回転の向きは、試し曲げで確かめる必要があります。"
       }
     },
     {
@@ -339,8 +347,10 @@
   <p>切断長は <strong>3945.090 mm</strong>（角の立った経路は 4103.327 mm）、推定の重さは 2.992 kg。自己干渉は見つかりませんでした。</p>
   <p class="small"><a href="../../samples/ChairFrame_lra.csv" download>ChairFrame_lra.csv</a> · <a href="../../samples/ChairFrame_xyz.csv" download>ChairFrame_xyz.csv</a> · <a href="../../samples/ChairFrame_report_en.txt" download>ChairFrame_report_en.txt</a></p>
 
-  <div class="note">
-    <p>計算部には 33 の単体テストがあり、Windows 11 上の Blender 5.2.6 で 42 段階の動作確認に合格しています。まだ実機のパイプベンダーでは試していません。最初の部品は、試し曲げか機械のシミュレーションで確かめてください。</p>
+  <div class="note" id="verification">
+    <p><strong>数値の確かめ方。</strong>上のテーブルの脚は手で計算でき、書き出した値は手計算と完全に一致します。椅子の枠は、XYZ のファイルから、アドオンのコードを使わない別のスクリプトで、送り・回転・曲げ角と切断長をすべて計算し直しました。8 か所の曲げ、最後の直線部、切断長 3945.090 mm のすべてが 0.001 の桁まで一致しています。</p>
+    <p>計算の中核の単体テスト 33 件には、手計算の例（90° の L 字、45° の曲げ、U 字と S 字、曲げ面の +90° の回転）と、ランダムなパイプでの往復の試験が入っています。往復の試験では、LRA から組み立て直した角の点が、XYZ と小数 6 桁まで一致します。アドオンは、Windows 11 の Blender 5.2.6 で 42 段階の動作確認にも合格しています。</p>
+    <p><strong>まだ確かめていないこと。</strong>実機のパイプベンダーではまだ試していないので、スプリングバック、パイプの伸び、機械の回転の向きは、これらの確認に含まれていません。最初の 1 本は、試し曲げか機械のシミュレーションで確かめてください。</p>
   </div>
 </section>
 
@@ -462,6 +472,13 @@ Checks:
     </div>
   </details>
 
+  <details id="faq-verified" open>
+    <summary>曲げデータが正しいことは、どう確かめてある？</summary>
+    <div class="answer">
+      <p>数値は手計算と、別に計算し直した結果で確かめていますが、書き出したデータはまだ実機のパイプベンダーで試していません。2 か所で曲げるテーブルの脚は手計算と完全に一致し（切断長 1901.372 mm）、8 か所で曲げる椅子の枠を、アドオンのコードを使わないスクリプトで XYZ のファイルから計算し直すと、送り・回転・曲げ角・切断長が 0.001 の桁まで一致します。スプリングバック、伸び、機械の回転の向きは、試し曲げで確かめる必要があります。</p>
+    </div>
+  </details>
+
   <details open>
     <summary>どの Blender のバージョンで使える？</summary>
     <div class="answer">
@@ -486,7 +503,7 @@ Checks:
     <li>なめらかなカーブには合わせません。制御点かアンカーポイントだけを角として使います。</li>
     <li>最初の曲げの絶対的な向きは持っていません。部品の最初の回転の向きが必要な機械では、手で設定してください。</li>
     <li>自己交差の確認は簡易的なものです。機械や金型との干渉は確認しません。</li>
-    <li>Windows 11 上の Blender 5.2.6 で試験しています。ほかの Blender のバージョン、macOS、Linux は試験していません。まだ実機のベンダーでは試していません。</li>
+    <li>Windows 11 上の Blender 5.2.6 で試験しています。ほかの Blender のバージョン、macOS、Linux は試験していません。まだ実機のベンダーでは試していませんが、数値は手計算と、別に計算し直した結果で確かめています（<a href="#verification">上を参照</a>）。</li>
   </ul>
 </section>
 
@@ -512,7 +529,7 @@ Checks:
     <dt>0.1.0 — 2026 年 12 月 17 日</dt>
     <dd>最初のバージョン：LRA、XYZ、切断長、確認、プレビュー、英語と日本語の報告。</dd>
   </dl>
-  <p class="updated">最終更新：2026 年 12 月 31 日</p>
+  <p class="updated">最終更新：2027 年 1 月 2 日</p>
 </section>
 
 <section id="buy">

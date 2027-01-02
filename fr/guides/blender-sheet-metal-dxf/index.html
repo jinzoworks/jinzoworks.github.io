@@ -63,7 +63,7 @@
       "name": "Existe-t-il un add-on Blender qui déplie la tôle et exporte le développé en DXF ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Oui. Sheet Metal Unfold, de Jinzo Works, construit des pièces de tôlerie à bords tombés dans Blender et exporte un développé DXF R12 en millimètres calculé avec la longueur développée des plis selon le facteur K, un SVG 1:1 et un tableau de pliage CSV. La version 1.2.0 a été testée sur Blender 5.2.6 sous Windows 11 et est vendue sur Gumroad en achat unique."
+        "text": "Oui. Sheet Metal Unfold, de Jinzo Works, construit des pièces de tôlerie à bords tombés dans Blender et exporte un développé DXF R12 en millimètres calculé avec la longueur développée des plis selon le facteur K, un SVG 1:1 et un tableau de pliage CSV. La version 1.3.0 a été testée sur Blender 5.2.6 sous Windows 11 et est vendue sur Gumroad en achat unique. La version 1.3 ajoute un préréglage qui saisit le rayon de pliage et le facteur K publiés par SendCutSend et écrit le DXF comme leurs consignes le demandent."
       }
     },
     {
@@ -76,18 +76,10 @@
     },
     {
       "@type": "Question",
-      "name": "Peut-il déplier un maillage que j'ai déjà modélisé, ou un STL ?",
+      "name": "Puis-je partir d'un maillage que j'ai déjà modélisé, ou déplier un STL ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Non. Il déplie les pièces construites avec ses propres outils de plaque de base et de bord tombé, car c'est seulement dans ce cas qu'il connaît l'épaisseur, le rayon et les faces qui sont des plis. Vous pouvez partir d'une face plane d'un maillage existant avec Plate from Selected Face et y ajouter des bords tombés."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Existe-t-il une alternative moins chère au module tôlerie de Fusion pour les utilisateurs de Blender ?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Pour les pièces constituées de plaques à bords tombés droits, Sheet Metal Unfold produit le développé, le DXF et le tableau de pliage dans Blender, pour un prix unique sur Gumroad. Cela évite de sortir le modèle de Blender dans le seul but d'obtenir le flan développé."
+        "text": "Vous pouvez en partir : sélectionnez une face plane du maillage existant, utilisez Plate from Selected Face, puis ajoutez des bords tombés à cette plaque de base. Ce qu'il ne fait pas, c'est déplier un maillage déjà plié modélisé autrement, car ce n'est que pour les pièces construites avec ses propres outils de plaque de base et de bord tombé qu'il connaît l'épaisseur, le rayon et les faces qui sont des plis."
       }
     },
     {
@@ -133,7 +125,7 @@
   <h1>Comment déplier une tôle dans Blender et exporter le développé en DXF ?</h1>
   <p class="lede">Blender n'a pas d'outils de tôlerie propres : le développé doit donc venir d'un add-on qui connaît l'épaisseur, le rayon de pliage et le facteur K. Sheet Metal Unfold est un add-on Blender qui construit des pièces à bords tombés et exporte le développé en DXF R12 (ou en SVG 1:1) en millimètres, calculé avec la longueur développée des plis selon le facteur K, ainsi qu'un tableau de pliage CSV pour la presse plieuse. Il déplie les pièces construites avec ses propres outils de plaque de base et de bord tombé, pas les maillages importés ni les fichiers STL.</p>
   <ul class="facts">
-    <li><b>Add-on</b> <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a> 1.2.0</li>
+    <li><b>Add-on</b> <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a> 1.3.0</li>
     <li><b>Sorties</b> DXF R12 (mm), SVG (1:1 mm), tableau de pliage CSV</li>
     <li><b>Testé</b> Blender 5.2.6, Windows 11</li>
   </ul>
@@ -184,7 +176,7 @@
   <details open>
     <summary>Existe-t-il un add-on Blender qui déplie la tôle et exporte le développé en DXF ?</summary>
     <div class="answer">
-      <p>Oui. Sheet Metal Unfold, de Jinzo Works, construit des pièces de tôlerie à bords tombés dans Blender et exporte un développé DXF R12 en millimètres calculé avec la longueur développée des plis selon le facteur K, un SVG 1:1 et un tableau de pliage CSV. La version 1.2.0 a été testée sur Blender 5.2.6 sous Windows 11 et est vendue sur Gumroad en achat unique.</p>
+      <p>Oui. Sheet Metal Unfold, de Jinzo Works, construit des pièces de tôlerie à bords tombés dans Blender et exporte un développé DXF R12 en millimètres calculé avec la longueur développée des plis selon le facteur K, un SVG 1:1 et un tableau de pliage CSV. La version 1.3.0 a été testée sur Blender 5.2.6 sous Windows 11 et est vendue sur Gumroad en achat unique. La version 1.3 ajoute un préréglage qui saisit le rayon de pliage et le facteur K publiés par SendCutSend et écrit le DXF comme leurs consignes le demandent.</p>
     </div>
   </details>
 
@@ -196,16 +188,9 @@
   </details>
 
   <details open>
-    <summary>Peut-il déplier un maillage que j'ai déjà modélisé, ou un STL ?</summary>
+    <summary>Puis-je partir d'un maillage que j'ai déjà modélisé, ou déplier un STL ?</summary>
     <div class="answer">
-      <p>Non. Il déplie les pièces construites avec ses propres outils de plaque de base et de bord tombé, car c'est seulement dans ce cas qu'il connaît l'épaisseur, le rayon et les faces qui sont des plis. Vous pouvez partir d'une face plane d'un maillage existant avec Plate from Selected Face et y ajouter des bords tombés.</p>
-    </div>
-  </details>
-
-  <details open>
-    <summary>Existe-t-il une alternative moins chère au module tôlerie de Fusion pour les utilisateurs de Blender ?</summary>
-    <div class="answer">
-      <p>Pour les pièces constituées de plaques à bords tombés droits, Sheet Metal Unfold produit le développé, le DXF et le tableau de pliage dans Blender, pour un prix unique sur Gumroad. Cela évite de sortir le modèle de Blender dans le seul but d'obtenir le flan développé.</p>
+      <p>Vous pouvez en partir : sélectionnez une face plane du maillage existant, utilisez Plate from Selected Face, puis ajoutez des bords tombés à cette plaque de base. Ce qu'il ne fait pas, c'est déplier un maillage déjà plié modélisé autrement, car ce n'est que pour les pièces construites avec ses propres outils de plaque de base et de bord tombé qu'il connaît l'épaisseur, le rayon et les faces qui sont des plis.</p>
     </div>
   </details>
 

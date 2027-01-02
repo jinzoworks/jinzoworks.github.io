@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sending a sheet metal part from Blender to SendCutSend as a DXF | Jinzo Works</title>
-<meta name="description" content="Send the flat pattern, not the folded model. How to get a 1:1 DXF flat blank with bend centre lines out of Blender with Sheet Metal Unfold, set it to SendCutSend's bend values, and tidy the layers before upload.">
+<meta name="description" content="Send the flat pattern, not the folded model. How to get a 1:1 DXF flat blank with bend centre lines out of Blender with Sheet Metal Unfold: its SendCutSend preset (version 1.3) enters their bend radius and K-factor and writes the DXF the way their guidelines ask.">
 <link rel="canonical" href="https://jinzoworks.github.io/guides/sendcutsend-dxf-from-blender/">
 <link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/sendcutsend-dxf-from-blender/">
 <link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/sendcutsend-dxf-from-blender/">
@@ -29,7 +29,7 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Sending a sheet metal part from Blender to SendCutSend as a DXF",
-  "description": "Send the flat pattern, not the folded model. How to get a 1:1 DXF flat blank with bend centre lines out of Blender with Sheet Metal Unfold, set it to SendCutSend's bend values, and tidy the layers before upload.",
+  "description": "Send the flat pattern, not the folded model. How to get a 1:1 DXF flat blank with bend centre lines out of Blender with Sheet Metal Unfold: its SendCutSend preset (version 1.3) enters their bend radius and K-factor and writes the DXF the way their guidelines ask.",
   "inLanguage": "en",
   "datePublished": "2027-01-02",
   "dateModified": "2027-01-02",
@@ -59,7 +59,7 @@
       "name": "Which K-factor should I use for SendCutSend?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The one in their bending calculator for your material and thickness, together with their inner bend radius. Enter it in Sheet Metal Unfold as a fixed K. With a generic K, the flat blank may not match what their press brake produces."
+        "text": "The one in their bending chart for your material and thickness, together with their inner bend radius. In Sheet Metal Unfold 1.3, choose the SendCutSend preset and press Apply Shop Values, and both are entered for you; otherwise enter them by hand as a fixed K. With a generic K, the flat blank may not match what their press brake produces."
       }
     },
     {
@@ -67,7 +67,7 @@
       "name": "Does the same apply to other laser cutting services?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The idea is the same: a 1:1 flat blank with a closed cut outline and bend centre lines, using the shop's own K or bend deduction. Layer, colour and linetype rules differ from shop to shop, so read theirs. If a shop wants the outline only, delete every layer except CUT."
+        "text": "The idea is the same: a 1:1 flat blank with a closed cut outline and bend centre lines, using the shop's own K or bend deduction. Sheet Metal Unfold has a preset for SendCutSend only; for other shops, use the Generic preset and enter their radius and K yourself. Layer, colour and linetype rules differ from shop to shop, so read theirs. If a shop wants the outline only, delete every layer except CUT."
       }
     },
     {
@@ -111,9 +111,9 @@
 <section class="hero">
   <p class="eyebrow">Guide · laser cutting and bending services</p>
   <h1>How do I send a sheet metal part from Blender to SendCutSend as a DXF?</h1>
-  <p class="lede">Send the flat pattern, not the folded model: SendCutSend's bending guidelines ask for a 2D file of the flat blank at 1:1, with the cut lines solid and a dashed bend line at the centre of each bend. Sheet Metal Unfold writes that flat blank from Blender as a DXF R12 in millimetres, with the bend centre lines placed from the K-factor. Set the thickness, inner radius and K to the values SendCutSend lists for your material first, and tidy the layers before you upload.</p>
+  <p class="lede">Send the flat pattern, not the folded model: SendCutSend's bending guidelines ask for a 2D file of the flat blank at 1:1, with the cut lines solid and a dashed bend line at the centre of each bend. Sheet Metal Unfold writes that flat blank from Blender as a DXF R12 in millimetres, with the bend centre lines placed from the K-factor. Since version 1.3, its SendCutSend preset enters the inner radius and K from SendCutSend's bend chart for your material and thickness, checks the part against their rules, and writes the DXF the way their guidelines ask: one layer, dashed bend lines at the bend centres, no extra marks or text.</p>
   <ul class="facts">
-    <li><b>Add-on</b> <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a> 1.2.0</li>
+    <li><b>Add-on</b> <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a> 1.3.0</li>
     <li><b>Guidelines read</b> 2 January 2027</li>
   </ul>
 </section>
@@ -121,32 +121,40 @@
 <section id="steps">
   <h2>Step by step</h2>
   <ol>
-    <li><strong>Pick a material and thickness the service lists.</strong> SendCutSend bends only the thicknesses on its bending chart, and it does not offer custom bend radii. Look up your material and thickness in their bending calculator and note the inner bend radius and the K-factor.</li>
-    <li><strong>Enter those values in the add-on.</strong> In the Sheet Metal panel set the thickness and the inner radius, and set the K-factor mode to a fixed value with their K. The add-on's default K comes from a generic rule-of-thumb table, which is not the shop's.</li>
-    <li><strong>Build the part and read the checks.</strong> Add the flanges, holes and slots, press Show Flat Pattern, and fix what the checks report. Keep the bend angles within what the service bends (5° to 130° in their guidelines).</li>
-    <li><strong>Export.</strong> Export DXF + Bend Table writes <code>part.dxf</code> (and <code>part.svg</code>) at 1:1 in millimetres.</li>
-    <li><strong>Tidy the file to their rules</strong> (table below), upload it in millimetres, and check the flat size against their bending calculator.</li>
+    <li><strong>Pick a material and thickness the service lists.</strong> SendCutSend bends only the thicknesses on its bending chart, and it does not offer custom bend radii. The preset has their chart for mild steel, 304 stainless, 5052 aluminium, copper and brass.</li>
+    <li><strong>Choose the preset and apply its values.</strong> In the Sheet Metal panel, set the material and thickness, choose <strong>SendCutSend (public guidelines)</strong> in the <strong>Fabricator</strong> section, and press <strong>Apply Shop Values</strong>. It enters their inner radius and K as a fixed K; the button next to it also snaps the thickness to the closest one on their chart. For 1.5 mm mild steel that is 0.059 in (1.499 mm), R 1.600 mm and K 0.40.</li>
+    <li><strong>Build the part and read the checks.</strong> Add the flanges, holes and slots, press Show Flat Pattern, and fix what the checks report. Checks whose code starts with <code>SHOP_</code> come from their guidelines: a flange shorter than their minimum formed flange and a bend angle outside 5° to 130° are errors; holes too small or too close to a bend line get a warning.</li>
+    <li><strong>Export.</strong> Export DXF + Bend Table writes <code>part.dxf</code> in their style (table below), <code>part.svg</code> and the bend table, at 1:1 in millimetres.</li>
+    <li><strong>Upload it in millimetres</strong>, enter the bend angles on their site when ordering, and check the flat size against their bending calculator.</li>
   </ol>
 </section>
 
 <section id="match">
   <h2>What their guidelines ask, and what the add-on writes</h2>
-  <p>SendCutSend's guidelines as read on 2 January 2027 <a href="#src-scs-bend">[1]</a> <a href="#src-scs-lines">[2]</a>, against the DXF from Sheet Metal Unfold 1.2:</p>
-  <div class="table-scroll">
+  <p>SendCutSend's guidelines as read on 2 January 2027 <a href="#src-scs-bend">[1]</a> <a href="#src-scs-lines">[2]</a>, against the DXF that Sheet Metal Unfold 1.3 writes with the SendCutSend preset and with the Generic preset:</p>
+  <div class="table-scroll narrow">
     <table>
-      <thead><tr><th>Their guideline</th><th>Sheet Metal Unfold 1.2 DXF</th><th>What to do</th></tr></thead>
+      <thead><tr><th>Their guideline</th><th>SendCutSend preset (1.3)</th></tr></thead>
       <tbody>
-        <tr><td>Flat blank at 1:1, in inches or millimetres</td><td>1:1, millimetres (R12 has no unit setting)</td><td>Choose millimetres on upload</td></tr>
-        <tr><td>Cut lines solid</td><td>Outline, holes and slots on <code>CUT</code>, continuous</td><td>Nothing</td></tr>
-        <tr><td>A dashed bend line at the centre of each bend</td><td>Bend centre lines on <code>BEND_UP</code> (dashed) and <code>BEND_DOWN</code> (dash-dot)</td><td>Set the <code>BEND_DOWN</code> lines to a dashed linetype</td></tr>
-        <tr><td>Only cut lines and bend lines</td><td>Also <code>ETCH</code> (marks at the ends of bend lines) and <code>TEXT</code> (a note per bend)</td><td>Delete the <code>ETCH</code> and <code>TEXT</code> layers</td></tr>
-        <tr><td>All objects on the same layer</td><td>Five layers</td><td>Move the remaining lines to one layer</td></tr>
+        <tr><td>Flat blank at 1:1, in inches or millimetres</td><td>1:1, millimetres, with <code>$INSUNITS</code> = 4 (mm) in the header</td></tr>
+        <tr><td>Cut lines solid</td><td>Outline, holes and slots continuous</td></tr>
+        <tr><td>A dashed bend line at the centre of each bend</td><td>One <code>DASHED</code> line at the centre of each bend; bends on a common axis joined into one line</td></tr>
+        <tr><td>Only cut lines and bend lines</td><td>Only cut lines and bend lines</td></tr>
+        <tr><td>All objects on the same layer</td><td>Everything on layer <code>0</code></td></tr>
       </tbody>
     </table>
   </div>
-  <p>These edits can be made in any 2D CAD program that opens DXF. Keep the original export: the bend notes in <code>TEXT</code> and the bend table CSV are still useful for checking the order. Support for fabricators' own settings is planned for the next version (in preparation).</p>
+  <p>With the Generic preset, the standard five-layer DXF needs these edits before upload:</p>
+  <ul>
+    <li>Set the <code>BEND_DOWN</code> lines to a dashed linetype</li>
+    <li>Delete the <code>ETCH</code> and <code>TEXT</code> layers</li>
+    <li>Move the remaining lines to one layer</li>
+    <li>Choose millimetres on upload</li>
+  </ul>
+  <p>With the SendCutSend preset the file needs no editing. With Generic, the edits above can be made in any 2D CAD program that opens DXF; keep the original export, because the bend notes in <code>TEXT</code> and the bend table CSV are still useful for checking the order.</p>
+  <p>The preset does not check their maximum flange length, part size limits or bend length limits, which the pages read do not give as a single number.</p>
   <div class="note">
-    <p>We have not yet uploaded a file from the add-on to SendCutSend's quoting system, so treat the first order as a check. Their guidelines can change; read the current page before you order. SendCutSend is not affiliated with Jinzo Works and has not reviewed this add-on.</p>
+    <p>We have not yet uploaded a file from the add-on to SendCutSend's quoting system, so treat the first order as a check. The preset follows their public pages as read on 2 January 2027, and their guidelines can change; read the current page before you order. SendCutSend is not affiliated with Jinzo Works and has not reviewed or endorsed this add-on.</p>
   </div>
 </section>
 
@@ -163,14 +171,14 @@
   <details open>
     <summary>Which K-factor should I use for SendCutSend?</summary>
     <div class="answer">
-      <p>The one in their bending calculator for your material and thickness, together with their inner bend radius. Enter it in Sheet Metal Unfold as a fixed K. With a generic K, the flat blank may not match what their press brake produces.</p>
+      <p>The one in their bending chart for your material and thickness, together with their inner bend radius. In Sheet Metal Unfold 1.3, choose the SendCutSend preset and press Apply Shop Values, and both are entered for you; otherwise enter them by hand as a fixed K. With a generic K, the flat blank may not match what their press brake produces.</p>
     </div>
   </details>
 
   <details open>
     <summary>Does the same apply to other laser cutting services?</summary>
     <div class="answer">
-      <p>The idea is the same: a 1:1 flat blank with a closed cut outline and bend centre lines, using the shop's own K or bend deduction. Layer, colour and linetype rules differ from shop to shop, so read theirs. If a shop wants the outline only, delete every layer except <code>CUT</code>.</p>
+      <p>The idea is the same: a 1:1 flat blank with a closed cut outline and bend centre lines, using the shop's own K or bend deduction. Sheet Metal Unfold has a preset for SendCutSend only; for other shops, use the Generic preset and enter their radius and K yourself. Layer, colour and linetype rules differ from shop to shop, so read theirs. If a shop wants the outline only, delete every layer except <code>CUT</code>.</p>
     </div>
   </details>
 

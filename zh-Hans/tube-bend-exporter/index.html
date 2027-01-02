@@ -36,7 +36,7 @@
   "softwareRequirements": "Blender 4.2 或更高版本（已在 Blender 5.2.6 上测试）",
   "softwareVersion": "0.1.3",
   "datePublished": "2026-12-31",
-  "dateModified": "2026-12-31",
+  "dateModified": "2027-01-02",
   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
   "url": "https://jinzoworks.github.io/zh-Hans/tube-bend-exporter/",
   "image": "https://jinzoworks.github.io/img/tube-complex.jpg",
@@ -148,6 +148,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "它会做一项粗略的自相交检测（管子与自身，即间距小于管径的中心线段，忽略路径上相邻的段）。它不知道设备、模具、地面或夹具的情况，因此不检查弯曲过程中的干涉。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "如何知道弯管数据是正确的？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "数值已经用手工计算和独立的重新计算验证过，但导出的数据尚未在真实的弯管机上运行过。两处弯曲的桌腿与手工计算完全一致（下料长度 1901.372 mm）；用不使用插件代码的脚本，从八处弯曲的椅子框架的 XYZ 文件重新计算，得到的送料、旋转角、弯曲角和下料长度在 0.001 的精度内一致。回弹、伸长以及设备的旋转方向仍需通过试弯确认。"
       }
     },
     {
@@ -339,8 +347,10 @@
   <p>下料长度 <strong>3945.090 mm</strong>，尖角路径为 4103.327 mm；估算质量 2.992 kg。未发现自干涉。</p>
   <p class="small"><a href="../../samples/ChairFrame_lra.csv" download>ChairFrame_lra.csv</a> · <a href="../../samples/ChairFrame_xyz.csv" download>ChairFrame_xyz.csv</a> · <a href="../../samples/ChairFrame_report_en.txt" download>ChairFrame_report_en.txt</a></p>
 
-  <div class="note">
-    <p>计算核心有 33 个单元测试，插件在 Windows 11 下的 Blender 5.2.6 中通过了 42 步的冒烟测试。它尚未在真实的弯管机上运行过。请用试弯或设备自带的模拟来验证首件。</p>
+  <div class="note" id="verification">
+    <p><strong>数值是如何验证的。</strong>上面的桌腿可以手工计算，导出结果与手工计算完全一致。对于椅子框架，我们用一个不使用插件代码的独立脚本，从它的 XYZ 文件重新计算了每一段送料、旋转角、弯曲角以及下料长度：全部 8 处弯曲、最后一段直段以及 3945.090 mm 的下料长度，都在 0.001 的精度内一致。</p>
+    <p>计算核心的 33 个单元测试包括手工计算的案例（90° 的 L 形、45° 弯曲、U 形和 S 形、平面之间 +90° 的旋转），以及用随机管件进行的往返测试：由 LRA 重建的拐点与 XYZ 在小数点后 6 位内一致。插件还在 Windows 11 下的 Blender 5.2.6 中通过了 42 步的冒烟测试。</p>
+    <p><strong>尚未验证的内容。</strong>它尚未在真实的弯管机上运行过，因此回弹、管材伸长以及你的设备的旋转方向都不在上述验证范围内。请用试弯或设备自带的模拟来验证首件。</p>
   </div>
 </section>
 
@@ -462,6 +472,13 @@ Checks:
     </div>
   </details>
 
+  <details id="faq-verified" open>
+    <summary>如何知道弯管数据是正确的？</summary>
+    <div class="answer">
+      <p>数值已经用手工计算和独立的重新计算验证过，但导出的数据尚未在真实的弯管机上运行过。两处弯曲的桌腿与手工计算完全一致（下料长度 1901.372 mm）；用不使用插件代码的脚本，从八处弯曲的椅子框架的 XYZ 文件重新计算，得到的送料、旋转角、弯曲角和下料长度在 0.001 的精度内一致。回弹、伸长以及设备的旋转方向仍需通过试弯确认。</p>
+    </div>
+  </details>
+
   <details open>
     <summary>支持哪些 Blender 版本？</summary>
     <div class="answer">
@@ -486,7 +503,7 @@ Checks:
     <li>不拟合平滑曲线；只把控制点或锚点作为转角使用。</li>
     <li>第一处弯曲没有绝对方向；需要零件初始转角的设备必须手动设置。</li>
     <li>自相交检查比较简单。不检查与设备或模具的干涉。</li>
-    <li>已在 Windows 11 下的 Blender 5.2.6 上测试。其他 Blender 版本、macOS 和 Linux 未经测试。尚未在真实的弯管机上运行过。</li>
+    <li>已在 Windows 11 下的 Blender 5.2.6 上测试。其他 Blender 版本、macOS 和 Linux 未经测试。尚未在真实的弯管机上运行过；数值已经用手工计算和独立的重新计算验证（<a href="#verification">见上文</a>）。</li>
   </ul>
 </section>
 
@@ -512,7 +529,7 @@ Checks:
     <dt>0.1.0 — 2026 年 12 月 17 日</dt>
     <dd>第一个版本：LRA、XYZ、下料长度、检查、预览、英文和日文报告。</dd>
   </dl>
-  <p class="updated">最后更新：2026 年 12 月 31 日</p>
+  <p class="updated">最后更新：2027 年 1 月 2 日</p>
 </section>
 
 <section id="buy">

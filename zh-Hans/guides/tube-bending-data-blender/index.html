@@ -123,7 +123,7 @@
 <section class="hero">
   <p class="eyebrow">指南 · 用 Blender 做弯管</p>
   <h1>如何从 Blender 得到弯管数据（LRA、XYZ）和下料长度？</h1>
-  <p class="lede">把管子建模成带尖角的中心线，再进行换算：对每处弯曲，弯管机需要送料长度、弯曲平面之间的旋转角和弯曲角度（LRA）；管子的下料长度等于各直段加上每处弯曲的弧长，即 CLR × 以弧度计的角度。Tube Bend Exporter 是一款 Blender 插件，它读取中心线，以 CSV 导出 LRA 和 XYZ 弯管数据，并附下料长度和文本报告。它尚未在真实的弯管机上运行过，请用试弯验证首件。</p>
+  <p class="lede">把管子建模成带尖角的中心线，再进行换算：对每处弯曲，弯管机需要送料长度、弯曲平面之间的旋转角和弯曲角度（LRA）；管子的下料长度等于各直段加上每处弯曲的弧长，即 CLR × 以弧度计的角度。Tube Bend Exporter 是一款 Blender 插件，它读取中心线，以 CSV 导出 LRA 和 XYZ 弯管数据，并附下料长度和文本报告。它尚未在真实的弯管机上运行过，请用试弯验证首件。数值本身已经验证过：下面的实例与手工计算完全一致。</p>
   <ul class="facts">
     <li><b>插件</b> <a href="../../tube-bend-exporter/">Tube Bend Exporter</a> 0.1.3</li>
     <li><b>输出</b> LRA CSV、XYZ CSV、报告（毫米或英寸）</li>
@@ -146,7 +146,7 @@
   <h2>计算实例：桌腿</h2>
   <p>管材 OD 22 mm，壁厚 1.5 mm，碳钢，CLR 45 mm。中心线点 (0, 0, 720)、(0, 0, 0)、(500, 0, 0)、(500, 0, 720) mm：同一平面内两处 90° 弯曲。</p>
   <div class="formula">切线长 = CLR · tan(A/2) = 45 × tan 45° = 45.000 mm<br> 弧长 = CLR · A[rad] = 45 × 1.5708 = 70.686 mm<br> 送料：720 − 45 = 675.000 · 500 − 45 − 45 = 410.000 · 末段直段 675.000<br> 下料长度 = 675 + 70.686 + 410 + 70.686 + 675 = 1901.372 mm</div>
-  <p>导出的 LRA 文件包含两行 L 675.000 / 410.000、R 0、A 90，一行值为 675.000 的 END，以及 <code># CUT_LENGTH,1901.372</code>（<a href="../../../samples/LegA_lra.csv" download>LegA_lra.csv</a>、<a href="../../../samples/LegA_xyz.csv" download>LegA_xyz.csv</a>）。对于在不同平面内有八处弯曲的椅子框架——手工计算时最难的是旋转角——插件给出的下料长度为 3945.090 mm（<a href="../../../samples/ChairFrame_lra.csv" download>ChairFrame_lra.csv</a>）。</p>
+  <p>导出的 LRA 文件包含两行 L 675.000 / 410.000、R 0、A 90，一行值为 675.000 的 END，以及 <code># CUT_LENGTH,1901.372</code>（<a href="../../../samples/LegA_lra.csv" download>LegA_lra.csv</a>、<a href="../../../samples/LegA_xyz.csv" download>LegA_xyz.csv</a>）。对于在不同平面内有八处弯曲的椅子框架——手工计算时最难的是旋转角——插件给出的下料长度为 3945.090 mm（<a href="../../../samples/ChairFrame_lra.csv" download>ChairFrame_lra.csv</a>）。用不使用插件代码的独立脚本，从该框架的 XYZ 点重新计算，得到的送料、旋转角、弯曲角和下料长度在 0.001 的精度内一致。</p>
   <figure>
     <a href="../../../img/tube-cutlength.jpg"><img src="../../../img/tube-cutlength.jpg" srcset="../../../img/tube-cutlength-800.jpg 800w, ../../../img/tube-cutlength.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1120px" width="1600" height="900" loading="lazy" alt="Cut length breakdown for the table leg: straights 675, 410 and 675 mm and two bend arcs of 70.686 mm, total 1901.372 mm."></a>
   </figure>

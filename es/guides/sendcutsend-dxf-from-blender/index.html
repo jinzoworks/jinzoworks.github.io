@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cómo enviar una pieza de chapa de Blender a SendCutSend en DXF | Jinzo Works</title>
-<meta name="description" content="Envíe el desarrollo, no el modelo plegado. Cómo obtener desde Blender, con Sheet Metal Unfold, una pieza plana a escala 1:1 en DXF con las líneas centrales de doblez, ajustarla a los valores de doblado de SendCutSend y ordenar las capas antes de subirla.">
+<meta name="description" content="Envíe el desarrollo, no el modelo doblado. Cómo obtener desde Blender, con Sheet Metal Unfold, una pieza plana en DXF a escala 1:1 con las líneas centrales de doblez: su ajuste SendCutSend (versión 1.3) introduce su radio de doblado y su factor K y escribe el DXF como piden sus directrices.">
 <link rel="canonical" href="https://jinzoworks.github.io/es/guides/sendcutsend-dxf-from-blender/">
 <link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/sendcutsend-dxf-from-blender/">
 <link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/sendcutsend-dxf-from-blender/">
@@ -29,7 +29,7 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Cómo enviar una pieza de chapa de Blender a SendCutSend en DXF",
-  "description": "Envíe el desarrollo, no el modelo plegado. Cómo obtener desde Blender, con Sheet Metal Unfold, una pieza plana a escala 1:1 en DXF con las líneas centrales de doblez, ajustarla a los valores de doblado de SendCutSend y ordenar las capas antes de subirla.",
+  "description": "Envíe el desarrollo, no el modelo doblado. Cómo obtener desde Blender, con Sheet Metal Unfold, una pieza plana en DXF a escala 1:1 con las líneas centrales de doblez: su ajuste SendCutSend (versión 1.3) introduce su radio de doblado y su factor K y escribe el DXF como piden sus directrices.",
   "inLanguage": "es",
   "datePublished": "2027-01-02",
   "dateModified": "2027-01-02",
@@ -71,7 +71,7 @@
       "name": "¿Qué factor K debo usar para SendCutSend?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "El de su calculadora de doblado para su material y espesor, junto con su radio interior de doblado. Introdúzcalo en Sheet Metal Unfold como K fijo. Con un K genérico, la pieza plana puede no coincidir con lo que produce su plegadora."
+        "text": "El de su tabla de doblado para su material y espesor, junto con su radio interior de doblado. En Sheet Metal Unfold 1.3, elija el ajuste SendCutSend y pulse Apply Shop Values, y ambos se introducen por usted; si no, introdúzcalos a mano como K fijo. Con un K genérico, la pieza plana puede no coincidir con lo que produce su plegadora."
       }
     },
     {
@@ -79,7 +79,7 @@
       "name": "¿Vale lo mismo para otros servicios de corte láser?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "La idea es la misma: una pieza plana a escala 1:1 con un contorno de corte cerrado y líneas centrales de doblez, usando el K o la deducción de doblado del propio taller. Las normas de capas, colores y tipos de línea cambian de un taller a otro, así que lea las suyas. Si un taller solo quiere el contorno, elimine todas las capas excepto CUT."
+        "text": "La idea es la misma: una pieza plana a escala 1:1 con un contorno de corte cerrado y líneas centrales de doblez, usando el K o la deducción de doblado del propio taller. Sheet Metal Unfold solo tiene un ajuste para SendCutSend; para otros talleres, use el ajuste Generic e introduzca usted mismo su radio y su K. Las normas de capas, colores y tipos de línea cambian de un taller a otro, así que lea las suyas. Si un taller solo quiere el contorno, elimine todas las capas excepto CUT."
       }
     },
     {
@@ -123,9 +123,9 @@
 <section class="hero">
   <p class="eyebrow">Guía · servicios de corte láser y doblado</p>
   <h1>¿Cómo envío una pieza de chapa de Blender a SendCutSend en DXF?</h1>
-  <p class="lede">Envíe el desarrollo, no el modelo plegado: las directrices de doblado de SendCutSend piden un archivo 2D de la pieza plana a escala 1:1, con las líneas de corte continuas y una línea de doblez discontinua en el centro de cada doblez. Sheet Metal Unfold escribe esa pieza plana desde Blender como DXF R12 en milímetros, con las líneas centrales de doblez situadas según el factor K. Antes, ajuste el espesor, el radio interior y el K a los valores que SendCutSend indica para su material, y ordene las capas antes de subir el archivo.</p>
+  <p class="lede">Envíe el desarrollo, no el modelo doblado: las directrices de doblado de SendCutSend piden un archivo 2D de la pieza plana a escala 1:1, con las líneas de corte en trazo continuo y una línea de doblez discontinua en el centro de cada doblez. Sheet Metal Unfold escribe esa pieza plana desde Blender como DXF R12 en milímetros, con las líneas centrales de doblez situadas según el factor K. Desde la versión 1.3, su ajuste SendCutSend introduce el radio interior y el K de la tabla de doblado de SendCutSend para su material y espesor, comprueba la pieza con sus reglas y escribe el DXF como piden sus directrices: una sola capa, líneas de doblez discontinuas en el centro de los dobleces, sin marcas ni texto adicionales.</p>
   <ul class="facts">
-    <li><b>Complemento</b> <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a> 1.2.0</li>
+    <li><b>Complemento</b> <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a> 1.3.0</li>
     <li><b>Directrices consultadas el</b> 2 de enero de 2027</li>
   </ul>
 </section>
@@ -133,32 +133,40 @@
 <section id="steps">
   <h2>Paso a paso</h2>
   <ol>
-    <li><strong>Elija un material y un espesor que el servicio ofrezca.</strong> SendCutSend solo dobla los espesores de su tabla de doblado y no ofrece radios de doblado personalizados. Busque su material y espesor en su calculadora de doblado y anote el radio interior de doblado y el factor K.</li>
-    <li><strong>Introduzca esos valores en el complemento.</strong> En el panel Sheet Metal defina el espesor y el radio interior, y ponga el modo del factor K en un valor fijo con el K de SendCutSend. El K por defecto del complemento procede de una tabla genérica orientativa, que no es la del taller.</li>
-    <li><strong>Construya la pieza y lea las comprobaciones.</strong> Añada las pestañas, los agujeros y las ranuras, pulse Show Flat Pattern y corrija lo que indiquen las comprobaciones. Mantenga los ángulos de doblado dentro de lo que dobla el servicio (de 5° a 130° según sus directrices).</li>
-    <li><strong>Exporte.</strong> Export DXF + Bend Table escribe <code>part.dxf</code> (y <code>part.svg</code>) a escala 1:1 en milímetros.</li>
-    <li><strong>Ajuste el archivo a sus normas</strong> (tabla siguiente), súbalo en milímetros y compruebe el tamaño del desarrollo con su calculadora de doblado.</li>
+    <li><strong>Elija un material y un espesor que ofrezca el servicio.</strong> SendCutSend solo dobla los espesores de su tabla de doblado y no ofrece radios de doblado a medida. El ajuste incluye su tabla para acero dulce, acero inoxidable 304, aluminio 5052, cobre y latón.</li>
+    <li><strong>Elija el ajuste y aplique sus valores.</strong> En el panel Sheet Metal, defina el material y el espesor, elija <strong>SendCutSend (public guidelines)</strong> en la sección <strong>Fabricator</strong> y pulse <strong>Apply Shop Values</strong>. Se introducen su radio interior y su K como K fijo; el botón de al lado también ajusta el espesor al valor más cercano de su tabla. Para acero dulce de 1.5 mm son 0.059 in (1.499 mm), R 1.600 mm y K 0.40.</li>
+    <li><strong>Construya la pieza y lea las comprobaciones.</strong> Añada las pestañas, los agujeros y las ranuras, pulse Show Flat Pattern y corrija lo que indiquen las comprobaciones. Las comprobaciones cuyo código empieza por <code>SHOP_</code> proceden de sus directrices: una pestaña más corta que su mínimo y un ángulo de doblado fuera de 5° a 130° son errores; los agujeros demasiado pequeños o demasiado cerca de una línea de doblez reciben un aviso.</li>
+    <li><strong>Exporte.</strong> Export DXF + Bend Table escribe <code>part.dxf</code> en su formato (tabla de abajo), <code>part.svg</code> y la tabla de doblado, a escala 1:1 en milímetros.</li>
+    <li><strong>Súbalo en milímetros</strong>, introduzca los ángulos de doblado en su web al hacer el pedido y compruebe el tamaño plano con su calculadora de doblado.</li>
   </ol>
 </section>
 
 <section id="match">
   <h2>Qué piden sus directrices y qué escribe el complemento</h2>
-  <p>Las directrices de SendCutSend consultadas el 2 de enero de 2027 <a href="#src-scs-bend">[1]</a> <a href="#src-scs-lines">[2]</a>, frente al DXF de Sheet Metal Unfold 1.2:</p>
-  <div class="table-scroll">
+  <p>Las directrices de SendCutSend consultadas el 2 de enero de 2027 <a href="#src-scs-bend">[1]</a> <a href="#src-scs-lines">[2]</a>, frente al DXF que Sheet Metal Unfold 1.3 escribe con el ajuste SendCutSend y con el ajuste Generic:</p>
+  <div class="table-scroll narrow">
     <table>
-      <thead><tr><th>Su directriz</th><th>Sheet Metal Unfold 1.2 DXF</th><th>Qué hacer</th></tr></thead>
+      <thead><tr><th>Su directriz</th><th>Ajuste SendCutSend (1.3)</th></tr></thead>
       <tbody>
-        <tr><td>Pieza plana a escala 1:1, en pulgadas o milímetros</td><td>1:1, milímetros (R12 no guarda la unidad)</td><td>Elegir milímetros al subirlo</td></tr>
-        <tr><td>Líneas de corte continuas</td><td>Contorno, agujeros y ranuras en <code>CUT</code>, continuas</td><td>Nada</td></tr>
-        <tr><td>Una línea de doblez discontinua en el centro de cada doblez</td><td>Líneas centrales de doblez en <code>BEND_UP</code> (discontinua) y <code>BEND_DOWN</code> (trazo y punto)</td><td>Cambiar las líneas de <code>BEND_DOWN</code> a un tipo de línea discontinua</td></tr>
-        <tr><td>Solo líneas de corte y líneas de doblez</td><td>También <code>ETCH</code> (marcas en los extremos de las líneas de doblez) y <code>TEXT</code> (una nota por doblez)</td><td>Eliminar las capas <code>ETCH</code> y <code>TEXT</code></td></tr>
-        <tr><td>Todos los objetos en la misma capa</td><td>Cinco capas</td><td>Pasar las líneas restantes a una sola capa</td></tr>
+        <tr><td>Pieza plana a escala 1:1, en pulgadas o milímetros</td><td>1:1, milímetros, con <code>$INSUNITS</code> = 4 (mm) en la cabecera</td></tr>
+        <tr><td>Líneas de corte continuas</td><td>Contorno, agujeros y ranuras en trazo continuo</td></tr>
+        <tr><td>Una línea de doblez discontinua en el centro de cada doblez</td><td>Una línea <code>DASHED</code> en el centro de cada doblez; dobleces sobre un eje común unidos en una sola línea</td></tr>
+        <tr><td>Solo líneas de corte y líneas de doblez</td><td>Solo líneas de corte y líneas de doblez</td></tr>
+        <tr><td>Todos los objetos en la misma capa</td><td>Todo en la capa <code>0</code></td></tr>
       </tbody>
     </table>
   </div>
-  <p>Estos cambios pueden hacerse en cualquier programa CAD 2D que abra DXF. Conserve la exportación original: las notas de doblez de <code>TEXT</code> y la tabla de doblado en CSV siguen siendo útiles para revisar el pedido. La compatibilidad con los ajustes propios de cada taller está prevista para la próxima versión (en preparación).</p>
+  <p>Con el ajuste Generic, el DXF estándar de cinco capas necesita estos cambios antes de subirlo:</p>
+  <ul>
+    <li>Cambiar las líneas de <code>BEND_DOWN</code> a un tipo de línea discontinua</li>
+    <li>Eliminar las capas <code>ETCH</code> y <code>TEXT</code></li>
+    <li>Pasar las líneas restantes a una sola capa</li>
+    <li>Elegir milímetros al subirlo</li>
+  </ul>
+  <p>Con el ajuste SendCutSend, el archivo no necesita cambios. Con Generic, los cambios de arriba se pueden hacer en cualquier programa CAD 2D que abra DXF; conserve la exportación original, porque las notas de doblez de <code>TEXT</code> y la tabla de doblado CSV siguen siendo útiles para revisar el pedido.</p>
+  <p>El ajuste no comprueba su longitud máxima de pestaña, sus límites de tamaño de pieza ni sus límites de longitud de doblez, que las páginas consultadas no dan como una sola cifra.</p>
   <div class="note">
-    <p>Todavía no hemos subido ningún archivo del complemento al sistema de presupuestos de SendCutSend, así que tome el primer pedido como una comprobación. Sus directrices pueden cambiar; lea la página vigente antes de hacer el pedido. SendCutSend no está afiliada a Jinzo Works y no ha revisado este complemento.</p>
+    <p>Todavía no hemos subido ningún archivo del complemento al sistema de presupuestos de SendCutSend, así que tome el primer pedido como una comprobación. El ajuste sigue sus páginas públicas consultadas el 2 de enero de 2027, y sus directrices pueden cambiar; lea la página actual antes de hacer el pedido. SendCutSend no está afiliada a Jinzo Works y no ha revisado ni respaldado este complemento.</p>
   </div>
 </section>
 
@@ -175,14 +183,14 @@
   <details open>
     <summary>¿Qué factor K debo usar para SendCutSend?</summary>
     <div class="answer">
-      <p>El de su calculadora de doblado para su material y espesor, junto con su radio interior de doblado. Introdúzcalo en Sheet Metal Unfold como K fijo. Con un K genérico, la pieza plana puede no coincidir con lo que produce su plegadora.</p>
+      <p>El de su tabla de doblado para su material y espesor, junto con su radio interior de doblado. En Sheet Metal Unfold 1.3, elija el ajuste SendCutSend y pulse Apply Shop Values, y ambos se introducen por usted; si no, introdúzcalos a mano como K fijo. Con un K genérico, la pieza plana puede no coincidir con lo que produce su plegadora.</p>
     </div>
   </details>
 
   <details open>
     <summary>¿Vale lo mismo para otros servicios de corte láser?</summary>
     <div class="answer">
-      <p>La idea es la misma: una pieza plana a escala 1:1 con un contorno de corte cerrado y líneas centrales de doblez, usando el K o la deducción de doblado del propio taller. Las normas de capas, colores y tipos de línea cambian de un taller a otro, así que lea las suyas. Si un taller solo quiere el contorno, elimine todas las capas excepto <code>CUT</code>.</p>
+      <p>La idea es la misma: una pieza plana a escala 1:1 con un contorno de corte cerrado y líneas centrales de doblez, usando el K o la deducción de doblado del propio taller. Sheet Metal Unfold solo tiene un ajuste para SendCutSend; para otros talleres, use el ajuste Generic e introduzca usted mismo su radio y su K. Las normas de capas, colores y tipos de línea cambian de un taller a otro, así que lea las suyas. Si un taller solo quiere el contorno, elimine todas las capas excepto <code>CUT</code>.</p>
     </div>
   </details>
 

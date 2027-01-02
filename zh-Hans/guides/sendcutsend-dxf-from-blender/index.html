@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>把 Blender 中的钣金件以 DXF 格式发给 SendCutSend | Jinzo Works</title>
-<meta name="description" content="发送展开图，而不是折弯后的模型。介绍如何用 Sheet Metal Unfold 从 Blender 得到带折弯中心线的 1:1 DXF 展开坯料、设置为 SendCutSend 的折弯参数，并在上传前整理图层。">
+<meta name="description" content="要发送的是展开图，而不是折弯后的模型。介绍如何用 Sheet Metal Unfold 从 Blender 导出带折弯中心线的 1:1 DXF 展开坯料：其 SendCutSend 预设（1.3 版）会填入对方的折弯半径和 K 因子，并按对方规范写出 DXF。">
 <link rel="canonical" href="https://jinzoworks.github.io/zh-Hans/guides/sendcutsend-dxf-from-blender/">
 <link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/sendcutsend-dxf-from-blender/">
 <link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/sendcutsend-dxf-from-blender/">
@@ -29,7 +29,7 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "把 Blender 中的钣金件以 DXF 格式发给 SendCutSend",
-  "description": "发送展开图，而不是折弯后的模型。介绍如何用 Sheet Metal Unfold 从 Blender 得到带折弯中心线的 1:1 DXF 展开坯料、设置为 SendCutSend 的折弯参数，并在上传前整理图层。",
+  "description": "要发送的是展开图，而不是折弯后的模型。介绍如何用 Sheet Metal Unfold 从 Blender 导出带折弯中心线的 1:1 DXF 展开坯料：其 SendCutSend 预设（1.3 版）会填入对方的折弯半径和 K 因子，并按对方规范写出 DXF。",
   "inLanguage": "zh-Hans",
   "datePublished": "2027-01-02",
   "dateModified": "2027-01-02",
@@ -71,7 +71,7 @@
       "name": "给 SendCutSend 下单应该用哪个 K 因子？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "用他们的折弯计算器中针对你的材料和板厚给出的值，并配合他们的折弯内半径。把它作为固定 K 值输入 Sheet Metal Unfold。如果用通用的 K 值，展开坯料可能与他们折弯机折出的结果不一致。"
+        "text": "用他们的折弯表中针对你的材料和板厚给出的值，并配合他们的折弯内半径。在 Sheet Metal Unfold 1.3 中，选择 SendCutSend 预设并点击 Apply Shop Values，两者都会自动填入；否则请手动作为固定 K 输入。如果用通用的 K 值，展开坯料可能与他们折弯机折出的结果不一致。"
       }
     },
     {
@@ -79,7 +79,7 @@
       "name": "其他激光切割服务商也一样吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "思路相同：1:1 的展开坯料，外轮廓闭合，带折弯中心线，使用加工厂自己的 K 值或折弯扣除。图层、颜色和线型的规则因厂而异，请阅读对方的规范。如果加工厂只要外轮廓，请删除 CUT 以外的所有图层。"
+        "text": "思路相同：1:1 的展开坯料，外轮廓闭合，带折弯中心线，使用加工厂自己的 K 值或折弯扣除。Sheet Metal Unfold 只有 SendCutSend 的预设；其他加工厂请使用 Generic 预设，并自行输入对方的半径和 K。图层、颜色和线型的规则因厂而异，请阅读对方的规范。如果加工厂只要外轮廓，请删除 CUT 以外的所有图层。"
       }
     },
     {
@@ -123,9 +123,9 @@
 <section class="hero">
   <p class="eyebrow">指南 · 激光切割和折弯加工服务</p>
   <h1>如何把 Blender 中的钣金件以 DXF 格式发给 SendCutSend？</h1>
-  <p class="lede">发送展开图，而不是折弯后的模型：SendCutSend 的折弯规范要求提交 1:1 的展开坯料 2D 文件，切割线为实线，每道折弯的中心画一条虚线折弯线。Sheet Metal Unfold 可以从 Blender 把这样的展开坯料写成单位毫米的 DXF R12，折弯中心线按 K 因子定位。请先把板厚、内半径和 K 设为 SendCutSend 针对你所选材料列出的数值，并在上传前整理图层。</p>
+  <p class="lede">要发送的是展开图，而不是折弯后的模型：SendCutSend 的折弯规范要求提供 1:1 展开坯料的2D 文件，切割线为实线，每处折弯的中心有一条虚线折弯线。Sheet Metal Unfold 会从 Blender 以单位毫米的 DXF R12 写出这个展开坯料，折弯中心线的位置由 K 因子确定。从 1.3 版开始，其 SendCutSend 预设会根据你的材料和板厚，填入 SendCutSend 折弯表中的内半径和 K，按对方规则检查零件，并按对方规范写出 DXF：单一图层，折弯中心为虚线折弯线，没有多余的标记或文字。</p>
   <ul class="facts">
-    <li><b>插件</b> <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a> 1.2.0</li>
+    <li><b>插件</b> <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a> 1.3.0</li>
     <li><b>规范查阅日期</b> 2027 年 1 月 2 日</li>
   </ul>
 </section>
@@ -133,32 +133,40 @@
 <section id="steps">
   <h2>操作步骤</h2>
   <ol>
-    <li><strong>选择服务商列出的材料和板厚。</strong>SendCutSend 只折弯其折弯参数表中列出的板厚，不提供自定义折弯半径。在他们的折弯计算器中查出你的材料和板厚，记下折弯内半径和 K 因子。</li>
-    <li><strong>在插件中输入这些数值。</strong>在 Sheet Metal 面板中设置板厚和内半径，并把 K 因子模式设为固定值，填入他们的 K。插件的默认 K 来自一张通用的经验值表，并不是该加工厂的数值。</li>
-    <li><strong>建模零件并查看检查结果。</strong>添加法兰、孔和长圆孔，点击 Show Flat Pattern，修正检查报告的问题。折弯角度要控制在服务商能折的范围内（其规范中为 5° 到 130°）。</li>
-    <li><strong>导出。</strong>Export DXF + Bend Table 会以 1:1、单位毫米写出 <code>part.dxf</code>（以及 <code>part.svg</code>）。</li>
-    <li><strong>按对方规则整理文件</strong>（见下表），以毫米为单位上传，并用他们的折弯计算器核对展开尺寸。</li>
+    <li><strong>选择对方提供的材料和板厚。</strong>SendCutSend 只折弯其折弯表中列出的板厚，也不提供自定义折弯半径。预设中包含对方低碳钢、304 不锈钢、5052 铝、铜和黄铜的折弯表。</li>
+    <li><strong>选择预设并套用其数值。</strong>在 Sheet Metal 面板中设定材料和板厚，在 <strong>Fabricator</strong> 区域选择 <strong>SendCutSend (public guidelines)</strong>，然后点击 <strong>Apply Shop Values</strong>。它会把对方的内半径和 K 作为固定 K 填入；旁边的按钮还会把板厚对齐到对方表中最接近的值。以 1.5 mm 低碳钢为例，即 0.059 in（1.499 mm）、R 1.600 mm、K 0.40。</li>
+    <li><strong>创建零件并查看检查结果。</strong>添加法兰、孔和长孔，点击 Show Flat Pattern，并修正检查报告的问题。代码以 <code>SHOP_</code> 开头的检查来自对方规范：法兰短于对方的最小成形法兰、折弯角超出 5° 到 130° 属于错误；孔太小或离折弯线太近会给出警告。</li>
+    <li><strong>导出。</strong>Export DXF + Bend Table 会以 1:1、单位毫米写出按对方格式的 <code>part.dxf</code>（见下表）、<code>part.svg</code> 和折弯表。</li>
+    <li><strong>以毫米为单位上传</strong>，下单时在对方网站输入折弯角，并用对方的折弯计算器核对展开尺寸。</li>
   </ol>
 </section>
 
 <section id="match">
   <h2>对方规范的要求与插件的输出</h2>
-  <p>SendCutSend 的规范（2027 年 1 月 2 日查阅）<a href="#src-scs-bend">[1]</a> <a href="#src-scs-lines">[2]</a>，与 Sheet Metal Unfold 1.2 输出的 DXF 对照：</p>
-  <div class="table-scroll">
+  <p>SendCutSend 的规范（2027 年 1 月 2 日查阅）<a href="#src-scs-bend">[1]</a> <a href="#src-scs-lines">[2]</a>，与 Sheet Metal Unfold 1.3 在 SendCutSend 预设和 Generic 预设下写出的 DXF 对照：</p>
+  <div class="table-scroll narrow">
     <table>
-      <thead><tr><th>对方规范</th><th>Sheet Metal Unfold 1.2 DXF</th><th>需要做的事</th></tr></thead>
+      <thead><tr><th>对方规范</th><th>SendCutSend 预设（1.3）</th></tr></thead>
       <tbody>
-        <tr><td>1:1 的展开坯料，单位英寸或毫米</td><td>1:1，毫米（R12 没有单位设置）</td><td>上传时选择毫米</td></tr>
-        <tr><td>切割线为实线</td><td>外轮廓、孔和长圆孔在 <code>CUT</code> 图层上，实线</td><td>无需处理</td></tr>
-        <tr><td>每道折弯的中心画一条虚线折弯线</td><td>折弯中心线在 <code>BEND_UP</code>（虚线）和 <code>BEND_DOWN</code>（点划线）图层上</td><td>把 <code>BEND_DOWN</code> 的线改为虚线线型</td></tr>
-        <tr><td>只包含切割线和折弯线</td><td>另有 <code>ETCH</code>（折弯线两端的标记）和 <code>TEXT</code>（每道折弯一条注释）</td><td>删除 <code>ETCH</code> 和 <code>TEXT</code> 图层</td></tr>
-        <tr><td>所有对象放在同一图层</td><td>5 个图层</td><td>把剩下的线移到同一图层</td></tr>
+        <tr><td>1:1 的展开坯料，单位英寸或毫米</td><td>1:1，毫米，文件头中写有 <code>$INSUNITS</code> = 4（mm）</td></tr>
+        <tr><td>切割线为实线</td><td>外轮廓、孔和长孔为实线</td></tr>
+        <tr><td>每道折弯的中心画一条虚线折弯线</td><td>每处折弯的中心一条 <code>DASHED</code> 线；同一轴线上的折弯合并为一条线</td></tr>
+        <tr><td>只包含切割线和折弯线</td><td>只包含切割线和折弯线</td></tr>
+        <tr><td>所有对象放在同一图层</td><td>全部在图层 <code>0</code> 上</td></tr>
       </tbody>
     </table>
   </div>
-  <p>这些修改可以在任何能打开 DXF 的 2D CAD 软件中完成。请保留原始导出文件：<code>TEXT</code> 中的折弯注释和折弯表 CSV 对核对订单仍然有用。对加工厂自有设置的支持计划在下一版本中提供（准备中）。</p>
+  <p>使用 Generic 预设时，标准的五图层 DXF 在上传前需要做以下修改：</p>
+  <ul>
+    <li>把 <code>BEND_DOWN</code> 的线改为虚线线型</li>
+    <li>删除 <code>ETCH</code> 和 <code>TEXT</code> 图层</li>
+    <li>把剩下的线移到同一图层</li>
+    <li>上传时选择毫米</li>
+  </ul>
+  <p>使用 SendCutSend 预设时，文件无需修改。使用 Generic 时，上述修改可在任何能打开 DXF 的2D CAD 软件中完成；请保留原始导出文件，因为 <code>TEXT</code> 中的折弯注释和折弯表 CSV 仍可用于核对订单。</p>
+  <p>该预设不检查对方的最大法兰长度、零件尺寸上限和折弯长度上限，因为所查阅的页面没有给出单一数值。</p>
   <div class="note">
-    <p>我们尚未把插件生成的文件上传到 SendCutSend 的报价系统测试过，因此请把第一次下单当作验证。对方的规范可能会变，下单前请阅读最新页面。SendCutSend 与 Jinzo Works 无关联，也未审核过这款插件。</p>
+    <p>我们还没有把插件生成的文件上传到 SendCutSend 的报价系统，请把首个订单当作一次检验。该预设依据的是 2027 年 1 月 2 日查阅的对方公开页面，对方的规范可能变更；下单前请阅读最新页面。SendCutSend 与 Jinzo Works 没有关联，也没有审核或认可这款插件。</p>
   </div>
 </section>
 
@@ -175,14 +183,14 @@
   <details open>
     <summary>给 SendCutSend 下单应该用哪个 K 因子？</summary>
     <div class="answer">
-      <p>用他们的折弯计算器中针对你的材料和板厚给出的值，并配合他们的折弯内半径。把它作为固定 K 值输入 Sheet Metal Unfold。如果用通用的 K 值，展开坯料可能与他们折弯机折出的结果不一致。</p>
+      <p>用他们的折弯表中针对你的材料和板厚给出的值，并配合他们的折弯内半径。在 Sheet Metal Unfold 1.3 中，选择 SendCutSend 预设并点击 Apply Shop Values，两者都会自动填入；否则请手动作为固定 K 输入。如果用通用的 K 值，展开坯料可能与他们折弯机折出的结果不一致。</p>
     </div>
   </details>
 
   <details open>
     <summary>其他激光切割服务商也一样吗？</summary>
     <div class="answer">
-      <p>思路相同：1:1 的展开坯料，外轮廓闭合，带折弯中心线，使用加工厂自己的 K 值或折弯扣除。图层、颜色和线型的规则因厂而异，请阅读对方的规范。如果加工厂只要外轮廓，请删除 <code>CUT</code> 以外的所有图层。</p>
+      <p>思路相同：1:1 的展开坯料，外轮廓闭合，带折弯中心线，使用加工厂自己的 K 值或折弯扣除。Sheet Metal Unfold 只有 SendCutSend 的预设；其他加工厂请使用 Generic 预设，并自行输入对方的半径和 K。图层、颜色和线型的规则因厂而异，请阅读对方的规范。如果加工厂只要外轮廓，请删除 <code>CUT</code> 以外的所有图层。</p>
     </div>
   </details>
 

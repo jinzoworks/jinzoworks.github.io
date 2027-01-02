@@ -36,7 +36,7 @@
   "softwareRequirements": "Blender 4.2 ou ultérieur (testé sur Blender 5.2.6)",
   "softwareVersion": "0.1.3",
   "datePublished": "2026-12-31",
-  "dateModified": "2026-12-31",
+  "dateModified": "2027-01-02",
   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
   "url": "https://jinzoworks.github.io/fr/tube-bend-exporter/",
   "image": "https://jinzoworks.github.io/img/tube-complex.jpg",
@@ -148,6 +148,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Il effectue un test sommaire d'auto-intersection (le tube contre lui-même : segments de ligne d'axe plus proches que le diamètre, en ignorant les voisins le long du tracé). Il ne connaît ni la machine, ni les galets, ni le sol, ni le mors : les collisions pendant le cintrage ne sont donc pas vérifiées."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment savoir si les données de cintrage sont justes ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Les valeurs sont vérifiées par des calculs manuels et par un recalcul indépendant, mais les données exportées n'ont pas encore été utilisées sur une vraie cintreuse. Le pied de table à deux cintrages correspond exactement au calcul manuel (longueur de débit 1901.372 mm), et le recalcul du cadre de chaise à huit cintrages à partir de son fichier XYZ, avec un script qui n'utilise pas le code de l'add-on, donne les mêmes avances, rotations, angles et longueur de débit à 0.001 près. Le retour élastique, l'allongement et le sens de rotation de votre machine demandent toujours un cintrage d'essai."
       }
     },
     {
@@ -339,8 +347,10 @@
   <p>Longueur de débit <strong>3945.090 mm</strong> pour un tracé à angles vifs de 4103.327 mm ; masse estimée 2.992 kg. Aucune auto-collision détectée.</p>
   <p class="small"><a href="../../samples/ChairFrame_lra.csv" download>ChairFrame_lra.csv</a> · <a href="../../samples/ChairFrame_xyz.csv" download>ChairFrame_xyz.csv</a> · <a href="../../samples/ChairFrame_report_en.txt" download>ChairFrame_report_en.txt</a></p>
 
-  <div class="note">
-    <p>Le noyau de calcul compte 33 tests unitaires, et l'add-on a passé un test de fumée en 42 étapes dans Blender 5.2.6 sous Windows 11. Il n'a pas encore été utilisé sur une vraie cintreuse. Validez la première pièce par un cintrage d'essai ou par la simulation de la machine.</p>
+  <div class="note" id="verification">
+    <p><strong>Comment les valeurs sont vérifiées.</strong> Le pied de table ci-dessus se calcule à la main, et l'export correspond exactement au calcul manuel. Pour le cadre de chaise, nous avons recalculé chaque avance, rotation et angle ainsi que la longueur de débit à partir de son fichier XYZ, avec un script séparé qui n'utilise pas le code de l'add-on : les 8 cintrages, la dernière droite et la longueur de débit de 3945.090 mm concordent à 0.001 près.</p>
+    <p>Les 33 tests unitaires du noyau de calcul comprennent des cas calculés à la main (un L à 90°, un cintrage à 45°, des formes en U et en S, une rotation de +90° entre plans) et un aller-retour sur des tubes aléatoires : les points d'angle reconstruits à partir des données LRA correspondent aux données XYZ à 6 décimales près. L'add-on a aussi passé un test de fumée en 42 étapes dans Blender 5.2.6 sous Windows 11.</p>
+    <p><strong>Ce qui n'est pas encore vérifié.</strong> Il n'a pas encore été utilisé sur une vraie cintreuse ; le retour élastique, l'allongement du tube et le sens de rotation de votre machine ne sont donc pas couverts par ces vérifications. Validez la première pièce par un cintrage d'essai ou par la simulation de la machine.</p>
   </div>
 </section>
 
@@ -462,6 +472,13 @@ Checks:
     </div>
   </details>
 
+  <details id="faq-verified" open>
+    <summary>Comment savoir si les données de cintrage sont justes ?</summary>
+    <div class="answer">
+      <p>Les valeurs sont vérifiées par des calculs manuels et par un recalcul indépendant, mais les données exportées n'ont pas encore été utilisées sur une vraie cintreuse. Le pied de table à deux cintrages correspond exactement au calcul manuel (longueur de débit 1901.372 mm), et le recalcul du cadre de chaise à huit cintrages à partir de son fichier XYZ, avec un script qui n'utilise pas le code de l'add-on, donne les mêmes avances, rotations, angles et longueur de débit à 0.001 près. Le retour élastique, l'allongement et le sens de rotation de votre machine demandent toujours un cintrage d'essai.</p>
+    </div>
+  </details>
+
   <details open>
     <summary>Avec quelles versions de Blender fonctionne-t-il ?</summary>
     <div class="answer">
@@ -486,7 +503,7 @@ Checks:
     <li>Les courbes lisses ne sont pas approximées ; seuls les points de contrôle ou d'ancrage sont utilisés, comme des sommets.</li>
     <li>Pas d'orientation absolue pour le premier cintrage ; sur les machines qui ont besoin de l'orientation initiale de la pièce, celle-ci doit être réglée à la main.</li>
     <li>Le contrôle d'auto-intersection est sommaire. Les collisions avec la machine ou l'outillage ne sont pas vérifiées.</li>
-    <li>Testé sous Windows 11 avec Blender 5.2.6. Les autres versions de Blender, macOS et Linux n'ont pas été testés. Il n'a pas encore été utilisé sur une vraie cintreuse.</li>
+    <li>Testé sous Windows 11 avec Blender 5.2.6. Les autres versions de Blender, macOS et Linux n'ont pas été testés. Il n'a pas encore été utilisé sur une vraie cintreuse ; les valeurs sont vérifiées par des calculs manuels et un recalcul indépendant (<a href="#verification">voir ci-dessus</a>).</li>
   </ul>
 </section>
 
@@ -512,7 +529,7 @@ Checks:
     <dt>0.1.0 — 17 décembre 2026</dt>
     <dd>Première version : LRA, XYZ, longueur de débit, contrôles, aperçu, rapport en anglais et en japonais.</dd>
   </dl>
-  <p class="updated">Dernière mise à jour : 31 décembre 2026</p>
+  <p class="updated">Dernière mise à jour : 2 janvier 2027</p>
 </section>
 
 <section id="buy">

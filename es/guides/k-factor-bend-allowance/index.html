@@ -63,7 +63,7 @@
       "name": "¿Hay algún complemento de Blender que calcule el margen de doblado con el factor K?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sí. Sheet Metal Unfold calcula el margen de doblado de cada doblez a partir del espesor, el radio interior y el factor K (de una tabla, un valor fijo o un modo basado en DIN 6935), dispone la pieza plana y la exporta en DXF y SVG con una tabla de doblado en CSV. La versión 1.2.0 se probó en Blender 5.2.6 con Windows 11."
+        "text": "Sí. Sheet Metal Unfold calcula el margen de doblado de cada doblez a partir del espesor, el radio interior y el factor K (de una tabla, un valor fijo o un modo basado en DIN 6935), dispone la pieza plana y la exporta en DXF y SVG con una tabla de doblado en CSV. La versión 1.3.0 se probó en Blender 5.2.6 con Windows 11."
       }
     },
     {
@@ -125,7 +125,7 @@
   <h1>¿Cómo se calcula el margen de doblado con el factor K?</h1>
   <p class="lede">El margen de doblado es la longitud del eje neutro a lo largo del doblez: BA = θ · (R + K·T), con el ángulo de doblado θ en radianes, el radio interior R, el espesor T y el factor K. Para un doblez de 90° en acero dulce de 1.2 mm con R = 1.2 mm y K = 0.43, BA = 2.6955 mm y la deducción de doblado es de 2.1045 mm. En Blender, el complemento Sheet Metal Unfold lo calcula para cada doblez y escribe el margen de doblado, el retroceso exterior y la deducción de doblado de cada doblez en una tabla de doblado en CSV.</p>
   <ul class="facts">
-    <li><b>Complemento</b> <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a> 1.2.0</li>
+    <li><b>Complemento</b> <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a> 1.3.0</li>
     <li><b>Verificado con</b> el ejemplo publicado por SendCutSend y cálculos a mano</li>
   </ul>
 </section>
@@ -161,10 +161,10 @@
 
 <section id="k">
   <h2>Qué factor K usar</h2>
-  <p>El que haya medido su taller, o el que publique el servicio para su material y espesor. Los valores reales dependen de la máquina, la matriz y el lote de material. Si no dispone de ninguno, Sheet Metal Unfold parte de una tabla genérica de plegado al aire (una regla orientativa):</p>
+  <p>El que haya medido su taller, o el que el servicio publique para su material y espesor. En Sheet Metal Unfold se introduce en la sección Part del panel: ponga <strong>K-factor</strong> en <strong>Fixed value</strong> y escríbalo en el campo <strong>K</strong>. Los valores reales dependen de la máquina, la matriz y el lote de material. Si no tiene ninguno, el modo por defecto del complemento, <strong>Table (rule of thumb)</strong>, elige K según el material y R/T con una tabla genérica de plegado al aire:</p>
   <div class="table-scroll narrow">
     <table>
-      <thead><tr><th>R / T</th><th class="num">Aluminio</th><th class="num">Acero</th><th class="num">Acero inoxidable</th></tr></thead>
+      <thead><tr><th>R / T</th><th class="num">Aluminio, cobre, latón</th><th class="num">Acero</th><th class="num">Acero inoxidable</th></tr></thead>
       <tbody>
         <tr><td>menor que 1</td><td class="num">0.33</td><td class="num">0.38</td><td class="num">0.40</td></tr>
         <tr><td>de 1 a 3</td><td class="num">0.40</td><td class="num">0.43</td><td class="num">0.45</td></tr>
@@ -172,7 +172,9 @@
       </tbody>
     </table>
   </div>
-  <p>Puede sustituirlo por un K fijo o por un ajuste de BA para cada pieza. Se incluye un modo basado en DIN 6935, pero no se ha contrastado con el texto de la norma, que es de pago.</p>
+  <p>El acrílico doblado con resistencia lineal usa 0.5, que es una suposición, y Custom usa 0.44. <strong>BA Adjust (mm)</strong> suma una corrección fija a cada margen de doblado en lugar de cambiar K. Se incluye un modo basado en DIN 6935, pero no se ha contrastado con el texto de la norma, que es de pago.</p>
+  <p>Desde la versión 1.3, un ajuste de taller puede introducir en su lugar los valores que publica un taller. Con <strong>SendCutSend (public guidelines)</strong> elegido en la sección <strong>Fabricator</strong>, <strong>Apply Shop Values</strong> copia el radio interior y el K de la tabla de doblado de SendCutSend para el material y el espesor, consultada el 2 de enero de 2027. Para acero dulce de 1.5 mm (su fila de 0.059 in, 1.499 mm) son R 1.600 mm y K 0.40; aparece un aviso si después se cambian R o K respecto a la tabla. El ajuste no cuenta con el respaldo de SendCutSend, y su tabla puede cambiar.</p>
+  <p>Para obtener K de un doblado de prueba: doble una tira a 90° con las herramientas del taller, mida la longitud desarrollada antes y las dos alas por fuera después; entonces BA = longitud desarrollada − ala 1 − ala 2 + 2 · OSSB y K = (BA / θ − R) / T.</p>
 </section>
 
 <section id="table">
@@ -186,7 +188,7 @@
   <details open>
     <summary>¿Hay algún complemento de Blender que calcule el margen de doblado con el factor K?</summary>
     <div class="answer">
-      <p>Sí. Sheet Metal Unfold calcula el margen de doblado de cada doblez a partir del espesor, el radio interior y el factor K (de una tabla, un valor fijo o un modo basado en DIN 6935), dispone la pieza plana y la exporta en DXF y SVG con una tabla de doblado en CSV. La versión 1.2.0 se probó en Blender 5.2.6 con Windows 11.</p>
+      <p>Sí. Sheet Metal Unfold calcula el margen de doblado de cada doblez a partir del espesor, el radio interior y el factor K (de una tabla, un valor fijo o un modo basado en DIN 6935), dispone la pieza plana y la exporta en DXF y SVG con una tabla de doblado en CSV. La versión 1.3.0 se probó en Blender 5.2.6 con Windows 11.</p>
     </div>
   </details>
 
