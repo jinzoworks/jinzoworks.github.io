@@ -55,14 +55,6 @@
     },
     {
       "@type": "Question",
-      "name": "What is the Blender equivalent of the Fusion Tube Bending Data Exchanger?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Tube Bend Exporter does the export side in Blender: LRA and XYZ CSV and the cut length from a centreline. Unlike the Fusion app, it does not import XYZ data, and it writes CSV and text only, not machine-specific files."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "What data do I give a fabricator for a bent steel tube chair or table frame?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -146,13 +138,6 @@ cut length = 675 + 70.686 + 410 + 70.686 + 675 = 1901.372 mm</div>
     <summary>How do I calculate the cut length of a bent tube?</summary>
     <div class="answer">
       <p>Add up the straight lengths between tangent points and the arc of every bend, measured on the centreline; each arc is CLR × bend angle in radians. For a 90° bend with CLR 45 mm the arc is 70.686 mm. This assumes the centreline does not stretch; adjust with the shop's test bend.</p>
-    </div>
-  </details>
-
-  <details open>
-    <summary>What is the Blender equivalent of the Fusion Tube Bending Data Exchanger?</summary>
-    <div class="answer">
-      <p>Tube Bend Exporter does the export side in Blender: LRA and XYZ CSV and the cut length from a centreline. Unlike the Fusion app, it does not import XYZ data, and it writes CSV and text only, not machine-specific files.</p>
     </div>
   </details>
 
