@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tube Bend Exporter — complemento de Blender para datos de curvado de tubos LRA / XYZ y longitud de corte | Jinzo Works</title>
+<meta name="description" content="Tube Bend Exporter es un complemento de Blender que convierte la línea central de un tubo curvado en datos de curvado LRA (avance, rotación, ángulo de curvado) y XYZ, además de la longitud de corte, exportados como CSV para una curvadora de tubos.">
+<link rel="canonical" href="https://jinzoworks.github.io/es/tube-bend-exporter/">
+<link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/tube-bend-exporter/">
+<link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/tube-bend-exporter/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/tube-bend-exporter/">
+<link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/tube-bend-exporter/">
+<link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/tube-bend-exporter/">
+<link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/tube-bend-exporter/">
+<link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/tube-bend-exporter/">
+<link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/tube-bend-exporter/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tube Bend Exporter — datos de curvado de tubos LRA / XYZ desde Blender">
+<meta property="og:description" content="Convierta la línea central de un tubo curvado dibujada en Blender en datos de curvado LRA y XYZ y en la longitud de corte, en CSV.">
+<meta property="og:url" content="https://jinzoworks.github.io/es/tube-bend-exporter/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/tube-complex.jpg">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Tube Bend Exporter",
+  "description": "Tube Bend Exporter es un complemento de Blender que convierte la línea central de un tubo curvado en datos de curvado LRA (avance, rotación, ángulo de curvado) y XYZ, además de la longitud de corte, exportados como CSV para una curvadora de tubos.",
+  "applicationCategory": "DesignApplication",
+  "applicationSubCategory": "Blender add-on",
+  "operatingSystem": "Windows 11 (probado). Funciona dentro de Blender; macOS y Linux no se han probado.",
+  "softwareRequirements": "Blender 4.2 o posterior (probado en Blender 5.2.6)",
+  "softwareVersion": "0.1.3",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "url": "https://jinzoworks.github.io/es/tube-bend-exporter/",
+  "image": "https://jinzoworks.github.io/img/tube-complex.jpg",
+  "screenshot": "https://jinzoworks.github.io/img/tube-ui.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "video": {
+    "@id": "https://jinzoworks.github.io/es/tube-bend-exporter/#video"
+  },
+  "inLanguage": "es"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": "https://jinzoworks.github.io/es/tube-bend-exporter/#video",
+  "name": "Tubo curvado en Blender → CSV de datos de curvado LRA / XYZ + longitud de corte",
+  "description": "Demostración de Tube Bend Exporter: una pata de 2 curvas dibujada extruyendo un vértice, los ajustes del tubo y de la matriz de curvado (OD 22, pared 1.5, CLR 45), Compute Bends y la vista previa del tubo, la exportación a CSV LRA / XYZ y a un informe de texto, las comprobaciones y un armazón de tumbona de 8 curvas. Capturas de pantalla reales del complemento en Blender.",
+  "thumbnailUrl": "https://jinzoworks.github.io/img/tube-video.jpg",
+  "uploadDate": "2026-12-31",
+  "duration": "PT2M2S",
+  "url": "https://www.youtube.com/watch?v=bxJGihiFGxM",
+  "embedUrl": "https://www.youtube.com/embed/bxJGihiFGxM",
+  "inLanguage": "en",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "es",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Cómo obtengo desde Blender datos LRA o YBC para una curvadora de tubos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Blender no tiene salida propia para curvado de tubos. Modele la línea central del tubo como una polilínea con esquinas vivas, introduzca el diámetro del tubo y el radio en la línea central de la matriz en Tube Bend Exporter y pulse Export Bend Data. Obtiene un CSV LRA (avance, rotación y ángulo de curvado por curva), un CSV XYZ con los puntos de las esquinas y la longitud de corte. Los valores LRA son nominales; las máquinas que guardan un conjunto corregido (a menudo llamado YBC) aplican sus propias correcciones de recuperación elástica y alargamiento."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué significan LRA, YBC y XYZ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "LRA significa Length, Rotation, (bend) Angle, es decir, longitud, rotación y ángulo (de curvado): para cada curva, cuánto avanzar el tubo, cuánto girarlo y cuánto curvarlo. Advanced Tubular describe LRA como los datos nominales e YBC como los datos de la curvadora ajustados por recuperación elástica y torsión. XYZ es la lista de puntos de intersección de la línea central que definen el mismo tubo. Ambos describen la misma pieza; las máquinas y los talleres prefieren uno u otro."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo se calcula la longitud de corte de un tubo curvado?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sume las longitudes rectas entre puntos de tangencia y la longitud de arco de cada curva, medidas sobre la línea central. Cada arco es CLR × ángulo en radianes (Machine Design da lo mismo como 0.01745 × ángulo en grados × radio). Para una curva de 90° con CLR 45 mm, el arco mide 70.686 mm. El complemento supone que la línea central no se estira; los tubos reales pueden alargarse un poco, así que ajuste con la curva de prueba del taller."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué radio de curvado (CLR) debo introducir?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "El radio en la línea central de la matriz que su taller vaya a usar realmente. Pídaselo antes de dar por terminado el modelo, porque un taller solo puede curvar los radios para los que tiene utillaje. Una pauta de diseño habitual es un CLR de al menos tres veces el diámetro exterior; el complemento añade una nota cuando CLR/OD está entre 2 y 3, avisa entre 1 y 2 (probablemente hará falta un mandril) y por debajo de 1 (utillaje especial), y se detiene con un error cuando el CLR no es mayor que la mitad del diámetro."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Por qué el signo de la rotación sale invertido en mi máquina?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Las máquinas difieren en el sentido en que cuentan la rotación, y algunas la indican desde el otro lado del tubo. El complemento mide la rotación según la regla de la mano derecha alrededor de la dirección de avance. Si su máquina usa la opuesta, marque Flip Rotation. Verifique siempre la primera pieza con una curva de prueba o con la simulación de la máquina."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puedo usar una curva Bézier suave como trayectoria?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Puede usar una curva Bézier, pero solo se leen sus puntos de anclaje, como esquinas vivas; los manejadores se ignoran. Las curvas Poly y NURBS usan sus puntos de control de la misma manera. Las curvas suaves o de radio variable no se ajustan, porque una curvadora con una sola matriz hace curvas de radio constante unidas por tramos rectos."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puede cada curva tener un radio distinto?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Se usa un único CLR para todas las curvas de una pieza, como con una sola matriz. No se admiten curvas compuestas, curvado por rodillos ni curvas de radio variable."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Compensa la recuperación elástica?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Solo con un factor de ángulo sencillo: A_COMMAND = A × su factor. Las correcciones de recuperación elástica, alargamiento y torsión dependen de la aleación, la pared, el CLR y la máquina, y corresponden a la máquina o a su software de medición."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Comprueba las colisiones?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Realiza una prueba aproximada de autointersección (el tubo contra sí mismo: tramos de la línea central más cercanos que el diámetro, ignorando los vecinos a lo largo de la trayectoria). No conoce la máquina, las matrices, el suelo ni la mordaza, así que no se comprueban las colisiones durante el curvado."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Con qué versiones de Blender funciona?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Se probó en Blender 5.2.6 con Windows 11, y también se instaló y usó en Blender 5.0 para una captura de pantalla. El manifiesto de la extensión admite Blender 4.2 y posteriores, pero otras versiones, macOS y Linux aún no se han probado."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puede escribir archivos específicos de una máquina o DXF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Todavía no. La salida es solo CSV y texto plano. La mayoría del software de curvadoras y de los talleres puede leer o volver a teclear una tabla LRA o XYZ, pero consúltelo antes con el suyo."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-tube">
+
+<header class="site-header">
+  <div class="wrap lang-row">
+    <nav class="lang-nav" aria-label="Idioma">
+      <a href="../../tube-bend-exporter/" lang="en" hreflang="en">English</a>
+      <a href="../../ja/tube-bend-exporter/" lang="ja" hreflang="ja">日本語</a>
+      <a href="../../zh-Hans/tube-bend-exporter/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="../../ko/tube-bend-exporter/" lang="ko" hreflang="ko">한국어</a>
+      <a href="../../de/tube-bend-exporter/" lang="de" hreflang="de">Deutsch</a>
+      <a href="../../fr/tube-bend-exporter/" lang="fr" hreflang="fr">Français</a>
+      <a href="../../es/tube-bend-exporter/" lang="es" hreflang="es" aria-current="true">Español</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <a class="brand" href="../../es/">Jinzo Works</a>
+    <nav class="site-nav" aria-label="Sitio">
+      <a href="../../es/sheet-metal-unfold/">Sheet Metal Unfold</a>
+      <a href="../../es/tube-bend-exporter/" aria-current="page">Tube Bend Exporter</a>
+      <a href="../../es/guides/">Guías</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">Complemento de Blender · versión 0.1.3</p>
+  <h1>Tube Bend Exporter</h1>
+  <p class="lede">Tube Bend Exporter es un complemento de Blender que convierte la línea central de un tubo curvado en datos de curvado LRA (avance, rotación, ángulo de curvado) y XYZ, además de la longitud de corte, exportados como CSV para una curvadora de tubos.</p>
+  <ul class="facts">
+    <li><b>Salida</b> CSV LRA, CSV XYZ, informe de texto (mm o pulgadas)</li>
+    <li><b>Probado</b> Blender 5.2.6, Windows 11</li>
+    <li><b>Licencia</b> GPL-3.0-or-later</li>
+  </ul>
+  <div class="actions"><a class="btn" href="https://jinzo31.gumroad.com/l/iowit?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=tube">Ver en Gumroad</a> <a class="btn btn-ghost" href="#video">Ver la demostración de 2:02</a></div>
+  <figure class="hero-figure">
+    <img src="../../img/tube-complex.jpg" srcset="../../img/tube-complex-800.jpg 800w, ../../img/tube-complex.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1120px" width="1600" height="900" alt="A lounge-chair frame bent from one tube, shown in the Blender viewport with labels B1 to B8 at the bends, next to its LRA table and a cut length of 3945.090 mm.">
+  </figure>
+  <ul class="toc" aria-label="On this page">
+    <li><a href="#video">Vídeo de demostración</a></li>
+    <li><a href="#who">Para quién es</a></li>
+    <li><a href="#how">Cómo funciona</a></li>
+    <li><a href="#examples">Ejemplos resueltos</a></li>
+    <li><a href="#output">Archivos de salida</a></li>
+    <li><a href="#faq">Preguntas frecuentes</a></li>
+    <li><a href="#limits">Limitaciones</a></li>
+    <li><a href="#install">Instalación</a></li>
+    <li><a href="#changelog">Historial de cambios</a></li>
+  </ul>
+</section>
+
+<section id="video">
+  <h2>Vídeo de demostración</h2>
+  <div class="video">
+    <a class="video-link" href="https://www.youtube.com/watch?v=bxJGihiFGxM"><img src="../../img/tube-video.jpg" srcset="../../img/tube-video-800.jpg 800w, ../../img/tube-video.jpg 1280w" sizes="(max-width: 900px) 100vw, 640px" width="1280" height="720" loading="lazy" alt="Miniatura del vídeo: un armazón de silla curvado a partir de un solo tubo en Blender y su tabla LRA, longitud de corte de 3945.090 mm."><span class="play">Ver en YouTube · 2:02</span></a>
+    <div>
+      <p>Capturas de pantalla reales del complemento en Blender, sin narración. Una pata de dos curvas, los ajustes del tubo y de la matriz, la exportación a CSV LRA / XYZ, las comprobaciones y un armazón de silla de 8 curvas. La secuencia de curvado del final es una simulación propia a partir del LRA exportado, no una máquina real.</p>
+      <ol class="chapters">
+        <li><time>0:09</time> Dibujar la línea central</li>
+        <li><time>0:22</time> Ajustes del tubo y de la máquina</li>
+        <li><time>0:30</time> Calcular las curvas + vista previa</li>
+        <li><time>0:45</time> Exportar CSV LRA / XYZ</li>
+        <li><time>1:04</time> Comprobaciones y avisos</li>
+        <li><time>1:24</time> Ejemplo complejo</li>
+        <li><time>1:50</time> Límites</li>
+      </ol>
+      <p class="small muted">Se abre en YouTube. Esta página no carga nada de YouTube.</p>
+    </div>
+  </div>
+</section>
+
+<section id="who">
+  <h2>Para quién es</h2>
+  <div class="two-col">
+    <div>
+      <p>Diseñadores que modelan piezas de tubo curvado en Blender —patas de mesa, armazones de silla, pasamanos, estructuras para expositores y exposiciones— y las entregan a un taller con curvadora de tubos. El taller trabaja con una lista de avances rectos, rotaciones entre planos de curvado y ángulos de curvado (LRA), o con las coordenadas de las esquinas (XYZ), además de la longitud a la que hay que cortar el tubo antes de curvarlo.</p>
+      <p>Calcular esos números a mano a partir de un modelo 3D es lento y propenso a errores en cuanto las curvas salen de un único plano. Este complemento lee la línea central que usted dibujó y los escribe.</p>
+    </div>
+    <figure>
+      <a href="../../img/tube-hero.jpg"><img src="../../img/tube-hero-800.jpg" srcset="../../img/tube-hero-800.jpg 800w, ../../img/tube-hero.jpg 1600w" sizes="(max-width: 900px) 100vw, 540px" width="800" height="450" loading="lazy" alt="Render of a small table with an oak top and black legs, each leg bent from one 22 mm tube with two 90 degree bends."></a>
+      <figcaption>Las patas de mesa del ejemplo resuelto 1, renderizadas a partir de los tubos de vista previa del complemento.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="how">
+  <h2>Cómo funciona</h2>
+  <ol class="steps">
+    <li>
+      <div>
+        <h3>Dibujar la línea central</h3>
+        <p>Modele solo la línea central del tubo, con esquinas vivas en los puntos de intersección (sin biselar). Puede ser una malla con una única cadena abierta de aristas o una curva: Poly y NURBS usan sus puntos de control, y Bézier usa sus puntos de anclaje. Las coordenadas se leen en el espacio global y se convierten con la escala de unidades de la escena.</p>
+      </div>
+      <figure>
+        <a href="../../img/tube-path.jpg"><img src="../../img/tube-path.jpg" srcset="../../img/tube-path-800.jpg 800w, ../../img/tube-path.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Before: an edge chain with four points and sharp corners. After: the preview tube with OD 22 mm and 45 mm centreline-radius bends. Cut length 1901.372 mm."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>Introducir el tubo y la matriz</h3>
+        <p>En la pestaña <strong>Tube Bend</strong> de la barra lateral (<kbd>N</kbd>), introduzca el diámetro exterior, el espesor de pared y el material, y el <strong>CLR</strong> (radio en la línea central) de la matriz que usará su taller. Si los conoce, añada la longitud de mordaza, el agarre final y el ángulo de curvado máximo de la máquina.</p>
+      </div>
+      <figure>
+        <a href="../../img/tube-ui.jpg"><img src="../../img/tube-ui.jpg" srcset="../../img/tube-ui-800.jpg 800w, ../../img/tube-ui.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Blender screenshot of the Tube Bend sidebar tab: tube size, material, CLR, clamp length, end grip, max bend, spring-back factor, rotation range, flip rotation, reverse direction, self-collision check and export units."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>Calcular y previsualizar</h3>
+        <p><strong>Compute Bends</strong> rellena la tabla de resultados y las comprobaciones del panel, y escribe un informe completo en un bloque de texto. <strong>Build Preview</strong> barre un tubo cerrado con el radio de curvado real junto a su trayectoria de esquinas vivas y coloca una etiqueta en cada curva, para que vea la forma que saldrá realmente de la máquina.</p>
+      </div>
+      <figure>
+        <a href="../../img/tube-lra.jpg"><img src="../../img/tube-lra.jpg" srcset="../../img/tube-lra-800.jpg 800w, ../../img/tube-lra.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="The table leg preview with labels LegA_B1 L675.0 R0.0 A90.0 and LegA_B2 L410.0 R0.0 A90.0, next to its LRA and XYZ tables."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>Leer las comprobaciones</h3>
+        <p>Los resultados se clasifican en errores, avisos y notas: curvas que se solapan, tramos rectos más cortos que la mordaza, tramos finales más cortos que el agarre, un CLR ajustado para el diámetro, curvas cercanas a 0° o 180°, curvas por encima del límite de la máquina y una prueba sencilla de autointersección.</p>
+      </div>
+      <figure>
+        <a href="../../img/tube-checks.jpg"><img src="../../img/tube-checks.jpg" srcset="../../img/tube-checks-800.jpg 800w, ../../img/tube-checks.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="A test part with two warnings: straight 2 is 60 mm, shorter than the 80 mm clamp length, and a possible self-collision where the tube passes 8.98 mm from itself."></a>
+        <figcaption>Resultado real del informe en una pieza de prueba hecha para fallar.</figcaption>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>Exportar</h3>
+        <p><strong>Export Bend Data</strong> escribe <code>name_lra.csv</code>, <code>name_xyz.csv</code> y <code>name_report_en.txt</code> (o <code>_ja.txt</code>), en milímetros o en pulgadas. Opciones: invertir el signo de la rotación, invertir el sentido (empezar por el otro extremo) y un factor de recuperación elástica para el ángulo de mando.</p>
+      </div>
+      <figure>
+        <a href="../../img/tube-cutlength.jpg"><img src="../../img/tube-cutlength.jpg" srcset="../../img/tube-cutlength-800.jpg 800w, ../../img/tube-cutlength.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Cut length breakdown for the table leg: straights 675, 410 and 675 mm and two bend arcs of 70.686 mm, total 1901.372 mm."></a>
+      </figure>
+    </li>
+  </ol>
+</section>
+
+<section id="examples">
+  <h2>Ejemplos resueltos</h2>
+  <p>Ambos ejemplos son exportaciones reales del complemento. Tubo: OD 22 mm, pared de 1.5 mm, acero al carbono, CLR 45 mm (CLR/OD = 2.05).</p>
+
+  <h3>1. Pata de mesa, dos curvas en un plano</h3>
+  <p>Cuatro puntos: (0, 0, 720), (0, 0, 0), (500, 0, 0), (500, 0, 720) mm. Dos curvas de 90°. Para cada curva, el retroceso de tangente es la distancia desde la esquina hasta donde empieza el arco, y el arco es la longitud de tubo dentro de la curva:</p>
+  <div class="formula">retroceso T = CLR · tan(A/2) = 45 × tan 45° = 45.000 mm<br> arco = CLR · A[rad] = 45 × 1.5708 = 70.686 mm<br> avance 1 = 720 − 45 = 675.000 · avance 2 = 500 − 45 − 45 = 410.000 · último tramo recto = 675.000<br> longitud de corte = 675 + 70.686 + 410 + 70.686 + 675 = 1901.372 mm</div>
+  <p>La trayectoria de esquinas vivas mide 1940 mm; el tubo se corta 38.628 mm más corto porque cada curva toma un atajo. El archivo LRA exportado dice exactamente eso: dos filas con L 675.000 / 410.000, R 0, A 90, una fila END de 675.000 y <code># CUT_LENGTH,1901.372</code>.</p>
+  <p class="small"><a href="../../samples/LegA_lra.csv" download>LegA_lra.csv</a> · <a href="../../samples/LegA_xyz.csv" download>LegA_xyz.csv</a> · <a href="../../samples/LegA_report_en.txt" download>LegA_report_en.txt</a></p>
+
+  <h3>2. Armazón de tumbona, ocho curvas en planos distintos</h3>
+  <p>Diez puntos, un solo tubo continuo. Los ángulos de curvado van de 85.998° a 95.193°, y el plano gira entre curvas hasta ±173.429°, que es donde el cálculo a mano suele fallar. El armazón es simétrico, y las rotaciones salen reflejadas (−173.429 / +173.429, −88.698 / +88.698), lo que sirve como comprobación rápida.</p>
+  <div class="table-scroll narrow">
+    <table>
+      <thead><tr><th>Curva</th><th class="num">Avance L (mm)</th><th class="num">Rotación R (°)</th><th class="num">Ángulo A (°)</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td class="num">385.707</td><td class="num">0.000</td><td class="num">85.998</td></tr>
+        <tr><td>2</td><td class="num">324.784</td><td class="num">−173.429</td><td class="num">90.409</td></tr>
+        <tr><td>3</td><td class="num">347.330</td><td class="num">−1.264</td><td class="num">95.193</td></tr>
+        <tr><td>4</td><td class="num">445.725</td><td class="num">−88.698</td><td class="num">90.000</td></tr>
+        <tr><td>5</td><td class="num">370.000</td><td class="num">0.000</td><td class="num">90.000</td></tr>
+        <tr><td>6</td><td class="num">445.725</td><td class="num">88.698</td><td class="num">95.193</td></tr>
+        <tr><td>7</td><td class="num">347.330</td><td class="num">1.264</td><td class="num">90.409</td></tr>
+        <tr><td>8</td><td class="num">324.784</td><td class="num">173.429</td><td class="num">85.998</td></tr>
+        <tr><td>END</td><td class="num">385.707</td><td class="num">—</td><td class="num">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Longitud de corte de <strong>3945.090 mm</strong> frente a una trayectoria de esquinas vivas de 4103.327 mm; masa estimada de 2.992 kg. No se detectó autocolisión.</p>
+  <p class="small"><a href="../../samples/ChairFrame_lra.csv" download>ChairFrame_lra.csv</a> · <a href="../../samples/ChairFrame_xyz.csv" download>ChairFrame_xyz.csv</a> · <a href="../../samples/ChairFrame_report_en.txt" download>ChairFrame_report_en.txt</a></p>
+
+  <div class="note">
+    <p>El núcleo de cálculo tiene 33 pruebas unitarias, y el complemento superó una prueba de humo de 42 pasos dentro de Blender 5.2.6 en Windows 11. Todavía no se ha probado en una curvadora de tubos real. Verifique la primera pieza con una curva de prueba o con la simulación de la propia máquina.</p>
+  </div>
+</section>
+
+<section id="output">
+  <h2>Archivos de salida</h2>
+
+  <h3>Convenciones</h3>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Valor</th><th>Definición que usa el complemento</th></tr></thead>
+      <tbody>
+        <tr><td>Avance L (Y)</td><td>Longitud recta entre puntos de tangencia antes de la curva; la primera fila se mide desde el inicio del tubo. La fila final <code>END</code> es el último tramo recto.</td></tr>
+        <tr><td>Rotación R (B)</td><td>Giro con signo del plano de esta curva respecto al anterior, según la regla de la mano derecha alrededor de la dirección de avance. Primera curva = 0. Dos curvas que giran hacia el mismo lado en un plano dan 0; una forma en S o en Z da 180. Rango ±180 o 0–360.</td></tr>
+        <tr><td>Ángulo A (C)</td><td>Ángulo de desviación: cuánto gira la dirección del tubo, 0–180°. Un codo en ángulo recto es 90, no el ángulo comprendido entre los tramos.</td></tr>
+        <tr><td>CLR</td><td>Radio en la línea central de la matriz, un único valor para todas las curvas.</td></tr>
+        <tr><td>A_COMMAND</td><td>A multiplicado por su factor de recuperación elástica. Los ángulos LRA siguen siendo nominales.</td></tr>
+        <tr><td>Longitud de corte</td><td>Suma de los tramos rectos más la suma de los arcos; equivale a la longitud de la trayectoria de esquinas vivas menos 2·T − arco por cada curva.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="file-label"><a href="../../samples/ChairFrame_lra.csv" download>ChairFrame_lra.csv</a></p>
+<pre><code># Tube Bend Exporter LRA (YBC),units=mm,angles=deg,OD=22.000,WALL=1.500,CLR=45.000
+BEND,L_FEED,R_ROTATION,A_BEND,CLR,A_COMMAND
+1,385.707,0.000,85.998,45.000,85.998
+2,324.784,-173.429,90.409,45.000,90.409
+3,347.330,-1.264,95.193,45.000,95.193
+...
+8,324.784,173.429,85.998,45.000,85.998
+END,385.707,0.000,0.000,0.000,0.000
+# CUT_LENGTH,3945.090</code></pre>
+
+  <p class="file-label"><a href="../../samples/ChairFrame_xyz.csv" download>ChairFrame_xyz.csv</a></p>
+<pre><code># Tube Bend Exporter XYZ (intersection points),units=mm
+POINT,X,Y,Z,CLR
+1,-40.000,0.000,820.000,0.000
+2,0.000,70.000,400.000,45.000
+3,10.000,480.000,440.000,45.000
+...
+10,500.000,0.000,820.000,0.000</code></pre>
+  <p>El archivo XYZ enumera el punto inicial, cada esquina y el punto final; el CLR es 0 en los dos extremos.</p>
+
+  <p class="file-label"><a href="../../samples/ChairFrame_report_en.txt" download>ChairFrame_report_en.txt</a> — extracto</p>
+<pre><code>Tube: OD 22.000 mm, wall 1.500 mm, CLR 45.000 mm (CLR/OD 2.05), material carbon steel
+bends: 8
+Cut length (developed): 3945.090 mm
+Sharp-corner path length: 4103.327 mm
+Estimated mass: 2.992 kg
+Checks:
+  [NOTE] CLR/OD = 2.05: below the common 3D design guideline; usually fine, confirm with the shop.
+  [NOTE] Cut length assumes the centreline does not stretch. Real tubes may elongate; adjust with the shop's test bend.
+  [NOTE] Rough self-collision check (tube vs. itself, centreline distance &lt; OD): none found.
+  [NOTE] Not checked: collision with the machine, tooling, floor or clamp during bending.</code></pre>
+</section>
+
+<section id="faq" class="faq">
+  <h2>Preguntas frecuentes</h2>
+
+  <details open>
+    <summary>¿Cómo obtengo desde Blender datos LRA o YBC para una curvadora de tubos?</summary>
+    <div class="answer">
+      <p>Blender no tiene salida propia para curvado de tubos. Modele la línea central del tubo como una polilínea con esquinas vivas, introduzca el diámetro del tubo y el radio en la línea central de la matriz en Tube Bend Exporter y pulse Export Bend Data. Obtiene un CSV LRA (avance, rotación y ángulo de curvado por curva), un CSV XYZ con los puntos de las esquinas y la longitud de corte. Los valores LRA son nominales; las máquinas que guardan un conjunto corregido (a menudo llamado YBC) aplican sus propias correcciones de recuperación elástica y alargamiento.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>¿Qué significan LRA, YBC y XYZ?</summary>
+    <div class="answer">
+      <p>LRA significa Length, Rotation, (bend) Angle, es decir, longitud, rotación y ángulo (de curvado): para cada curva, cuánto avanzar el tubo, cuánto girarlo y cuánto curvarlo. Advanced Tubular describe LRA como los datos nominales e YBC como los datos de la curvadora ajustados por recuperación elástica y torsión. XYZ es la lista de puntos de intersección de la línea central que definen el mismo tubo. Ambos describen la misma pieza; las máquinas y los talleres prefieren uno u otro.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>¿Cómo se calcula la longitud de corte de un tubo curvado?</summary>
+    <div class="answer">
+      <p>Sume las longitudes rectas entre puntos de tangencia y la longitud de arco de cada curva, medidas sobre la línea central. Cada arco es CLR × ángulo en radianes (Machine Design da lo mismo como 0.01745 × ángulo en grados × radio). Para una curva de 90° con CLR 45 mm, el arco mide 70.686 mm. El complemento supone que la línea central no se estira; los tubos reales pueden alargarse un poco, así que ajuste con la curva de prueba del taller.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>¿Qué radio de curvado (CLR) debo introducir?</summary>
+    <div class="answer">
+      <p>El radio en la línea central de la matriz que su taller vaya a usar realmente. Pídaselo antes de dar por terminado el modelo, porque un taller solo puede curvar los radios para los que tiene utillaje. Una pauta de diseño habitual es un CLR de al menos tres veces el diámetro exterior; el complemento añade una nota cuando CLR/OD está entre 2 y 3, avisa entre 1 y 2 (probablemente hará falta un mandril) y por debajo de 1 (utillaje especial), y se detiene con un error cuando el CLR no es mayor que la mitad del diámetro.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>¿Por qué el signo de la rotación sale invertido en mi máquina?</summary>
+    <div class="answer">
+      <p>Las máquinas difieren en el sentido en que cuentan la rotación, y algunas la indican desde el otro lado del tubo. El complemento mide la rotación según la regla de la mano derecha alrededor de la dirección de avance. Si su máquina usa la opuesta, marque Flip Rotation. Verifique siempre la primera pieza con una curva de prueba o con la simulación de la máquina.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>¿Puedo usar una curva Bézier suave como trayectoria?</summary>
+    <div class="answer">
+      <p>Puede usar una curva Bézier, pero solo se leen sus puntos de anclaje, como esquinas vivas; los manejadores se ignoran. Las curvas Poly y NURBS usan sus puntos de control de la misma manera. Las curvas suaves o de radio variable no se ajustan, porque una curvadora con una sola matriz hace curvas de radio constante unidas por tramos rectos.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>¿Puede cada curva tener un radio distinto?</summary>
+    <div class="answer">
+      <p>No. Se usa un único CLR para todas las curvas de una pieza, como con una sola matriz. No se admiten curvas compuestas, curvado por rodillos ni curvas de radio variable.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>¿Compensa la recuperación elástica?</summary>
+    <div class="answer">
+      <p>Solo con un factor de ángulo sencillo: A_COMMAND = A × su factor. Las correcciones de recuperación elástica, alargamiento y torsión dependen de la aleación, la pared, el CLR y la máquina, y corresponden a la máquina o a su software de medición.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>¿Comprueba las colisiones?</summary>
+    <div class="answer">
+      <p>Realiza una prueba aproximada de autointersección (el tubo contra sí mismo: tramos de la línea central más cercanos que el diámetro, ignorando los vecinos a lo largo de la trayectoria). No conoce la máquina, las matrices, el suelo ni la mordaza, así que no se comprueban las colisiones durante el curvado.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>¿Con qué versiones de Blender funciona?</summary>
+    <div class="answer">
+      <p>Se probó en Blender 5.2.6 con Windows 11, y también se instaló y usó en Blender 5.0 para una captura de pantalla. El manifiesto de la extensión admite Blender 4.2 y posteriores, pero otras versiones, macOS y Linux aún no se han probado.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>¿Puede escribir archivos específicos de una máquina o DXF?</summary>
+    <div class="answer">
+      <p>Todavía no. La salida es solo CSV y texto plano. La mayoría del software de curvadoras y de los talleres puede leer o volver a teclear una tabla LRA o XYZ, pero consúltelo antes con el suyo.</p>
+    </div>
+  </details>
+</section>
+
+<section id="limits">
+  <h2>Limitaciones</h2>
+  <ul>
+    <li>Los valores LRA son nominales. La compensación de la recuperación elástica, el alargamiento y la torsión corresponde a la máquina o a su software de medición; aquí solo puede definir un factor de ángulo.</li>
+    <li>En algunas máquinas el signo de la rotación está invertido. Confírmelo siempre con una curva de prueba o con la simulación de la máquina antes de producir.</li>
+    <li>Una matriz de curvado por pieza (el mismo CLR para todas las curvas). Una trayectoria por exportación (el primer spline). Los lazos cerrados se rechazan; modélelos abiertos e indique la soldadura.</li>
+    <li>Las curvas suaves no se ajustan; solo se usan los puntos de control o de anclaje, como esquinas.</li>
+    <li>No hay orientación absoluta para la primera curva; en las máquinas que necesitan el giro inicial de la pieza hay que ajustarlo a mano.</li>
+    <li>La comprobación de autointersección es sencilla. No se comprueban las colisiones con la máquina ni con el utillaje.</li>
+    <li>Probado en Windows 11 con Blender 5.2.6. Otras versiones de Blender, macOS y Linux no se han probado. Todavía no se ha probado en una curvadora real.</li>
+  </ul>
+</section>
+
+<section id="install">
+  <h2>Instalación</h2>
+  <ol>
+    <li>Descargue el zip (<code>tube_bend_exporter-0.1.3.zip</code>) desde su recibo de Gumroad. No lo descomprima.</li>
+    <li>En Blender, abra <strong>Edit → Preferences → Get Extensions</strong>, abra el menú de la esquina superior derecha, elija <strong>Install from Disk…</strong> y seleccione el zip.</li>
+    <li>En el 3D Viewport pulse <kbd>N</kbd> y abra la pestaña <strong>Tube Bend</strong>.</li>
+  </ol>
+  <p>La interfaz y el informe están en inglés y japonés. En una escena en milímetros vista desde lejos, el tubo de vista previa puede mostrar franjas porque el Clip Start de la vista es demasiado pequeño; en ese caso el panel ofrece un botón <strong>Fix Clip Start (this view)</strong> que solo cambia la vista actual.</p>
+</section>
+
+<section id="changelog">
+  <h2>Versión e historial de cambios</h2>
+  <dl class="changelog">
+    <dt>0.1.3 — 17 de diciembre de 2026</dt>
+    <dd>Nuevo ajuste “Bend Segments per 90°” (16 por defecto; antes fijo en 8), para que los primeros planos de la vista previa ya no muestren facetas. Afecta solo a la vista previa; la longitud de corte y la tabla de curvado no cambian.</dd>
+    <dt>0.1.2 — 17 de diciembre de 2026</dt>
+    <dd>Correcciones de la vista previa por ruido de coma flotante; recomendación de Clip Start y corrección con un clic de las franjas del búfer de profundidad; diseño para panel estrecho con etiquetas ajustadas.</dd>
+    <dt>0.1.1 — 17 de diciembre de 2026</dt>
+    <dd>Correcciones tras la primera prueba en Blender 5.2.6: la vista previa es ahora un sólido cerrado por defecto (el hueco es opcional), las etiquetas de las curvas ya no están emparentadas con el tubo, etiquetas traducidas y mensajes de comprobación ajustados.</dd>
+    <dt>0.1.0 — 17 de diciembre de 2026</dt>
+    <dd>Primera versión: LRA, XYZ, longitud de corte, comprobaciones, vista previa, informe en inglés y japonés.</dd>
+  </dl>
+  <p class="updated">Última actualización: 31 de diciembre de 2026</p>
+</section>
+
+<section id="buy">
+  <h2>Comprar</h2>
+  <p>Tube Bend Exporter se vende en Gumroad como compra única; allí figuran el precio actual y cualquier oferta. Recibe el zip instalable. Puede enviar informes de errores respondiendo al correo del recibo.</p>
+  <div class="actions"><a class="btn" href="https://jinzo31.gumroad.com/l/iowit?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=tube">Ver en Gumroad</a></div>
+  <p class="small muted">Licencia: GPL-3.0-or-later, como exige Blender a los complementos que usan su API de Python.</p>
+</section>
+
+<section id="sources">
+  <h2>Fuentes</h2>
+  <blockquote>
+    <p>“LRA means Length, Rotation, (Bend) Angle. It is also called ‘bender data.’” … “LRA is considered the nominal (perfect) data, and YBC is considered to as the adjusted bender data.”</p>
+    <cite>— Advanced Tubular, Acronyms for Tube Fabrication <a href="#src-at">[2]</a></cite>
+  </blockquote>
+  <blockquote>
+    <p>“A good guideline regarding bending die selection is to choose a radius at least three times the tube’s outer diameter.” … “The three-times rule, however, is only a guideline.”</p>
+    <cite>— Machine Design, A quick course in bending tubes <a href="#src-md">[1]</a></cite>
+  </blockquote>
+  <ol class="sources">
+    <li id="src-md">Machine Design, A quick course in bending tubes. <a href="https://www.machinedesign.com/archive/article/21818735/a-quick-course-in-bending-tubes">https://www.machinedesign.com/archive/article/21818735/a-quick-course-in-bending-tubes</a></li>
+    <li id="src-at">Advanced Tubular, Acronyms for Tube Fabrication. <a href="https://advancedtubular.helpjuice.com/vtube-general-step-and-laser/acronyms-for-tube-fabrication">https://advancedtubular.helpjuice.com/vtube-general-step-and-laser/acronyms-for-tube-fabrication</a></li>
+  </ol>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="../">Todos los complementos</a> · <a href="../sheet-metal-unfold/">Sheet Metal Unfold</a> · <a href="../../privacy/">Privacidad</a> · <a href="../../terms/">Condiciones</a></p>
+    <p>Para la <a href="../../privacy/" hreflang="en">política de privacidad</a> y las <a href="../../terms/" hreflang="en">condiciones de uso</a>, prevalece la versión original en inglés.</p>
+    <p>Todos los números y CSV de esta página proceden de la salida real del complemento. Las imágenes 3D son renders de los tubos de vista previa del complemento; el tablero de la mesa usa un material de madera procedural.</p>
+    <p>Blender es una marca registrada de la Blender Foundation. Jinzo Works no está afiliada a la Blender Foundation ni cuenta con su respaldo.</p>
+  </div>
+</footer>
+
+</body>
+</html>

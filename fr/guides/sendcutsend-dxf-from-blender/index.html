@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Envoyer une pièce de tôlerie de Blender à SendCutSend en DXF | Jinzo Works</title>
+<meta name="description" content="Envoyez le développé, pas le modèle plié. Comment obtenir depuis Blender, avec Sheet Metal Unfold, un flan développé DXF à l&#x27;échelle 1:1 avec les axes de pliage, le régler sur les valeurs de pliage de SendCutSend et ranger les calques avant le téléversement.">
+<link rel="canonical" href="https://jinzoworks.github.io/fr/guides/sendcutsend-dxf-from-blender/">
+<link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/sendcutsend-dxf-from-blender/">
+<link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/sendcutsend-dxf-from-blender/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/sendcutsend-dxf-from-blender/">
+<link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/sendcutsend-dxf-from-blender/">
+<link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/sendcutsend-dxf-from-blender/">
+<link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/sendcutsend-dxf-from-blender/">
+<link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/sendcutsend-dxf-from-blender/">
+<link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/sendcutsend-dxf-from-blender/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Envoyer une pièce de tôlerie de Blender à SendCutSend en DXF">
+<meta property="og:description" content="Le flan développé à l&#x27;échelle 1:1, les lignes de pliage au milieu de chaque pli, le K et le rayon de l&#x27;atelier, et ce qu&#x27;il faut modifier dans le fichier avant le téléversement.">
+<meta property="og:url" content="https://jinzoworks.github.io/fr/guides/sendcutsend-dxf-from-blender/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/smu-export.jpg">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="icon" href="../../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Envoyer une pièce de tôlerie de Blender à SendCutSend en DXF",
+  "description": "Envoyez le développé, pas le modèle plié. Comment obtenir depuis Blender, avec Sheet Metal Unfold, un flan développé DXF à l'échelle 1:1 avec les axes de pliage, le régler sur les valeurs de pliage de SendCutSend et ranger les calques avant le téléversement.",
+  "inLanguage": "fr",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "url": "https://jinzoworks.github.io/fr/guides/sendcutsend-dxf-from-blender/",
+  "image": "https://jinzoworks.github.io/img/smu-export.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Sheet Metal Unfold",
+    "url": "https://jinzoworks.github.io/fr/sheet-metal-unfold/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Faut-il téléverser le modèle 3D plié ou le développé ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pour les pièces à plier, les consignes de SendCutSend décrivent un fichier 2D du flan développé avec des lignes de pliage au milieu de chaque pli. L'export DXF de Blender appliqué au maillage plié ne donne pas un flan développé ; un add-on comme Sheet Metal Unfold déplie d'abord la pièce en tenant compte de la longueur développée des plis."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quel facteur K utiliser pour SendCutSend ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Celui qu'indique leur calculateur de pliage pour votre matériau et votre épaisseur, avec leur rayon intérieur de pliage. Saisissez-le dans Sheet Metal Unfold comme K fixe. Avec un K générique, le flan développé risque de ne pas correspondre à ce que produit leur presse plieuse."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Est-ce la même chose pour les autres prestataires de découpe laser ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Le principe est le même : un flan développé à l'échelle 1:1 avec un contour de découpe fermé et les axes de pliage, calculé avec le K ou la déduction de pli de l'atelier. Les règles de calques, de couleurs et de types de ligne varient d'un atelier à l'autre : lisez les siennes. Si un atelier ne veut que le contour, supprimez tous les calques sauf CUT."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puis-je envoyer un SVG à la place ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sheet Metal Unfold écrit aussi le développé en SVG à l'échelle 1:1 en millimètres, avec les mêmes calques que le DXF. C'est au prestataire de dire s'il accepte le SVG pour les pièces pliées et quelles couleurs il attend. Les consignes de SendCutSend donnent leurs règles DXF pour les lignes de pliage, comme dans le tableau ci-dessus."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-smu">
+
+<header class="site-header">
+  <div class="wrap lang-row">
+    <nav class="lang-nav" aria-label="Langue">
+      <a href="../../../guides/sendcutsend-dxf-from-blender/" lang="en" hreflang="en">English</a>
+      <a href="../../../ja/guides/sendcutsend-dxf-from-blender/" lang="ja" hreflang="ja">日本語</a>
+      <a href="../../../zh-Hans/guides/sendcutsend-dxf-from-blender/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="../../../ko/guides/sendcutsend-dxf-from-blender/" lang="ko" hreflang="ko">한국어</a>
+      <a href="../../../de/guides/sendcutsend-dxf-from-blender/" lang="de" hreflang="de">Deutsch</a>
+      <a href="../../../fr/guides/sendcutsend-dxf-from-blender/" lang="fr" hreflang="fr" aria-current="true">Français</a>
+      <a href="../../../es/guides/sendcutsend-dxf-from-blender/" lang="es" hreflang="es">Español</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <a class="brand" href="../../../fr/">Jinzo Works</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="../../../fr/sheet-metal-unfold/">Sheet Metal Unfold</a>
+      <a href="../../../fr/tube-bend-exporter/">Tube Bend Exporter</a>
+      <a href="../../../fr/guides/">Guides</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">Guide · prestataires de découpe laser et de pliage</p>
+  <h1>Comment envoyer une pièce de tôlerie de Blender à SendCutSend en DXF ?</h1>
+  <p class="lede">Envoyez le développé, pas le modèle plié : les consignes de pliage de SendCutSend demandent un fichier 2D du flan développé à l'échelle 1:1, avec les lignes de coupe en trait continu et une ligne de pliage tiretée au milieu de chaque pli. Sheet Metal Unfold écrit ce flan développé depuis Blender en DXF R12 en millimètres, avec les axes de pliage placés d'après le facteur K. Réglez d'abord l'épaisseur, le rayon intérieur et le K sur les valeurs que SendCutSend indique pour votre matériau, et rangez les calques avant le téléversement.</p>
+  <ul class="facts">
+    <li><b>Add-on</b> <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a> 1.2.0</li>
+    <li><b>Consignes consultées le</b> 2 janvier 2027</li>
+  </ul>
+</section>
+
+<section id="steps">
+  <h2>Étape par étape</h2>
+  <ol>
+    <li><strong>Choisissez un matériau et une épaisseur proposés par le prestataire.</strong> SendCutSend ne plie que les épaisseurs figurant dans son tableau de pliage et ne propose pas de rayons de pliage sur mesure. Cherchez votre matériau et votre épaisseur dans son calculateur de pliage, et notez le rayon intérieur de pliage et le facteur K.</li>
+    <li><strong>Saisissez ces valeurs dans l'add-on.</strong> Dans le panneau Sheet Metal, réglez l'épaisseur et le rayon intérieur, et passez le mode du facteur K sur une valeur fixe avec leur K. Le K par défaut de l'add-on provient d'une table générique de règles empiriques, qui n'est pas celle de l'atelier.</li>
+    <li><strong>Construisez la pièce et lisez les contrôles.</strong> Ajoutez les bords tombés, les trous et les trous oblongs, cliquez sur Show Flat Pattern et corrigez ce que signalent les contrôles. Gardez des angles de pliage dans la plage que plie le prestataire (de 5° à 130° selon ses consignes).</li>
+    <li><strong>Exportez.</strong> Export DXF + Bend Table écrit <code>part.dxf</code> (et <code>part.svg</code>) à l'échelle 1:1 en millimètres.</li>
+    <li><strong>Adaptez le fichier à leurs règles</strong> (tableau ci-dessous), téléversez-le en millimètres et comparez les dimensions du développé avec leur calculateur de pliage.</li>
+  </ol>
+</section>
+
+<section id="match">
+  <h2>Ce que demandent leurs consignes, et ce qu'écrit l'add-on</h2>
+  <p>Les consignes de SendCutSend telles que consultées le 2 janvier 2027 <a href="#src-scs-bend">[1]</a> <a href="#src-scs-lines">[2]</a>, comparées au DXF de Sheet Metal Unfold 1.2 :</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Leur consigne</th><th>Sheet Metal Unfold 1.2 DXF</th><th>Que faire</th></tr></thead>
+      <tbody>
+        <tr><td>Flan développé à l'échelle 1:1, en pouces ou en millimètres</td><td>1:1, millimètres (le R12 n'a pas de réglage d'unité)</td><td>Choisir les millimètres au téléversement</td></tr>
+        <tr><td>Lignes de coupe en trait continu</td><td>Contour, trous et trous oblongs sur <code>CUT</code>, en trait continu</td><td>Rien</td></tr>
+        <tr><td>Une ligne de pliage tiretée au milieu de chaque pli</td><td>Axes de pliage sur <code>BEND_UP</code> (tireté) et <code>BEND_DOWN</code> (trait-point)</td><td>Passer les lignes <code>BEND_DOWN</code> en type de ligne tireté</td></tr>
+        <tr><td>Uniquement des lignes de coupe et des lignes de pliage</td><td>Aussi <code>ETCH</code> (repères aux extrémités des lignes de pliage) et <code>TEXT</code> (une annotation par pli)</td><td>Supprimer les calques <code>ETCH</code> et <code>TEXT</code></td></tr>
+        <tr><td>Tous les objets sur le même calque</td><td>Cinq calques</td><td>Regrouper les lignes restantes sur un seul calque</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Ces modifications peuvent se faire dans n'importe quel logiciel de CAO 2D qui ouvre le DXF. Conservez l'export d'origine : les annotations de pli du calque <code>TEXT</code> et le tableau de pliage CSV restent utiles pour vérifier la commande. La prise en charge des réglages propres aux ateliers est prévue pour la prochaine version (en préparation).</p>
+  <div class="note">
+    <p>Nous n'avons pas encore téléversé de fichier produit par l'add-on dans le système de devis de SendCutSend : considérez donc la première commande comme une vérification. Leurs consignes peuvent changer ; lisez la page actuelle avant de commander. SendCutSend n'est pas affilié à Jinzo Works et n'a pas examiné cet add-on.</p>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <h2>Questions</h2>
+
+  <details open>
+    <summary>Faut-il téléverser le modèle 3D plié ou le développé ?</summary>
+    <div class="answer">
+      <p>Pour les pièces à plier, les consignes de SendCutSend décrivent un fichier 2D du flan développé avec des lignes de pliage au milieu de chaque pli. L'export DXF de Blender appliqué au maillage plié ne donne pas un flan développé ; un add-on comme Sheet Metal Unfold déplie d'abord la pièce en tenant compte de la longueur développée des plis.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Quel facteur K utiliser pour SendCutSend ?</summary>
+    <div class="answer">
+      <p>Celui qu'indique leur calculateur de pliage pour votre matériau et votre épaisseur, avec leur rayon intérieur de pliage. Saisissez-le dans Sheet Metal Unfold comme K fixe. Avec un K générique, le flan développé risque de ne pas correspondre à ce que produit leur presse plieuse.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Est-ce la même chose pour les autres prestataires de découpe laser ?</summary>
+    <div class="answer">
+      <p>Le principe est le même : un flan développé à l'échelle 1:1 avec un contour de découpe fermé et les axes de pliage, calculé avec le K ou la déduction de pli de l'atelier. Les règles de calques, de couleurs et de types de ligne varient d'un atelier à l'autre : lisez les siennes. Si un atelier ne veut que le contour, supprimez tous les calques sauf <code>CUT</code>.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Puis-je envoyer un SVG à la place ?</summary>
+    <div class="answer">
+      <p>Sheet Metal Unfold écrit aussi le développé en SVG à l'échelle 1:1 en millimètres, avec les mêmes calques que le DXF. C'est au prestataire de dire s'il accepte le SVG pour les pièces pliées et quelles couleurs il attend. Les consignes de SendCutSend donnent leurs règles DXF pour les lignes de pliage, comme dans le tableau ci-dessus.</p>
+    </div>
+  </details>
+</section>
+
+<section id="sources">
+  <h2>Sources</h2>
+  <ol class="sources">
+    <li id="src-scs-bend">SendCutSend, consignes de pliage (consultées le 2 janvier 2027). <a href="https://sendcutsend.com/guidelines/bending/">https://sendcutsend.com/guidelines/bending/</a> — calculateur et tableau de pliage : <a href="https://sendcutsend.com/bending-calculator/">https://sendcutsend.com/bending-calculator/</a></li>
+    <li id="src-scs-lines">SendCutSend, « why aren't my bend lines showing up » (consulté le 2 janvier 2027). <a href="https://sendcutsend.com/faq/why-arent-my-bend-lines-showing-up">https://sendcutsend.com/faq/why-arent-my-bend-lines-showing-up</a></li>
+  </ol>
+  <div class="actions"><a class="btn" href="../../sheet-metal-unfold/">Sheet Metal Unfold : documentation complète</a> <a class="btn btn-ghost" href="https://jinzo31.gumroad.com/l/lwyvvl?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=guide-scs">Voir sur Gumroad</a></div>
+  <p class="updated">Dernière mise à jour : 2 janvier 2027</p>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="../../">Tous les add-ons</a> · <a href="../">Guides</a> · <a href="../../../privacy/">Confidentialité</a> · <a href="../../../terms/">Conditions</a></p>
+    <p>Pour la <a href="../../../privacy/" hreflang="en">politique de confidentialité</a> et les <a href="../../../terms/" hreflang="en">conditions d’utilisation</a>, seule la version anglaise fait foi.</p>
+    <p>Blender est une marque déposée de la Blender Foundation. Jinzo Works n'est ni affilié à la Blender Foundation ou à SendCutSend ni approuvé par eux. Les autres noms de produits appartiennent à leurs propriétaires.</p>
+  </div>
+</footer>
+
+</body>
+</html>

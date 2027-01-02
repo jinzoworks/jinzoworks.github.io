@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheet Metal Unfold — complemento de Blender para desarrollos en DXF y SVG y tablas de doblado | Jinzo Works</title>
+<meta name="description" content="Sheet Metal Unfold es un complemento de Blender que construye piezas de chapa metálica a base de pestañas, con agujeros y ranuras, y exporta el desarrollo (patrón plano) en DXF o SVG con el margen de doblado calculado a partir del factor K, además de una tabla de doblado (CSV) para la plegadora.">
+<link rel="canonical" href="https://jinzoworks.github.io/es/sheet-metal-unfold/">
+<link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/sheet-metal-unfold/">
+<link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/sheet-metal-unfold/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/sheet-metal-unfold/">
+<link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/sheet-metal-unfold/">
+<link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/sheet-metal-unfold/">
+<link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/sheet-metal-unfold/">
+<link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/sheet-metal-unfold/">
+<link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/sheet-metal-unfold/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sheet Metal Unfold — complemento de Blender para desarrollos en DXF y SVG y tablas de doblado">
+<meta property="og:description" content="Construya en Blender piezas de chapa metálica a base de pestañas, con agujeros y ranuras, y exporte el desarrollo en DXF o SVG con el margen de doblado calculado con el factor K, una tabla de doblado en CSV y el peso.">
+<meta property="og:url" content="https://jinzoworks.github.io/es/sheet-metal-unfold/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/smu-complex.jpg">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Sheet Metal Unfold",
+  "description": "Sheet Metal Unfold es un complemento de Blender que construye piezas de chapa metálica a base de pestañas, con agujeros y ranuras, y exporta el desarrollo (patrón plano) en DXF o SVG con el margen de doblado calculado a partir del factor K, además de una tabla de doblado (CSV) para la plegadora.",
+  "applicationCategory": "DesignApplication",
+  "applicationSubCategory": "Blender add-on",
+  "operatingSystem": "Windows 11 (probado). Funciona dentro de Blender; macOS y Linux no se han probado.",
+  "softwareRequirements": "Blender 4.2 o posterior (probado en Blender 5.2.6)",
+  "softwareVersion": "1.2.0",
+  "datePublished": "2026-12-31",
+  "dateModified": "2027-01-01",
+  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "url": "https://jinzoworks.github.io/es/sheet-metal-unfold/",
+  "image": "https://jinzoworks.github.io/img/smu-complex.jpg",
+  "screenshot": "https://jinzoworks.github.io/img/smu-ui.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "featureList": [
+    "Cajas y bandejas de cuatro paredes: pestañas en todos los bordes de la base, con retornos, dobleces en Z y perfiles omega",
+    "Alivios de esquina: rectangulares, oblongos o sin alivio",
+    "Agujeros redondos y ranuras en la base y en cualquier pestaña, comprobados frente a los dobleces",
+    "Peso en kg según el material (seis materiales predefinidos o su propia densidad), descontando los agujeros",
+    "Comprueba si la pieza plana cabe en una chapa de 3×6 ft, 4×8 ft o 1×2 m",
+    "Comprueba solapes en el desarrollo y colisiones entre pestañas plegadas (tramos rectos)",
+    "Desarrollo en DXF R12 con las capas CUT, BEND_UP, BEND_DOWN, ETCH y TEXT",
+    "Desarrollo en SVG a escala 1:1 en milímetros con las mismas capas",
+    "Tabla de doblado en CSV con BA, OSSB y BD para cada doblez",
+    "Interfaz en inglés y japonés",
+    "API de Python para scripts y asistentes de IA: úsela con Claude y blender-mcp (JSON Schema para cada función, resultados en JSON)"
+  ],
+  "video": {
+    "@id": "https://jinzoworks.github.io/es/sheet-metal-unfold/#video"
+  },
+  "inLanguage": "es"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": "https://jinzoworks.github.io/es/sheet-metal-unfold/#video",
+  "name": "Desplegar chapa metálica en Blender → desarrollo en DXF + tabla de doblado",
+  "description": "Demostración de Sheet Metal Unfold: una bandeja de 180 × 120 mm con cuatro paredes y dos retornos, su desarrollo, la exportación del DXF y de la tabla de doblado, las comprobaciones y un chasis de 11 dobleces a partir de una placa de 6 lados. Capturas de pantalla reales del complemento en Blender.",
+  "thumbnailUrl": "https://jinzoworks.github.io/img/smu-video.jpg",
+  "uploadDate": "2026-12-31",
+  "duration": "PT2M24S",
+  "url": "https://www.youtube.com/watch?v=0j5yHful-C4",
+  "embedUrl": "https://www.youtube.com/embed/0j5yHful-C4",
+  "inLanguage": "en",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "es",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Para qué piezas de chapa metálica sirve y para cuáles no?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sirve bien para: placas con bordes rectos y pestañas rectas que un láser corta y una plegadora dobla. Eso incluye envolventes, bandejas y cajas con paredes en los cuatro lados, tapas, escuadras y paneles de chasis, con retornos, dobleces en Z y perfiles omega, placas base con esquinas cortadas o con cualquier número de bordes rectos, y agujeros redondos y ranuras en las zonas planas. No sirve, en esta versión, para: avellanados, roscas, agujeros embutidos y persianas de ventilación, agujeros que atraviesan un doblez, dobladillos, dobleces de anchura variable, conos y transiciones, dobleces torsionados o por transición de secciones (loft), pestañas añadidas lateralmente sobre otras pestañas, ni mallas modeladas de otra forma. No planifica la secuencia de doblado ni compensa la recuperación elástica."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo se despliega chapa metálica en Blender?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Blender no tiene herramientas propias de chapa metálica, así que el desarrollo tiene que salir de algo que conozca el espesor, el radio de doblado y el factor K. Con este complemento usted construye la pieza a partir de una placa base y pestañas, y luego pulsa Show Flat Pattern; el complemento calcula el margen de doblado de cada doblez y dispone la pieza plana."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puede Blender exportar un desarrollo en DXF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No por sí solo. Exportar a DXF una malla plegada da sus aristas, no una pieza plana. Sheet Metal Unfold escribe un archivo DXF R12 en milímetros con el contorno de corte en una capa CUT y las líneas de doblez, las marcas y las notas de doblez en capas separadas, que es la forma que piden la mayoría de los servicios de corte láser y punzonado. También puede escribir las mismas líneas como SVG a escala 1:1 en milímetros."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puedo añadir agujeros y ranuras?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí, desde la versión 1.1. Los agujeros redondos y las ranuras se colocan en la placa base o en la parte recta de cualquier pestaña, con una posición, un diámetro y, para una ranura, una longitud y un ángulo. Se cortan en la pieza 3D, en el desarrollo, en el DXF y en el SVG. Un agujero que invade un doblez o se sale de su zona plana, o cuyos valores son imposibles (por ejemplo, una ranura que no es más larga que su anchura), se rechaza, y la exportación espera hasta que lo corrija. Los agujeros solapados se señalan como error, pero no detienen la exportación. Los agujeros demasiado cerca de un doblez (2.5 × espesor + radio interior), de un borde o de otro agujero (2 × espesor), o más pequeños que el espesor, reciben un aviso. Estas distancias son reglas orientativas; las normas de su taller tienen prioridad. No se admiten avellanados, roscas, agujeros embutidos ni persianas de ventilación."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo calcula el peso?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Peso = (área del contorno plano − agujeros cortados) × espesor × densidad. Los materiales predefinidos usan densidades nominales: acero dulce 7.85, acero inoxidable SUS304 7.93, aluminio 5052 2.68, cobre C1100 8.89, latón C2600 8.53 y acrílico 1.19 g/cm³. Puede introducir su propia densidad para cada pieza, y Custom la requiere. El peso se muestra en Checks y se escribe en el JSON de parámetros como mass_kg. Como la pieza plana se mide sobre el eje neutro, el volumen de los dobleces se subestima ligeramente; en las pruebas del complemento, la diferencia con el volumen de la malla de Blender fue del 0.1 al 0.3 %."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puede exportar SVG para una cortadora láser?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí, desde la versión 1.1. El SVG contiene las mismas líneas que el DXF a escala 1:1 en milímetros, con una capa por cada capa del DXF: líneas de corte negras continuas, dobleces hacia arriba en rojo discontinuo, dobleces hacia abajo en azul de trazo y punto, marcado en verde y notas en marrón, con trazos de 0.1 mm. Se abre en Inkscape, Illustrator o el software de una cortadora láser. Los servicios de corte láser tienen sus propias normas de colores, así que consúltelas antes de enviar."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué es el factor K?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cuando la chapa se dobla, el interior se comprime y el exterior se estira. En algún punto intermedio hay una capa que conserva su longitud: el eje neutro. El factor K es la posición de esa capa como fracción del espesor, medida desde el interior: K = t / T. Los valores típicos están entre 0.3 y 0.5 aproximadamente. El complemento lo usa para calcular cuánto material plano consume cada doblez."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué diferencia hay entre el margen de doblado y la deducción de doblado?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "El margen de doblado (BA) es la longitud del eje neutro a lo largo del doblez: BA = θ · (R + K·T), con θ en radianes. La deducción de doblado (BD) es lo que se resta a la suma de las longitudes exteriores de las pestañas para obtener la longitud desarrollada: BD = 2 · OSSB − BA, donde el retroceso exterior es OSSB = tan(θ/2) · (R + T). Para un doblez de 90° en acero de 1.5 mm con R = 1.5 mm y K = 0.43, BA = 3.3694 mm y BD = 2.6306 mm. La tabla de doblado en CSV indica BA, OSSB y BD para cada doblez."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué factor K debo usar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "El que haya medido su taller. El valor por defecto procede de una tabla genérica de plegado al aire: 0.33 / 0.38 / 0.40 para aluminio / acero / acero inoxidable cuando R/T es menor que 1, 0.40 / 0.43 / 0.45 para R/T de 1 a 3, y 0.50 por encima. Los valores reales dependen de la máquina, la matriz y el lote de material. Pida al taller su K o su deducción de doblado, o doble una tira de prueba, e introdúzcalo como K fijo o como ajuste de BA. Se incluye un modo basado en DIN 6935, pero no se ha contrastado con el texto de la norma, que es de pago."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puede desplegar una malla que ya modelé, o un STL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Despliega piezas construidas con sus propias herramientas de placa base y pestañas. Detectar de forma fiable el espesor, las caras de doblez y los pares interior/exterior en una malla cualquiera es un problema aparte, y una suposición errónea daría una pieza plana incorrecta sin ningún aviso. Sin embargo, puede partir de una cara plana de una malla existente (Plate from Selected Face) y añadirle pestañas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué dobleces admite?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Dobleces rectos a lo largo de los bordes de la base con cualquier ángulo, hacia arriba o hacia abajo, con radio, desplazamientos y alivios de esquina opcionales por pestaña; pestañas encadenadas sobre pestañas (retornos, dobleces en Z, perfiles omega) con la misma anchura que la de origen; placas base con cualquier número de bordes rectos. No se admiten: dobladillos (180°), dobleces de anchura variable, conos, dobleces torsionados o por transición de secciones (loft), ni pestañas añadidas lateralmente sobre otras pestañas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Tiene en cuenta la recuperación elástica o planifica la secuencia de doblado?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. La compensación de la recuperación elástica es un ajuste de la máquina, y la planificación de la secuencia de doblado depende de la plegadora y de su utillaje; ambas quedan en manos del taller. La comprobación de colisiones en 3D solo examina las partes rectas de las pestañas, no los arcos de doblez."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cotas exteriores, interiores o tangentes? ¿Cuáles usa?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cotas exteriores por defecto: los bordes de la base y las longitudes de las pestañas se miden hasta la línea de molde exterior, como en la mayoría de los planos. Puede cambiar la pieza a cotas interiores o a solo tramos rectos (tangente). La tabla de doblado registra qué modo se usó."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Con qué versiones de Blender funciona?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La versión 1.2.0 se probó en Blender 5.2.6 con Windows 11. El manifiesto de la extensión admite Blender 4.2 y posteriores, pero otras versiones, macOS y Linux aún no se han probado."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puedo usarlo con un asistente de IA como Claude?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí, si el asistente puede ejecutar Python dentro de Blender mediante un servidor MCP como el gratuito blender-mcp. El complemento tiene una API de Python con una guía integrada (smu.help()) y devuelve JSON. En el modo seguro de blender-mcp, use bpy.ops.smu.api_help() y bpy.ops.smu.api_call."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Aceptará el DXF mi servicio de corte láser?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "El archivo es un DXF R12 sencillo en milímetros con un contorno cerrado, que es la forma más aceptada; junto a él se escribe un SVG a escala 1:1 en milímetros. Los archivos R12 no guardan la unidad, así que si su programa la pregunta al importar, elija milímetros. Todavía no se ha subido al sistema de presupuestos de ningún servicio concreto, así que verifique el primer pedido con ellos. Si solo quieren el contorno, oculte o elimine todas las capas excepto CUT."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-smu">
+
+<header class="site-header">
+  <div class="wrap lang-row">
+    <nav class="lang-nav" aria-label="Idioma">
+      <a href="../../sheet-metal-unfold/" lang="en" hreflang="en">English</a>
+      <a href="../../ja/sheet-metal-unfold/" lang="ja" hreflang="ja">日本語</a>
+      <a href="../../zh-Hans/sheet-metal-unfold/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="../../ko/sheet-metal-unfold/" lang="ko" hreflang="ko">한국어</a>
+      <a href="../../de/sheet-metal-unfold/" lang="de" hreflang="de">Deutsch</a>
+      <a href="../../fr/sheet-metal-unfold/" lang="fr" hreflang="fr">Français</a>
+      <a href="../../es/sheet-metal-unfold/" lang="es" hreflang="es" aria-current="true">Español</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <a class="brand" href="../../es/">Jinzo Works</a>
+    <nav class="site-nav" aria-label="Sitio">
+      <a href="../../es/sheet-metal-unfold/" aria-current="page">Sheet Metal Unfold</a>
+      <a href="../../es/tube-bend-exporter/">Tube Bend Exporter</a>
+      <a href="../../es/guides/">Guías</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">Complemento de Blender · versión 1.2.0</p>
+  <h1>Sheet Metal Unfold</h1>
+  <p class="lede">Sheet Metal Unfold es un complemento de Blender que construye piezas de chapa metálica a base de pestañas, con agujeros y ranuras, y exporta el desarrollo (patrón plano) en DXF o SVG con el margen de doblado calculado a partir del factor K, además de una tabla de doblado (CSV) para la plegadora.</p>
+  <ul class="highlights four" aria-label="What it does">
+    <li><b>Cajas y bandejas</b>Pestañas en todos los bordes de la base, de modo que una caja tiene sus cuatro paredes, además de retornos, dobleces en Z y perfiles omega.</li>
+    <li><b>Alivios de esquina</b>Rectangulares, oblongos o sin alivio, definidos para cada pestaña, para que las esquinas se puedan doblar limpiamente.</li>
+    <li><b>Agujeros y ranuras</b>En la base y en cualquier pestaña. Un agujero que invade un doblez o se sale de su zona plana, o que tiene valores imposibles, se rechaza antes de exportar.</li>
+    <li><b>Peso según el material</b>Seis materiales predefinidos o su propia densidad; el peso en kg, descontando los agujeros.</li>
+    <li><b>DXF y SVG</b>El desarrollo en DXF R12 y en SVG a escala 1:1 en milímetros, con las mismas capas.</li>
+    <li><b>¿Cabe en su chapa?</b>Comprueba la pieza plana frente a chapas de 3×6 ft, 4×8 ft y 1×2 m.</li>
+    <li><b>Solapes y colisiones</b>Señala los solapes en el desarrollo y las pestañas plegadas que chocan entre sí (tramos rectos).</li>
+    <li><b>Inglés y japonés</b>La interfaz sigue el idioma configurado en Blender.</li>
+  </ul>
+  <ul class="facts">
+    <li><b>Salida</b> DXF R12 (mm), SVG (1:1 mm), tabla de doblado en CSV, JSON de parámetros con el peso</li>
+    <li><b>Asistentes de IA</b> Úselo con Claude y blender-mcp mediante una API de Python documentada</li>
+    <li><b>Probado</b> Blender 5.2.6, Windows 11</li>
+    <li><b>Licencia</b> GPL-3.0-or-later</li>
+  </ul>
+  <div class="actions"><a class="btn" href="https://jinzo31.gumroad.com/l/lwyvvl?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=smu">Ver en Gumroad</a> <a class="btn btn-ghost" href="#video">Ver la demostración de 2:24</a></div>
+  <figure class="hero-figure">
+    <img src="../../img/smu-complex.jpg" srcset="../../img/smu-complex-800.jpg 800w, ../../img/smu-complex.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1120px" width="1600" height="900" alt="A sheet metal chassis built with the add-on, shown folded on the left and as its flat pattern with dashed bend lines on the right. 11 bends, flat 343.5 by 269.8 mm, folded 240 by 170.5 by 60 mm.">
+  </figure>
+  <ul class="toc" aria-label="On this page">
+    <li><a href="#video">Vídeo de demostración</a></li>
+    <li><a href="#ai">Uso desde un asistente de IA</a></li>
+    <li><a href="#new">Novedades de la 1.1</a></li>
+    <li><a href="#who">Para quién es</a></li>
+    <li><a href="#how">Cómo funciona</a></li>
+    <li><a href="#examples">Ejemplos resueltos</a></li>
+    <li><a href="#output">Archivos de salida</a></li>
+    <li><a href="#faq">Preguntas frecuentes</a></li>
+    <li><a href="#limits">Limitaciones</a></li>
+    <li><a href="#install">Instalación</a></li>
+    <li><a href="#changelog">Historial de cambios</a></li>
+  </ul>
+</section>
+
+<section id="video">
+  <h2>Vídeo de demostración</h2>
+  <div class="video">
+    <a class="video-link" href="https://www.youtube.com/watch?v=0j5yHful-C4"><img src="../../img/smu-video.jpg" srcset="../../img/smu-video-800.jpg 800w, ../../img/smu-video.jpg 1280w" sizes="(max-width: 900px) 100vw, 640px" width="1280" height="720" loading="lazy" alt="Miniatura del vídeo: un chasis de seis lados en Blender y su desarrollo, de 343.5 por 269.8 mm."><span class="play">Ver en YouTube · 2:24</span></a>
+    <div>
+      <p>Capturas de pantalla reales del complemento en Blender, sin narración. Una bandeja de 180 × 120 mm con cuatro paredes y dos retornos, su desarrollo y la exportación, las comprobaciones y un chasis de 11 dobleces.</p>
+      <ol class="chapters">
+        <li><time>0:08</time> Construir la pieza</li>
+        <li><time>0:43</time> Desplegar / desarrollo</li>
+        <li><time>0:53</time> Exportar DXF + tabla de doblado</li>
+        <li><time>1:13</time> Comprobaciones y avisos</li>
+        <li><time>1:34</time> Ejemplo complejo</li>
+        <li><time>2:12</time> Límites</li>
+      </ol>
+      <p class="small muted">Se abre en YouTube. Esta página no carga nada de YouTube.</p>
+    </div>
+  </div>
+</section>
+
+<section id="ai">
+  <h2>Novedad de la 1.2: uso desde un asistente de IA</h2>
+  <p>La versión 1.2 añade una API de Python para scripts y asistentes de IA. Si ya conecta Claude u otro asistente compatible con MCP a Blender mediante un servidor MCP capaz de ejecutar Python, como el gratuito blender-mcp, puede pedirle en lenguaje natural que construya una pieza, ejecute las comprobaciones y exporte el DXF, el SVG y la tabla de doblado.</p>
+  <ul>
+    <li>El complemento incluye una guía para el asistente, que cubre las unidades, el flujo de trabajo, los límites y ejemplos, y un JSON Schema para cada función. Los resultados y los errores se devuelven en JSON.</li>
+    <li>Se aplican las mismas reglas que en el panel. Los agujeros rechazados detienen la exportación, y los archivos existentes solo se sobrescriben si se pide.</li>
+    <li>Empiece pidiendo al asistente que ejecute la guía:</li>
+  </ul>
+  <pre><code>import bl_ext.user_default.sheet_metal_unfold.api as smu
+print(smu.help())</code></pre>
+  <ul>
+    <li>En el modo seguro de blender-mcp, donde solo se puede importar <code>bpy</code>, debe ejecutar en su lugar <code>import bpy; bpy.ops.smu.api_help()</code> y usar <code>bpy.ops.smu.api_call</code>.</li>
+    <li>El complemento por sí mismo no abre ninguna conexión de red ni ejecuta código. Quien ejecuta el código es el servidor MCP que usted instale.</li>
+    <li>El asistente, su servidor MCP y cualquier cuenta que necesite no están incluidos. blender-mcp es un proyecto gratuito independiente. Revise usted mismo la pieza y el desarrollo antes de hacer el pedido, como haría con cualquier plano.</li>
+  </ul>
+</section>
+
+<section id="new">
+  <h2>Novedades de la 1.1: agujeros, ranuras, peso y SVG</h2>
+  <p>La versión 1.1.0 añade tres cosas al mismo flujo de trabajo. Las piezas creadas con la versión anterior se abren sin cambios, y una pieza sin agujeros exporta el mismo DXF y la misma tabla de doblado que antes.</p>
+  <ol class="steps plain">
+    <li>
+      <div>
+        <h3>Agujeros y ranuras</h3>
+        <p>En la sección <strong>Holes</strong> del panel, <strong>Add Hole</strong> coloca un agujero redondo en la placa base o en la parte recta de la pestaña activa. Defina la posición, el diámetro y, en el caso de una ranura, su longitud de extremo a extremo y su ángulo. Los agujeros se cortan en la pieza 3D, en el desarrollo, en el DXF (en la capa <code>CUT</code>) y en el SVG.</p>
+        <p>Los agujeros se comprueban frente a los dobleces. Un agujero que invade una zona de doblez o se sale de su zona plana, o cuyos valores son imposibles (por ejemplo, una ranura que no es más larga que su anchura), se rechaza: no se corta y la exportación espera hasta que lo corrija. Los agujeros que se solapan se señalan como error, pero la exportación se realiza igualmente. Se emite un aviso si el borde de un agujero está a menos de 2.5 × espesor + radio interior de una línea tangente de doblez, a menos de 2 × espesor de un borde o de otro agujero, o si el diámetro es menor que el espesor.</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-holes.jpg"><img src="../../img/smu-holes.jpg" srcset="../../img/smu-holes-800.jpg 800w, ../../img/smu-holes.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="An aluminium vent box with six slots in the base and holes and slots in the walls, shown folded and as its flat pattern with bend lines. 18 holes and slots on the DXF CUT layer, flat 274.6 by 219.9 mm, folded 200 by 146.5 by 40 mm."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>Peso según el material</h3>
+        <p>Elija acero dulce, acero inoxidable SUS304, aluminio 5052, cobre C1100, latón C2600 o acrílico, o introduzca su propia densidad (necesaria para Custom). El panel muestra el tamaño del desarrollo y el peso en kg en Checks, y el JSON de parámetros incluye un bloque <code>result</code> con las áreas, el volumen y <code>mass_kg</code>.</p>
+        <p>Peso = (área del contorno plano − agujeros cortados) × espesor × densidad. Para la caja de ventilación en aluminio 5052 de 1.5 mm: (51558.9 − 2368.5) mm² × 1.5 mm = 73785.7 mm³, × 2.68 g/cm³ = <strong>0.198 kg</strong>. Las densidades son valores nominales de manual.</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-weight.jpg"><img src="../../img/smu-weight.jpg" srcset="../../img/smu-weight-800.jpg 800w, ../../img/smu-weight.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Weight of the same vent box in six materials, from the add-on's export: mild steel 0.580 kg, stainless 0.586 kg, aluminium 5052 0.198 kg, copper 0.656 kg, brass 0.629 kg, acrylic 0.088 kg, with the area calculation for aluminium."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>Exportación a SVG</h3>
+        <p>La exportación ahora también escribe <code>part.svg</code> (activado por defecto; es una opción del diálogo de exportación). Contiene las mismas líneas que el DXF a escala 1:1 en milímetros, con una capa por cada capa del DXF: líneas de corte negras continuas, dobleces hacia arriba en rojo discontinuo, dobleces hacia abajo en azul de trazo y punto, marcado en verde, notas en marrón y trazos de 0.1 mm. Así se abre fácilmente en Inkscape, Illustrator o el software de una cortadora láser. Consulte las normas de colores de su servicio de corte láser.</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-svg.jpg"><img src="../../img/smu-svg.jpg" srcset="../../img/smu-svg-800.jpg 800w, ../../img/smu-svg.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="The exported vent_box.svg, 278.6 by 223.9 mm, with an enlarged view of the front wall showing a red dashed up-bend, a blue dash-dot down-bend, round holes and bend notes, and a legend of the five layers."></a>
+        <figcaption>En la vista ampliada las líneas se dibujan más gruesas que en el archivo (0.1 mm) para que se vean a este tamaño.</figcaption>
+      </figure>
+    </li>
+  </ol>
+  <p class="small"><a href="../../samples/vent_box.dxf" download>vent_box.dxf</a> · <a href="../../samples/vent_box.svg" download>vent_box.svg</a> · <a href="../../samples/vent_box_bends.csv" download>vent_box_bends.csv</a></p>
+</section>
+
+<section id="who">
+  <h2>Para quién es</h2>
+  <p>Para quien ya modela en Blender y necesita una pieza cortada de chapa y plegada: una envolvente para electrónica, una bandeja o una caja con paredes en los cuatro lados, una escuadra, un panel de chasis para una instalación. Usted dibuja la pieza como una placa base con pestañas, y el complemento le entrega la pieza plana que corta un láser o una punzonadora, con las líneas de doblez en su sitio, y una tabla que indica al operario de la plegadora qué doblar y dónde.</p>
+  <p>Probablemente no es para usted si ya trabaja con un programa CAD que tiene un entorno de chapa metálica, o si necesita desplegar una malla modelada de otra forma (un STL importado, una escultura, una forma construida con modificadores). El complemento solo despliega piezas que ha construido él mismo, porque es la única manera de conocer el espesor, el radio de doblado y qué caras son dobleces.</p>
+</section>
+
+<section id="how">
+  <h2>Cómo funciona</h2>
+  <ol class="steps">
+    <li>
+      <div>
+        <h3>Crear una placa base</h3>
+        <p>Abra la pestaña <strong>Sheet Metal</strong> en la barra lateral del 3D Viewport (<kbd>N</kbd>). Use <strong>New Rectangle Plate</strong>, o seleccione una cara plana de una malla existente en Edit Mode y use <strong>Plate from Selected Face</strong>. La malla de origen no se modifica.</p>
+        <p>Defina el espesor, el radio interior de doblado y el material. El material determina un factor K inicial y la densidad para el peso (acero dulce, acero inoxidable SUS304, aluminio 5052, cobre C1100, latón C2600, acrílico para doblado en caliente con resistencia lineal, o personalizado).</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-ui.jpg"><img src="../../img/smu-ui.jpg" srcset="../../img/smu-ui-800.jpg 800w, ../../img/smu-ui.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Blender screenshot: the Sheet Metal Unfold panel in the sidebar with material, thickness, inner radius, dimension mode, K-factor mode and relief settings, next to a tray and its flat preview."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>Añadir pestañas</h3>
+        <p>Elija un borde de la base y añada una pestaña. Cada pestaña tiene una longitud, un ángulo de doblado, sentido hacia arriba o hacia abajo, su propio radio interior si hace falta, desplazamientos al inicio y al final, y un alivio de esquina (rectangular, oblongo o sin alivio).</p>
+        <p>Las pestañas pueden encadenarse sobre otras pestañas para hacer retornos, dobleces en Z y perfiles omega (con la misma anchura que la pestaña de origen). Se pueden añadir agujeros redondos y ranuras en la base y en cualquier pestaña (<a href="#new">véase más arriba</a>). Todo se guarda en el objeto, así que al cambiar un valor la pieza se reconstruye; deshacer y rehacer funcionan.</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-build.jpg"><img src="../../img/smu-build.jpg" srcset="../../img/smu-build-800.jpg 800w, ../../img/smu-build.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="An enclosure tray with four 40 mm flanges and two 12 mm return lips, next to a table listing each flange, its edge, length and direction."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>Mostrar el desarrollo</h3>
+        <p><strong>Show Flat Pattern</strong> despliega la pieza. Cada doblez recibe su propio margen de doblado a partir del factor K, y las líneas centrales de doblez se colocan sobre la pieza plana. Las longitudes pueden interpretarse como cotas exteriores (por defecto), cotas interiores o solo tramos rectos.</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-unfold.jpg"><img src="../../img/smu-unfold.jpg" srcset="../../img/smu-unfold-800.jpg 800w, ../../img/smu-unfold.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="The tray folded, 180 by 120 by 40 mm, and its flat pattern, 255.8 by 215.6 mm with 6 bend lines."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>Leer las comprobaciones</h3>
+        <p>Antes de exportar, el panel enumera los problemas por los que un taller le devolvería el pedido:</p>
+        <ul>
+          <li>pestaña más corta que el mínimo para la matriz en V;</li>
+          <li>radio interior pequeño para el espesor;</li>
+          <li>alivios ausentes o insuficientes, esquinas que se tocan en un solo punto;</li>
+          <li>solapes en el desarrollo;</li>
+          <li>pestañas plegadas que chocan (solo tramos rectos);</li>
+          <li>agujeros en un doblez o cerca de él, solapados, cerca de un borde o de otro agujero, o demasiado pequeños;</li>
+          <li>si la pieza plana cabe en una chapa de 3×6 ft, 4×8 ft o 1×2 m.</li>
+        </ul>
+      </div>
+      <figure>
+        <a href="../../img/smu-checks.jpg"><img src="../../img/smu-checks.jpg" srcset="../../img/smu-checks-800.jpg 800w, ../../img/smu-checks.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Check results: the tray as built passes with no errors or warnings; edited copies show warnings for a 4 mm flange below the 5.04 mm minimum, flanges meeting at a point, and an inner radius of 0.4 mm on 1.2 mm sheet."></a>
+        <figcaption>Resultado real de las comprobaciones en la bandeja y en tres copias estropeadas a propósito.</figcaption>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>Exportar</h3>
+        <p><strong>Export DXF + Bend Table</strong> escribe los archivos uno junto a otro: <code>part.dxf</code> y <code>part.svg</code> para el corte, <code>part_bends.csv</code> para el doblado y <code>part.smu.json</code> con todos los parámetros y el peso. Si se rechaza un agujero, no se escribe nada hasta que se corrija; los agujeros solapados se notifican como error, pero no detienen la exportación. Los formatos se describen <a href="#output">más abajo</a>.</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-export.jpg"><img src="../../img/smu-export.jpg" srcset="../../img/smu-export-800.jpg 800w, ../../img/smu-export.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="The exported DXF drawn with CUT outline, BEND_UP and BEND_DOWN lines, next to the first eight columns of the bend table CSV for 11 bends."></a>
+      </figure>
+    </li>
+  </ol>
+</section>
+
+<section id="examples">
+  <h2>Ejemplos resueltos</h2>
+  <p>Las dos piezas siguientes se construyeron con los operadores del propio complemento y se exportaron con él. Los números están copiados de los archivos exportados, y puede rehacer los cálculos a mano.</p>
+
+  <h3>1. Bandeja para envolvente, acero dulce de 1.2 mm</h3>
+  <p>Base de 180 × 120 mm, cuatro pestañas de 40 mm dobladas hacia arriba a 90° y un retorno de 12 mm en cada lado largo. Espesor T = 1.2 mm, radio interior R = 1.2 mm. El acero dulce con R/T = 1 toma K = 0.43 de la tabla orientativa del complemento. Las cotas son exteriores.</p>
+  <div class="formula">BA = θ · (R + K·T) = 1.5708 × (1.2 + 0.43 × 1.2) = 2.6955 mm<br> OSSB = tan(θ/2) · (R + T) = 1 × 2.4 = 2.4000 mm<br> BD = 2 · OSSB − BA = 4.8000 − 2.6955 = 2.1045 mm</div>
+  <p>Con cotas exteriores, la longitud desarrollada en cada dirección es la suma de las longitudes exteriores menos una deducción de doblado por cada doblez:</p>
+  <div class="formula">a lo largo de las pestañas cortas: 40 + 180 + 40 − 2 × 2.1045 = 255.79 mm<br> a lo largo de las pestañas largas y los retornos: 12 + 40 + 120 + 40 + 12 − 4 × 2.1045 = 215.58 mm</div>
+  <p>El DXF exportado mide <strong>255.8 × 215.6 mm</strong>, y cada fila de la tabla de doblado indica BA 2.6955, OSSB 2.4000 y BD 2.1045. La pieza plana cabe en los tres formatos de chapa comerciales que comprueba el complemento.</p>
+  <figure>
+    <a href="../../img/smu-flat.jpg"><img src="../../img/smu-flat.jpg" srcset="../../img/smu-flat-800.jpg 800w, ../../img/smu-flat.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1120px" width="1600" height="900" loading="lazy" alt="The tray flat pattern as exported, dimensioned 255.8 by 215.6 mm, with six bend lines labelled UP 90 degrees R1.2 and a table of material, thickness, K-factor 0.43 and BA 2.6955 mm."></a>
+  </figure>
+  <p class="small"><a href="../../samples/enclosure_tray.dxf" download>enclosure_tray.dxf</a> · <a href="../../samples/enclosure_tray_bends.csv" download>enclosure_tray_bends.csv</a></p>
+
+  <h3>2. Chasis con un doblez en Z y un perfil en C, acero dulce de 1.5 mm</h3>
+  <p>Una base de seis lados con las esquinas delanteras cortadas (borde delantero de 180 mm, borde trasero de 240 mm, laterales de 130 mm y dos bordes diagonales de 42.4 mm), un doblez en Z a lo largo del frente, un perfil en C a lo largo de la parte trasera y retornos en ambos lados. <strong>11 dobleces</strong>, 10 hacia arriba y 1 hacia abajo, todos a 90° con R = 1.5 mm y K = 0.43.</p>
+  <div class="formula">BA = 1.5708 × (1.5 + 0.43 × 1.5) = 3.3694 mm · BD = 2 × 3.0 − 3.3694 = 2.6306 mm<br> de lado a lado: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
+  <p>El desarrollo exportado mide <strong>343.5 × 269.8 mm</strong>; plegada, la pieza mide <strong>240 × 170.5 × 60 mm</strong>. El DXF tiene 45 entidades: un contorno cerrado, 11 líneas de doblez, 22 marcas de doblez y 11 notas de doblez.</p>
+  <p class="small"><a href="../../samples/chassis.dxf" download>chassis.dxf</a> · <a href="../../samples/chassis_bends.csv" download>chassis_bends.csv</a></p>
+
+  <div class="note">
+    <p>Las fórmulas de doblado se verifican en las pruebas unitarias del complemento frente al ejemplo publicado por SendCutSend para una pieza de aluminio 5052 con una base de 6 in y dos pestañas de 2 in (BA 0.1326 in, BD 0.1274 in, longitud desarrollada 9.7452 in), y frente a cálculos a mano como los anteriores. Eso garantiza que la aritmética es correcta, no que K sea el adecuado para su taller. Consulte <a href="#faq-k">¿Qué factor K debo usar?</a></p>
+  </div>
+</section>
+
+<section id="output">
+  <h2>Archivos de salida</h2>
+
+  <h3>Desarrollo en DXF</h3>
+  <p>DXF R12 (AC1009), dibujado en milímetros y visto desde la cara superior de la pieza (los dobleces UP vienen hacia usted). Los archivos R12 no guardan la unidad, así que si su programa la pregunta al importar, elija milímetros. Cinco capas, para que el servicio de corte conserve o elimine lo que necesite:</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Capa</th><th>Tipo de línea</th><th>Color ACI</th><th>Contenido</th></tr></thead>
+      <tbody>
+        <tr><td><code>CUT</code></td><td>Continua</td><td class="num">7</td><td>Contorno cerrado de la pieza plana, incluidos los alivios; agujeros como círculos y ranuras como polilíneas cerradas</td></tr>
+        <tr><td><code>BEND_UP</code></td><td>Discontinua</td><td class="num">1</td><td>Líneas centrales de los dobleces hacia el observador</td></tr>
+        <tr><td><code>BEND_DOWN</code></td><td>Trazo y punto</td><td class="num">5</td><td>Líneas centrales de los dobleces que se alejan del observador</td></tr>
+        <tr><td><code>ETCH</code></td><td>Continua</td><td class="num">3</td><td>Marcas de 3 mm en ambos extremos de cada línea de doblez</td></tr>
+        <tr><td><code>TEXT</code></td><td>Continua</td><td class="num">2</td><td>Una nota por doblez, de 3 mm de altura</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Una nota de doblez del archivo del chasis dice <code>B1 UP 90.0deg R1.5 BA3.369</code>. Muchos talleres solo quieren la capa <code>CUT</code> para presupuestar; pregúnteles y, si es así, desactive las demás capas antes de enviar el archivo.</p>
+
+  <h3>Desarrollo en SVG</h3>
+  <p>Las mismas líneas que el DXF, escritas como <code>part.svg</code>. La anchura y la altura se indican en mm con un viewBox equivalente, de modo que 1 unidad = 1 mm y el archivo se abre a escala 1:1. Cada capa del DXF se convierte en una capa propia (un grupo de capa de Inkscape), con trazos de 0.1 mm:</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Capa</th><th>Trazo</th><th>Contenido</th></tr></thead>
+      <tbody>
+        <tr><td><code>CUT</code></td><td>Negro, continuo</td><td>Contorno, agujeros y ranuras</td></tr>
+        <tr><td><code>BEND_UP</code></td><td>Rojo, discontinuo</td><td>Líneas centrales de los dobleces hacia arriba</td></tr>
+        <tr><td><code>BEND_DOWN</code></td><td>Azul, trazo y punto</td><td>Líneas centrales de los dobleces hacia abajo</td></tr>
+        <tr><td><code>ETCH</code></td><td>Verde</td><td>Marcas de las líneas de doblez</td></tr>
+        <tr><td><code>TEXT</code></td><td>Marrón</td><td>Notas de doblez</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Los servicios de corte láser tienen sus propias normas de colores para las líneas de corte y de grabado; consúltelas antes de enviar. <a href="../../samples/vent_box.svg" download>vent_box.svg</a> es una exportación real.</p>
+
+  <h3>Tabla de doblado en CSV</h3>
+  <p>UTF-8 con marca de orden de bytes (para que Excel lo abra correctamente), una fila de encabezado, una fila por doblez y longitudes en mm. Los nombres de las columnas pueden escribirse en inglés o en japonés.</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Columna</th><th>Significado</th></tr></thead>
+      <tbody>
+        <tr><td><code>bend_no</code></td><td>Número de doblez</td></tr>
+        <tr><td><code>flange_id</code>, <code>edge</code>, <code>chain_index</code></td><td>Qué pestaña, en qué borde de la base y en qué posición de una cadena (0 = sobre la base)</td></tr>
+        <tr><td><code>direction</code></td><td>UP o DOWN, visto desde la cara superior</td></tr>
+        <tr><td><code>bend_angle_deg</code>, <code>opening_angle_deg</code></td><td>Ángulo doblado desde la posición plana (90 = ángulo recto) y 180 menos ese valor</td></tr>
+        <tr><td><code>inner_R_mm</code>, <code>T_mm</code>, <code>K</code>, <code>K_source</code></td><td>Radio interior, espesor, factor K y su origen (tabla, fijo, DIN 6935)</td></tr>
+        <tr><td><code>flange_length_mm</code>, <code>dim_mode</code></td><td>Longitud de la pestaña tal como se introdujo y si es OUTSIDE, INSIDE o TANGENT</td></tr>
+        <tr><td><code>flat_straight_mm</code></td><td>Parte recta de la pestaña en el desarrollo</td></tr>
+        <tr><td><code>dist_from_flange_edge_mm</code></td><td>Distancia en el desarrollo desde el borde libre de la pestaña hasta la línea central de doblez</td></tr>
+        <tr><td><code>dist_from_base_tangent_mm</code></td><td>Distancia en el desarrollo desde la línea tangente de doblez del lado de la base hasta la línea central de doblez</td></tr>
+        <tr><td><code>bend_line_length_mm</code></td><td>Longitud de la línea de doblez</td></tr>
+        <tr><td><code>BA_mm</code>, <code>OSSB_mm</code>, <code>BD_mm</code></td><td>Margen de doblado, retroceso exterior y deducción de doblado</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="file-label"><a href="../../samples/chassis_bends.csv" download>chassis_bends.csv</a> — primeras tres filas</p>
+<pre><code>bend_no,flange_id,edge,chain_index,direction,bend_angle_deg,opening_angle_deg,inner_R_mm,T_mm,K,K_source,flange_length_mm,dim_mode,flat_straight_mm,dist_from_flange_edge_mm,dist_from_base_tangent_mm,bend_line_length_mm,BA_mm,OSSB_mm,BD_mm
+1,F1,0,0,UP,90.00,90.00,1.500,1.500,0.4300,table,25.000,OUTSIDE,19.000,33.054,1.685,171.515,3.3694,3.0000,2.6306
+2,F2,0,1,DOWN,90.00,90.00,1.500,1.500,0.4300,table,12.000,OUTSIDE,9.000,10.685,24.054,171.515,3.3694,3.0000,2.6306
+3,F3,1,0,UP,90.00,90.00,1.500,1.500,0.4300,table,25.000,OUTSIDE,22.000,23.685,1.685,33.941,3.3694,3.0000,2.6306</code></pre>
+
+  <h3>JSON de parámetros</h3>
+  <p><code>part.smu.json</code> contiene el contorno de la base, cada pestaña y cada agujero, el material, el modo de K y el modo de cotas, de modo que la pieza pueda comprobarse o reconstruirse más adelante. Desde la 1.1 también incluye un bloque <code>result</code> con el tamaño del desarrollo, las áreas, el volumen y el peso (<code>mass_kg</code>); está pensado para que usted lo lea y se ignora al volver a cargar el archivo. Un extracto de <code>vent_box.smu.json</code>:</p>
+<pre><code>{
+ "thickness": 1.5,
+ "radius": 1.5,
+ "flanges": [
+  { "id": "F1", "length": 40.0, "angle": 90.0, "direction": "UP", "edge": 0,
+    "parent": null, "offset_start": 3.0, "offset_end": 3.0, "relief": "RECT", ... },
+  ...
+ ],
+ "material": "AL5052",
+ "k_mode": "TABLE",
+ "dim_mode": "OUTSIDE",
+ "holes": [
+  { "id": "H1", "face": "BASE", "x": 60.0, "y": 65.0, "diameter": 5.0,
+    "kind": "SLOT", "length": 50.0, "angle": 90.0 },
+  ...
+  { "id": "H18", "face": "F5", "x": 174.0, "y": 11.0, "diameter": 4.5,
+    "kind": "ROUND", "length": 15.0, "angle": 0.0 }
+ ],
+ "density": 0.0,
+ "schema": "jinzo.sheet_metal_unfold/1",
+ "result": {
+  "material": "AL5052",
+  "density_g_cm3": 2.68,
+  "density_source": "material",
+  "thickness_mm": 1.5,
+  "flat_bbox_mm": [274.597, 219.896],
+  "flat_area_gross_mm2": 51558.938,
+  "holes_area_mm2": 2368.501,
+  "flat_area_net_mm2": 49190.437,
+  "volume_mm3": 73785.655,
+  "mass_kg": 0.1977,
+  "holes_cut": 18,
+  "holes_rejected": 0
+ }
+}</code></pre>
+</section>
+
+<section id="faq" class="faq">
+  <h2>Preguntas frecuentes</h2>
+
+  <details id="faq-fit" open>
+    <summary>¿Para qué piezas de chapa metálica sirve y para cuáles no?</summary>
+    <div class="answer">
+      <p>Sirve bien para: placas con bordes rectos y pestañas rectas que un láser corta y una plegadora dobla. Eso incluye envolventes, bandejas y cajas con paredes en los cuatro lados, tapas, escuadras y paneles de chasis, con retornos, dobleces en Z y perfiles omega, placas base con esquinas cortadas o con cualquier número de bordes rectos, y agujeros redondos y ranuras en las zonas planas.</p>
+      <p>No sirve, en esta versión, para: avellanados, roscas, agujeros embutidos y persianas de ventilación, agujeros que atraviesan un doblez, dobladillos, dobleces de anchura variable, conos y transiciones, dobleces torsionados o por transición de secciones (loft), pestañas añadidas lateralmente sobre otras pestañas, ni mallas modeladas de otra forma. No planifica la secuencia de doblado ni compensa la recuperación elástica.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>¿Cómo se despliega chapa metálica en Blender?</summary>
+    <div class="answer">
+      <p>Blender no tiene herramientas propias de chapa metálica, así que el desarrollo tiene que salir de algo que conozca el espesor, el radio de doblado y el factor K. Con este complemento usted construye la pieza a partir de una placa base y pestañas, y luego pulsa Show Flat Pattern; el complemento calcula el margen de doblado de cada doblez y dispone la pieza plana.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>¿Puede Blender exportar un desarrollo en DXF?</summary>
+    <div class="answer">
+      <p>No por sí solo. Exportar a DXF una malla plegada da sus aristas, no una pieza plana. Sheet Metal Unfold escribe un archivo DXF R12 en milímetros con el contorno de corte en una capa <code>CUT</code> y las líneas de doblez, las marcas y las notas de doblez en capas separadas, que es la forma que piden la mayoría de los servicios de corte láser y punzonado. También puede escribir las mismas líneas como SVG a escala 1:1 en milímetros.</p>
+    </div>
+  </details>
+
+  <details id="faq-holes" open>
+    <summary>¿Puedo añadir agujeros y ranuras?</summary>
+    <div class="answer">
+      <p>Sí, desde la versión 1.1. Los agujeros redondos y las ranuras se colocan en la placa base o en la parte recta de cualquier pestaña, con una posición, un diámetro y, para una ranura, una longitud y un ángulo. Se cortan en la pieza 3D, en el desarrollo, en el DXF y en el SVG. Un agujero que invade un doblez o se sale de su zona plana, o cuyos valores son imposibles (por ejemplo, una ranura que no es más larga que su anchura), se rechaza, y la exportación espera hasta que lo corrija. Los agujeros solapados se señalan como error, pero no detienen la exportación. Los agujeros demasiado cerca de un doblez (2.5 × espesor + radio interior), de un borde o de otro agujero (2 × espesor), o más pequeños que el espesor, reciben un aviso. Estas distancias son reglas orientativas; las normas de su taller tienen prioridad. No se admiten avellanados, roscas, agujeros embutidos ni persianas de ventilación.</p>
+    </div>
+  </details>
+
+  <details id="faq-weight" open>
+    <summary>¿Cómo calcula el peso?</summary>
+    <div class="answer">
+      <p>Peso = (área del contorno plano − agujeros cortados) × espesor × densidad. Los materiales predefinidos usan densidades nominales: acero dulce 7.85, acero inoxidable SUS304 7.93, aluminio 5052 2.68, cobre C1100 8.89, latón C2600 8.53 y acrílico 1.19 g/cm³. Puede introducir su propia densidad para cada pieza, y Custom la requiere. El peso se muestra en Checks y se escribe en el JSON de parámetros como <code>mass_kg</code>. Como la pieza plana se mide sobre el eje neutro, el volumen de los dobleces se subestima ligeramente; en las pruebas del complemento, la diferencia con el volumen de la malla de Blender fue del 0.1 al 0.3 %.</p>
+    </div>
+  </details>
+
+  <details id="faq-svg" open>
+    <summary>¿Puede exportar SVG para una cortadora láser?</summary>
+    <div class="answer">
+      <p>Sí, desde la versión 1.1. El SVG contiene las mismas líneas que el DXF a escala 1:1 en milímetros, con una capa por cada capa del DXF: líneas de corte negras continuas, dobleces hacia arriba en rojo discontinuo, dobleces hacia abajo en azul de trazo y punto, marcado en verde y notas en marrón, con trazos de 0.1 mm. Se abre en Inkscape, Illustrator o el software de una cortadora láser. Los servicios de corte láser tienen sus propias normas de colores, así que consúltelas antes de enviar.</p>
+    </div>
+  </details>
+
+  <details id="faq-kfactor" open>
+    <summary>¿Qué es el factor K?</summary>
+    <div class="answer">
+      <p>Cuando la chapa se dobla, el interior se comprime y el exterior se estira. En algún punto intermedio hay una capa que conserva su longitud: el eje neutro. El factor K es la posición de esa capa como fracción del espesor, medida desde el interior: K = t / T. Los valores típicos están entre 0.3 y 0.5 aproximadamente. El complemento lo usa para calcular cuánto material plano consume cada doblez.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>¿Qué diferencia hay entre el margen de doblado y la deducción de doblado?</summary>
+    <div class="answer">
+      <p>El margen de doblado (BA) es la longitud del eje neutro a lo largo del doblez: BA = θ · (R + K·T), con θ en radianes. La deducción de doblado (BD) es lo que se resta a la suma de las longitudes exteriores de las pestañas para obtener la longitud desarrollada: BD = 2 · OSSB − BA, donde el retroceso exterior es OSSB = tan(θ/2) · (R + T). Para un doblez de 90° en acero de 1.5 mm con R = 1.5 mm y K = 0.43, BA = 3.3694 mm y BD = 2.6306 mm. La tabla de doblado en CSV indica BA, OSSB y BD para cada doblez.</p>
+    </div>
+  </details>
+
+  <details id="faq-k" open>
+    <summary>¿Qué factor K debo usar?</summary>
+    <div class="answer">
+      <p>El que haya medido su taller. El valor por defecto procede de una tabla genérica de plegado al aire: 0.33 / 0.38 / 0.40 para aluminio / acero / acero inoxidable cuando R/T es menor que 1, 0.40 / 0.43 / 0.45 para R/T de 1 a 3, y 0.50 por encima. Los valores reales dependen de la máquina, la matriz y el lote de material. Pida al taller su K o su deducción de doblado, o doble una tira de prueba, e introdúzcalo como K fijo o como ajuste de BA. Se incluye un modo basado en DIN 6935, pero no se ha contrastado con el texto de la norma, que es de pago.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>¿Puede desplegar una malla que ya modelé, o un STL?</summary>
+    <div class="answer">
+      <p>No. Despliega piezas construidas con sus propias herramientas de placa base y pestañas. Detectar de forma fiable el espesor, las caras de doblez y los pares interior/exterior en una malla cualquiera es un problema aparte, y una suposición errónea daría una pieza plana incorrecta sin ningún aviso. Sin embargo, puede partir de una cara plana de una malla existente (Plate from Selected Face) y añadirle pestañas.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>¿Qué dobleces admite?</summary>
+    <div class="answer">
+      <p>Dobleces rectos a lo largo de los bordes de la base con cualquier ángulo, hacia arriba o hacia abajo, con radio, desplazamientos y alivios de esquina opcionales por pestaña; pestañas encadenadas sobre pestañas (retornos, dobleces en Z, perfiles omega) con la misma anchura que la de origen; placas base con cualquier número de bordes rectos. No se admiten: dobladillos (180°), dobleces de anchura variable, conos, dobleces torsionados o por transición de secciones (loft), ni pestañas añadidas lateralmente sobre otras pestañas.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>¿Tiene en cuenta la recuperación elástica o planifica la secuencia de doblado?</summary>
+    <div class="answer">
+      <p>No. La compensación de la recuperación elástica es un ajuste de la máquina, y la planificación de la secuencia de doblado depende de la plegadora y de su utillaje; ambas quedan en manos del taller. La comprobación de colisiones en 3D solo examina las partes rectas de las pestañas, no los arcos de doblez.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>¿Cotas exteriores, interiores o tangentes? ¿Cuáles usa?</summary>
+    <div class="answer">
+      <p>Cotas exteriores por defecto: los bordes de la base y las longitudes de las pestañas se miden hasta la línea de molde exterior, como en la mayoría de los planos. Puede cambiar la pieza a cotas interiores o a solo tramos rectos (tangente). La tabla de doblado registra qué modo se usó.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>¿Con qué versiones de Blender funciona?</summary>
+    <div class="answer">
+      <p>La versión 1.2.0 se probó en Blender 5.2.6 con Windows 11. El manifiesto de la extensión admite Blender 4.2 y posteriores, pero otras versiones, macOS y Linux aún no se han probado.</p>
+    </div>
+  </details>
+
+  <details id="faq-ai" open>
+    <summary>¿Puedo usarlo con un asistente de IA como Claude?</summary>
+    <div class="answer">
+      <p>Sí, si el asistente puede ejecutar Python dentro de Blender mediante un servidor MCP como el gratuito blender-mcp. El complemento tiene una API de Python con una guía integrada (<code>smu.help()</code>) y devuelve JSON. En el modo seguro de blender-mcp, use <code>bpy.ops.smu.api_help()</code> y <code>bpy.ops.smu.api_call</code>.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>¿Aceptará el DXF mi servicio de corte láser?</summary>
+    <div class="answer">
+      <p>El archivo es un DXF R12 sencillo en milímetros con un contorno cerrado, que es la forma más aceptada; junto a él se escribe un SVG a escala 1:1 en milímetros. Los archivos R12 no guardan la unidad, así que si su programa la pregunta al importar, elija milímetros. Todavía no se ha subido al sistema de presupuestos de ningún servicio concreto, así que verifique el primer pedido con ellos. Si solo quieren el contorno, oculte o elimine todas las capas excepto <code>CUT</code>.</p>
+    </div>
+  </details>
+</section>
+
+<section id="limits">
+  <h2>Limitaciones</h2>
+  <ul>
+    <li>El factor K por defecto procede de una tabla genérica orientativa. Los márgenes reales dependen de la máquina, el utillaje y el material de su taller. Haga un doblez de prueba con su taller y después introduzca el K calibrado o un ajuste de BA antes de encargar piezas.</li>
+    <li>Las distancias de los agujeros y las cifras de peso son reglas orientativas y densidades nominales. Las normas de su taller tienen prioridad.</li>
+    <li>Despliega piezas construidas con el complemento. No analiza mallas cualesquiera.</li>
+    <li>Los agujeros solo van en zonas planas. No hay avellanados, roscas, agujeros embutidos ni persianas de ventilación.</li>
+    <li>No se admiten: dobladillos (180°), dobleces de anchura variable, conos, torsiones ni pestañas añadidas lateralmente sobre otras pestañas. No compensa la recuperación elástica ni planifica la secuencia de doblado.</li>
+    <li>Las comprobaciones de colisiones en 3D solo cubren los tramos rectos, no los arcos de doblez.</li>
+    <li>Acrílico: no se encontró ningún margen publicado fiable para el doblado en caliente con resistencia lineal, así que K = 0.5 es una suposición. Calíbrelo con una tira de prueba.</li>
+    <li>Probado en Windows 11 con Blender 5.2.6. El manifiesto de la extensión admite Blender 4.2+, pero otras versiones, macOS y Linux no se han probado.</li>
+    <li>El DXF todavía no se ha pasado por el sistema de presupuestos de ningún servicio de corte concreto.</li>
+  </ul>
+</section>
+
+<section id="install">
+  <h2>Instalación</h2>
+  <ol>
+    <li>Descargue el zip (<code>sheet_metal_unfold-1.2.0.zip</code>) desde su recibo de Gumroad. No lo descomprima.</li>
+    <li>En Blender, abra <strong>Edit → Preferences → Get Extensions</strong>, abra el menú de la esquina superior derecha, elija <strong>Install from Disk…</strong> y seleccione el zip.</li>
+    <li>En el 3D Viewport pulse <kbd>N</kbd> y abra la pestaña <strong>Sheet Metal</strong>.</li>
+  </ol>
+  <p>La interfaz está en inglés y japonés y sigue el idioma configurado en Blender. El complemento solo solicita acceso a archivos para escribir los archivos DXF, SVG, CSV y JSON que usted exporte. Las piezas creadas con la versión anterior se abren sin cambios.</p>
+</section>
+
+<section id="changelog">
+  <h2>Versión e historial de cambios</h2>
+  <dl class="changelog">
+    <dt>1.2.0 — 1 de enero de 2027</dt>
+    <dd>Una API de Python para scripts y asistentes de IA (<code>import bl_ext.user_default.sheet_metal_unfold.api as smu</code>): longitudes en mm, resultados en JSON, validación con JSON Schema, códigos de error, una guía integrada (<code>smu.help()</code>, también en japonés) y <code>smu.describe()</code> para cada esquema. Operadores para los entornos donde solo se puede importar <code>bpy</code>, como el modo seguro de blender-mcp: <code>bpy.ops.smu.api_call</code> y <code>bpy.ops.smu.api_help</code>. El complemento sigue sin abrir ninguna conexión de red. El panel, los cálculos y los archivos exportados son los mismos que en la 1.1.0.</dd>
+    <dt>1.1.0 — 31 de diciembre de 2026</dt>
+    <dd>Agujeros y ranuras en la placa base y en la parte recta de cualquier pestaña, cortados en la pieza 3D, en el desarrollo, en el DXF y en el SVG. Los agujeros que invaden un doblez o se salen de su zona plana, o que tienen valores imposibles, se rechazan y la exportación espera hasta que se corrijan; los agujeros solapados se señalan como error; nuevos avisos para agujeros cerca de un doblez, de un borde o de otro agujero, y para agujeros más pequeños que el espesor. Peso según el material: se añaden el cobre C1100 y el latón C2600 a los materiales, una densidad personalizada opcional, el tamaño del desarrollo y los kg mostrados en Checks, y un bloque <code>result</code> en el JSON. Exportación a SVG a escala 1:1 en milímetros con las capas del DXF. Sin cambios: las capas DXF existentes, las columnas del CSV y las piezas sin agujeros; una pieza guardada con la 0.1.2 vuelve a exportar un DXF y un CSV idénticos byte a byte.</dd>
+    <dt>0.1.2 — 17 de diciembre de 2026</dt>
+    <dd>Cuando el objeto activo no es una pieza de chapa metálica, el panel explica cómo empezar y muestra el botón correspondiente. Cuando está seleccionada una vista previa del desarrollo, el panel indica la pieza plegada y ofrece Select Folded Part. El zip se genera con el comando de compilación de extensiones del propio Blender.</dd>
+    <dt>0.1.1 — 17 de diciembre de 2026</dt>
+    <dd>Se corrigió un error de importación en la interfaz detectado en la primera prueba en Blender 5.2.6. Después se superó el plan de pruebas completo (en segundo plano y con interfaz gráfica).</dd>
+    <dt>0.1.0 — 17 de diciembre de 2026</dt>
+    <dd>Primera versión: piezas construidas con pestañas, margen de doblado con factor K, DXF R12 y tabla de doblado en CSV, comprobaciones.</dd>
+  </dl>
+  <p class="updated">Última actualización: 1 de enero de 2027</p>
+</section>
+
+<section id="buy">
+  <h2>Comprar</h2>
+  <p>Sheet Metal Unfold se vende en Gumroad como compra única; allí figuran el precio actual y cualquier oferta. Recibe el zip instalable. Puede enviar informes de errores respondiendo al correo del recibo.</p>
+  <div class="actions"><a class="btn" href="https://jinzo31.gumroad.com/l/lwyvvl?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=smu">Ver en Gumroad</a></div>
+  <p class="small muted">Licencia: GPL-3.0-or-later, como exige Blender a los complementos que usan su API de Python.</p>
+</section>
+
+<section id="sources">
+  <h2>Fuentes</h2>
+  <p>Sobre el factor K, el artículo de Wikipedia sobre el doblado resume la definición habitual:</p>
+  <blockquote>
+    <p>“K-factor is a ratio of the location of the neutral line to the material thickness as defined by t/T.” It “is typically between 0.3 and 0.5.”</p>
+    <cite>— Wikipedia, “Bending (metalworking)” <a href="#src-wiki">[1]</a></cite>
+  </blockquote>
+  <blockquote>
+    <p>“The term K-factor is used to show how much the neutral axis moves off center in a bend.”</p>
+    <cite>— SendCutSend, guía para calcular el margen de doblado y la deducción de doblado <a href="#src-scs">[2]</a></cite>
+  </blockquote>
+  <ol class="sources">
+    <li id="src-wiki">Wikipedia, Bending (metalworking). <a href="https://en.wikipedia.org/wiki/Bending_(metalworking)">https://en.wikipedia.org/wiki/Bending_(metalworking)</a></li>
+    <li id="src-scs">SendCutSend, guía para calcular el margen de doblado y la deducción de doblado (ejemplo en 5052: T 0.080 in, R 0.050 in, K 0.43, BA 0.1326 in, BD 0.1274 in, desarrollo 9.7452 in). <a href="https://sendcutsend.com/blog/guide-to-calculating-bend-allowance-and-bend-deduction/">https://sendcutsend.com/blog/guide-to-calculating-bend-allowance-and-bend-deduction/</a></li>
+  </ol>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="../">Todos los complementos</a> · <a href="../tube-bend-exporter/">Tube Bend Exporter</a> · <a href="../../privacy/">Privacidad</a> · <a href="../../terms/">Condiciones</a></p>
+    <p>Para la <a href="../../privacy/" hreflang="en">política de privacidad</a> y las <a href="../../terms/" hreflang="en">condiciones de uso</a>, prevalece la versión original en inglés.</p>
+    <p>Todas las piezas, números, DXF, SVG y CSV de esta página proceden de la salida real del complemento. Las imágenes 3D son renders de esas piezas; las líneas discontinuas dibujadas sobre el acero marcan las líneas centrales de doblez.</p>
+    <p>Blender es una marca registrada de la Blender Foundation. Jinzo Works no está afiliada a la Blender Foundation ni cuenta con su respaldo. Claude es una marca registrada de Anthropic. blender-mcp es un proyecto de código abierto independiente. Jinzo Works no está afiliada a ninguno de los dos ni cuenta con su respaldo.</p>
+  </div>
+</footer>
+
+</body>
+</html>

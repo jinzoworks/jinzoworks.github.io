@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Données de cintrage de tube (LRA, XYZ) et longueur de débit à partir d'un modèle Blender | Jinzo Works</title>
+<meta name="description" content="Modélisez le tube comme une ligne d&#x27;axe à angles vifs. Pour chaque cintrage, la cintreuse a besoin de l&#x27;avance, de la rotation et de l&#x27;angle de cintrage (LRA) ; la longueur de débit est la somme des droites plus CLR × angle pour chaque cintrage. Tube Bend Exporter écrit les deux en CSV depuis Blender.">
+<link rel="canonical" href="https://jinzoworks.github.io/fr/guides/tube-bending-data-blender/">
+<link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/tube-bending-data-blender/">
+<link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/tube-bending-data-blender/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/tube-bending-data-blender/">
+<link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/tube-bending-data-blender/">
+<link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/tube-bending-data-blender/">
+<link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/tube-bending-data-blender/">
+<link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/tube-bending-data-blender/">
+<link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/tube-bending-data-blender/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Données de cintrage de tube (LRA, XYZ) et longueur de débit à partir d&#x27;un modèle Blender">
+<meta property="og:description" content="Ce dont un atelier a besoin pour une pièce en tube cintré, comment se calcule la longueur de débit, un exemple détaillé, et les autres moyens d&#x27;obtenir ces données.">
+<meta property="og:url" content="https://jinzoworks.github.io/fr/guides/tube-bending-data-blender/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/tube-cutlength.jpg">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="icon" href="../../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Données de cintrage de tube (LRA, XYZ) et longueur de débit à partir d'un modèle Blender",
+  "description": "Modélisez le tube comme une ligne d'axe à angles vifs. Pour chaque cintrage, la cintreuse a besoin de l'avance, de la rotation et de l'angle de cintrage (LRA) ; la longueur de débit est la somme des droites plus CLR × angle pour chaque cintrage. Tube Bend Exporter écrit les deux en CSV depuis Blender.",
+  "inLanguage": "fr",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "url": "https://jinzoworks.github.io/fr/guides/tube-bending-data-blender/",
+  "image": "https://jinzoworks.github.io/img/tube-cutlength.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Tube Bend Exporter",
+    "url": "https://jinzoworks.github.io/fr/tube-bend-exporter/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Comment exporter des données de cintrage de tube (LRA / YBC) depuis Blender ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Blender ne produit pas lui-même de données de cintrage de tube. Tracez la ligne d'axe du tube avec des angles vifs, saisissez le diamètre extérieur et le CLR du galet dans Tube Bend Exporter, puis cliquez sur Export Bend Data : vous obtenez un CSV LRA, un CSV XYZ et la longueur de débit. Les valeurs LRA sont nominales ; les machines qui tiennent un jeu de valeurs corrigées (souvent appelé YBC) appliquent leurs propres corrections de retour élastique et d'allongement."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment calculer la longueur de débit d'un tube cintré ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Additionnez les longueurs droites entre points de tangence et l'arc de chaque cintrage, mesurés sur la ligne d'axe ; chaque arc vaut CLR × angle de cintrage en radians. Pour un cintrage à 90° avec un CLR de 45 mm, l'arc mesure 70.686 mm. Ce calcul suppose que la ligne d'axe ne s'allonge pas ; ajustez d'après le cintrage d'essai de l'atelier."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelles données fournir à un atelier pour un cadre de chaise ou de table en tube d'acier cintré ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Les dimensions du tube, la paroi et le matériau, le CLR de son galet, le tableau LRA (avance, rotation, angle pour chaque cintrage) ou les sommets XYZ, et la longueur de débit. Tube Bend Exporter écrit tout cela à partir de la ligne d'axe tracée dans Blender, avec un rapport qui signale les parties droites plus courtes que le mors et un CLR serré pour le diamètre."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Chaque cintrage peut-il avoir un rayon différent, ou puis-je utiliser une courbe lisse ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Un seul CLR est utilisé pour tous les cintrages, comme avec un seul galet. Une courbe de Bézier peut servir de tracé, mais seuls ses points d'ancrage sont lus, comme des angles vifs ; les courbes lisses ou à rayon variable ne sont pas approximées."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-tube">
+
+<header class="site-header">
+  <div class="wrap lang-row">
+    <nav class="lang-nav" aria-label="Langue">
+      <a href="../../../guides/tube-bending-data-blender/" lang="en" hreflang="en">English</a>
+      <a href="../../../ja/guides/tube-bending-data-blender/" lang="ja" hreflang="ja">日本語</a>
+      <a href="../../../zh-Hans/guides/tube-bending-data-blender/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="../../../ko/guides/tube-bending-data-blender/" lang="ko" hreflang="ko">한국어</a>
+      <a href="../../../de/guides/tube-bending-data-blender/" lang="de" hreflang="de">Deutsch</a>
+      <a href="../../../fr/guides/tube-bending-data-blender/" lang="fr" hreflang="fr" aria-current="true">Français</a>
+      <a href="../../../es/guides/tube-bending-data-blender/" lang="es" hreflang="es">Español</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <a class="brand" href="../../../fr/">Jinzo Works</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="../../../fr/sheet-metal-unfold/">Sheet Metal Unfold</a>
+      <a href="../../../fr/tube-bend-exporter/">Tube Bend Exporter</a>
+      <a href="../../../fr/guides/">Guides</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">Guide · tube cintré depuis Blender</p>
+  <h1>Comment obtenir les données de cintrage de tube (LRA, XYZ) et la longueur de débit depuis Blender ?</h1>
+  <p class="lede">Modélisez le tube comme une ligne d'axe à angles vifs, puis convertissez-la : pour chaque cintrage, une cintreuse a besoin de la longueur d'avance, de la rotation entre plans de cintrage et de l'angle de cintrage (LRA), et le tube est débité à la somme des droites plus l'arc de chaque cintrage, CLR × angle en radians. Tube Bend Exporter est un add-on Blender qui lit la ligne d'axe et exporte les données de cintrage LRA et XYZ en CSV, avec la longueur de débit et un rapport texte. Il n'a pas encore été utilisé sur une vraie cintreuse : validez donc la première pièce par un cintrage d'essai.</p>
+  <ul class="facts">
+    <li><b>Add-on</b> <a href="../../tube-bend-exporter/">Tube Bend Exporter</a> 0.1.3</li>
+    <li><b>Sorties</b> CSV LRA, CSV XYZ, rapport (mm ou pouces)</li>
+    <li><b>Testé</b> Blender 5.2.6, Windows 11</li>
+  </ul>
+</section>
+
+<section id="needs">
+  <h2>Ce dont l'atelier a besoin</h2>
+  <ul>
+    <li><strong>Le tube :</strong> diamètre extérieur, épaisseur de paroi et matériau.</li>
+    <li><strong>Le galet :</strong> le rayon de cintrage à l'axe (CLR) avec lequel il cintrera. Demandez-le avant de terminer le modèle, car un atelier ne peut cintrer que les rayons pour lesquels il a l'outillage.</li>
+    <li><strong>Les cintrages :</strong> un tableau LRA (avance, rotation, angle pour chaque cintrage, puis la dernière droite), ou les sommets (XYZ) qui définissent le même tube.</li>
+    <li><strong>La longueur de débit</strong> du tube droit avant cintrage.</li>
+    <li><strong>La convention de rotation :</strong> les machines ne comptent pas toutes la rotation dans le même sens. Tube Bend Exporter la mesure selon la règle de la main droite autour de la direction d'avance et peut inverser le signe.</li>
+  </ul>
+</section>
+
+<section id="example">
+  <h2>Exemple détaillé : un pied de table</h2>
+  <p>Tube OD 22 mm, paroi 1.5 mm, acier au carbone, CLR 45 mm. Points de la ligne d'axe (0, 0, 720), (0, 0, 0), (500, 0, 0), (500, 0, 720) mm : deux cintrages à 90° dans un même plan.</p>
+  <div class="formula">retrait = CLR · tan(A/2) = 45 × tan 45° = 45.000 mm<br> arc = CLR · A[rad] = 45 × 1.5708 = 70.686 mm<br> avances : 720 − 45 = 675.000 · 500 − 45 − 45 = 410.000 · dernière droite 675.000<br> longueur de débit = 675 + 70.686 + 410 + 70.686 + 675 = 1901.372 mm</div>
+  <p>Le fichier LRA exporté contient deux lignes L 675.000 / 410.000, R 0, A 90, une ligne END de 675.000, et <code># CUT_LENGTH,1901.372</code> (<a href="../../../samples/LegA_lra.csv" download>LegA_lra.csv</a>, <a href="../../../samples/LegA_xyz.csv" download>LegA_xyz.csv</a>). Pour un cadre de chaise à huit cintrages dans des plans différents, où les rotations sont la partie difficile à la main, l'add-on donne une longueur de débit de 3945.090 mm (<a href="../../../samples/ChairFrame_lra.csv" download>ChairFrame_lra.csv</a>).</p>
+  <figure>
+    <a href="../../../img/tube-cutlength.jpg"><img src="../../../img/tube-cutlength.jpg" srcset="../../../img/tube-cutlength-800.jpg 800w, ../../../img/tube-cutlength.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1120px" width="1600" height="900" loading="lazy" alt="Cut length breakdown for the table leg: straights 675, 410 and 675 mm and two bend arcs of 70.686 mm, total 1901.372 mm."></a>
+  </figure>
+</section>
+
+<section id="faq" class="faq">
+  <h2>Questions</h2>
+
+  <details open>
+    <summary>Comment exporter des données de cintrage de tube (LRA / YBC) depuis Blender ?</summary>
+    <div class="answer">
+      <p>Blender ne produit pas lui-même de données de cintrage de tube. Tracez la ligne d'axe du tube avec des angles vifs, saisissez le diamètre extérieur et le CLR du galet dans Tube Bend Exporter, puis cliquez sur Export Bend Data : vous obtenez un CSV LRA, un CSV XYZ et la longueur de débit. Les valeurs LRA sont nominales ; les machines qui tiennent un jeu de valeurs corrigées (souvent appelé YBC) appliquent leurs propres corrections de retour élastique et d'allongement.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Comment calculer la longueur de débit d'un tube cintré ?</summary>
+    <div class="answer">
+      <p>Additionnez les longueurs droites entre points de tangence et l'arc de chaque cintrage, mesurés sur la ligne d'axe ; chaque arc vaut CLR × angle de cintrage en radians. Pour un cintrage à 90° avec un CLR de 45 mm, l'arc mesure 70.686 mm. Ce calcul suppose que la ligne d'axe ne s'allonge pas ; ajustez d'après le cintrage d'essai de l'atelier.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Quelles données fournir à un atelier pour un cadre de chaise ou de table en tube d'acier cintré ?</summary>
+    <div class="answer">
+      <p>Les dimensions du tube, la paroi et le matériau, le CLR de son galet, le tableau LRA (avance, rotation, angle pour chaque cintrage) ou les sommets XYZ, et la longueur de débit. Tube Bend Exporter écrit tout cela à partir de la ligne d'axe tracée dans Blender, avec un rapport qui signale les parties droites plus courtes que le mors et un CLR serré pour le diamètre.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Chaque cintrage peut-il avoir un rayon différent, ou puis-je utiliser une courbe lisse ?</summary>
+    <div class="answer">
+      <p>Non. Un seul CLR est utilisé pour tous les cintrages, comme avec un seul galet. Une courbe de Bézier peut servir de tracé, mais seuls ses points d'ancrage sont lus, comme des angles vifs ; les courbes lisses ou à rayon variable ne sont pas approximées.</p>
+    </div>
+  </details>
+</section>
+
+<section id="more">
+  <div class="actions"><a class="btn" href="../../tube-bend-exporter/">Tube Bend Exporter : documentation complète</a> <a class="btn btn-ghost" href="https://jinzo31.gumroad.com/l/iowit?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=guide-tube">Voir sur Gumroad</a></div>
+  <p class="updated">Dernière mise à jour : 2 janvier 2027</p>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="../../">Tous les add-ons</a> · <a href="../">Guides</a> · <a href="../../../privacy/">Confidentialité</a> · <a href="../../../terms/">Conditions</a></p>
+    <p>Pour la <a href="../../../privacy/" hreflang="en">politique de confidentialité</a> et les <a href="../../../terms/" hreflang="en">conditions d’utilisation</a>, seule la version anglaise fait foi.</p>
+    <p>Toutes les valeurs et tous les CSV de cette page sont produits par l'add-on lui-même.</p>
+    <p>Blender est une marque déposée de la Blender Foundation. Jinzo Works n'est ni affilié à la Blender Foundation ni approuvé par elle. Les autres noms de produits appartiennent à leurs propriétaires.</p>
+  </div>
+</footer>
+
+</body>
+</html>

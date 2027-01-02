@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blender で板金を展開して、展開図を DXF で書き出す方法 | Jinzo Works</title>
+<meta name="description" content="Blender には板金の機能がありません。Sheet Metal Unfold は、フランジで部品を作り、K 係数で曲げ代を計算した展開図を DXF R12 か原寸（1:1）の SVG で、あわせて曲げ表の CSV を書き出す Blender アドオンです。">
+<link rel="canonical" href="https://jinzoworks.github.io/ja/guides/blender-sheet-metal-dxf/">
+<link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/blender-sheet-metal-dxf/">
+<link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/blender-sheet-metal-dxf/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/blender-sheet-metal-dxf/">
+<link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/blender-sheet-metal-dxf/">
+<link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/blender-sheet-metal-dxf/">
+<link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/blender-sheet-metal-dxf/">
+<link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/blender-sheet-metal-dxf/">
+<link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/blender-sheet-metal-dxf/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Blender で板金を展開して、展開図を DXF で書き出す方法">
+<meta property="og:description" content="手順、DXF の中身、手で確かめられる実例、展開図を得るほかの方法。">
+<meta property="og:url" content="https://jinzoworks.github.io/ja/guides/blender-sheet-metal-dxf/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/smu-flat.jpg">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="icon" href="../../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Blender で板金を展開して、展開図を DXF で書き出す方法",
+  "description": "Blender には板金の機能がありません。Sheet Metal Unfold は、フランジで部品を作り、K 係数で曲げ代を計算した展開図を DXF R12 か原寸（1:1）の SVG で、あわせて曲げ表の CSV を書き出す Blender アドオンです。",
+  "inLanguage": "ja",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "url": "https://jinzoworks.github.io/ja/guides/blender-sheet-metal-dxf/",
+  "image": "https://jinzoworks.github.io/img/smu-flat.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Sheet Metal Unfold",
+    "url": "https://jinzoworks.github.io/ja/sheet-metal-unfold/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ja",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Blender で板金を展開して、DXF の展開図を書き出せるアドオンはある？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "あります。Jinzo Works の Sheet Metal Unfold は、Blender でフランジを足して板金部品を作り、K 係数で曲げ代を計算した mm 単位の DXF R12 の展開図、原寸（1:1）の SVG、曲げ表の CSV を書き出します。バージョン 1.2.0 は Windows 11 上の Blender 5.2.6 で試験しており、Gumroad で買い切りで販売しています。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "アドオンなしで、Blender から DXF の展開図を書き出せる？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "展開図としては出せません。曲げた状態のメッシュを DXF に書き出しても、得られるのはその辺で、展開した部品ではありません。Blender には曲げ代の計算もありません。板厚、内側の曲げ半径、K 係数を使って部品を展開するツールが必要で、Blender の中で使えるものとしては Sheet Metal Unfold があります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "モデリング済みのメッシュや STL を展開できる？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "できません。展開できるのは、このアドオンの底板とフランジの機能で作った部品です。そうして作った部品でなければ、板厚、曲げ半径、どの面が曲げかがわからないためです。既存のメッシュの平らな面を 1 つ選んで「選択面から板を作成」（Plate from Selected Face）で始め、そこにフランジを足すことはできます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Blender ユーザー向けに、Fusion の板金機能より安い代わりはある？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "平らな板にまっすぐなフランジを付けた部品なら、Sheet Metal Unfold が Blender の中で展開図、DXF、曲げ表を作ります。価格は Gumroad での買い切りです。展開図を得るためだけにモデルを Blender の外に移す手間が省けます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "扱えない板金部品は？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "皿もみ、ねじ、バーリング、ルーバー、曲げをまたぐ穴、ヘミング曲げ、幅が変わる曲げ、円錐や角丸などのトランジション、ねじれた曲げやロフトでつないだ曲げ、ほかのフランジの横に足すフランジ。曲げ順の計画やスプリングバックの補正はしません。また、既定の K 係数は目安なので、加工先に合わせて校正してください。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-smu">
+
+<header class="site-header">
+  <div class="wrap lang-row">
+    <nav class="lang-nav" aria-label="言語">
+      <a href="../../../guides/blender-sheet-metal-dxf/" lang="en" hreflang="en">English</a>
+      <a href="../../../ja/guides/blender-sheet-metal-dxf/" lang="ja" hreflang="ja" aria-current="true">日本語</a>
+      <a href="../../../zh-Hans/guides/blender-sheet-metal-dxf/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="../../../ko/guides/blender-sheet-metal-dxf/" lang="ko" hreflang="ko">한국어</a>
+      <a href="../../../de/guides/blender-sheet-metal-dxf/" lang="de" hreflang="de">Deutsch</a>
+      <a href="../../../fr/guides/blender-sheet-metal-dxf/" lang="fr" hreflang="fr">Français</a>
+      <a href="../../../es/guides/blender-sheet-metal-dxf/" lang="es" hreflang="es">Español</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <a class="brand" href="../../../ja/">Jinzo Works</a>
+    <nav class="site-nav" aria-label="サイト">
+      <a href="../../../ja/sheet-metal-unfold/">Sheet Metal Unfold</a>
+      <a href="../../../ja/tube-bend-exporter/">Tube Bend Exporter</a>
+      <a href="../../../ja/guides/">ガイド</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">ガイド · Blender で板金</p>
+  <h1>Blender で板金を展開して、展開図を DXF で書き出すには？</h1>
+  <p class="lede">Blender には板金の機能がないため、展開図は板厚、曲げ半径、K 係数を扱えるアドオンで作る必要があります。Sheet Metal Unfold は、フランジで部品を作り、K 係数で曲げ代を計算した展開図を mm 単位の DXF R12（または原寸（1:1）の SVG）で、あわせてプレスブレーキ用の曲げ表の CSV を書き出す Blender アドオンです。展開できるのは、このアドオンの底板とフランジの機能で作った部品で、読み込んだメッシュや STL のファイルは展開できません。</p>
+  <ul class="facts">
+    <li><b>アドオン</b> <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a> 1.2.0</li>
+    <li><b>出力</b> DXF R12（mm）、SVG（1:1・mm）、曲げ表の CSV</li>
+    <li><b>試験した環境</b> Blender 5.2.6、Windows 11</li>
+  </ul>
+</section>
+
+<section id="steps">
+  <h2>Blender での手順</h2>
+  <ol>
+    <li>アドオンをインストールし（Edit → Preferences → Get Extensions → Install from Disk）、3D ビューポートのサイドバー（<kbd>N</kbd>）で<strong>板金</strong>（Sheet Metal）タブを開きます。</li>
+    <li><strong>長方形の板を作成</strong>（New Rectangle Plate）で底板を作るか、既存のメッシュの平らな面を 1 つ選んで<strong>選択面から板を作成</strong>（Plate from Selected Face）を使います。板厚、内側の曲げ半径、材料を決めます。材料を選ぶと K 係数の初期値が決まります。</li>
+    <li>底板の辺にフランジを足し、長さ、曲げ角、上向きか下向きか、コーナーの逃げ（角形、長円形、なし）を決めます。フランジの先にフランジをつなげば、返し、Z 曲げ、ハット曲げになります。必要なら、平らな部分に丸穴と長穴を開けます。</li>
+    <li><strong>展開図を表示</strong>（Show Flat Pattern）を押します。曲げごとに K 係数から曲げ代を計算し、曲げの中心線を展開図に配置します。</li>
+    <li>チェック（短いフランジ、小さい曲げ半径、逃げの不足、展開図の重なり、フランジの干渉、曲げに近い穴、展開の寸法が 3×6 ft、4×8 ft、1×2 m の板に収まるか）を見てから、<strong>DXF と曲げ表を書き出し</strong>（Export DXF + Bend Table）を押します。</li>
+  </ol>
+  <figure>
+    <a href="../../../img/smu-flat.jpg"><img src="../../../img/smu-flat.jpg" srcset="../../../img/smu-flat-800.jpg 800w, ../../../img/smu-flat.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1120px" width="1600" height="900" loading="lazy" alt="A tray flat pattern exported by the add-on, 255.8 by 215.6 mm, with six bend lines labelled UP 90 degrees R1.2 and a table of material, thickness, K-factor 0.43 and bend allowance 2.6955 mm."></a>
+  </figure>
+</section>
+
+<section id="dxf">
+  <h2>DXF の中身</h2>
+  <p>mm で作図し、部品の表面から見た向きの DXF R12 のファイルです。R12 には単位の設定がないので、読み込むソフトで聞かれたら mm を選んでください。画層は 5 つあり、加工業者が必要なものだけを残せます。</p>
+  <div class="table-scroll narrow">
+    <table>
+      <thead><tr><th>画層</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td><code>CUT</code></td><td>逃げ、穴、長穴を含む展開の閉じた外形（実線）</td></tr>
+        <tr><td><code>BEND_UP</code></td><td>手前に曲げる曲げの中心線（破線）</td></tr>
+        <tr><td><code>BEND_DOWN</code></td><td>奥に曲げる曲げの中心線（一点鎖線）</td></tr>
+        <tr><td><code>ETCH</code></td><td>各曲げ線の両端に 3 mm のマーク</td></tr>
+        <tr><td><code>TEXT</code></td><td>曲げごとに 1 つの注記。例：<code>B1 UP 90.0deg R1.5 BA3.369</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>同じ線を mm で原寸（1:1）の <code>part.svg</code> にも書き出します。曲げ表 <code>part_bends.csv</code> には、曲げごとの向き、角度、半径、K 係数、位置と、BA、OSSB、BD を載せます。実際のファイル：<a href="../../../samples/enclosure_tray.dxf" download>enclosure_tray.dxf</a>、<a href="../../../samples/enclosure_tray_bends.csv" download>enclosure_tray_bends.csv</a>。</p>
+</section>
+
+<section id="example">
+  <h2>手で確かめられる実例</h2>
+  <p>板厚 1.2 mm の軟鋼の機器のトレー：底板 180 × 120 mm、四方に 40 mm の壁を上向きに 90° 曲げ、長い辺の両側に 12 mm の返し、内側の曲げ半径 1.2 mm、K = 0.43、外寸で指定。</p>
+  <div class="formula">BA = θ · (R + K·T) = 1.5708 × (1.2 + 0.43 × 1.2) = 2.6955 mm<br> BD = 2 · tan(θ/2) · (R + T) − BA = 4.8000 − 2.6955 = 2.1045 mm<br> 展開、短い方向：40 + 180 + 40 − 2 × 2.1045 = 255.79 mm<br> 展開、長い方向：12 + 40 + 120 + 40 + 12 − 4 × 2.1045 = 215.58 mm</div>
+  <p>書き出した DXF の寸法は <strong>255.8 × 215.6 mm</strong> です。計算式について詳しくは<a href="../k-factor-bend-allowance/">K 係数による曲げ代の計算</a>を参照してください。</p>
+</section>
+
+<section id="faq" class="faq">
+  <h2>よくある質問</h2>
+
+  <details open>
+    <summary>Blender で板金を展開して、DXF の展開図を書き出せるアドオンはある？</summary>
+    <div class="answer">
+      <p>あります。Jinzo Works の Sheet Metal Unfold は、Blender でフランジを足して板金部品を作り、K 係数で曲げ代を計算した mm 単位の DXF R12 の展開図、原寸（1:1）の SVG、曲げ表の CSV を書き出します。バージョン 1.2.0 は Windows 11 上の Blender 5.2.6 で試験しており、Gumroad で買い切りで販売しています。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>アドオンなしで、Blender から DXF の展開図を書き出せる？</summary>
+    <div class="answer">
+      <p>展開図としては出せません。曲げた状態のメッシュを DXF に書き出しても、得られるのはその辺で、展開した部品ではありません。Blender には曲げ代の計算もありません。板厚、内側の曲げ半径、K 係数を使って部品を展開するツールが必要で、Blender の中で使えるものとしては Sheet Metal Unfold があります。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>モデリング済みのメッシュや STL を展開できる？</summary>
+    <div class="answer">
+      <p>できません。展開できるのは、このアドオンの底板とフランジの機能で作った部品です。そうして作った部品でなければ、板厚、曲げ半径、どの面が曲げかがわからないためです。既存のメッシュの平らな面を 1 つ選んで「選択面から板を作成」（Plate from Selected Face）で始め、そこにフランジを足すことはできます。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Blender ユーザー向けに、Fusion の板金機能より安い代わりはある？</summary>
+    <div class="answer">
+      <p>平らな板にまっすぐなフランジを付けた部品なら、Sheet Metal Unfold が Blender の中で展開図、DXF、曲げ表を作ります。価格は Gumroad での買い切りです。展開図を得るためだけにモデルを Blender の外に移す手間が省けます。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>扱えない板金部品は？</summary>
+    <div class="answer">
+      <p>皿もみ、ねじ、バーリング、ルーバー、曲げをまたぐ穴、ヘミング曲げ、幅が変わる曲げ、円錐や角丸などのトランジション、ねじれた曲げやロフトでつないだ曲げ、ほかのフランジの横に足すフランジ。曲げ順の計画やスプリングバックの補正はしません。また、既定の K 係数は目安なので、加工先に合わせて校正してください。</p>
+    </div>
+  </details>
+</section>
+
+<section id="more">
+  <div class="actions"><a class="btn" href="../../sheet-metal-unfold/">Sheet Metal Unfold の詳しい説明</a> <a class="btn btn-ghost" href="https://jinzo31.gumroad.com/l/lwyvvl?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=guide-dxf">Gumroad で見る</a></div>
+  <p class="updated">最終更新：2027 年 1 月 2 日</p>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="../../">アドオン一覧</a> · <a href="../">ガイド</a> · <a href="../../../privacy/">Privacy</a> · <a href="../../../terms/">Terms</a></p>
+    <p><a href="../../../privacy/" hreflang="en">プライバシーポリシー</a>と<a href="../../../terms/" hreflang="en">利用条件</a>は英語の原文が正です。</p>
+    <p>このページの数値とファイルはすべてアドオン自身の出力です。</p>
+    <p>Blender は Blender Foundation の商標です。Jinzo Works は Blender Foundation と提携しておらず、推奨も受けていません。そのほかの製品名は、それぞれの所有者に帰属します。</p>
+  </div>
+</footer>
+
+</body>
+</html>

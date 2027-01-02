@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rohrbiegedaten (LRA, XYZ) und Zuschnittlänge aus einem Blender-Modell | Jinzo Works</title>
+<meta name="description" content="Modellieren Sie das Rohr als Mittellinie mit scharfen Ecken. Für jede Biegung braucht die Biegemaschine Vorschub, Drehung und Biegewinkel (LRA); die Zuschnittlänge ist die Summe der Geraden plus CLR × Winkel je Biegung. Tube Bend Exporter schreibt beides aus Blender als CSV.">
+<link rel="canonical" href="https://jinzoworks.github.io/de/guides/tube-bending-data-blender/">
+<link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/tube-bending-data-blender/">
+<link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/tube-bending-data-blender/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/tube-bending-data-blender/">
+<link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/tube-bending-data-blender/">
+<link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/tube-bending-data-blender/">
+<link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/tube-bending-data-blender/">
+<link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/tube-bending-data-blender/">
+<link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/tube-bending-data-blender/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Rohrbiegedaten (LRA, XYZ) und Zuschnittlänge aus einem Blender-Modell">
+<meta property="og:description" content="Was ein Fertigungsbetrieb für ein Teil aus gebogenem Rohr braucht, wie die Zuschnittlänge berechnet wird, ein Rechenbeispiel und die anderen Wege zu den Daten.">
+<meta property="og:url" content="https://jinzoworks.github.io/de/guides/tube-bending-data-blender/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/tube-cutlength.jpg">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="icon" href="../../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Rohrbiegedaten (LRA, XYZ) und Zuschnittlänge aus einem Blender-Modell",
+  "description": "Modellieren Sie das Rohr als Mittellinie mit scharfen Ecken. Für jede Biegung braucht die Biegemaschine Vorschub, Drehung und Biegewinkel (LRA); die Zuschnittlänge ist die Summe der Geraden plus CLR × Winkel je Biegung. Tube Bend Exporter schreibt beides aus Blender als CSV.",
+  "inLanguage": "de",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "url": "https://jinzoworks.github.io/de/guides/tube-bending-data-blender/",
+  "image": "https://jinzoworks.github.io/img/tube-cutlength.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Tube Bend Exporter",
+    "url": "https://jinzoworks.github.io/de/tube-bend-exporter/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "de",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Wie exportiere ich Rohrbiegedaten (LRA / YBC) aus Blender?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Blender hat keine eigene Ausgabe für das Rohrbiegen. Zeichnen Sie die Mittellinie des Rohrs mit scharfen Ecken, geben Sie in Tube Bend Exporter den Außendurchmesser und den CLR der Biegeform ein und klicken Sie auf Export Bend Data: Sie erhalten eine LRA-CSV, eine XYZ-CSV und die Zuschnittlänge. Die LRA-Werte sind nominell; Maschinen, die einen korrigierten Datensatz führen (oft YBC genannt), wenden ihre eigenen Korrekturen für Rückfederung und Längung an."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie berechne ich die Zuschnittlänge eines gebogenen Rohrs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Addieren Sie die geraden Längen zwischen den Tangentenpunkten und den Bogen jeder Biegung, gemessen auf der Mittellinie; jeder Bogen ist CLR × Biegewinkel im Bogenmaß. Für eine 90°-Biegung mit CLR 45 mm beträgt der Bogen 70.686 mm. Dabei wird angenommen, dass sich die Mittellinie nicht längt; passen Sie anhand der Probebiegung des Betriebs an."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Welche Daten gebe ich einem Fertigungsbetrieb für einen Stuhl- oder Tischrahmen aus gebogenem Stahlrohr?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Rohrgröße, Wandstärke und Werkstoff, den CLR der Biegeform des Betriebs, die LRA-Tabelle (Vorschub, Drehung, Winkel je Biegung) oder die XYZ-Eckpunkte und die Zuschnittlänge. Tube Bend Exporter schreibt all das aus der Mittellinie in Blender, dazu einen Bericht mit Prüfungen auf Geraden, die kürzer als die Spannlänge sind, und auf einen für den Durchmesser engen CLR."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann jede Biegung einen anderen Radius haben, oder kann ich eine glatte Kurve verwenden?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Für alle Biegungen wird ein einziger CLR verwendet, wie bei einer einzigen Biegeform. Eine Bézierkurve kann als Pfad dienen, gelesen werden aber nur ihre Ankerpunkte, als scharfe Ecken; glatte Kurven oder Kurven mit veränderlichem Radius werden nicht angenähert."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-tube">
+
+<header class="site-header">
+  <div class="wrap lang-row">
+    <nav class="lang-nav" aria-label="Sprache">
+      <a href="../../../guides/tube-bending-data-blender/" lang="en" hreflang="en">English</a>
+      <a href="../../../ja/guides/tube-bending-data-blender/" lang="ja" hreflang="ja">日本語</a>
+      <a href="../../../zh-Hans/guides/tube-bending-data-blender/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="../../../ko/guides/tube-bending-data-blender/" lang="ko" hreflang="ko">한국어</a>
+      <a href="../../../de/guides/tube-bending-data-blender/" lang="de" hreflang="de" aria-current="true">Deutsch</a>
+      <a href="../../../fr/guides/tube-bending-data-blender/" lang="fr" hreflang="fr">Français</a>
+      <a href="../../../es/guides/tube-bending-data-blender/" lang="es" hreflang="es">Español</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <a class="brand" href="../../../de/">Jinzo Works</a>
+    <nav class="site-nav" aria-label="Website">
+      <a href="../../../de/sheet-metal-unfold/">Sheet Metal Unfold</a>
+      <a href="../../../de/tube-bend-exporter/">Tube Bend Exporter</a>
+      <a href="../../../de/guides/">Anleitungen</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">Anleitung · gebogenes Rohr aus Blender</p>
+  <h1>Wie bekomme ich Rohrbiegedaten (LRA, XYZ) und die Zuschnittlänge aus Blender?</h1>
+  <p class="lede">Modellieren Sie das Rohr als Mittellinie mit scharfen Ecken und rechnen Sie sie dann um: Für jede Biegung braucht eine Rohrbiegemaschine die Vorschublänge, die Drehung zwischen den Biegeebenen und den Biegewinkel (LRA), und das Rohr wird auf die Summe der Geraden plus den Bogen jeder Biegung zugeschnitten, CLR × Winkel im Bogenmaß. Tube Bend Exporter ist ein Blender-Add-on, das die Mittellinie liest und LRA- und XYZ-Biegedaten als CSV exportiert, mit Zuschnittlänge und Textbericht. Auf einer echten Rohrbiegemaschine wurde es noch nicht eingesetzt; sichern Sie das erste Teil daher mit einer Probebiegung ab.</p>
+  <ul class="facts">
+    <li><b>Add-on</b> <a href="../../tube-bend-exporter/">Tube Bend Exporter</a> 0.1.3</li>
+    <li><b>Ausgabe</b> LRA-CSV, XYZ-CSV, Bericht (mm oder Zoll)</li>
+    <li><b>Getestet</b> Blender 5.2.6, Windows 11</li>
+  </ul>
+</section>
+
+<section id="needs">
+  <h2>Was der Fertigungsbetrieb braucht</h2>
+  <ul>
+    <li><strong>Das Rohr:</strong> Außendurchmesser, Wandstärke und Werkstoff.</li>
+    <li><strong>Die Biegeform:</strong> der Biegeradius der Mittellinie (CLR), mit dem gebogen wird. Fragen Sie danach, bevor Sie das Modell fertigstellen, denn ein Betrieb kann nur die Radien biegen, für die er Werkzeuge hat.</li>
+    <li><strong>Die Biegungen:</strong> eine LRA-Tabelle (Vorschub, Drehung, Winkel für jede Biegung, dann die letzte Gerade) oder die Eckpunkte (XYZ), die dasselbe Rohr beschreiben.</li>
+    <li><strong>Die Zuschnittlänge</strong> des geraden Rohrs vor dem Biegen.</li>
+    <li><strong>Die Drehrichtungskonvention:</strong> Maschinen zählen die Drehung in unterschiedlicher Richtung. Tube Bend Exporter misst sie rechtshändig um die Vorschubrichtung und kann das Vorzeichen umkehren.</li>
+  </ul>
+</section>
+
+<section id="example">
+  <h2>Rechenbeispiel: ein Tischbein</h2>
+  <p>Rohr mit Außendurchmesser 22 mm, Wandstärke 1.5 mm, unlegierter Stahl, CLR 45 mm. Punkte der Mittellinie (0, 0, 720), (0, 0, 0), (500, 0, 0), (500, 0, 720) mm: zwei 90°-Biegungen in einer Ebene.</p>
+  <div class="formula">Tangentenlänge = CLR · tan(A/2) = 45 × tan 45° = 45.000 mm<br> Bogen = CLR · A[rad] = 45 × 1.5708 = 70.686 mm<br> Vorschübe: 720 − 45 = 675.000 · 500 − 45 − 45 = 410.000 · letzte Gerade 675.000<br> Zuschnittlänge = 675 + 70.686 + 410 + 70.686 + 675 = 1901.372 mm</div>
+  <p>Die exportierte LRA-Datei hat zwei Zeilen mit L 675.000 / 410.000, R 0, A 90, eine END-Zeile mit 675.000 und <code># CUT_LENGTH,1901.372</code> (<a href="../../../samples/LegA_lra.csv" download>LegA_lra.csv</a>, <a href="../../../samples/LegA_xyz.csv" download>LegA_xyz.csv</a>). Für einen Stuhlrahmen mit acht Biegungen in verschiedenen Ebenen, bei dem von Hand vor allem die Drehungen schwierig sind, liefert das Add-on eine Zuschnittlänge von 3945.090 mm (<a href="../../../samples/ChairFrame_lra.csv" download>ChairFrame_lra.csv</a>).</p>
+  <figure>
+    <a href="../../../img/tube-cutlength.jpg"><img src="../../../img/tube-cutlength.jpg" srcset="../../../img/tube-cutlength-800.jpg 800w, ../../../img/tube-cutlength.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1120px" width="1600" height="900" loading="lazy" alt="Cut length breakdown for the table leg: straights 675, 410 and 675 mm and two bend arcs of 70.686 mm, total 1901.372 mm."></a>
+  </figure>
+</section>
+
+<section id="faq" class="faq">
+  <h2>Fragen</h2>
+
+  <details open>
+    <summary>Wie exportiere ich Rohrbiegedaten (LRA / YBC) aus Blender?</summary>
+    <div class="answer">
+      <p>Blender hat keine eigene Ausgabe für das Rohrbiegen. Zeichnen Sie die Mittellinie des Rohrs mit scharfen Ecken, geben Sie in Tube Bend Exporter den Außendurchmesser und den CLR der Biegeform ein und klicken Sie auf Export Bend Data: Sie erhalten eine LRA-CSV, eine XYZ-CSV und die Zuschnittlänge. Die LRA-Werte sind nominell; Maschinen, die einen korrigierten Datensatz führen (oft YBC genannt), wenden ihre eigenen Korrekturen für Rückfederung und Längung an.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Wie berechne ich die Zuschnittlänge eines gebogenen Rohrs?</summary>
+    <div class="answer">
+      <p>Addieren Sie die geraden Längen zwischen den Tangentenpunkten und den Bogen jeder Biegung, gemessen auf der Mittellinie; jeder Bogen ist CLR × Biegewinkel im Bogenmaß. Für eine 90°-Biegung mit CLR 45 mm beträgt der Bogen 70.686 mm. Dabei wird angenommen, dass sich die Mittellinie nicht längt; passen Sie anhand der Probebiegung des Betriebs an.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Welche Daten gebe ich einem Fertigungsbetrieb für einen Stuhl- oder Tischrahmen aus gebogenem Stahlrohr?</summary>
+    <div class="answer">
+      <p>Rohrgröße, Wandstärke und Werkstoff, den CLR der Biegeform des Betriebs, die LRA-Tabelle (Vorschub, Drehung, Winkel je Biegung) oder die XYZ-Eckpunkte und die Zuschnittlänge. Tube Bend Exporter schreibt all das aus der Mittellinie in Blender, dazu einen Bericht mit Prüfungen auf Geraden, die kürzer als die Spannlänge sind, und auf einen für den Durchmesser engen CLR.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Kann jede Biegung einen anderen Radius haben, oder kann ich eine glatte Kurve verwenden?</summary>
+    <div class="answer">
+      <p>Nein. Für alle Biegungen wird ein einziger CLR verwendet, wie bei einer einzigen Biegeform. Eine Bézierkurve kann als Pfad dienen, gelesen werden aber nur ihre Ankerpunkte, als scharfe Ecken; glatte Kurven oder Kurven mit veränderlichem Radius werden nicht angenähert.</p>
+    </div>
+  </details>
+</section>
+
+<section id="more">
+  <div class="actions"><a class="btn" href="../../tube-bend-exporter/">Tube Bend Exporter: vollständige Dokumentation</a> <a class="btn btn-ghost" href="https://jinzo31.gumroad.com/l/iowit?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=guide-tube">Auf Gumroad ansehen</a></div>
+  <p class="updated">Zuletzt aktualisiert: 2. Januar 2027</p>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="../../">Alle Add-ons</a> · <a href="../">Anleitungen</a> · <a href="../../../privacy/">Datenschutz</a> · <a href="../../../terms/">Nutzungsbedingungen</a></p>
+    <p>Für die <a href="../../../privacy/" hreflang="en">Datenschutzerklärung</a> und die <a href="../../../terms/" hreflang="en">Nutzungsbedingungen</a> ist allein die englische Fassung maßgeblich.</p>
+    <p>Alle Zahlen und CSV-Daten auf dieser Seite sind echte Ausgaben des Add-ons.</p>
+    <p>Blender ist eine Marke der Blender Foundation. Jinzo Works steht in keiner Verbindung zur Blender Foundation und wird von ihr nicht unterstützt. Andere Produktnamen gehören ihren jeweiligen Inhabern.</p>
+  </div>
+</footer>
+
+</body>
+</html>

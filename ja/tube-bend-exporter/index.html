@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tube Bend Exporter — LRA・XYZ のパイプ曲げデータと切断長を出す Blender アドオン | Jinzo Works</title>
+<meta name="description" content="Tube Bend Exporter は、曲げパイプの中心線から、LRA（送り・回転・曲げ角）と XYZ の曲げデータ、切断長を、パイプベンダー用の CSV で書き出す Blender アドオンです。">
+<link rel="canonical" href="https://jinzoworks.github.io/ja/tube-bend-exporter/">
+<link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/tube-bend-exporter/">
+<link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/tube-bend-exporter/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/tube-bend-exporter/">
+<link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/tube-bend-exporter/">
+<link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/tube-bend-exporter/">
+<link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/tube-bend-exporter/">
+<link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/tube-bend-exporter/">
+<link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/tube-bend-exporter/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tube Bend Exporter — Blender から LRA・XYZ のパイプ曲げデータを">
+<meta property="og:description" content="Blender で描いた曲げパイプの中心線から、LRA と XYZ の曲げデータと切断長を CSV で書き出します。">
+<meta property="og:url" content="https://jinzoworks.github.io/ja/tube-bend-exporter/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/tube-complex.jpg">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Tube Bend Exporter",
+  "description": "Tube Bend Exporter は、曲げパイプの中心線から、LRA（送り・回転・曲げ角）と XYZ の曲げデータ、切断長を、パイプベンダー用の CSV で書き出す Blender アドオンです。",
+  "applicationCategory": "DesignApplication",
+  "applicationSubCategory": "Blender add-on",
+  "operatingSystem": "Windows 11（試験済み）。Blender の中で動作。macOS と Linux は未試験。",
+  "softwareRequirements": "Blender 4.2 以降（Blender 5.2.6 で試験済み）",
+  "softwareVersion": "0.1.3",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "url": "https://jinzoworks.github.io/ja/tube-bend-exporter/",
+  "image": "https://jinzoworks.github.io/img/tube-complex.jpg",
+  "screenshot": "https://jinzoworks.github.io/img/tube-ui.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "video": {
+    "@id": "https://jinzoworks.github.io/ja/tube-bend-exporter/#video"
+  },
+  "inLanguage": "ja"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": "https://jinzoworks.github.io/ja/tube-bend-exporter/#video",
+  "name": "Blender の曲げパイプ → LRA・XYZ の曲げデータの CSV と切断長",
+  "description": "Tube Bend Exporter のデモ：頂点を 1 つ押し出して描いた 2 か所曲げの脚、パイプと曲げ型の設定（外径 22、肉厚 1.5、CLR 45）、「曲げを計算」とパイプのプレビュー、LRA・XYZ の CSV と文章の報告の書き出し、確認、8 か所曲げのラウンジチェアの枠。Blender で動くアドオンの実際の画面を録画したものです。",
+  "thumbnailUrl": "https://jinzoworks.github.io/img/tube-video.jpg",
+  "uploadDate": "2026-12-31",
+  "duration": "PT2M2S",
+  "url": "https://www.youtube.com/watch?v=bxJGihiFGxM",
+  "embedUrl": "https://www.youtube.com/embed/bxJGihiFGxM",
+  "inLanguage": "en",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ja",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Blender からパイプベンダー用の LRA や YBC のデータを出すには？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Blender にはパイプ曲げのデータを出す機能がありません。パイプの中心線を角の立った線としてモデリングし、Tube Bend Exporter でパイプの径と曲げ型の中心線の曲げ半径を入れ、「曲げデータを書き出す」（Export Bend Data）を押します。LRA の CSV（曲げごとの送り・回転・曲げ角）、角の点の XYZ の CSV、切断長が得られます。LRA の値は呼び値です。補正済みのデータ（YBC と呼ばれることが多い）を持つ機械は、スプリングバックと伸びの補正を自分で加えます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "LRA、YBC、XYZ とは？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "LRA は Length, Rotation, (bend) Angle の略で、曲げごとに、パイプをどれだけ送り、どれだけ回し、どれだけ曲げるかを表します。Advanced Tubular は、LRA を呼び値のデータ、YBC をスプリングバックとねじれを補正したベンダーのデータと説明しています。XYZ は、同じパイプを表す中心線の交点の一覧です。どちらも同じ部品を表していて、機械や加工先によってどちらを好むかが違います。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "曲げパイプの切断長はどう計算する？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "中心線で測った、接点間の直線の長さと、曲げごとの円弧の長さを足します。円弧は CLR × 角度（ラジアン）です（Machine Design では同じことを 0.01745 × 角度（度）× 半径 としています）。CLR 45 mm で 90° 曲げると、円弧は 70.686 mm です。アドオンは中心線が伸びないものとして計算します。実際のパイプは少し伸びることがあるので、加工先の試し曲げで調整してください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "曲げ半径（CLR）はどの値を入れればよい？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "加工先が実際に使う曲げ型の中心線の曲げ半径です。加工先は持っている金型の半径でしか曲げられないので、モデルを仕上げる前に聞いておきます。一般的な設計の目安は、外径の 3 倍以上の CLR です。アドオンは、CLR/外径 が 2〜3 なら注意を、1〜2 なら警告（芯金が要る可能性が高い）を、1 未満なら警告（特殊な金型）を出し、CLR が径の半分より大きくなければエラーで止まります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "機械によって回転の符号が逆になるのはなぜ？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "回転をどちら向きに数えるかは機械によって違い、パイプの反対側から見た値を出す機械もあります。アドオンは、送りの方向を軸に右手系で回転を測ります。機械が逆なら「回転を反転」（Flip Rotation）にチェックを入れてください。最初の部品は、必ず試し曲げか機械のシミュレーションで確かめてください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "なめらかなベジェカーブを経路に使える？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ベジェカーブも使えますが、読み取るのはアンカーポイントだけで、それを角として扱い、ハンドルは無視します。ポリと NURBS のカーブも同じように制御点を使います。なめらかなカーブや半径が変わるカーブに合わせることはしません。1 つの曲げ型を使うベンダーでは、一定の半径の曲げを直線でつないだ形になるためです。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "曲げごとに違う半径にできる？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "できません。1 つの曲げ型を使う場合と同じく、部品のすべての曲げに 1 つの CLR を使います。複合曲げ、ロール曲げ、半径が変わるカーブには対応していません。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "スプリングバックを補正できる？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "簡単な角度の係数だけです：A_COMMAND = A × 係数。スプリングバック、伸び、ねじれの補正は、材質、肉厚、CLR、機械によって決まるので、機械やその測定ソフトの側で行うものです。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "干渉は確認できる？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "簡易的な自己交差の確認はします（パイプどうし。径より近い中心線の部分を調べ、経路上で隣り合う部分は除く）。機械、曲げ型、床、クランプのことは知らないので、曲げている最中の干渉は確認しません。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "どの Blender のバージョンで使える？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Windows 11 上の Blender 5.2.6 で試験し、スクリーンショットのために Blender 5.0 にもインストールして使いました。拡張機能のマニフェストでは Blender 4.2 以降を指定していますが、ほかのバージョン、macOS、Linux はまだ試験していません。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "機械専用の形式や DXF で書き出せる？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "まだできません。出力は CSV とテキストだけです。ベンダーのソフトや加工先の多くは LRA や XYZ の表を読み込むか打ち直せますが、先に確認してください。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-tube">
+
+<header class="site-header">
+  <div class="wrap lang-row">
+    <nav class="lang-nav" aria-label="言語">
+      <a href="../../tube-bend-exporter/" lang="en" hreflang="en">English</a>
+      <a href="../../ja/tube-bend-exporter/" lang="ja" hreflang="ja" aria-current="true">日本語</a>
+      <a href="../../zh-Hans/tube-bend-exporter/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="../../ko/tube-bend-exporter/" lang="ko" hreflang="ko">한국어</a>
+      <a href="../../de/tube-bend-exporter/" lang="de" hreflang="de">Deutsch</a>
+      <a href="../../fr/tube-bend-exporter/" lang="fr" hreflang="fr">Français</a>
+      <a href="../../es/tube-bend-exporter/" lang="es" hreflang="es">Español</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <a class="brand" href="../../ja/">Jinzo Works</a>
+    <nav class="site-nav" aria-label="サイト">
+      <a href="../../ja/sheet-metal-unfold/">Sheet Metal Unfold</a>
+      <a href="../../ja/tube-bend-exporter/" aria-current="page">Tube Bend Exporter</a>
+      <a href="../../ja/guides/">ガイド</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">Blender アドオン · バージョン 0.1.3</p>
+  <h1>Tube Bend Exporter</h1>
+  <p class="lede">Tube Bend Exporter は、曲げパイプの中心線から、LRA（送り・回転・曲げ角）と XYZ の曲げデータ、切断長を、パイプベンダー用の CSV で書き出す Blender アドオンです。</p>
+  <ul class="facts">
+    <li><b>出力</b> LRA の CSV、XYZ の CSV、文章の報告（mm かインチ）</li>
+    <li><b>試験した環境</b> Blender 5.2.6、Windows 11</li>
+    <li><b>ライセンス</b> GPL-3.0-or-later</li>
+  </ul>
+  <div class="actions"><a class="btn" href="https://jinzo31.gumroad.com/l/iowit?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=tube">Gumroad で見る</a> <a class="btn btn-ghost" href="#video">2:02 のデモを見る</a></div>
+  <figure class="hero-figure">
+    <img src="../../img/tube-complex.jpg" srcset="../../img/tube-complex-800.jpg 800w, ../../img/tube-complex.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1120px" width="1600" height="900" alt="A lounge-chair frame bent from one tube, shown in the Blender viewport with labels B1 to B8 at the bends, next to its LRA table and a cut length of 3945.090 mm.">
+  </figure>
+  <ul class="toc" aria-label="On this page">
+    <li><a href="#video">デモ動画</a></li>
+    <li><a href="#who">向いている人</a></li>
+    <li><a href="#how">使い方</a></li>
+    <li><a href="#examples">実例</a></li>
+    <li><a href="#output">出力ファイル</a></li>
+    <li><a href="#faq">よくある質問</a></li>
+    <li><a href="#limits">制限</a></li>
+    <li><a href="#install">インストール</a></li>
+    <li><a href="#changelog">変更履歴</a></li>
+  </ul>
+</section>
+
+<section id="video">
+  <h2>デモ動画</h2>
+  <div class="video">
+    <a class="video-link" href="https://www.youtube.com/watch?v=bxJGihiFGxM"><img src="../../img/tube-video.jpg" srcset="../../img/tube-video-800.jpg 800w, ../../img/tube-video.jpg 1280w" sizes="(max-width: 900px) 100vw, 640px" width="1280" height="720" loading="lazy" alt="動画のサムネイル：Blender で 1 本のパイプから曲げた椅子の枠と、その LRA の表、切断長 3945.090 mm。"><span class="play">YouTube で見る · 2:02</span></a>
+    <div>
+      <p>Blender で動くアドオンの実際の画面を録画したもので、ナレーションはありません。2 か所曲げの脚、パイプと曲げ型の設定、LRA・XYZ の CSV への書き出し、確認、8 か所曲げの椅子の枠。最後の曲げの順序は、書き出した LRA から私たちが作ったシミュレーションで、実機ではありません。</p>
+      <ol class="chapters">
+        <li><time>0:09</time> 中心線を描く</li>
+        <li><time>0:22</time> パイプと機械の設定</li>
+        <li><time>0:30</time> 曲げの計算とプレビュー</li>
+        <li><time>0:45</time> LRA・XYZ の CSV の書き出し</li>
+        <li><time>1:04</time> 確認と警告</li>
+        <li><time>1:24</time> 複雑な例</li>
+        <li><time>1:50</time> 制限</li>
+      </ol>
+      <p class="small muted">リンクは YouTube で開きます。このページでは YouTube から何も読み込みません。</p>
+    </div>
+  </div>
+</section>
+
+<section id="who">
+  <h2>向いている人</h2>
+  <div class="two-col">
+    <div>
+      <p>テーブルの脚、椅子の枠、手すり、ディスプレイや展示の什器の枠など、曲げパイプの部品を Blender でモデリングし、パイプベンダーを持つ加工先に渡すデザイナー向けです。加工先は、直線の送り、曲げ面どうしの回転、曲げ角の一覧（LRA）か、角の座標（XYZ）と、曲げる前にパイプを切る長さをもとに作業します。</p>
+      <p>3D モデルからこれらの数値を手で求めるのは手間がかかり、曲げが 1 つの平面に収まらなくなると間違えやすくなります。このアドオンは、描いた中心線を読み取って数値を書き出します。</p>
+    </div>
+    <figure>
+      <a href="../../img/tube-hero.jpg"><img src="../../img/tube-hero-800.jpg" srcset="../../img/tube-hero-800.jpg 800w, ../../img/tube-hero.jpg 1600w" sizes="(max-width: 900px) 100vw, 540px" width="800" height="450" loading="lazy" alt="Render of a small table with an oak top and black legs, each leg bent from one 22 mm tube with two 90 degree bends."></a>
+      <figcaption>実例 1 のテーブルの脚。アドオンのプレビューのパイプをレンダリングしたもの。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="how">
+  <h2>使い方</h2>
+  <ol class="steps">
+    <li>
+      <div>
+        <h3>中心線を描く</h3>
+        <p>パイプの中心線だけを、交点で角が立った形（面取りしない）でモデリングします。1 本の開いた辺の列を持つメッシュか、カーブを使います。ポリと NURBS は制御点を、ベジェはアンカーポイントを使います。座標はワールド座標で読み取り、シーンの単位のスケールで換算します。</p>
+      </div>
+      <figure>
+        <a href="../../img/tube-path.jpg"><img src="../../img/tube-path.jpg" srcset="../../img/tube-path-800.jpg 800w, ../../img/tube-path.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Before: an edge chain with four points and sharp corners. After: the preview tube with OD 22 mm and 45 mm centreline-radius bends. Cut length 1901.372 mm."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>パイプと曲げ型を入れる</h3>
+        <p>サイドバー（<kbd>N</kbd>）の<strong>パイプ曲げ</strong>（Tube Bend）タブで、外径、肉厚、材料と、加工先が使う曲げ型の <strong>CLR</strong>（中心線の曲げ半径）を入れます。わかれば、クランプ長、端つかみ、機械の最大曲げ角も入れます。</p>
+      </div>
+      <figure>
+        <a href="../../img/tube-ui.jpg"><img src="../../img/tube-ui.jpg" srcset="../../img/tube-ui-800.jpg 800w, ../../img/tube-ui.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Blender screenshot of the Tube Bend sidebar tab: tube size, material, CLR, clamp length, end grip, max bend, spring-back factor, rotation range, flip rotation, reverse direction, self-collision check and export units."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>計算してプレビューする</h3>
+        <p><strong>曲げを計算</strong>（Compute Bends）で、パネルに結果の表と確認が出て、詳しい報告がテキストブロックに書かれます。<strong>プレビューを作る</strong>（Build Preview）は、実際の曲げ半径で閉じたパイプを、角の立った経路の横に作り、曲げごとにラベルを付けるので、実際に機械から出てくる形を確かめられます。</p>
+      </div>
+      <figure>
+        <a href="../../img/tube-lra.jpg"><img src="../../img/tube-lra.jpg" srcset="../../img/tube-lra-800.jpg 800w, ../../img/tube-lra.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="The table leg preview with labels LegA_B1 L675.0 R0.0 A90.0 and LegA_B2 L410.0 R0.0 A90.0, next to its LRA and XYZ tables."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>チェックを読む</h3>
+        <p>結果はエラー、警告、注意に分けて出ます：重なった曲げ、クランプより短い直線部、つかみより短い端の直線部、径に対して小さい CLR、0° や 180° に近い曲げ、機械の上限を超える曲げ、簡易的な自己交差の確認。</p>
+      </div>
+      <figure>
+        <a href="../../img/tube-checks.jpg"><img src="../../img/tube-checks.jpg" srcset="../../img/tube-checks-800.jpg 800w, ../../img/tube-checks.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="A test part with two warnings: straight 2 is 60 mm, shorter than the 80 mm clamp length, and a possible self-collision where the tube passes 8.98 mm from itself."></a>
+        <figcaption>わざと失敗するように作った試験用の部品での、実際の報告の出力。</figcaption>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>書き出す</h3>
+        <p><strong>曲げデータを書き出す</strong>（Export Bend Data）で、<code>name_lra.csv</code>、<code>name_xyz.csv</code>、<code>name_report_en.txt</code>（または <code>_ja.txt</code>）を mm かインチで書き出します。オプション：回転の符号の反転、向きの反転（反対の端から始める）、指令角のスプリングバック係数。</p>
+      </div>
+      <figure>
+        <a href="../../img/tube-cutlength.jpg"><img src="../../img/tube-cutlength.jpg" srcset="../../img/tube-cutlength-800.jpg 800w, ../../img/tube-cutlength.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Cut length breakdown for the table leg: straights 675, 410 and 675 mm and two bend arcs of 70.686 mm, total 1901.372 mm."></a>
+      </figure>
+    </li>
+  </ol>
+</section>
+
+<section id="examples">
+  <h2>実例</h2>
+  <p>どちらの例も、アドオンで実際に書き出したものです。パイプ：外径 22 mm、肉厚 1.5 mm、炭素鋼、CLR 45 mm（CLR/外径 ＝ 2.05）。</p>
+
+  <h3>1. テーブルの脚、同じ平面で 2 か所の曲げ</h3>
+  <p>4 点：(0, 0, 720)、(0, 0, 0)、(500, 0, 0)、(500, 0, 720) mm。90° の曲げが 2 か所。曲げごとに、接線のセットバックは角から円弧の始まりまで戻った距離、円弧は曲げの中にあるパイプの長さです。</p>
+  <div class="formula">セットバック T = CLR · tan(A/2) = 45 × tan 45° = 45.000 mm<br> 円弧 = CLR · A[rad] = 45 × 1.5708 = 70.686 mm<br> 送り 1 = 720 − 45 = 675.000 · 送り 2 = 500 − 45 − 45 = 410.000 · 最後の直線 = 675.000<br> 切断長 = 675 + 70.686 + 410 + 70.686 + 675 = 1901.372 mm</div>
+  <p>角の立った経路の長さは 1940 mm ですが、曲げごとに角を近道するため、パイプは 38.628 mm 短く切ります。書き出した LRA のファイルもまさにこのとおりで、L 675.000 / 410.000、R 0、A 90 の 2 行、675.000 の END の行、そして <code># CUT_LENGTH,1901.372</code> が入っています。</p>
+  <p class="small"><a href="../../samples/LegA_lra.csv" download>LegA_lra.csv</a> · <a href="../../samples/LegA_xyz.csv" download>LegA_xyz.csv</a> · <a href="../../samples/LegA_report_en.txt" download>LegA_report_en.txt</a></p>
+
+  <h3>2. ラウンジチェアの枠、別々の平面で 8 か所の曲げ</h3>
+  <p>10 点、1 本の続いたパイプ。曲げ角は 85.998°〜95.193°、曲げと曲げの間で平面が最大 ±173.429° 回転し、手計算ではたいていここで間違えます。枠は左右対称で、回転も対称な値（−173.429 / +173.429、−88.698 / +88.698）になるので、これが手早い検算になります。</p>
+  <div class="table-scroll narrow">
+    <table>
+      <thead><tr><th>曲げ</th><th class="num">送り L (mm)</th><th class="num">回転 R (°)</th><th class="num">曲げ角 A (°)</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td class="num">385.707</td><td class="num">0.000</td><td class="num">85.998</td></tr>
+        <tr><td>2</td><td class="num">324.784</td><td class="num">−173.429</td><td class="num">90.409</td></tr>
+        <tr><td>3</td><td class="num">347.330</td><td class="num">−1.264</td><td class="num">95.193</td></tr>
+        <tr><td>4</td><td class="num">445.725</td><td class="num">−88.698</td><td class="num">90.000</td></tr>
+        <tr><td>5</td><td class="num">370.000</td><td class="num">0.000</td><td class="num">90.000</td></tr>
+        <tr><td>6</td><td class="num">445.725</td><td class="num">88.698</td><td class="num">95.193</td></tr>
+        <tr><td>7</td><td class="num">347.330</td><td class="num">1.264</td><td class="num">90.409</td></tr>
+        <tr><td>8</td><td class="num">324.784</td><td class="num">173.429</td><td class="num">85.998</td></tr>
+        <tr><td>END</td><td class="num">385.707</td><td class="num">—</td><td class="num">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>切断長は <strong>3945.090 mm</strong>（角の立った経路は 4103.327 mm）、推定の重さは 2.992 kg。自己干渉は見つかりませんでした。</p>
+  <p class="small"><a href="../../samples/ChairFrame_lra.csv" download>ChairFrame_lra.csv</a> · <a href="../../samples/ChairFrame_xyz.csv" download>ChairFrame_xyz.csv</a> · <a href="../../samples/ChairFrame_report_en.txt" download>ChairFrame_report_en.txt</a></p>
+
+  <div class="note">
+    <p>計算部には 33 の単体テストがあり、Windows 11 上の Blender 5.2.6 で 42 段階の動作確認に合格しています。まだ実機のパイプベンダーでは試していません。最初の部品は、試し曲げか機械のシミュレーションで確かめてください。</p>
+  </div>
+</section>
+
+<section id="output">
+  <h2>出力ファイル</h2>
+
+  <h3>値の定義</h3>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>値</th><th>アドオンで使っている定義</th></tr></thead>
+      <tbody>
+        <tr><td>送り L (Y)</td><td>曲げの前の、接点と接点の間の直線の長さ。最初の行はパイプの始端から測ります。最後の <code>END</code> の行は最後の直線部です。</td></tr>
+        <tr><td>回転 R (B)</td><td>前の曲げの面に対するこの曲げの面のねじれを、送りの方向を軸に右手系で測った符号付きの値。最初の曲げは 0。同じ平面で同じ向きに曲がる 2 つの曲げは 0、S 字や Z 字の形は 180。範囲は ±180 か 0〜360。</td></tr>
+        <tr><td>曲げ角 A (C)</td><td>振れ角：パイプの向きが変わる量で、0〜180°。直角のエルボは 90 で、脚どうしがなす角ではありません。</td></tr>
+        <tr><td>CLR</td><td>曲げ型の中心線の曲げ半径。すべての曲げで同じ値を使います。</td></tr>
+        <tr><td>A_COMMAND</td><td>A にスプリングバックの係数を掛けた値。LRA の角度は呼び値のままです。</td></tr>
+        <tr><td>切断長</td><td>直線部の合計と円弧の合計の和。言い換えると、角の立った経路の長さから、曲げごとに 2·T − 円弧 を引いた値。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="file-label"><a href="../../samples/ChairFrame_lra.csv" download>ChairFrame_lra.csv</a></p>
+<pre><code># Tube Bend Exporter LRA (YBC),units=mm,angles=deg,OD=22.000,WALL=1.500,CLR=45.000
+BEND,L_FEED,R_ROTATION,A_BEND,CLR,A_COMMAND
+1,385.707,0.000,85.998,45.000,85.998
+2,324.784,-173.429,90.409,45.000,90.409
+3,347.330,-1.264,95.193,45.000,95.193
+...
+8,324.784,173.429,85.998,45.000,85.998
+END,385.707,0.000,0.000,0.000,0.000
+# CUT_LENGTH,3945.090</code></pre>
+
+  <p class="file-label"><a href="../../samples/ChairFrame_xyz.csv" download>ChairFrame_xyz.csv</a></p>
+<pre><code># Tube Bend Exporter XYZ (intersection points),units=mm
+POINT,X,Y,Z,CLR
+1,-40.000,0.000,820.000,0.000
+2,0.000,70.000,400.000,45.000
+3,10.000,480.000,440.000,45.000
+...
+10,500.000,0.000,820.000,0.000</code></pre>
+  <p>XYZ のファイルには始点、すべての角、終点を載せています。両端では CLR は 0 です。</p>
+
+  <p class="file-label"><a href="../../samples/ChairFrame_report_en.txt" download>ChairFrame_report_en.txt</a> — 抜粋</p>
+<pre><code>Tube: OD 22.000 mm, wall 1.500 mm, CLR 45.000 mm (CLR/OD 2.05), material carbon steel
+bends: 8
+Cut length (developed): 3945.090 mm
+Sharp-corner path length: 4103.327 mm
+Estimated mass: 2.992 kg
+Checks:
+  [NOTE] CLR/OD = 2.05: below the common 3D design guideline; usually fine, confirm with the shop.
+  [NOTE] Cut length assumes the centreline does not stretch. Real tubes may elongate; adjust with the shop's test bend.
+  [NOTE] Rough self-collision check (tube vs. itself, centreline distance &lt; OD): none found.
+  [NOTE] Not checked: collision with the machine, tooling, floor or clamp during bending.</code></pre>
+</section>
+
+<section id="faq" class="faq">
+  <h2>よくある質問</h2>
+
+  <details open>
+    <summary>Blender からパイプベンダー用の LRA や YBC のデータを出すには？</summary>
+    <div class="answer">
+      <p>Blender にはパイプ曲げのデータを出す機能がありません。パイプの中心線を角の立った線としてモデリングし、Tube Bend Exporter でパイプの径と曲げ型の中心線の曲げ半径を入れ、「曲げデータを書き出す」（Export Bend Data）を押します。LRA の CSV（曲げごとの送り・回転・曲げ角）、角の点の XYZ の CSV、切断長が得られます。LRA の値は呼び値です。補正済みのデータ（YBC と呼ばれることが多い）を持つ機械は、スプリングバックと伸びの補正を自分で加えます。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>LRA、YBC、XYZ とは？</summary>
+    <div class="answer">
+      <p>LRA は Length, Rotation, (bend) Angle の略で、曲げごとに、パイプをどれだけ送り、どれだけ回し、どれだけ曲げるかを表します。Advanced Tubular は、LRA を呼び値のデータ、YBC をスプリングバックとねじれを補正したベンダーのデータと説明しています。XYZ は、同じパイプを表す中心線の交点の一覧です。どちらも同じ部品を表していて、機械や加工先によってどちらを好むかが違います。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>曲げパイプの切断長はどう計算する？</summary>
+    <div class="answer">
+      <p>中心線で測った、接点間の直線の長さと、曲げごとの円弧の長さを足します。円弧は CLR × 角度（ラジアン）です（Machine Design では同じことを 0.01745 × 角度（度）× 半径 としています）。CLR 45 mm で 90° 曲げると、円弧は 70.686 mm です。アドオンは中心線が伸びないものとして計算します。実際のパイプは少し伸びることがあるので、加工先の試し曲げで調整してください。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>曲げ半径（CLR）はどの値を入れればよい？</summary>
+    <div class="answer">
+      <p>加工先が実際に使う曲げ型の中心線の曲げ半径です。加工先は持っている金型の半径でしか曲げられないので、モデルを仕上げる前に聞いておきます。一般的な設計の目安は、外径の 3 倍以上の CLR です。アドオンは、CLR/外径 が 2〜3 なら注意を、1〜2 なら警告（芯金が要る可能性が高い）を、1 未満なら警告（特殊な金型）を出し、CLR が径の半分より大きくなければエラーで止まります。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>機械によって回転の符号が逆になるのはなぜ？</summary>
+    <div class="answer">
+      <p>回転をどちら向きに数えるかは機械によって違い、パイプの反対側から見た値を出す機械もあります。アドオンは、送りの方向を軸に右手系で回転を測ります。機械が逆なら「回転を反転」（Flip Rotation）にチェックを入れてください。最初の部品は、必ず試し曲げか機械のシミュレーションで確かめてください。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>なめらかなベジェカーブを経路に使える？</summary>
+    <div class="answer">
+      <p>ベジェカーブも使えますが、読み取るのはアンカーポイントだけで、それを角として扱い、ハンドルは無視します。ポリと NURBS のカーブも同じように制御点を使います。なめらかなカーブや半径が変わるカーブに合わせることはしません。1 つの曲げ型を使うベンダーでは、一定の半径の曲げを直線でつないだ形になるためです。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>曲げごとに違う半径にできる？</summary>
+    <div class="answer">
+      <p>できません。1 つの曲げ型を使う場合と同じく、部品のすべての曲げに 1 つの CLR を使います。複合曲げ、ロール曲げ、半径が変わるカーブには対応していません。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>スプリングバックを補正できる？</summary>
+    <div class="answer">
+      <p>簡単な角度の係数だけです：A_COMMAND = A × 係数。スプリングバック、伸び、ねじれの補正は、材質、肉厚、CLR、機械によって決まるので、機械やその測定ソフトの側で行うものです。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>干渉は確認できる？</summary>
+    <div class="answer">
+      <p>簡易的な自己交差の確認はします（パイプどうし。径より近い中心線の部分を調べ、経路上で隣り合う部分は除く）。機械、曲げ型、床、クランプのことは知らないので、曲げている最中の干渉は確認しません。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>どの Blender のバージョンで使える？</summary>
+    <div class="answer">
+      <p>Windows 11 上の Blender 5.2.6 で試験し、スクリーンショットのために Blender 5.0 にもインストールして使いました。拡張機能のマニフェストでは Blender 4.2 以降を指定していますが、ほかのバージョン、macOS、Linux はまだ試験していません。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>機械専用の形式や DXF で書き出せる？</summary>
+    <div class="answer">
+      <p>まだできません。出力は CSV とテキストだけです。ベンダーのソフトや加工先の多くは LRA や XYZ の表を読み込むか打ち直せますが、先に確認してください。</p>
+    </div>
+  </details>
+</section>
+
+<section id="limits">
+  <h2>制限</h2>
+  <ul>
+    <li>LRA の値は呼び値です。スプリングバック、伸び、ねじれの補正は機械やその測定ソフトの側で行うもので、ここで設定できるのは角度の係数だけです。</li>
+    <li>回転の符号が逆になる機械があります。本番の前に、必ず試し曲げか機械のシミュレーションで確かめてください。</li>
+    <li>部品ごとに曲げ型は 1 つ（すべての曲げで同じ CLR）。1 回の書き出しで経路は 1 本（最初のスプライン）。閉じたループは受け付けないので、開いた形でモデリングし、溶接の位置を書き添えてください。</li>
+    <li>なめらかなカーブには合わせません。制御点かアンカーポイントだけを角として使います。</li>
+    <li>最初の曲げの絶対的な向きは持っていません。部品の最初の回転の向きが必要な機械では、手で設定してください。</li>
+    <li>自己交差の確認は簡易的なものです。機械や金型との干渉は確認しません。</li>
+    <li>Windows 11 上の Blender 5.2.6 で試験しています。ほかの Blender のバージョン、macOS、Linux は試験していません。まだ実機のベンダーでは試していません。</li>
+  </ul>
+</section>
+
+<section id="install">
+  <h2>インストール</h2>
+  <ol>
+    <li>Gumroad の購入確認から zip（<code>tube_bend_exporter-0.1.3.zip</code>）をダウンロードします。展開（解凍）はしません。</li>
+    <li>Blender で <strong>Edit → Preferences → Get Extensions</strong> を開き、右上のメニューから <strong>Install from Disk…</strong> を選んで zip を指定します。</li>
+    <li>3D ビューポートで <kbd>N</kbd> を押し、<strong>パイプ曲げ</strong>（Tube Bend）タブを開きます。</li>
+  </ol>
+  <p>画面と報告は英語と日本語です。mm 単位のシーンを遠くから見ると、ビューのクリップ開始（Clip Start）が小さすぎて、プレビューのパイプにすじが出ることがあります。その場合はパネルに<strong>クリップ開始を直す（このビューだけ）</strong>（Fix Clip Start (this view)）のボタンが出て、今のビューだけを変更できます。</p>
+</section>
+
+<section id="changelog">
+  <h2>バージョンと変更履歴</h2>
+  <dl class="changelog">
+    <dt>0.1.3 — 2026 年 12 月 17 日</dt>
+    <dd>新しい設定「曲げの分割（90°あたり）」を追加しました（既定は 16、以前は 8 で固定）。プレビューを拡大しても角張って見えなくなります。表示だけの設定で、切断長と曲げ表は変わりません。</dd>
+    <dt>0.1.2 — 2026 年 12 月 17 日</dt>
+    <dd>浮動小数点の誤差によるプレビューの不具合を直しました。深度バッファのすじに対して、クリップ開始の案内とワンクリックで直すボタンを加えました。狭いパネルでもラベルを折り返して表示するようにしました。</dd>
+    <dt>0.1.1 — 2026 年 12 月 17 日</dt>
+    <dd>Blender 5.2.6 での最初の試験で見つかった点を直しました：プレビューを既定で閉じたソリッドに（中空は任意に）、曲げのラベルをパイプの子にしないように、ラベルの翻訳と確認のメッセージの折り返し。</dd>
+    <dt>0.1.0 — 2026 年 12 月 17 日</dt>
+    <dd>最初のバージョン：LRA、XYZ、切断長、確認、プレビュー、英語と日本語の報告。</dd>
+  </dl>
+  <p class="updated">最終更新：2026 年 12 月 31 日</p>
+</section>
+
+<section id="buy">
+  <h2>購入</h2>
+  <p>Tube Bend Exporter は Gumroad で買い切りで販売しています。現在の価格とセールの有無はそちらに表示されます。インストール用の zip が届きます。不具合の報告は、購入確認メールへの返信でお寄せください。</p>
+  <div class="actions"><a class="btn" href="https://jinzo31.gumroad.com/l/iowit?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=tube">Gumroad で見る</a></div>
+  <p class="small muted">ライセンス：GPL-3.0-or-later。Blender の Python API を使うアドオンに求められるライセンスです。</p>
+</section>
+
+<section id="sources">
+  <h2>出典</h2>
+  <blockquote>
+    <p>“LRA means Length, Rotation, (Bend) Angle. It is also called ‘bender data.’” … “LRA is considered the nominal (perfect) data, and YBC is considered to as the adjusted bender data.”</p>
+    <cite>— Advanced Tubular「Acronyms for Tube Fabrication」<a href="#src-at">[2]</a></cite>
+  </blockquote>
+  <blockquote>
+    <p>“A good guideline regarding bending die selection is to choose a radius at least three times the tube’s outer diameter.” … “The three-times rule, however, is only a guideline.”</p>
+    <cite>— Machine Design「A quick course in bending tubes」<a href="#src-md">[1]</a></cite>
+  </blockquote>
+  <ol class="sources">
+    <li id="src-md">Machine Design, A quick course in bending tubes. <a href="https://www.machinedesign.com/archive/article/21818735/a-quick-course-in-bending-tubes">https://www.machinedesign.com/archive/article/21818735/a-quick-course-in-bending-tubes</a></li>
+    <li id="src-at">Advanced Tubular, Acronyms for Tube Fabrication. <a href="https://advancedtubular.helpjuice.com/vtube-general-step-and-laser/acronyms-for-tube-fabrication">https://advancedtubular.helpjuice.com/vtube-general-step-and-laser/acronyms-for-tube-fabrication</a></li>
+  </ol>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="../">アドオン一覧</a> · <a href="../sheet-metal-unfold/">Sheet Metal Unfold</a> · <a href="../../privacy/">Privacy</a> · <a href="../../terms/">Terms</a></p>
+    <p><a href="../../privacy/" hreflang="en">プライバシーポリシー</a>と<a href="../../terms/" hreflang="en">利用条件</a>は英語の原文が正です。</p>
+    <p>このページの数値と CSV はすべてアドオン自身の出力です。3D の画像はアドオンのプレビューのパイプをレンダリングしたもので、天板にはプロシージャルの木の材質を使っています。</p>
+    <p>Blender は Blender Foundation の商標です。Jinzo Works は Blender Foundation と提携しておらず、推奨も受けていません。</p>
+  </div>
+</footer>
+
+</body>
+</html>

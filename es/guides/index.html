@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guías: chapa metálica y curvado de tubos desde Blender | Jinzo Works</title>
+<meta name="description" content="Respuestas breves y directas: desplegar chapa metálica en Blender y exportar el desarrollo en DXF, enviarlo a SendCutSend, el margen de doblado con el factor K, y los datos de curvado de tubos (LRA, XYZ) y la longitud de corte.">
+<link rel="canonical" href="https://jinzoworks.github.io/es/guides/">
+<link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/">
+<link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/">
+<link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/">
+<link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/">
+<link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/">
+<link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/">
+<link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Guías: chapa metálica y curvado de tubos desde Blender">
+<meta property="og:description" content="Respuestas directas con ejemplos resueltos que puede comprobar a mano.">
+<meta property="og:url" content="https://jinzoworks.github.io/es/guides/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/og-jinzoworks.png">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+</head>
+<body class="theme-index">
+
+<header class="site-header">
+  <div class="wrap lang-row">
+    <nav class="lang-nav" aria-label="Idioma">
+      <a href="../../guides/" lang="en" hreflang="en">English</a>
+      <a href="../../ja/guides/" lang="ja" hreflang="ja">日本語</a>
+      <a href="../../zh-Hans/guides/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="../../ko/guides/" lang="ko" hreflang="ko">한국어</a>
+      <a href="../../de/guides/" lang="de" hreflang="de">Deutsch</a>
+      <a href="../../fr/guides/" lang="fr" hreflang="fr">Français</a>
+      <a href="../../es/guides/" lang="es" hreflang="es" aria-current="true">Español</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <a class="brand" href="../../es/">Jinzo Works</a>
+    <nav class="site-nav" aria-label="Sitio">
+      <a href="../../es/sheet-metal-unfold/">Sheet Metal Unfold</a>
+      <a href="../../es/tube-bend-exporter/">Tube Bend Exporter</a>
+      <a href="../../es/guides/" aria-current="page">Guías</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">Guías</p>
+  <h1>Chapa metálica y curvado de tubos desde Blender</h1>
+  <p class="lede">Cada guía responde a una pregunta en sus primeras frases y después muestra los pasos y un ejemplo resuelto cuyos números proceden de exportaciones reales de los complementos.</p>
+</section>
+
+<section aria-label="Guides">
+  <dl class="guide-list">
+    <dt><a href="blender-sheet-metal-dxf/">¿Cómo despliego chapa metálica en Blender y exporto el desarrollo en DXF?</a></dt>
+    <dd>Blender no tiene herramientas propias de chapa metálica; el complemento Sheet Metal Unfold construye piezas a base de pestañas y exporta el desarrollo en DXF R12 o en SVG 1:1 con el margen de doblado calculado con el factor K, además de una tabla de doblado en CSV.</dd>
+    <dt><a href="sendcutsend-dxf-from-blender/">¿Cómo envío una pieza de chapa de Blender a SendCutSend en DXF?</a></dt>
+    <dd>Envíe la pieza plana a escala 1:1 con las líneas centrales de doblez, hecha con el factor K y el radio del propio taller, y ordene las capas según sus directrices antes de subirla.</dd>
+    <dt><a href="k-factor-bend-allowance/">¿Cómo se calcula el margen de doblado con el factor K?</a></dt>
+    <dd>BA = θ · (R + K·T). Un doblez de 90° en acero de 1.2 mm con R = 1.2 mm y K = 0.43 tiene BA 2.6955 mm y BD 2.1045 mm.</dd>
+    <dt><a href="tube-bending-data-blender/">¿Cómo obtengo en Blender los datos de curvado de tubo (LRA, XYZ) y la longitud de corte?</a></dt>
+    <dd>Modele la línea central con esquinas vivas; el complemento Tube Bend Exporter escribe en CSV el avance, la rotación y el ángulo de cada curva, y la longitud de corte.</dd></dt>
+  </dl>
+  <p class="updated">Última actualización: 2 de enero de 2027</p>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="../">Todos los complementos</a> · <a href="../sheet-metal-unfold/">Sheet Metal Unfold</a> · <a href="../tube-bend-exporter/">Tube Bend Exporter</a> · <a href="../../privacy/">Privacidad</a> · <a href="../../terms/">Condiciones</a></p>
+    <p>Para la <a href="../../privacy/" hreflang="en">política de privacidad</a> y las <a href="../../terms/" hreflang="en">condiciones de uso</a>, prevalece la versión original en inglés.</p>
+    <p>Blender es una marca registrada de la Blender Foundation. Jinzo Works no está afiliada a la Blender Foundation ni cuenta con su respaldo.</p>
+  </div>
+</footer>
+
+</body>
+</html>

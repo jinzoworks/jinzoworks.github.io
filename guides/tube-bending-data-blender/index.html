@@ -6,6 +6,14 @@
 <title>Tube bending data (LRA, XYZ) and cut length from a Blender model | Jinzo Works</title>
 <meta name="description" content="Model the tube as a centreline with sharp corners. For each bend the bender needs feed, rotation and bend angle (LRA); the cut length is the straights plus CLR × angle per bend. Tube Bend Exporter writes both as CSV from Blender.">
 <link rel="canonical" href="https://jinzoworks.github.io/guides/tube-bending-data-blender/">
+<link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/tube-bending-data-blender/">
+<link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/tube-bending-data-blender/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/tube-bending-data-blender/">
+<link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/tube-bending-data-blender/">
+<link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/tube-bending-data-blender/">
+<link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/tube-bending-data-blender/">
+<link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/tube-bending-data-blender/">
+<link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/tube-bending-data-blender/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Tube bending data (LRA, XYZ) and cut length from a Blender model">
 <meta property="og:description" content="What a fabricator needs for a bent-tube part, how the cut length is calculated, a worked example, and the other ways to get the data.">
@@ -36,6 +44,7 @@
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
+  "inLanguage": "en",
   "mainEntity": [
     {
       "@type": "Question",
@@ -76,13 +85,23 @@
 <body class="theme-tube">
 
 <header class="site-header">
+  <div class="wrap lang-row">
+    <nav class="lang-nav" aria-label="Language">
+      <a href="../../guides/tube-bending-data-blender/" lang="en" hreflang="en" aria-current="true">English</a>
+      <a href="../../ja/guides/tube-bending-data-blender/" lang="ja" hreflang="ja">日本語</a>
+      <a href="../../zh-Hans/guides/tube-bending-data-blender/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="../../ko/guides/tube-bending-data-blender/" lang="ko" hreflang="ko">한국어</a>
+      <a href="../../de/guides/tube-bending-data-blender/" lang="de" hreflang="de">Deutsch</a>
+      <a href="../../fr/guides/tube-bending-data-blender/" lang="fr" hreflang="fr">Français</a>
+      <a href="../../es/guides/tube-bending-data-blender/" lang="es" hreflang="es">Español</a>
+    </nav>
+  </div>
   <div class="wrap">
     <a class="brand" href="../../">Jinzo Works</a>
     <nav class="site-nav" aria-label="Site">
       <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a>
       <a href="../../tube-bend-exporter/">Tube Bend Exporter</a>
-      <a href="../">Guides</a>
-      <a href="../../ja/" lang="ja">日本語</a>
+      <a href="../../guides/">Guides</a>
     </nav>
   </div>
 </header>

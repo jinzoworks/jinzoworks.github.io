@@ -1,14 +1,687 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://jinzoworks.github.io/</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://jinzoworks.github.io/sheet-metal-unfold/</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://jinzoworks.github.io/tube-bend-exporter/</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://jinzoworks.github.io/guides/</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://jinzoworks.github.io/guides/blender-sheet-metal-dxf/</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://jinzoworks.github.io/guides/sendcutsend-dxf-from-blender/</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://jinzoworks.github.io/guides/k-factor-bend-allowance/</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://jinzoworks.github.io/guides/tube-bending-data-blender/</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://jinzoworks.github.io/ja/</loc><lastmod>2027-01-02</lastmod></url>
-  <url><loc>https://jinzoworks.github.io/privacy/</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://jinzoworks.github.io/terms/</loc><lastmod>2026-12-31</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://jinzoworks.github.io/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/ja/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/zh-Hans/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/ko/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/de/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/fr/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/es/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/sheet-metal-unfold/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/sheet-metal-unfold/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/ja/sheet-metal-unfold/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/sheet-metal-unfold/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/zh-Hans/sheet-metal-unfold/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/sheet-metal-unfold/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/ko/sheet-metal-unfold/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/sheet-metal-unfold/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/de/sheet-metal-unfold/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/sheet-metal-unfold/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/fr/sheet-metal-unfold/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/sheet-metal-unfold/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/es/sheet-metal-unfold/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/sheet-metal-unfold/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/sheet-metal-unfold/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/tube-bend-exporter/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/tube-bend-exporter/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/ja/tube-bend-exporter/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/tube-bend-exporter/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/zh-Hans/tube-bend-exporter/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/tube-bend-exporter/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/ko/tube-bend-exporter/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/tube-bend-exporter/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/de/tube-bend-exporter/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/tube-bend-exporter/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/fr/tube-bend-exporter/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/tube-bend-exporter/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/es/tube-bend-exporter/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/tube-bend-exporter/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/tube-bend-exporter/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/guides/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/ja/guides/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/zh-Hans/guides/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/ko/guides/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/de/guides/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/fr/guides/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/es/guides/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/guides/blender-sheet-metal-dxf/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/blender-sheet-metal-dxf/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/ja/guides/blender-sheet-metal-dxf/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/blender-sheet-metal-dxf/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/zh-Hans/guides/blender-sheet-metal-dxf/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/blender-sheet-metal-dxf/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/ko/guides/blender-sheet-metal-dxf/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/blender-sheet-metal-dxf/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/de/guides/blender-sheet-metal-dxf/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/blender-sheet-metal-dxf/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/fr/guides/blender-sheet-metal-dxf/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/blender-sheet-metal-dxf/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/es/guides/blender-sheet-metal-dxf/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/blender-sheet-metal-dxf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/blender-sheet-metal-dxf/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/guides/sendcutsend-dxf-from-blender/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/sendcutsend-dxf-from-blender/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/ja/guides/sendcutsend-dxf-from-blender/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/sendcutsend-dxf-from-blender/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/zh-Hans/guides/sendcutsend-dxf-from-blender/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/sendcutsend-dxf-from-blender/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/ko/guides/sendcutsend-dxf-from-blender/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/sendcutsend-dxf-from-blender/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/de/guides/sendcutsend-dxf-from-blender/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/sendcutsend-dxf-from-blender/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/fr/guides/sendcutsend-dxf-from-blender/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/sendcutsend-dxf-from-blender/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/es/guides/sendcutsend-dxf-from-blender/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/sendcutsend-dxf-from-blender/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/sendcutsend-dxf-from-blender/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/guides/k-factor-bend-allowance/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/k-factor-bend-allowance/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/ja/guides/k-factor-bend-allowance/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/k-factor-bend-allowance/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/zh-Hans/guides/k-factor-bend-allowance/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/k-factor-bend-allowance/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/ko/guides/k-factor-bend-allowance/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/k-factor-bend-allowance/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/de/guides/k-factor-bend-allowance/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/k-factor-bend-allowance/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/fr/guides/k-factor-bend-allowance/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/k-factor-bend-allowance/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/es/guides/k-factor-bend-allowance/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/k-factor-bend-allowance/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/k-factor-bend-allowance/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/guides/tube-bending-data-blender/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/tube-bending-data-blender/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/ja/guides/tube-bending-data-blender/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/tube-bending-data-blender/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/zh-Hans/guides/tube-bending-data-blender/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/tube-bending-data-blender/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/ko/guides/tube-bending-data-blender/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/tube-bending-data-blender/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/de/guides/tube-bending-data-blender/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/tube-bending-data-blender/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/fr/guides/tube-bending-data-blender/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/tube-bending-data-blender/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/es/guides/tube-bending-data-blender/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/tube-bending-data-blender/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/tube-bending-data-blender/"/>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/ja/qa/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/privacy/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://jinzoworks.github.io/terms/</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
 </urlset>

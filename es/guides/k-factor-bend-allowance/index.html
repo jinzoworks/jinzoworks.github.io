@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margen de doblado con el factor K: fórmula, ejemplo resuelto y un complemento de Blender | Jinzo Works</title>
+<meta name="description" content="BA = θ · (R + K·T). Un doblez de 90° en acero de 1.2 mm con R = 1.2 mm y K = 0.43 tiene BA 2.6955 mm y BD 2.1045 mm. Sheet Metal Unfold lo calcula para cada doblez en Blender y escribe una tabla de doblado en CSV.">
+<link rel="canonical" href="https://jinzoworks.github.io/es/guides/k-factor-bend-allowance/">
+<link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/k-factor-bend-allowance/">
+<link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/k-factor-bend-allowance/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/k-factor-bend-allowance/">
+<link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/k-factor-bend-allowance/">
+<link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/k-factor-bend-allowance/">
+<link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/k-factor-bend-allowance/">
+<link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/k-factor-bend-allowance/">
+<link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/k-factor-bend-allowance/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Margen de doblado con el factor K: fórmula, ejemplo resuelto y un complemento de Blender">
+<meta property="og:description" content="Margen de doblado, retroceso exterior y deducción de doblado, con números que puede comprobar, y cómo obtener desde Blender una tabla de doblado para la plegadora.">
+<meta property="og:url" content="https://jinzoworks.github.io/es/guides/k-factor-bend-allowance/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/smu-flat.jpg">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="icon" href="../../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Margen de doblado con el factor K: fórmula, ejemplo resuelto y un complemento de Blender",
+  "description": "BA = θ · (R + K·T). Un doblez de 90° en acero de 1.2 mm con R = 1.2 mm y K = 0.43 tiene BA 2.6955 mm y BD 2.1045 mm. Sheet Metal Unfold lo calcula para cada doblez en Blender y escribe una tabla de doblado en CSV.",
+  "inLanguage": "es",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "url": "https://jinzoworks.github.io/es/guides/k-factor-bend-allowance/",
+  "image": "https://jinzoworks.github.io/img/smu-flat.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Sheet Metal Unfold",
+    "url": "https://jinzoworks.github.io/es/sheet-metal-unfold/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "es",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Hay algún complemento de Blender que calcule el margen de doblado con el factor K?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Sheet Metal Unfold calcula el margen de doblado de cada doblez a partir del espesor, el radio interior y el factor K (de una tabla, un valor fijo o un modo basado en DIN 6935), dispone la pieza plana y la exporta en DXF y SVG con una tabla de doblado en CSV. La versión 1.2.0 se probó en Blender 5.2.6 con Windows 11."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué diferencia hay entre el margen de doblado y la deducción de doblado?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "El margen de doblado es la longitud del eje neutro a lo largo del doblez, BA = θ · (R + K·T). La deducción de doblado es lo que se resta a la suma de las longitudes exteriores de las pestañas, BD = 2 · OSSB − BA con OSSB = tan(θ/2) · (R + T). Para un doblez de 90° con R = 1.5 mm, T = 1.5 mm y K = 0.43: BA = 3.3694 mm, BD = 2.6306 mm."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo creo una tabla de doblado para la plegadora a partir de un modelo de Blender?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Construya la pieza con Sheet Metal Unfold y use Export DXF + Bend Table. Junto al DXF escribe part_bends.csv con una fila por doblez: sentido, ángulo, radio, K, la posición de la línea de doblez y BA, OSSB y BD. No planifica la secuencia de doblado; eso depende de la plegadora y de su utillaje."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿El factor K tiene en cuenta la recuperación elástica?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. K determina la longitud desarrollada. La compensación de la recuperación elástica es un ajuste de la máquina y queda en manos del taller; Sheet Metal Unfold no la modela."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-smu">
+
+<header class="site-header">
+  <div class="wrap lang-row">
+    <nav class="lang-nav" aria-label="Idioma">
+      <a href="../../../guides/k-factor-bend-allowance/" lang="en" hreflang="en">English</a>
+      <a href="../../../ja/guides/k-factor-bend-allowance/" lang="ja" hreflang="ja">日本語</a>
+      <a href="../../../zh-Hans/guides/k-factor-bend-allowance/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="../../../ko/guides/k-factor-bend-allowance/" lang="ko" hreflang="ko">한국어</a>
+      <a href="../../../de/guides/k-factor-bend-allowance/" lang="de" hreflang="de">Deutsch</a>
+      <a href="../../../fr/guides/k-factor-bend-allowance/" lang="fr" hreflang="fr">Français</a>
+      <a href="../../../es/guides/k-factor-bend-allowance/" lang="es" hreflang="es" aria-current="true">Español</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <a class="brand" href="../../../es/">Jinzo Works</a>
+    <nav class="site-nav" aria-label="Sitio">
+      <a href="../../../es/sheet-metal-unfold/">Sheet Metal Unfold</a>
+      <a href="../../../es/tube-bend-exporter/">Tube Bend Exporter</a>
+      <a href="../../../es/guides/">Guías</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">Guía · margen de doblado</p>
+  <h1>¿Cómo se calcula el margen de doblado con el factor K?</h1>
+  <p class="lede">El margen de doblado es la longitud del eje neutro a lo largo del doblez: BA = θ · (R + K·T), con el ángulo de doblado θ en radianes, el radio interior R, el espesor T y el factor K. Para un doblez de 90° en acero dulce de 1.2 mm con R = 1.2 mm y K = 0.43, BA = 2.6955 mm y la deducción de doblado es de 2.1045 mm. En Blender, el complemento Sheet Metal Unfold lo calcula para cada doblez y escribe el margen de doblado, el retroceso exterior y la deducción de doblado de cada doblez en una tabla de doblado en CSV.</p>
+  <ul class="facts">
+    <li><b>Complemento</b> <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a> 1.2.0</li>
+    <li><b>Verificado con</b> el ejemplo publicado por SendCutSend y cálculos a mano</li>
+  </ul>
+</section>
+
+<section id="formulas">
+  <h2>Los tres valores</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Término</th><th>Fórmula</th><th>Significado</th></tr></thead>
+      <tbody>
+        <tr><td>Factor K</td><td><code>K = t / T</code></td><td>Dónde se sitúa el eje neutro (la capa que conserva su longitud), como fracción del espesor medida desde el interior. Normalmente entre 0.3 y 0.5 aproximadamente.</td></tr>
+        <tr><td>Margen de doblado (BA)</td><td><code>BA = θ · (R + K·T)</code></td><td>Material plano que consume el doblez, medido sobre el eje neutro</td></tr>
+        <tr><td>Retroceso exterior (OSSB)</td><td><code>OSSB = tan(θ/2) · (R + T)</code></td><td>Desde la esquina exterior (vértice virtual) hasta donde empieza el doblez</td></tr>
+        <tr><td>Deducción de doblado (BD)</td><td><code>BD = 2 · OSSB − BA</code></td><td>Lo que se resta a las longitudes exteriores de las pestañas para obtener la longitud desarrollada</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Longitud desarrollada con cotas exteriores = suma de las longitudes exteriores − una BD por cada doblez.</p>
+</section>
+
+<section id="examples">
+  <h2>Ejemplos resueltos a partir de exportaciones reales</h2>
+  <h3>Bandeja, acero dulce de 1.2 mm, R = 1.2 mm, K = 0.43</h3>
+  <div class="formula">BA = 1.5708 × (1.2 + 0.43 × 1.2) = 2.6955 mm<br> OSSB = tan 45° × (1.2 + 1.2) = 2.4000 mm<br> BD = 2 × 2.4000 − 2.6955 = 2.1045 mm<br> desarrollo: 40 + 180 + 40 − 2 × 2.1045 = 255.79 mm</div>
+  <p>El DXF exportado mide 255.8 mm en esa dirección, y cada fila de <a href="../../../samples/enclosure_tray_bends.csv" download>enclosure_tray_bends.csv</a> indica BA 2.6955, OSSB 2.4000 y BD 2.1045.</p>
+  <h3>Chasis, acero dulce de 1.5 mm, R = 1.5 mm, K = 0.43, 11 dobleces</h3>
+  <div class="formula">BA = 1.5708 × (1.5 + 0.43 × 1.5) = 3.3694 mm · BD = 2 × 3.0 − 3.3694 = 2.6306 mm<br> de lado a lado: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
+  <p>El desarrollo exportado mide 343.5 × 269.8 mm (<a href="../../../samples/chassis.dxf" download>chassis.dxf</a>, <a href="../../../samples/chassis_bends.csv" download>chassis_bends.csv</a>).</p>
+  <div class="note">
+    <p>Las pruebas unitarias del complemento también verifican el ejemplo publicado por SendCutSend para una pieza de aluminio 5052 con una base de 6 in y dos pestañas de 2 in (T 0.080 in, R 0.050 in, K 0.43): BA 0.1326 in, BD 0.1274 in, longitud desarrollada 9.7452 in <a href="#src-scs">[1]</a>.</p>
+  </div>
+</section>
+
+<section id="k">
+  <h2>Qué factor K usar</h2>
+  <p>El que haya medido su taller, o el que publique el servicio para su material y espesor. Los valores reales dependen de la máquina, la matriz y el lote de material. Si no dispone de ninguno, Sheet Metal Unfold parte de una tabla genérica de plegado al aire (una regla orientativa):</p>
+  <div class="table-scroll narrow">
+    <table>
+      <thead><tr><th>R / T</th><th class="num">Aluminio</th><th class="num">Acero</th><th class="num">Acero inoxidable</th></tr></thead>
+      <tbody>
+        <tr><td>menor que 1</td><td class="num">0.33</td><td class="num">0.38</td><td class="num">0.40</td></tr>
+        <tr><td>de 1 a 3</td><td class="num">0.40</td><td class="num">0.43</td><td class="num">0.45</td></tr>
+        <tr><td>mayor que 3</td><td class="num">0.50</td><td class="num">0.50</td><td class="num">0.50</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Puede sustituirlo por un K fijo o por un ajuste de BA para cada pieza. Se incluye un modo basado en DIN 6935, pero no se ha contrastado con el texto de la norma, que es de pago.</p>
+</section>
+
+<section id="table">
+  <h2>Una tabla de doblado para la plegadora</h2>
+  <p>La tabla de doblado en CSV que Sheet Metal Unfold escribe junto al DXF tiene una fila por doblez: número de doblez, pestaña y borde, sentido (UP o DOWN, visto desde la cara superior), ángulo de doblado, radio interior, espesor, K y su origen, longitud de la pestaña y modo de cotas, la distancia desde el borde de la pestaña y desde la línea tangente de la base hasta la línea central de doblez, la longitud de la línea de doblez, y BA, OSSB y BD. Está en UTF-8 con marca de orden de bytes para que Excel lo abra correctamente, y los nombres de las columnas pueden estar en inglés o en japonés.</p>
+</section>
+
+<section id="faq" class="faq">
+  <h2>Preguntas</h2>
+
+  <details open>
+    <summary>¿Hay algún complemento de Blender que calcule el margen de doblado con el factor K?</summary>
+    <div class="answer">
+      <p>Sí. Sheet Metal Unfold calcula el margen de doblado de cada doblez a partir del espesor, el radio interior y el factor K (de una tabla, un valor fijo o un modo basado en DIN 6935), dispone la pieza plana y la exporta en DXF y SVG con una tabla de doblado en CSV. La versión 1.2.0 se probó en Blender 5.2.6 con Windows 11.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>¿Qué diferencia hay entre el margen de doblado y la deducción de doblado?</summary>
+    <div class="answer">
+      <p>El margen de doblado es la longitud del eje neutro a lo largo del doblez, BA = θ · (R + K·T). La deducción de doblado es lo que se resta a la suma de las longitudes exteriores de las pestañas, BD = 2 · OSSB − BA con OSSB = tan(θ/2) · (R + T). Para un doblez de 90° con R = 1.5 mm, T = 1.5 mm y K = 0.43: BA = 3.3694 mm, BD = 2.6306 mm.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>¿Cómo creo una tabla de doblado para la plegadora a partir de un modelo de Blender?</summary>
+    <div class="answer">
+      <p>Construya la pieza con Sheet Metal Unfold y use Export DXF + Bend Table. Junto al DXF escribe <code>part_bends.csv</code> con una fila por doblez: sentido, ángulo, radio, K, la posición de la línea de doblez y BA, OSSB y BD. No planifica la secuencia de doblado; eso depende de la plegadora y de su utillaje.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>¿El factor K tiene en cuenta la recuperación elástica?</summary>
+    <div class="answer">
+      <p>No. K determina la longitud desarrollada. La compensación de la recuperación elástica es un ajuste de la máquina y queda en manos del taller; Sheet Metal Unfold no la modela.</p>
+    </div>
+  </details>
+</section>
+
+<section id="sources">
+  <h2>Fuentes</h2>
+  <ol class="sources">
+    <li id="src-scs">SendCutSend, guía para calcular el margen de doblado y la deducción de doblado. <a href="https://sendcutsend.com/blog/guide-to-calculating-bend-allowance-and-bend-deduction/">https://sendcutsend.com/blog/guide-to-calculating-bend-allowance-and-bend-deduction/</a></li>
+    <li id="src-wiki">Wikipedia, Bending (metalworking). <a href="https://en.wikipedia.org/wiki/Bending_(metalworking)">https://en.wikipedia.org/wiki/Bending_(metalworking)</a></li>
+  </ol>
+  <div class="actions"><a class="btn" href="../../sheet-metal-unfold/">Sheet Metal Unfold: documentación completa</a> <a class="btn btn-ghost" href="https://jinzo31.gumroad.com/l/lwyvvl?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=guide-k">Ver en Gumroad</a></div>
+  <p class="updated">Última actualización: 2 de enero de 2027</p>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="../../">Todos los complementos</a> · <a href="../">Guías</a> · <a href="../../../privacy/">Privacidad</a> · <a href="../../../terms/">Condiciones</a></p>
+    <p>Para la <a href="../../../privacy/" hreflang="en">política de privacidad</a> y las <a href="../../../terms/" hreflang="en">condiciones de uso</a>, prevalece la versión original en inglés.</p>
+    <p>Todos los números y archivos de esta página proceden de la salida real del complemento.</p>
+    <p>Blender es una marca registrada de la Blender Foundation. Jinzo Works no está afiliada a la Blender Foundation ni cuenta con su respaldo.</p>
+  </div>
+</footer>
+
+</body>
+</html>

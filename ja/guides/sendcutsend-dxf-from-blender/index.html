@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blender で作った板金部品を DXF で SendCutSend に入稿する | Jinzo Works</title>
+<meta name="description" content="送るのは展開図で、曲げた状態のモデルではありません。Sheet Metal Unfold で Blender から曲げの中心線つきの原寸（1:1）の DXF の展開図を出し、SendCutSend の曲げの値に合わせ、アップロードの前に画層を整理する方法。">
+<link rel="canonical" href="https://jinzoworks.github.io/ja/guides/sendcutsend-dxf-from-blender/">
+<link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/sendcutsend-dxf-from-blender/">
+<link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/sendcutsend-dxf-from-blender/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/sendcutsend-dxf-from-blender/">
+<link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/sendcutsend-dxf-from-blender/">
+<link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/sendcutsend-dxf-from-blender/">
+<link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/sendcutsend-dxf-from-blender/">
+<link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/sendcutsend-dxf-from-blender/">
+<link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/sendcutsend-dxf-from-blender/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Blender で作った板金部品を DXF で SendCutSend に入稿する">
+<meta property="og:description" content="原寸（1:1）の展開図、各曲げの中心の曲げ線、加工先の K と曲げ半径、アップロードの前にファイルで変えること。">
+<meta property="og:url" content="https://jinzoworks.github.io/ja/guides/sendcutsend-dxf-from-blender/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/smu-export.jpg">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="icon" href="../../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Blender で作った板金部品を DXF で SendCutSend に入稿する",
+  "description": "送るのは展開図で、曲げた状態のモデルではありません。Sheet Metal Unfold で Blender から曲げの中心線つきの原寸（1:1）の DXF の展開図を出し、SendCutSend の曲げの値に合わせ、アップロードの前に画層を整理する方法。",
+  "inLanguage": "ja",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "url": "https://jinzoworks.github.io/ja/guides/sendcutsend-dxf-from-blender/",
+  "image": "https://jinzoworks.github.io/img/smu-export.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Sheet Metal Unfold",
+    "url": "https://jinzoworks.github.io/ja/sheet-metal-unfold/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ja",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "アップロードするのは曲げた 3D モデル？それとも展開図？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "曲げてほしい部品について、SendCutSend の手引きは、各曲げの中心に曲げ線を入れた展開図の 2D ファイルを求めています。Blender の標準の DXF 書き出しで曲げた状態のメッシュを出しても、展開図にはなりません。Sheet Metal Unfold のようなアドオンで、先に曲げ代を入れて部品を展開します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "SendCutSend に出すとき、K 係数はどの値を使えばよい？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "先方の曲げの計算ツールに載っている、その材料と板厚の値を、先方の内側の曲げ半径と一緒に使います。Sheet Metal Unfold には固定の K として入れます。一般的な K のままだと、展開図が先方のプレスブレーキで曲げた結果と合わないことがあります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ほかのレーザー加工の業者でも同じ？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "考え方は同じです。加工先の K か曲げ控除を使い、閉じた切断の外形と曲げの中心線を入れた原寸（1:1）の展開図を送ります。画層、色、線種の規則は業者ごとに違うので、先方の規則を読んでください。外形だけが必要な業者なら、CUT 以外の画層をすべて削除します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "代わりに SVG で送れる？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sheet Metal Unfold は、展開図を DXF と同じ画層を持つ、mm で原寸（1:1）の SVG でも書き出します。曲げる部品に SVG を受け付けるか、どの色を求めるかは加工サービスによります。SendCutSend の手引きが示しているのは、上の表のとおり、曲げ線についての DXF の規則です。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-smu">
+
+<header class="site-header">
+  <div class="wrap lang-row">
+    <nav class="lang-nav" aria-label="言語">
+      <a href="../../../guides/sendcutsend-dxf-from-blender/" lang="en" hreflang="en">English</a>
+      <a href="../../../ja/guides/sendcutsend-dxf-from-blender/" lang="ja" hreflang="ja" aria-current="true">日本語</a>
+      <a href="../../../zh-Hans/guides/sendcutsend-dxf-from-blender/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="../../../ko/guides/sendcutsend-dxf-from-blender/" lang="ko" hreflang="ko">한국어</a>
+      <a href="../../../de/guides/sendcutsend-dxf-from-blender/" lang="de" hreflang="de">Deutsch</a>
+      <a href="../../../fr/guides/sendcutsend-dxf-from-blender/" lang="fr" hreflang="fr">Français</a>
+      <a href="../../../es/guides/sendcutsend-dxf-from-blender/" lang="es" hreflang="es">Español</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <a class="brand" href="../../../ja/">Jinzo Works</a>
+    <nav class="site-nav" aria-label="サイト">
+      <a href="../../../ja/sheet-metal-unfold/">Sheet Metal Unfold</a>
+      <a href="../../../ja/tube-bend-exporter/">Tube Bend Exporter</a>
+      <a href="../../../ja/guides/">ガイド</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">ガイド · レーザー切断と曲げの加工サービス</p>
+  <h1>Blender で作った板金部品を DXF で SendCutSend に入稿するには？</h1>
+  <p class="lede">送るのは展開図で、曲げた状態のモデルではありません。SendCutSend の曲げ加工の手引きは、原寸（1:1）の展開図の 2D ファイルで、切断線を実線にし、各曲げの中心に破線の曲げ線を入れることを求めています。Sheet Metal Unfold は、その展開図を Blender から mm 単位の DXF R12 で書き出し、曲げの中心線を K 係数から求めた位置に配置します。先に、板厚、内側の曲げ半径、K を、SendCutSend がその材料について載せている値に合わせ、アップロードの前に画層を整理してください。</p>
+  <ul class="facts">
+    <li><b>アドオン</b> <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a> 1.2.0</li>
+    <li><b>手引きを確認した日</b> 2027 年 1 月 2 日</li>
+  </ul>
+</section>
+
+<section id="steps">
+  <h2>手順</h2>
+  <ol>
+    <li><strong>加工サービスが扱っている材料と板厚を選ぶ。</strong>SendCutSend が曲げるのは曲げ加工の表に載っている板厚だけで、曲げ半径の指定には対応していません。その材料と板厚を先方の曲げの計算ツールで調べ、内側の曲げ半径と K 係数を控えます。</li>
+    <li><strong>その値をアドオンに入れる。</strong>「板金」（Sheet Metal）のパネルで板厚と内側の曲げ半径を設定し、K 係数の決め方を「固定値」（Fixed value）にして先方の K を入れます。アドオンの既定の K は一般的な目安の表から取った値で、加工先の値ではありません。</li>
+    <li><strong>部品を作り、チェックを読む。</strong>フランジ、穴、長穴を加え、「展開図を表示」（Show Flat Pattern）を押し、チェックで指摘された点を直します。曲げ角は、加工サービスが曲げられる範囲（先方の手引きでは 5°〜130°）に収めます。</li>
+    <li><strong>書き出す。</strong>「DXF と曲げ表を書き出し」（Export DXF + Bend Table）で、mm で原寸（1:1）の <code>part.dxf</code>（と <code>part.svg</code>）を書き出します。</li>
+    <li><strong>先方の規則に合わせてファイルを整え</strong>（下の表）、mm でアップロードし、展開の寸法を先方の曲げの計算ツールと照らし合わせます。</li>
+  </ol>
+</section>
+
+<section id="match">
+  <h2>先方の手引きが求めることと、アドオンが書き出すもの</h2>
+  <p>2027 年 1 月 2 日に確認した SendCutSend の手引き <a href="#src-scs-bend">[1]</a> <a href="#src-scs-lines">[2]</a> と、Sheet Metal Unfold 1.2 の DXF の比較：</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>先方の手引き</th><th>Sheet Metal Unfold 1.2 DXF</th><th>すること</th></tr></thead>
+      <tbody>
+        <tr><td>原寸（1:1）の展開図、インチか mm</td><td>原寸（1:1）、mm（R12 には単位の設定がない）</td><td>アップロードのときに mm を選ぶ</td></tr>
+        <tr><td>切断線は実線</td><td>外形、穴、長穴は <code>CUT</code> の画層に実線で</td><td>なし</td></tr>
+        <tr><td>各曲げの中心に破線の曲げ線</td><td>曲げの中心線は <code>BEND_UP</code>（破線）と <code>BEND_DOWN</code>（一点鎖線）に</td><td><code>BEND_DOWN</code> の線を破線の線種にする</td></tr>
+        <tr><td>切断線と曲げ線だけ</td><td><code>ETCH</code>（曲げ線の両端のマーク）と <code>TEXT</code>（曲げごとの注記）もある</td><td><code>ETCH</code> と <code>TEXT</code> の画層を削除する</td></tr>
+        <tr><td>すべての図形を同じ画層に</td><td>画層が 5 つ</td><td>残った線を 1 つの画層に移す</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>これらの編集は、DXF を開ける 2D CAD ならどれでもできます。元の書き出しのファイルは残しておいてください。<code>TEXT</code> の曲げの注記と曲げ表の CSV は、注文の確認に引き続き役立ちます。加工業者ごとの設定への対応は、次のバージョンで予定しています（準備中）。</p>
+  <div class="note">
+    <p>アドオンで作ったファイルを SendCutSend の見積もりシステムにアップロードしたことはまだないので、最初の注文は確認のつもりで扱ってください。先方の手引きは変わることがあります。注文の前に最新のページを読んでください。SendCutSend は Jinzo Works と提携しておらず、このアドオンを審査してもいません。</p>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <h2>よくある質問</h2>
+
+  <details open>
+    <summary>アップロードするのは曲げた 3D モデル？それとも展開図？</summary>
+    <div class="answer">
+      <p>曲げてほしい部品について、SendCutSend の手引きは、各曲げの中心に曲げ線を入れた展開図の 2D ファイルを求めています。Blender の標準の DXF 書き出しで曲げた状態のメッシュを出しても、展開図にはなりません。Sheet Metal Unfold のようなアドオンで、先に曲げ代を入れて部品を展開します。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>SendCutSend に出すとき、K 係数はどの値を使えばよい？</summary>
+    <div class="answer">
+      <p>先方の曲げの計算ツールに載っている、その材料と板厚の値を、先方の内側の曲げ半径と一緒に使います。Sheet Metal Unfold には固定の K として入れます。一般的な K のままだと、展開図が先方のプレスブレーキで曲げた結果と合わないことがあります。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>ほかのレーザー加工の業者でも同じ？</summary>
+    <div class="answer">
+      <p>考え方は同じです。加工先の K か曲げ控除を使い、閉じた切断の外形と曲げの中心線を入れた原寸（1:1）の展開図を送ります。画層、色、線種の規則は業者ごとに違うので、先方の規則を読んでください。外形だけが必要な業者なら、<code>CUT</code> 以外の画層をすべて削除します。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>代わりに SVG で送れる？</summary>
+    <div class="answer">
+      <p>Sheet Metal Unfold は、展開図を DXF と同じ画層を持つ、mm で原寸（1:1）の SVG でも書き出します。曲げる部品に SVG を受け付けるか、どの色を求めるかは加工サービスによります。SendCutSend の手引きが示しているのは、上の表のとおり、曲げ線についての DXF の規則です。</p>
+    </div>
+  </details>
+</section>
+
+<section id="sources">
+  <h2>出典</h2>
+  <ol class="sources">
+    <li id="src-scs-bend">SendCutSend、曲げ加工の手引き（2027 年 1 月 2 日に確認）。<a href="https://sendcutsend.com/guidelines/bending/">https://sendcutsend.com/guidelines/bending/</a> — 曲げの計算ツールと表：<a href="https://sendcutsend.com/bending-calculator/">https://sendcutsend.com/bending-calculator/</a></li>
+    <li id="src-scs-lines">SendCutSend、曲げ線が表示されない理由（2027 年 1 月 2 日に確認）。<a href="https://sendcutsend.com/faq/why-arent-my-bend-lines-showing-up">https://sendcutsend.com/faq/why-arent-my-bend-lines-showing-up</a></li>
+  </ol>
+  <div class="actions"><a class="btn" href="../../sheet-metal-unfold/">Sheet Metal Unfold の詳しい説明</a> <a class="btn btn-ghost" href="https://jinzo31.gumroad.com/l/lwyvvl?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=guide-scs">Gumroad で見る</a></div>
+  <p class="updated">最終更新：2027 年 1 月 2 日</p>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="../../">アドオン一覧</a> · <a href="../">ガイド</a> · <a href="../../../privacy/">Privacy</a> · <a href="../../../terms/">Terms</a></p>
+    <p><a href="../../../privacy/" hreflang="en">プライバシーポリシー</a>と<a href="../../../terms/" hreflang="en">利用条件</a>は英語の原文が正です。</p>
+    <p>Blender は Blender Foundation の商標です。Jinzo Works は Blender Foundation とも SendCutSend とも提携しておらず、推奨も受けていません。そのほかの製品名は、それぞれの所有者に帰属します。</p>
+  </div>
+</footer>
+
+</body>
+</html>

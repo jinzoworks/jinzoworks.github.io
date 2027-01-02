@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anleitungen: Blechbearbeitung und Rohrbiegen aus Blender | Jinzo Works</title>
+<meta name="description" content="Kurze, direkte Antworten: Blech in Blender abwickeln und die Abwicklung als DXF exportieren, sie an SendCutSend schicken, die Biegezugabe mit dem K-Faktor berechnen sowie Rohrbiegedaten (LRA, XYZ) und Zuschnittlänge ermitteln.">
+<link rel="canonical" href="https://jinzoworks.github.io/de/guides/">
+<link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/">
+<link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/">
+<link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/">
+<link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/">
+<link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/">
+<link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/">
+<link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Anleitungen: Blechbearbeitung und Rohrbiegen aus Blender">
+<meta property="og:description" content="Direkte Antworten mit Rechenbeispielen, die Sie von Hand nachprüfen können.">
+<meta property="og:url" content="https://jinzoworks.github.io/de/guides/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/og-jinzoworks.png">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+</head>
+<body class="theme-index">
+
+<header class="site-header">
+  <div class="wrap lang-row">
+    <nav class="lang-nav" aria-label="Sprache">
+      <a href="../../guides/" lang="en" hreflang="en">English</a>
+      <a href="../../ja/guides/" lang="ja" hreflang="ja">日本語</a>
+      <a href="../../zh-Hans/guides/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="../../ko/guides/" lang="ko" hreflang="ko">한국어</a>
+      <a href="../../de/guides/" lang="de" hreflang="de" aria-current="true">Deutsch</a>
+      <a href="../../fr/guides/" lang="fr" hreflang="fr">Français</a>
+      <a href="../../es/guides/" lang="es" hreflang="es">Español</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <a class="brand" href="../../de/">Jinzo Works</a>
+    <nav class="site-nav" aria-label="Website">
+      <a href="../../de/sheet-metal-unfold/">Sheet Metal Unfold</a>
+      <a href="../../de/tube-bend-exporter/">Tube Bend Exporter</a>
+      <a href="../../de/guides/" aria-current="page">Anleitungen</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">Anleitungen</p>
+  <h1>Blechbearbeitung und Rohrbiegen aus Blender</h1>
+  <p class="lede">Jede Anleitung beantwortet eine Frage in den ersten Sätzen und zeigt dann die Schritte und ein Rechenbeispiel, dessen Zahlen aus echten Exporten der Add-ons stammen.</p>
+</section>
+
+<section aria-label="Guides">
+  <dl class="guide-list">
+    <dt><a href="blender-sheet-metal-dxf/">Wie wickle ich Blech in Blender ab und exportiere die Abwicklung als DXF?</a></dt>
+    <dd>Blender hat keine eigenen Blechwerkzeuge; das Add-on Sheet Metal Unfold baut Teile aus Grundplatte und Flanschen auf und exportiert eine Abwicklung als DXF R12 oder SVG im Maßstab 1:1 mit Biegezugabe nach K-Faktor, dazu eine Biegetabelle als CSV.</dd>
+    <dt><a href="sendcutsend-dxf-from-blender/">Wie schicke ich ein Blechteil aus Blender als DXF an SendCutSend?</a></dt>
+    <dd>Schicken Sie den ebenen Zuschnitt im Maßstab 1:1 mit Biegemittellinien, erstellt mit dem K-Faktor und Radius des Betriebs, und bereinigen Sie die Layer vor dem Hochladen nach dessen Vorgaben.</dd>
+    <dt><a href="k-factor-bend-allowance/">Wie berechne ich die Biegezugabe mit dem K-Faktor?</a></dt>
+    <dd>BA = θ · (R + K·T). Eine 90°-Biegung in 1.2 mm Stahl mit R = 1.2 mm und K = 0.43 hat BA 2.6955 mm und BD 2.1045 mm.</dd>
+    <dt><a href="tube-bending-data-blender/">Wie bekomme ich Rohrbiegedaten (LRA, XYZ) und die Zuschnittlänge aus Blender?</a></dt>
+    <dd>Modellieren Sie die Mittellinie mit scharfen Ecken; das Add-on Tube Bend Exporter schreibt Vorschub, Drehung und Winkel je Biegung sowie die Zuschnittlänge als CSV.</dd></dt>
+  </dl>
+  <p class="updated">Zuletzt aktualisiert: 2. Januar 2027</p>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="../">Alle Add-ons</a> · <a href="../sheet-metal-unfold/">Sheet Metal Unfold</a> · <a href="../tube-bend-exporter/">Tube Bend Exporter</a> · <a href="../../privacy/">Datenschutz</a> · <a href="../../terms/">Nutzungsbedingungen</a></p>
+    <p>Für die <a href="../../privacy/" hreflang="en">Datenschutzerklärung</a> und die <a href="../../terms/" hreflang="en">Nutzungsbedingungen</a> ist allein die englische Fassung maßgeblich.</p>
+    <p>Blender ist eine Marke der Blender Foundation. Jinzo Works steht in keiner Verbindung zur Blender Foundation und wird von ihr nicht unterstützt.</p>
+  </div>
+</footer>
+
+</body>
+</html>

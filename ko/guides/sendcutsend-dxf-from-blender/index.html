@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blender에서 만든 판금 부품을 DXF로 SendCutSend에 보내기 | Jinzo Works</title>
+<meta name="description" content="굽힌 모델이 아니라 전개도를 보내십시오. Sheet Metal Unfold로 Blender에서 굽힘 중심선이 들어간 1:1 DXF 전개 블랭크를 얻고, SendCutSend의 굽힘 값에 맞추고, 업로드 전에 레이어를 정리하는 방법.">
+<link rel="canonical" href="https://jinzoworks.github.io/ko/guides/sendcutsend-dxf-from-blender/">
+<link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/sendcutsend-dxf-from-blender/">
+<link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/sendcutsend-dxf-from-blender/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/sendcutsend-dxf-from-blender/">
+<link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/sendcutsend-dxf-from-blender/">
+<link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/sendcutsend-dxf-from-blender/">
+<link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/sendcutsend-dxf-from-blender/">
+<link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/sendcutsend-dxf-from-blender/">
+<link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/sendcutsend-dxf-from-blender/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Blender에서 만든 판금 부품을 DXF로 SendCutSend에 보내기">
+<meta property="og:description" content="1:1 전개 블랭크, 각 굽힘 중앙의 굽힘선, 가공 업체의 K와 반경, 그리고 업로드 전에 파일에서 바꿀 것.">
+<meta property="og:url" content="https://jinzoworks.github.io/ko/guides/sendcutsend-dxf-from-blender/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/smu-export.jpg">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="icon" href="../../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Blender에서 만든 판금 부품을 DXF로 SendCutSend에 보내기",
+  "description": "굽힌 모델이 아니라 전개도를 보내십시오. Sheet Metal Unfold로 Blender에서 굽힘 중심선이 들어간 1:1 DXF 전개 블랭크를 얻고, SendCutSend의 굽힘 값에 맞추고, 업로드 전에 레이어를 정리하는 방법.",
+  "inLanguage": "ko",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "url": "https://jinzoworks.github.io/ko/guides/sendcutsend-dxf-from-blender/",
+  "image": "https://jinzoworks.github.io/img/smu-export.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Sheet Metal Unfold",
+    "url": "https://jinzoworks.github.io/ko/sheet-metal-unfold/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ko",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "굽힌 3D 모델과 전개도 중 무엇을 업로드하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "굽힘 가공을 원하는 부품이라면, SendCutSend의 가이드라인은 각 굽힘 중앙에 굽힘선이 있는 전개 블랭크의 2D 파일을 안내합니다. 굽힌 메시를 Blender 자체 기능으로 DXF로 내보내면 전개 블랭크가 되지 않습니다. 먼저 Sheet Metal Unfold 같은 애드온으로 굽힘 여유를 반영해 부품을 전개해야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "SendCutSend에는 어떤 K 계수를 써야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "업체의 굽힘 계산기에 나온 해당 재질·두께의 값을, 업체의 내측 굽힘 반경과 함께 쓰십시오. Sheet Metal Unfold에 고정 K로 입력합니다. 일반적인 K를 쓰면 전개 블랭크가 업체의 프레스 브레이크에서 나오는 결과와 맞지 않을 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "다른 레이저 절단 업체에도 똑같이 적용되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기본 생각은 같습니다. 닫힌 절단 외곽선과 굽힘 중심선이 있는 1:1 전개 블랭크를, 가공 업체의 K나 굽힘 공제로 만들면 됩니다. 레이어, 색상, 선 종류의 규칙은 업체마다 다르니 해당 업체의 규칙을 읽으십시오. 외곽선만 원하는 업체라면 CUT을 제외한 모든 레이어를 삭제하십시오."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "대신 SVG를 보내도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sheet Metal Unfold는 DXF와 같은 레이어 구성으로 밀리미터 단위 1:1 SVG 전개도도 출력합니다. 굽힘 부품에 SVG를 받는지, 어떤 색상을 요구하는지는 업체마다 다릅니다. SendCutSend의 가이드라인은 위 표와 같이 굽힘선에 대한 DXF 규칙을 제시합니다."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-smu">
+
+<header class="site-header">
+  <div class="wrap lang-row">
+    <nav class="lang-nav" aria-label="언어">
+      <a href="../../../guides/sendcutsend-dxf-from-blender/" lang="en" hreflang="en">English</a>
+      <a href="../../../ja/guides/sendcutsend-dxf-from-blender/" lang="ja" hreflang="ja">日本語</a>
+      <a href="../../../zh-Hans/guides/sendcutsend-dxf-from-blender/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="../../../ko/guides/sendcutsend-dxf-from-blender/" lang="ko" hreflang="ko" aria-current="true">한국어</a>
+      <a href="../../../de/guides/sendcutsend-dxf-from-blender/" lang="de" hreflang="de">Deutsch</a>
+      <a href="../../../fr/guides/sendcutsend-dxf-from-blender/" lang="fr" hreflang="fr">Français</a>
+      <a href="../../../es/guides/sendcutsend-dxf-from-blender/" lang="es" hreflang="es">Español</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <a class="brand" href="../../../ko/">Jinzo Works</a>
+    <nav class="site-nav" aria-label="사이트">
+      <a href="../../../ko/sheet-metal-unfold/">Sheet Metal Unfold</a>
+      <a href="../../../ko/tube-bend-exporter/">Tube Bend Exporter</a>
+      <a href="../../../ko/guides/">가이드</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">가이드 · 레이저 절단·굽힘 가공 서비스</p>
+  <h1>Blender에서 만든 판금 부품을 DXF로 SendCutSend에 보내려면 어떻게 하나요?</h1>
+  <p class="lede">굽힌 모델이 아니라 전개도를 보내십시오. SendCutSend의 굽힘 가이드라인은 절단선은 실선으로, 각 굽힘의 중앙에는 파선 굽힘선을 넣은 1:1 전개 블랭크의 2D 파일을 요구합니다. Sheet Metal Unfold는 Blender에서 그 전개 블랭크를 밀리미터 단위의 DXF R12로 쓰며, 굽힘 중심선은 K 계수로 위치를 정합니다. 먼저 두께, 내측 반경, K를 SendCutSend가 해당 재질에 대해 제시하는 값으로 설정하고, 업로드 전에 레이어를 정리하십시오.</p>
+  <ul class="facts">
+    <li><b>애드온</b> <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a> 1.2.0</li>
+    <li><b>가이드라인 확인일</b> 2027년 1월 2일</li>
+  </ul>
+</section>
+
+<section id="steps">
+  <h2>단계별 절차</h2>
+  <ol>
+    <li><strong>업체가 제시하는 재질과 두께를 고릅니다.</strong> SendCutSend는 굽힘 차트에 있는 두께만 굽히며, 사용자 지정 굽힘 반경은 제공하지 않습니다. 굽힘 계산기에서 재질과 두께를 찾아 내측 굽힘 반경과 K 계수를 적어 둡니다.</li>
+    <li><strong>그 값을 애드온에 입력합니다.</strong> Sheet Metal 패널에서 두께와 내측 반경을 설정하고, K 계수 모드를 고정값으로 바꿔 업체의 K를 입력합니다. 애드온의 기본 K는 일반적인 경험치 표에서 가져온 것이며, 가공 업체의 값이 아닙니다.</li>
+    <li><strong>부품을 만들고 검사 결과를 확인합니다.</strong> 플랜지, 구멍, 장공을 추가하고 Show Flat Pattern을 누른 뒤, 검사에서 보고된 문제를 고칩니다. 굽힘 각도는 업체가 굽힐 수 있는 범위(가이드라인상 5°~130°) 안에 둡니다.</li>
+    <li><strong>출력합니다.</strong> Export DXF + Bend Table이 밀리미터 단위 1:1의 <code>part.dxf</code>(및 <code>part.svg</code>)를 씁니다.</li>
+    <li><strong>업체 규칙에 맞게 파일을 정리하고</strong>(아래 표), 밀리미터 단위로 업로드한 뒤, 전개 크기를 업체의 굽힘 계산기와 대조합니다.</li>
+  </ol>
+</section>
+
+<section id="match">
+  <h2>업체 가이드라인의 요구 사항과 애드온의 출력</h2>
+  <p>2027년 1월 2일에 확인한 SendCutSend의 가이드라인 <a href="#src-scs-bend">[1]</a> <a href="#src-scs-lines">[2]</a>과 Sheet Metal Unfold 1.2에서 출력한 DXF의 비교:</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>업체 가이드라인</th><th>Sheet Metal Unfold 1.2 DXF</th><th>해야 할 일</th></tr></thead>
+      <tbody>
+        <tr><td>1:1 전개 블랭크, 인치 또는 밀리미터</td><td>1:1, 밀리미터(R12에는 단위 설정이 없음)</td><td>업로드할 때 밀리미터를 선택</td></tr>
+        <tr><td>절단선은 실선</td><td>외곽선, 구멍, 장공은 <code>CUT</code>에 실선으로</td><td>없음</td></tr>
+        <tr><td>각 굽힘 중앙에 파선 굽힘선</td><td>굽힘 중심선은 <code>BEND_UP</code>(파선)과 <code>BEND_DOWN</code>(일점쇄선)에</td><td><code>BEND_DOWN</code>의 선을 파선 선 종류로 변경</td></tr>
+        <tr><td>절단선과 굽힘선만</td><td><code>ETCH</code>(굽힘선 양 끝의 표시)와 <code>TEXT</code>(굽힘마다 주석)도 있음</td><td><code>ETCH</code>와 <code>TEXT</code> 레이어를 삭제</td></tr>
+        <tr><td>모든 객체를 같은 레이어에</td><td>레이어 5개</td><td>남은 선을 한 레이어로 이동</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>이러한 수정은 DXF를 열 수 있는 어떤 2D CAD 프로그램에서도 할 수 있습니다. 원래 출력 파일은 보관해 두십시오. <code>TEXT</code>의 굽힘 주석과 굽힘 표 CSV는 주문 내용을 확인할 때 여전히 쓸모가 있습니다. 가공 업체별 설정 지원은 다음 버전에 계획되어 있습니다(준비 중).</p>
+  <div class="note">
+    <p>애드온에서 만든 파일을 아직 SendCutSend의 견적 시스템에 올려 본 적이 없으므로, 첫 주문은 확인 과정으로 생각하십시오. 업체의 가이드라인은 바뀔 수 있으니 주문하기 전에 현재 페이지를 읽으십시오. SendCutSend는 Jinzo Works와 제휴 관계가 없으며, 이 애드온을 검토하지 않았습니다.</p>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <h2>질문</h2>
+
+  <details open>
+    <summary>굽힌 3D 모델과 전개도 중 무엇을 업로드하나요?</summary>
+    <div class="answer">
+      <p>굽힘 가공을 원하는 부품이라면, SendCutSend의 가이드라인은 각 굽힘 중앙에 굽힘선이 있는 전개 블랭크의 2D 파일을 안내합니다. 굽힌 메시를 Blender 자체 기능으로 DXF로 내보내면 전개 블랭크가 되지 않습니다. 먼저 Sheet Metal Unfold 같은 애드온으로 굽힘 여유를 반영해 부품을 전개해야 합니다.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>SendCutSend에는 어떤 K 계수를 써야 하나요?</summary>
+    <div class="answer">
+      <p>업체의 굽힘 계산기에 나온 해당 재질·두께의 값을, 업체의 내측 굽힘 반경과 함께 쓰십시오. Sheet Metal Unfold에 고정 K로 입력합니다. 일반적인 K를 쓰면 전개 블랭크가 업체의 프레스 브레이크에서 나오는 결과와 맞지 않을 수 있습니다.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>다른 레이저 절단 업체에도 똑같이 적용되나요?</summary>
+    <div class="answer">
+      <p>기본 생각은 같습니다. 닫힌 절단 외곽선과 굽힘 중심선이 있는 1:1 전개 블랭크를, 가공 업체의 K나 굽힘 공제로 만들면 됩니다. 레이어, 색상, 선 종류의 규칙은 업체마다 다르니 해당 업체의 규칙을 읽으십시오. 외곽선만 원하는 업체라면 <code>CUT</code>을 제외한 모든 레이어를 삭제하십시오.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>대신 SVG를 보내도 되나요?</summary>
+    <div class="answer">
+      <p>Sheet Metal Unfold는 DXF와 같은 레이어 구성으로 밀리미터 단위 1:1 SVG 전개도도 출력합니다. 굽힘 부품에 SVG를 받는지, 어떤 색상을 요구하는지는 업체마다 다릅니다. SendCutSend의 가이드라인은 위 표와 같이 굽힘선에 대한 DXF 규칙을 제시합니다.</p>
+    </div>
+  </details>
+</section>
+
+<section id="sources">
+  <h2>출처</h2>
+  <ol class="sources">
+    <li id="src-scs-bend">SendCutSend, bending guidelines(2027년 1월 2일 확인). <a href="https://sendcutsend.com/guidelines/bending/">https://sendcutsend.com/guidelines/bending/</a> — 굽힘 계산기와 차트: <a href="https://sendcutsend.com/bending-calculator/">https://sendcutsend.com/bending-calculator/</a></li>
+    <li id="src-scs-lines">SendCutSend, why aren't my bend lines showing up(2027년 1월 2일 확인). <a href="https://sendcutsend.com/faq/why-arent-my-bend-lines-showing-up">https://sendcutsend.com/faq/why-arent-my-bend-lines-showing-up</a></li>
+  </ol>
+  <div class="actions"><a class="btn" href="../../sheet-metal-unfold/">Sheet Metal Unfold: 전체 문서</a> <a class="btn btn-ghost" href="https://jinzo31.gumroad.com/l/lwyvvl?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=guide-scs">Gumroad에서 보기</a></div>
+  <p class="updated">최종 업데이트: 2027년 1월 2일</p>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="../../">모든 애드온</a> · <a href="../">가이드</a> · <a href="../../../privacy/">개인정보 처리방침</a> · <a href="../../../terms/">이용 약관</a></p>
+    <p><a href="../../../privacy/" hreflang="en">개인정보 처리방침</a>과 <a href="../../../terms/" hreflang="en">이용 약관</a>은 영어 원문을 기준으로 합니다.</p>
+    <p>Blender는 Blender Foundation의 상표입니다. Jinzo Works는 Blender Foundation 및 SendCutSend와 제휴 관계가 없으며 이들의 보증을 받지 않았습니다. 그 밖의 제품명은 각 소유자의 것입니다.</p>
+  </div>
+</footer>
+
+</body>
+</html>

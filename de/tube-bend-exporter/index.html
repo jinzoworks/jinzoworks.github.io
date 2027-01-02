@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tube Bend Exporter — Blender-Add-on für LRA-/XYZ-Rohrbiegedaten und Zuschnittlänge | Jinzo Works</title>
+<meta name="description" content="Tube Bend Exporter ist ein Blender-Add-on, das die Mittellinie eines gebogenen Rohrs in LRA-Biegedaten (Vorschub, Drehung, Biegewinkel) und XYZ-Biegedaten samt Zuschnittlänge umrechnet und als CSV für eine Rohrbiegemaschine exportiert.">
+<link rel="canonical" href="https://jinzoworks.github.io/de/tube-bend-exporter/">
+<link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/tube-bend-exporter/">
+<link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/tube-bend-exporter/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/tube-bend-exporter/">
+<link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/tube-bend-exporter/">
+<link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/tube-bend-exporter/">
+<link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/tube-bend-exporter/">
+<link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/tube-bend-exporter/">
+<link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/tube-bend-exporter/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tube Bend Exporter — LRA-/XYZ-Rohrbiegedaten aus Blender">
+<meta property="og:description" content="Machen Sie aus der in Blender gezeichneten Mittellinie eines gebogenen Rohrs LRA- und XYZ-Biegedaten und die Zuschnittlänge, als CSV.">
+<meta property="og:url" content="https://jinzoworks.github.io/de/tube-bend-exporter/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/tube-complex.jpg">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Tube Bend Exporter",
+  "description": "Tube Bend Exporter ist ein Blender-Add-on, das die Mittellinie eines gebogenen Rohrs in LRA-Biegedaten (Vorschub, Drehung, Biegewinkel) und XYZ-Biegedaten samt Zuschnittlänge umrechnet und als CSV für eine Rohrbiegemaschine exportiert.",
+  "applicationCategory": "DesignApplication",
+  "applicationSubCategory": "Blender add-on",
+  "operatingSystem": "Windows 11 (getestet). Läuft innerhalb von Blender; macOS und Linux nicht getestet.",
+  "softwareRequirements": "Blender 4.2 oder neuer (getestet mit Blender 5.2.6)",
+  "softwareVersion": "0.1.3",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "url": "https://jinzoworks.github.io/de/tube-bend-exporter/",
+  "image": "https://jinzoworks.github.io/img/tube-complex.jpg",
+  "screenshot": "https://jinzoworks.github.io/img/tube-ui.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "video": {
+    "@id": "https://jinzoworks.github.io/de/tube-bend-exporter/#video"
+  },
+  "inLanguage": "de"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": "https://jinzoworks.github.io/de/tube-bend-exporter/#video",
+  "name": "Gebogenes Rohr in Blender → LRA-/XYZ-Biegedaten als CSV + Zuschnittlänge",
+  "description": "Demo von Tube Bend Exporter: ein Bein mit 2 Biegungen, gezeichnet durch Extrudieren eines einzelnen Vertex, Einstellungen für Rohr und Biegeform (Außendurchmesser 22, Wandstärke 1.5, CLR 45), Compute Bends und die Rohrvorschau, Export als LRA-/XYZ-CSV und Textbericht, die Prüfungen und ein Loungesessel-Rahmen mit 8 Biegungen. Echte Bildschirmaufnahmen des Add-ons in Blender.",
+  "thumbnailUrl": "https://jinzoworks.github.io/img/tube-video.jpg",
+  "uploadDate": "2026-12-31",
+  "duration": "PT2M2S",
+  "url": "https://www.youtube.com/watch?v=bxJGihiFGxM",
+  "embedUrl": "https://www.youtube.com/embed/bxJGihiFGxM",
+  "inLanguage": "en",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "de",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Wie bekomme ich LRA- oder YBC-Daten für eine Rohrbiegemaschine aus Blender?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Blender hat keine eigene Ausgabe für das Rohrbiegen. Modellieren Sie die Mittellinie des Rohrs als Linie mit scharfen Ecken, geben Sie in Tube Bend Exporter den Rohrdurchmesser und den Mittellinienradius der Biegeform ein und klicken Sie auf Export Bend Data. Sie erhalten eine LRA-CSV (Vorschub, Drehung, Biegewinkel je Biegung), eine XYZ-CSV mit den Eckpunkten und die Zuschnittlänge. Die LRA-Werte sind nominell; Maschinen, die einen korrigierten Datensatz führen (oft YBC genannt), wenden ihre eigenen Korrekturen für Rückfederung und Längung an."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was bedeuten LRA, YBC und XYZ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "LRA steht für Length, Rotation, (bend) Angle: für jede Biegung, wie weit das Rohr vorgeschoben, wie weit es gedreht und wie weit es gebogen wird. Advanced Tubular beschreibt LRA als Nenndaten und YBC als die um Rückfederung und Verdrillung korrigierten Maschinendaten. XYZ ist die Liste der Schnittpunkte der Mittellinie, die dasselbe Rohr beschreiben. Beide beschreiben dasselbe Teil; Maschinen und Betriebe bevorzugen das eine oder das andere."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie berechnet man die Zuschnittlänge eines gebogenen Rohrs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Addieren Sie die geraden Längen zwischen den Tangentenpunkten und die Bogenlänge jeder Biegung, gemessen auf der Mittellinie. Jeder Bogen ist CLR × Winkel im Bogenmaß (Machine Design gibt dasselbe als 0.01745 × Winkel in Grad × Radius an). Für eine 90°-Biegung mit CLR 45 mm beträgt der Bogen 70.686 mm. Das Add-on geht davon aus, dass sich die Mittellinie nicht längt; echte Rohre können sich etwas längen, passen Sie daher anhand der Probebiegung des Betriebs an."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Welchen Biegeradius (CLR) sollte ich eingeben?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Den Mittellinienradius der Biegeform, die Ihr Fertigungsbetrieb tatsächlich verwendet. Fragen Sie ihn danach, bevor Sie das Modell fertigstellen, denn ein Betrieb kann nur die Radien biegen, für die er Werkzeuge hat. Eine gängige Konstruktionsregel ist ein CLR von mindestens dem Dreifachen des Außendurchmessers; das Add-on gibt einen Hinweis bei CLR/OD zwischen 2 und 3, warnt zwischen 1 und 2 (wahrscheinlich ist ein Dorn nötig) und unter 1 (Sonderwerkzeug) und bricht mit einem Fehler ab, wenn der CLR nicht größer als der halbe Durchmesser ist."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Warum ist das Vorzeichen der Drehung auf meiner Maschine umgekehrt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Maschinen zählen die Drehung in unterschiedlicher Richtung, und manche geben sie von der anderen Seite des Rohrs aus an. Das Add-on misst die Drehung rechtshändig um die Vorschubrichtung. Arbeitet Ihre Maschine umgekehrt, aktivieren Sie Flip Rotation. Sichern Sie das erste Teil immer mit einer Probebiegung oder der Simulation der Maschine ab."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann ich eine glatte Bézierkurve als Pfad verwenden?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sie können eine Bézierkurve verwenden, gelesen werden aber nur ihre Ankerpunkte, als scharfe Ecken; die Griffe werden ignoriert. Poly- und NURBS-Kurven verwenden ihre Kontrollpunkte auf dieselbe Weise. Glatte Kurven oder Kurven mit veränderlichem Radius werden nicht angenähert, weil eine Biegemaschine mit einer Biegeform Biegungen mit konstantem Radius erzeugt, die durch Geraden verbunden sind."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann jede Biegung einen anderen Radius haben?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Für alle Biegungen eines Teils wird ein einziger CLR verwendet, wie bei einer einzigen Biegeform. Zusammengesetzte Biegungen, Rollbiegen und Kurven mit veränderlichem Radius werden nicht unterstützt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kompensiert es die Rückfederung?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nur mit einem einfachen Winkelfaktor: A_COMMAND = A × Ihr Faktor. Korrekturen für Rückfederung, Längung und Verdrillung hängen von Legierung, Wandstärke, CLR und Maschine ab und gehören in die Maschine oder ihre Messsoftware."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Prüft es auf Kollisionen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Es führt eine grobe Prüfung auf Selbstdurchdringung durch (das Rohr gegen sich selbst: Abschnitte der Mittellinie, die näher als der Durchmesser beieinander liegen, ohne die Nachbarn entlang des Pfads). Maschine, Biegeformen, Boden und Spannbacke kennt es nicht, daher werden Kollisionen während des Biegens nicht geprüft."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mit welchen Blender-Versionen funktioniert es?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Es wurde mit Blender 5.2.6 unter Windows 11 getestet und für einen Screenshot auch in Blender 5.0 installiert und verwendet. Laut Extension-Manifest ist Blender 4.2 oder neuer zulässig, andere Versionen, macOS und Linux wurden aber noch nicht getestet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann es maschinenspezifische Dateien oder DXF schreiben?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Noch nicht. Die Ausgabe ist nur CSV und reiner Text. Die meisten Biegeprogramme und Betriebe können eine LRA- oder XYZ-Tabelle einlesen oder abtippen, klären Sie das aber vorher mit Ihrem Betrieb."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-tube">
+
+<header class="site-header">
+  <div class="wrap lang-row">
+    <nav class="lang-nav" aria-label="Sprache">
+      <a href="../../tube-bend-exporter/" lang="en" hreflang="en">English</a>
+      <a href="../../ja/tube-bend-exporter/" lang="ja" hreflang="ja">日本語</a>
+      <a href="../../zh-Hans/tube-bend-exporter/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="../../ko/tube-bend-exporter/" lang="ko" hreflang="ko">한국어</a>
+      <a href="../../de/tube-bend-exporter/" lang="de" hreflang="de" aria-current="true">Deutsch</a>
+      <a href="../../fr/tube-bend-exporter/" lang="fr" hreflang="fr">Français</a>
+      <a href="../../es/tube-bend-exporter/" lang="es" hreflang="es">Español</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <a class="brand" href="../../de/">Jinzo Works</a>
+    <nav class="site-nav" aria-label="Website">
+      <a href="../../de/sheet-metal-unfold/">Sheet Metal Unfold</a>
+      <a href="../../de/tube-bend-exporter/" aria-current="page">Tube Bend Exporter</a>
+      <a href="../../de/guides/">Anleitungen</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">Blender-Add-on · Version 0.1.3</p>
+  <h1>Tube Bend Exporter</h1>
+  <p class="lede">Tube Bend Exporter ist ein Blender-Add-on, das die Mittellinie eines gebogenen Rohrs in LRA-Biegedaten (Vorschub, Drehung, Biegewinkel) und XYZ-Biegedaten samt Zuschnittlänge umrechnet und als CSV für eine Rohrbiegemaschine exportiert.</p>
+  <ul class="facts">
+    <li><b>Ausgabe</b> LRA-CSV, XYZ-CSV, Textbericht (mm oder Zoll)</li>
+    <li><b>Getestet</b> Blender 5.2.6, Windows 11</li>
+    <li><b>Lizenz</b> GPL-3.0-or-later</li>
+  </ul>
+  <div class="actions"><a class="btn" href="https://jinzo31.gumroad.com/l/iowit?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=tube">Auf Gumroad ansehen</a> <a class="btn btn-ghost" href="#video">Demo ansehen (2:02)</a></div>
+  <figure class="hero-figure">
+    <img src="../../img/tube-complex.jpg" srcset="../../img/tube-complex-800.jpg 800w, ../../img/tube-complex.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1120px" width="1600" height="900" alt="A lounge-chair frame bent from one tube, shown in the Blender viewport with labels B1 to B8 at the bends, next to its LRA table and a cut length of 3945.090 mm.">
+  </figure>
+  <ul class="toc" aria-label="On this page">
+    <li><a href="#video">Demovideo</a></li>
+    <li><a href="#who">Für wen es gedacht ist</a></li>
+    <li><a href="#how">So funktioniert es</a></li>
+    <li><a href="#examples">Rechenbeispiele</a></li>
+    <li><a href="#output">Ausgabedateien</a></li>
+    <li><a href="#faq">Häufige Fragen</a></li>
+    <li><a href="#limits">Einschränkungen</a></li>
+    <li><a href="#install">Installation</a></li>
+    <li><a href="#changelog">Änderungsprotokoll</a></li>
+  </ul>
+</section>
+
+<section id="video">
+  <h2>Demovideo</h2>
+  <div class="video">
+    <a class="video-link" href="https://www.youtube.com/watch?v=bxJGihiFGxM"><img src="../../img/tube-video.jpg" srcset="../../img/tube-video-800.jpg 800w, ../../img/tube-video.jpg 1280w" sizes="(max-width: 900px) 100vw, 640px" width="1280" height="720" loading="lazy" alt="Video-Vorschaubild: ein aus einem einzigen Rohr gebogener Stuhlrahmen in Blender und seine LRA-Tabelle, Zuschnittlänge 3945.090 mm."><span class="play">Auf YouTube ansehen · 2:02</span></a>
+    <div>
+      <p>Echte Bildschirmaufnahmen des Add-ons in Blender, ohne Sprecher. Ein Bein mit zwei Biegungen, die Einstellungen für Rohr und Biegeform, Export als LRA-/XYZ-CSV, die Prüfungen und ein Stuhlrahmen mit 8 Biegungen. Der Biegeablauf am Ende ist unsere eigene Simulation aus dem exportierten LRA, keine echte Maschine.</p>
+      <ol class="chapters">
+        <li><time>0:09</time> Mittellinie zeichnen</li>
+        <li><time>0:22</time> Einstellungen für Rohr und Maschine</li>
+        <li><time>0:30</time> Biegungen berechnen + Vorschau</li>
+        <li><time>0:45</time> LRA-/XYZ-CSV exportieren</li>
+        <li><time>1:04</time> Prüfungen und Warnungen</li>
+        <li><time>1:24</time> Komplexes Beispiel</li>
+        <li><time>1:50</time> Grenzen</li>
+      </ol>
+      <p class="small muted">Öffnet sich auf YouTube. Auf dieser Seite wird nichts von YouTube geladen.</p>
+    </div>
+  </div>
+</section>
+
+<section id="who">
+  <h2>Für wen es gedacht ist</h2>
+  <div class="two-col">
+    <div>
+      <p>Für Designer, die Teile aus gebogenem Rohr in Blender modellieren — Tischbeine, Stuhlrahmen, Handläufe, Display- und Messerahmen — und sie an einen Fertigungsbetrieb mit Rohrbiegemaschine übergeben. Der Betrieb arbeitet mit einer Liste aus geraden Vorschüben, Drehungen zwischen den Biegeebenen und Biegewinkeln (LRA) oder mit den Eckkoordinaten (XYZ), dazu der Länge, auf die das Rohr vor dem Biegen zugeschnitten wird.</p>
+      <p>Diese Zahlen von Hand aus einem 3D-Modell zu ermitteln, ist langwierig und fehleranfällig, sobald die Biegungen nicht mehr in einer Ebene liegen. Dieses Add-on liest die von Ihnen gezeichnete Mittellinie und schreibt die Werte aus.</p>
+    </div>
+    <figure>
+      <a href="../../img/tube-hero.jpg"><img src="../../img/tube-hero-800.jpg" srcset="../../img/tube-hero-800.jpg 800w, ../../img/tube-hero.jpg 1600w" sizes="(max-width: 900px) 100vw, 540px" width="800" height="450" loading="lazy" alt="Render of a small table with an oak top and black legs, each leg bent from one 22 mm tube with two 90 degree bends."></a>
+      <figcaption>Die Tischbeine aus Rechenbeispiel 1, gerendert aus den Vorschaurohren des Add-ons.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="how">
+  <h2>So funktioniert es</h2>
+  <ol class="steps">
+    <li>
+      <div>
+        <h3>Mittellinie zeichnen</h3>
+        <p>Modellieren Sie nur die Mittellinie des Rohrs, mit scharfen Ecken an den Schnittpunkten (nicht abgefast). Entweder ein Mesh mit einer einzigen offenen Kantenkette oder eine Kurve: Poly und NURBS verwenden ihre Kontrollpunkte, Bézier verwendet ihre Ankerpunkte. Die Koordinaten werden im Weltkoordinatensystem gelesen und mit dem Einheitenmaßstab der Szene umgerechnet.</p>
+      </div>
+      <figure>
+        <a href="../../img/tube-path.jpg"><img src="../../img/tube-path.jpg" srcset="../../img/tube-path-800.jpg 800w, ../../img/tube-path.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Before: an edge chain with four points and sharp corners. After: the preview tube with OD 22 mm and 45 mm centreline-radius bends. Cut length 1901.372 mm."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>Rohr und Biegeform eingeben</h3>
+        <p>Geben Sie im Reiter <strong>Tube Bend</strong> der Seitenleiste (<kbd>N</kbd>) Außendurchmesser, Wandstärke und Werkstoff ein sowie den <strong>CLR</strong> (Biegeradius der Mittellinie) der Biegeform, die Ihr Fertigungsbetrieb verwenden wird. Wenn Sie sie kennen, ergänzen Sie die Spannlänge, die Einspannlänge am Rohrende und den maximalen Biegewinkel der Maschine.</p>
+      </div>
+      <figure>
+        <a href="../../img/tube-ui.jpg"><img src="../../img/tube-ui.jpg" srcset="../../img/tube-ui-800.jpg 800w, ../../img/tube-ui.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Blender screenshot of the Tube Bend sidebar tab: tube size, material, CLR, clamp length, end grip, max bend, spring-back factor, rotation range, flip rotation, reverse direction, self-collision check and export units."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>Berechnen und Vorschau</h3>
+        <p><strong>Compute Bends</strong> füllt die Ergebnistabelle und die Prüfungen im Panel und schreibt einen vollständigen Bericht in einen Textblock. <strong>Build Preview</strong> erzeugt neben Ihrem scharfeckigen Pfad ein geschlossenes Rohr mit dem tatsächlichen Biegeradius und beschriftet jede Biegung, sodass Sie die Form sehen, die tatsächlich aus der Maschine kommt.</p>
+      </div>
+      <figure>
+        <a href="../../img/tube-lra.jpg"><img src="../../img/tube-lra.jpg" srcset="../../img/tube-lra-800.jpg 800w, ../../img/tube-lra.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="The table leg preview with labels LegA_B1 L675.0 R0.0 A90.0 and LegA_B2 L410.0 R0.0 A90.0, next to its LRA and XYZ tables."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>Prüfungen lesen</h3>
+        <p>Die Ergebnisse sind in Fehler, Warnungen und Hinweise gegliedert: sich überlappende Biegungen, Geraden kürzer als die Spannlänge, Endgeraden kürzer als die Einspannlänge, ein für den Durchmesser enger CLR, Biegungen nahe 0° oder 180°, Biegungen über dem Maschinenlimit und eine einfache Prüfung auf Selbstdurchdringung.</p>
+      </div>
+      <figure>
+        <a href="../../img/tube-checks.jpg"><img src="../../img/tube-checks.jpg" srcset="../../img/tube-checks-800.jpg 800w, ../../img/tube-checks.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="A test part with two warnings: straight 2 is 60 mm, shorter than the 80 mm clamp length, and a possible self-collision where the tube passes 8.98 mm from itself."></a>
+        <figcaption>Echte Berichtsausgabe für ein Testteil, das absichtlich durchfallen sollte.</figcaption>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>Export</h3>
+        <p><strong>Export Bend Data</strong> schreibt <code>name_lra.csv</code>, <code>name_xyz.csv</code> und <code>name_report_en.txt</code> (oder <code>_ja.txt</code>), in Millimetern oder Zoll. Optionen: Vorzeichen der Drehung umkehren, Richtung umkehren (am anderen Ende beginnen) und ein Rückfederungsfaktor für den Sollwinkel.</p>
+      </div>
+      <figure>
+        <a href="../../img/tube-cutlength.jpg"><img src="../../img/tube-cutlength.jpg" srcset="../../img/tube-cutlength-800.jpg 800w, ../../img/tube-cutlength.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Cut length breakdown for the table leg: straights 675, 410 and 675 mm and two bend arcs of 70.686 mm, total 1901.372 mm."></a>
+      </figure>
+    </li>
+  </ol>
+</section>
+
+<section id="examples">
+  <h2>Rechenbeispiele</h2>
+  <p>Beide Beispiele sind echte Exporte des Add-ons. Rohr: Außendurchmesser 22 mm, Wandstärke 1.5 mm, unlegierter Stahl, CLR 45 mm (CLR/OD = 2.05).</p>
+
+  <h3>1. Tischbein, zwei Biegungen in einer Ebene</h3>
+  <p>Vier Punkte: (0, 0, 720), (0, 0, 0), (500, 0, 0), (500, 0, 720) mm. Zwei 90°-Biegungen. Für jede Biegung ist die Tangentenlänge der Abstand von der Ecke zurück bis zum Beginn des Bogens, und der Bogen ist die Rohrlänge innerhalb der Biegung:</p>
+  <div class="formula">Tangentenlänge T = CLR · tan(A/2) = 45 × tan 45° = 45.000 mm<br> Bogen = CLR · A[rad] = 45 × 1.5708 = 70.686 mm<br> Vorschub 1 = 720 − 45 = 675.000 · Vorschub 2 = 500 − 45 − 45 = 410.000 · letzte Gerade = 675.000<br> Zuschnittlänge = 675 + 70.686 + 410 + 70.686 + 675 = 1901.372 mm</div>
+  <p>Der scharfeckige Pfad ist 1940 mm lang; das Rohr wird 38.628 mm kürzer zugeschnitten, weil jede Biegung die Ecke abkürzt. Genau das steht in der exportierten LRA-Datei: zwei Zeilen mit L 675.000 / 410.000, R 0, A 90, eine END-Zeile mit 675.000 und <code># CUT_LENGTH,1901.372</code>.</p>
+  <p class="small"><a href="../../samples/LegA_lra.csv" download>LegA_lra.csv</a> · <a href="../../samples/LegA_xyz.csv" download>LegA_xyz.csv</a> · <a href="../../samples/LegA_report_en.txt" download>LegA_report_en.txt</a></p>
+
+  <h3>2. Loungesessel-Rahmen, acht Biegungen in verschiedenen Ebenen</h3>
+  <p>Zehn Punkte, ein durchgehendes Rohr. Die Biegewinkel reichen von 85.998° bis 95.193°, und die Ebene dreht sich zwischen den Biegungen um bis zu ±173.429°; genau hier geht die Handrechnung meist schief. Der Rahmen ist symmetrisch, und die Drehungen ergeben sich gespiegelt (−173.429 / +173.429, −88.698 / +88.698), was eine schnelle Plausibilitätsprüfung ist.</p>
+  <div class="table-scroll narrow">
+    <table>
+      <thead><tr><th>Biegung</th><th class="num">Vorschub L (mm)</th><th class="num">Drehung R (°)</th><th class="num">Winkel A (°)</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td class="num">385.707</td><td class="num">0.000</td><td class="num">85.998</td></tr>
+        <tr><td>2</td><td class="num">324.784</td><td class="num">−173.429</td><td class="num">90.409</td></tr>
+        <tr><td>3</td><td class="num">347.330</td><td class="num">−1.264</td><td class="num">95.193</td></tr>
+        <tr><td>4</td><td class="num">445.725</td><td class="num">−88.698</td><td class="num">90.000</td></tr>
+        <tr><td>5</td><td class="num">370.000</td><td class="num">0.000</td><td class="num">90.000</td></tr>
+        <tr><td>6</td><td class="num">445.725</td><td class="num">88.698</td><td class="num">95.193</td></tr>
+        <tr><td>7</td><td class="num">347.330</td><td class="num">1.264</td><td class="num">90.409</td></tr>
+        <tr><td>8</td><td class="num">324.784</td><td class="num">173.429</td><td class="num">85.998</td></tr>
+        <tr><td>END</td><td class="num">385.707</td><td class="num">—</td><td class="num">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Zuschnittlänge <strong>3945.090 mm</strong> gegenüber einem scharfeckigen Pfad von 4103.327 mm; geschätzte Masse 2.992 kg. Keine Selbstkollision gefunden.</p>
+  <p class="small"><a href="../../samples/ChairFrame_lra.csv" download>ChairFrame_lra.csv</a> · <a href="../../samples/ChairFrame_xyz.csv" download>ChairFrame_xyz.csv</a> · <a href="../../samples/ChairFrame_report_en.txt" download>ChairFrame_report_en.txt</a></p>
+
+  <div class="note">
+    <p>Der Rechenkern hat 33 Unit-Tests, und das Add-on hat in Blender 5.2.6 unter Windows 11 einen Smoke-Test mit 42 Schritten bestanden. Auf einer echten Rohrbiegemaschine wurde es noch nicht eingesetzt. Sichern Sie das erste Teil mit einer Probebiegung oder der maschineneigenen Simulation ab.</p>
+  </div>
+</section>
+
+<section id="output">
+  <h2>Ausgabedateien</h2>
+
+  <h3>Konventionen</h3>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Wert</th><th>Definition im Add-on</th></tr></thead>
+      <tbody>
+        <tr><td>Vorschub L (Y)</td><td>Gerade Länge zwischen den Tangentenpunkten vor der Biegung; die erste Zeile wird vom Rohranfang aus gemessen. Die abschließende Zeile <code>END</code> ist die letzte Gerade.</td></tr>
+        <tr><td>Drehung R (B)</td><td>Vorzeichenbehaftete Verdrehung der Ebene dieser Biegung gegenüber der vorherigen, rechtshändig um die Vorschubrichtung. Erste Biegung = 0. Zwei gleichsinnige Biegungen in einer Ebene ergeben 0; eine S- oder Z-Form ergibt 180. Bereich ±180 oder 0–360.</td></tr>
+        <tr><td>Winkel A (C)</td><td>Ablenkwinkel: wie weit sich die Rohrrichtung dreht, 0–180°. Ein rechtwinkliger Bogen hat 90, nicht den eingeschlossenen Winkel zwischen den Schenkeln.</td></tr>
+        <tr><td>CLR</td><td>Biegeradius der Mittellinie der Biegeform, ein Wert für alle Biegungen.</td></tr>
+        <tr><td>A_COMMAND</td><td>A multipliziert mit Ihrem Rückfederungsfaktor. Die LRA-Winkel bleiben nominell.</td></tr>
+        <tr><td>Zuschnittlänge</td><td>Summe der Geraden plus Summe der Bögen; gleichbedeutend: Länge des scharfeckigen Pfads minus 2·T − Bogen für jede Biegung.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="file-label"><a href="../../samples/ChairFrame_lra.csv" download>ChairFrame_lra.csv</a></p>
+<pre><code># Tube Bend Exporter LRA (YBC),units=mm,angles=deg,OD=22.000,WALL=1.500,CLR=45.000
+BEND,L_FEED,R_ROTATION,A_BEND,CLR,A_COMMAND
+1,385.707,0.000,85.998,45.000,85.998
+2,324.784,-173.429,90.409,45.000,90.409
+3,347.330,-1.264,95.193,45.000,95.193
+...
+8,324.784,173.429,85.998,45.000,85.998
+END,385.707,0.000,0.000,0.000,0.000
+# CUT_LENGTH,3945.090</code></pre>
+
+  <p class="file-label"><a href="../../samples/ChairFrame_xyz.csv" download>ChairFrame_xyz.csv</a></p>
+<pre><code># Tube Bend Exporter XYZ (intersection points),units=mm
+POINT,X,Y,Z,CLR
+1,-40.000,0.000,820.000,0.000
+2,0.000,70.000,400.000,45.000
+3,10.000,480.000,440.000,45.000
+...
+10,500.000,0.000,820.000,0.000</code></pre>
+  <p>Die XYZ-Datei listet den Startpunkt, jede Ecke und den Endpunkt; an den beiden Enden ist CLR 0.</p>
+
+  <p class="file-label"><a href="../../samples/ChairFrame_report_en.txt" download>ChairFrame_report_en.txt</a> — Auszug</p>
+<pre><code>Tube: OD 22.000 mm, wall 1.500 mm, CLR 45.000 mm (CLR/OD 2.05), material carbon steel
+bends: 8
+Cut length (developed): 3945.090 mm
+Sharp-corner path length: 4103.327 mm
+Estimated mass: 2.992 kg
+Checks:
+  [NOTE] CLR/OD = 2.05: below the common 3D design guideline; usually fine, confirm with the shop.
+  [NOTE] Cut length assumes the centreline does not stretch. Real tubes may elongate; adjust with the shop's test bend.
+  [NOTE] Rough self-collision check (tube vs. itself, centreline distance &lt; OD): none found.
+  [NOTE] Not checked: collision with the machine, tooling, floor or clamp during bending.</code></pre>
+</section>
+
+<section id="faq" class="faq">
+  <h2>Häufige Fragen</h2>
+
+  <details open>
+    <summary>Wie bekomme ich LRA- oder YBC-Daten für eine Rohrbiegemaschine aus Blender?</summary>
+    <div class="answer">
+      <p>Blender hat keine eigene Ausgabe für das Rohrbiegen. Modellieren Sie die Mittellinie des Rohrs als Linie mit scharfen Ecken, geben Sie in Tube Bend Exporter den Rohrdurchmesser und den Mittellinienradius der Biegeform ein und klicken Sie auf Export Bend Data. Sie erhalten eine LRA-CSV (Vorschub, Drehung, Biegewinkel je Biegung), eine XYZ-CSV mit den Eckpunkten und die Zuschnittlänge. Die LRA-Werte sind nominell; Maschinen, die einen korrigierten Datensatz führen (oft YBC genannt), wenden ihre eigenen Korrekturen für Rückfederung und Längung an.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Was bedeuten LRA, YBC und XYZ?</summary>
+    <div class="answer">
+      <p>LRA steht für Length, Rotation, (bend) Angle: für jede Biegung, wie weit das Rohr vorgeschoben, wie weit es gedreht und wie weit es gebogen wird. Advanced Tubular beschreibt LRA als Nenndaten und YBC als die um Rückfederung und Verdrillung korrigierten Maschinendaten. XYZ ist die Liste der Schnittpunkte der Mittellinie, die dasselbe Rohr beschreiben. Beide beschreiben dasselbe Teil; Maschinen und Betriebe bevorzugen das eine oder das andere.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Wie berechnet man die Zuschnittlänge eines gebogenen Rohrs?</summary>
+    <div class="answer">
+      <p>Addieren Sie die geraden Längen zwischen den Tangentenpunkten und die Bogenlänge jeder Biegung, gemessen auf der Mittellinie. Jeder Bogen ist CLR × Winkel im Bogenmaß (Machine Design gibt dasselbe als 0.01745 × Winkel in Grad × Radius an). Für eine 90°-Biegung mit CLR 45 mm beträgt der Bogen 70.686 mm. Das Add-on geht davon aus, dass sich die Mittellinie nicht längt; echte Rohre können sich etwas längen, passen Sie daher anhand der Probebiegung des Betriebs an.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Welchen Biegeradius (CLR) sollte ich eingeben?</summary>
+    <div class="answer">
+      <p>Den Mittellinienradius der Biegeform, die Ihr Fertigungsbetrieb tatsächlich verwendet. Fragen Sie ihn danach, bevor Sie das Modell fertigstellen, denn ein Betrieb kann nur die Radien biegen, für die er Werkzeuge hat. Eine gängige Konstruktionsregel ist ein CLR von mindestens dem Dreifachen des Außendurchmessers; das Add-on gibt einen Hinweis bei CLR/OD zwischen 2 und 3, warnt zwischen 1 und 2 (wahrscheinlich ist ein Dorn nötig) und unter 1 (Sonderwerkzeug) und bricht mit einem Fehler ab, wenn der CLR nicht größer als der halbe Durchmesser ist.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Warum ist das Vorzeichen der Drehung auf meiner Maschine umgekehrt?</summary>
+    <div class="answer">
+      <p>Maschinen zählen die Drehung in unterschiedlicher Richtung, und manche geben sie von der anderen Seite des Rohrs aus an. Das Add-on misst die Drehung rechtshändig um die Vorschubrichtung. Arbeitet Ihre Maschine umgekehrt, aktivieren Sie Flip Rotation. Sichern Sie das erste Teil immer mit einer Probebiegung oder der Simulation der Maschine ab.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Kann ich eine glatte Bézierkurve als Pfad verwenden?</summary>
+    <div class="answer">
+      <p>Sie können eine Bézierkurve verwenden, gelesen werden aber nur ihre Ankerpunkte, als scharfe Ecken; die Griffe werden ignoriert. Poly- und NURBS-Kurven verwenden ihre Kontrollpunkte auf dieselbe Weise. Glatte Kurven oder Kurven mit veränderlichem Radius werden nicht angenähert, weil eine Biegemaschine mit einer Biegeform Biegungen mit konstantem Radius erzeugt, die durch Geraden verbunden sind.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Kann jede Biegung einen anderen Radius haben?</summary>
+    <div class="answer">
+      <p>Nein. Für alle Biegungen eines Teils wird ein einziger CLR verwendet, wie bei einer einzigen Biegeform. Zusammengesetzte Biegungen, Rollbiegen und Kurven mit veränderlichem Radius werden nicht unterstützt.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Kompensiert es die Rückfederung?</summary>
+    <div class="answer">
+      <p>Nur mit einem einfachen Winkelfaktor: A_COMMAND = A × Ihr Faktor. Korrekturen für Rückfederung, Längung und Verdrillung hängen von Legierung, Wandstärke, CLR und Maschine ab und gehören in die Maschine oder ihre Messsoftware.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Prüft es auf Kollisionen?</summary>
+    <div class="answer">
+      <p>Es führt eine grobe Prüfung auf Selbstdurchdringung durch (das Rohr gegen sich selbst: Abschnitte der Mittellinie, die näher als der Durchmesser beieinander liegen, ohne die Nachbarn entlang des Pfads). Maschine, Biegeformen, Boden und Spannbacke kennt es nicht, daher werden Kollisionen während des Biegens nicht geprüft.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Mit welchen Blender-Versionen funktioniert es?</summary>
+    <div class="answer">
+      <p>Es wurde mit Blender 5.2.6 unter Windows 11 getestet und für einen Screenshot auch in Blender 5.0 installiert und verwendet. Laut Extension-Manifest ist Blender 4.2 oder neuer zulässig, andere Versionen, macOS und Linux wurden aber noch nicht getestet.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Kann es maschinenspezifische Dateien oder DXF schreiben?</summary>
+    <div class="answer">
+      <p>Noch nicht. Die Ausgabe ist nur CSV und reiner Text. Die meisten Biegeprogramme und Betriebe können eine LRA- oder XYZ-Tabelle einlesen oder abtippen, klären Sie das aber vorher mit Ihrem Betrieb.</p>
+    </div>
+  </details>
+</section>
+
+<section id="limits">
+  <h2>Einschränkungen</h2>
+  <ul>
+    <li>LRA-Werte sind nominell. Die Kompensation von Rückfederung, Längung und Verdrillung gehört an die Maschine oder in ihre Messsoftware; hier können Sie nur einen Winkelfaktor einstellen.</li>
+    <li>Auf manchen Maschinen ist das Vorzeichen der Drehung umgekehrt. Prüfen Sie vor der Produktion immer mit einer Probebiegung oder der Simulation der Maschine.</li>
+    <li>Eine Biegeform je Teil (derselbe CLR für alle Biegungen). Ein Pfad je Export (der erste Spline). Geschlossene Schleifen werden abgewiesen; modellieren Sie sie offen und vermerken Sie die Schweißnaht.</li>
+    <li>Glatte Kurven werden nicht angenähert; nur Kontroll- oder Ankerpunkte werden verwendet, als Ecken.</li>
+    <li>Keine absolute Ausrichtung für die erste Biegung; bei Maschinen, die die Anfangslage des Teils um die Rohrachse benötigen, muss sie von Hand eingestellt werden.</li>
+    <li>Die Prüfung auf Selbstdurchdringung ist einfach. Kollisionen mit der Maschine oder den Werkzeugen werden nicht geprüft.</li>
+    <li>Getestet unter Windows 11 mit Blender 5.2.6. Andere Blender-Versionen, macOS und Linux wurden nicht getestet. Auf einer echten Biegemaschine wurde es noch nicht eingesetzt.</li>
+  </ul>
+</section>
+
+<section id="install">
+  <h2>Installation</h2>
+  <ol>
+    <li>Laden Sie die ZIP-Datei (<code>tube_bend_exporter-0.1.3.zip</code>) über Ihre Gumroad-Kaufbestätigung herunter. Entpacken Sie sie nicht.</li>
+    <li>Öffnen Sie in Blender <strong>Edit → Preferences → Get Extensions</strong>, öffnen Sie oben rechts das Menü, wählen Sie <strong>Install from Disk…</strong> und wählen Sie die ZIP-Datei aus.</li>
+    <li>Drücken Sie im 3D Viewport <kbd>N</kbd> und öffnen Sie den Reiter <strong>Tube Bend</strong>.</li>
+  </ol>
+  <p>Oberfläche und Bericht sind auf Englisch und Japanisch. In einer Millimeter-Szene, aus großer Entfernung betrachtet, kann das Vorschaurohr Streifen zeigen, weil Clip Start der Ansicht zu klein ist; das Panel bietet dann die Schaltfläche <strong>Fix Clip Start (this view)</strong> an, die nur die aktuelle Ansicht ändert.</p>
+</section>
+
+<section id="changelog">
+  <h2>Version und Änderungsprotokoll</h2>
+  <dl class="changelog">
+    <dt>0.1.3 — 17. Dezember 2026</dt>
+    <dd>Neue Einstellung „Bend Segments per 90°“ (Standard 16, vorher fest 8), sodass Nahaufnahmen der Vorschau keine Facetten mehr zeigen. Betrifft nur die Vorschau; Zuschnittlänge und Biegetabelle ändern sich nicht.</dd>
+    <dt>0.1.2 — 17. Dezember 2026</dt>
+    <dd>Korrekturen der Vorschau gegen Gleitkomma-Rauschen; Hinweis zu Clip Start und Korrektur per Klick für Streifen durch den Tiefenpuffer; Layout für schmale Panels mit umbrochenen Beschriftungen.</dd>
+    <dt>0.1.1 — 17. Dezember 2026</dt>
+    <dd>Korrekturen aus dem ersten Test in Blender 5.2.6: Die Vorschau ist jetzt standardmäßig ein geschlossener Volumenkörper (hohl ist optional), Biegebeschriftungen sind nicht mehr dem Rohr untergeordnet, übersetzte Beschriftungen und umbrochene Prüfmeldungen.</dd>
+    <dt>0.1.0 — 17. Dezember 2026</dt>
+    <dd>Erste Version: LRA, XYZ, Zuschnittlänge, Prüfungen, Vorschau, Bericht auf Englisch und Japanisch.</dd>
+  </dl>
+  <p class="updated">Zuletzt aktualisiert: 31. Dezember 2026</p>
+</section>
+
+<section id="buy">
+  <h2>Kaufen</h2>
+  <p>Tube Bend Exporter wird auf Gumroad als Einmalkauf verkauft; der aktuelle Preis und eventuelle Rabattaktionen stehen dort. Sie erhalten die installierbare ZIP-Datei. Fehlermeldungen sind als Antwort auf die Kaufbestätigung willkommen.</p>
+  <div class="actions"><a class="btn" href="https://jinzo31.gumroad.com/l/iowit?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=tube">Auf Gumroad ansehen</a></div>
+  <p class="small muted">Lizenz: GPL-3.0-or-later, wie für Blender-Add-ons vorgeschrieben, die dessen Python-API verwenden.</p>
+</section>
+
+<section id="sources">
+  <h2>Quellen</h2>
+  <blockquote>
+    <p>“LRA means Length, Rotation, (Bend) Angle. It is also called ‘bender data.’” … “LRA is considered the nominal (perfect) data, and YBC is considered to as the adjusted bender data.”</p>
+    <cite>— Advanced Tubular, Acronyms for Tube Fabrication <a href="#src-at">[2]</a></cite>
+  </blockquote>
+  <blockquote>
+    <p>“A good guideline regarding bending die selection is to choose a radius at least three times the tube’s outer diameter.” … “The three-times rule, however, is only a guideline.”</p>
+    <cite>— Machine Design, A quick course in bending tubes <a href="#src-md">[1]</a></cite>
+  </blockquote>
+  <ol class="sources">
+    <li id="src-md">Machine Design, A quick course in bending tubes. <a href="https://www.machinedesign.com/archive/article/21818735/a-quick-course-in-bending-tubes">https://www.machinedesign.com/archive/article/21818735/a-quick-course-in-bending-tubes</a></li>
+    <li id="src-at">Advanced Tubular, Acronyms for Tube Fabrication. <a href="https://advancedtubular.helpjuice.com/vtube-general-step-and-laser/acronyms-for-tube-fabrication">https://advancedtubular.helpjuice.com/vtube-general-step-and-laser/acronyms-for-tube-fabrication</a></li>
+  </ol>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="../">Alle Add-ons</a> · <a href="../sheet-metal-unfold/">Sheet Metal Unfold</a> · <a href="../../privacy/">Datenschutz</a> · <a href="../../terms/">Nutzungsbedingungen</a></p>
+    <p>Für die <a href="../../privacy/" hreflang="en">Datenschutzerklärung</a> und die <a href="../../terms/" hreflang="en">Nutzungsbedingungen</a> ist allein die englische Fassung maßgeblich.</p>
+    <p>Alle Zahlen und CSV-Daten auf dieser Seite sind echte Ausgaben des Add-ons. Die 3D-Bilder sind Renderings der Vorschaurohre des Add-ons; die Tischplatte verwendet ein prozedurales Holzmaterial.</p>
+    <p>Blender ist eine Marke der Blender Foundation. Jinzo Works steht in keiner Verbindung zur Blender Foundation und wird von ihr nicht unterstützt.</p>
+  </div>
+</footer>
+
+</body>
+</html>

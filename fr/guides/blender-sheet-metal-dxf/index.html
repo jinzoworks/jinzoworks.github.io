@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comment déplier une tôle dans Blender et exporter le développé en DXF | Jinzo Works</title>
+<meta name="description" content="Blender n&#x27;a pas d&#x27;outils de tôlerie propres. Sheet Metal Unfold est un add-on Blender qui construit des pièces à bords tombés et exporte un développé DXF R12 ou SVG 1:1 calculé avec la longueur développée des plis selon le facteur K, ainsi qu&#x27;un tableau de pliage CSV.">
+<link rel="canonical" href="https://jinzoworks.github.io/fr/guides/blender-sheet-metal-dxf/">
+<link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/blender-sheet-metal-dxf/">
+<link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/blender-sheet-metal-dxf/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/blender-sheet-metal-dxf/">
+<link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/blender-sheet-metal-dxf/">
+<link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/blender-sheet-metal-dxf/">
+<link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/blender-sheet-metal-dxf/">
+<link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/blender-sheet-metal-dxf/">
+<link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/blender-sheet-metal-dxf/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Comment déplier une tôle dans Blender et exporter le développé en DXF">
+<meta property="og:description" content="Les étapes, le contenu du DXF, un exemple détaillé à vérifier à la main, et les autres moyens d&#x27;obtenir un développé.">
+<meta property="og:url" content="https://jinzoworks.github.io/fr/guides/blender-sheet-metal-dxf/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/smu-flat.jpg">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="icon" href="../../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Comment déplier une tôle dans Blender et exporter le développé en DXF",
+  "description": "Blender n'a pas d'outils de tôlerie propres. Sheet Metal Unfold est un add-on Blender qui construit des pièces à bords tombés et exporte un développé DXF R12 ou SVG 1:1 calculé avec la longueur développée des plis selon le facteur K, ainsi qu'un tableau de pliage CSV.",
+  "inLanguage": "fr",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "url": "https://jinzoworks.github.io/fr/guides/blender-sheet-metal-dxf/",
+  "image": "https://jinzoworks.github.io/img/smu-flat.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Sheet Metal Unfold",
+    "url": "https://jinzoworks.github.io/fr/sheet-metal-unfold/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Existe-t-il un add-on Blender qui déplie la tôle et exporte le développé en DXF ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Sheet Metal Unfold, de Jinzo Works, construit des pièces de tôlerie à bords tombés dans Blender et exporte un développé DXF R12 en millimètres calculé avec la longueur développée des plis selon le facteur K, un SVG 1:1 et un tableau de pliage CSV. La version 1.2.0 a été testée sur Blender 5.2.6 sous Windows 11 et est vendue sur Gumroad en achat unique."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Blender peut-il exporter un développé DXF sans add-on ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pas sous forme de flan développé. Exporter un maillage plié en DXF donne ses arêtes, pas la pièce dépliée, et Blender ne connaît pas la longueur développée des plis. Il faut un outil qui déplie la pièce en tenant compte de l'épaisseur, du rayon intérieur et du facteur K, comme Sheet Metal Unfold dans Blender."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-il déplier un maillage que j'ai déjà modélisé, ou un STL ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Il déplie les pièces construites avec ses propres outils de plaque de base et de bord tombé, car c'est seulement dans ce cas qu'il connaît l'épaisseur, le rayon et les faces qui sont des plis. Vous pouvez partir d'une face plane d'un maillage existant avec Plate from Selected Face et y ajouter des bords tombés."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Existe-t-il une alternative moins chère au module tôlerie de Fusion pour les utilisateurs de Blender ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pour les pièces constituées de plaques à bords tombés droits, Sheet Metal Unfold produit le développé, le DXF et le tableau de pliage dans Blender, pour un prix unique sur Gumroad. Cela évite de sortir le modèle de Blender dans le seul but d'obtenir le flan développé."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelles pièces de tôlerie ne gère-t-il pas ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Les fraisurages, taraudages, trous à collerette et persiennes, les trous à cheval sur un pli, les ourlets, les plis à largeur variable, les cônes et pièces de transition, les plis vrillés ou par lissage, et les bords tombés ajoutés latéralement sur d'autres bords tombés. Il ne planifie pas l'ordre de pliage et ne compense pas le retour élastique, et le facteur K par défaut est une règle empirique ; étalonnez-le avec votre atelier."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-smu">
+
+<header class="site-header">
+  <div class="wrap lang-row">
+    <nav class="lang-nav" aria-label="Langue">
+      <a href="../../../guides/blender-sheet-metal-dxf/" lang="en" hreflang="en">English</a>
+      <a href="../../../ja/guides/blender-sheet-metal-dxf/" lang="ja" hreflang="ja">日本語</a>
+      <a href="../../../zh-Hans/guides/blender-sheet-metal-dxf/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="../../../ko/guides/blender-sheet-metal-dxf/" lang="ko" hreflang="ko">한국어</a>
+      <a href="../../../de/guides/blender-sheet-metal-dxf/" lang="de" hreflang="de">Deutsch</a>
+      <a href="../../../fr/guides/blender-sheet-metal-dxf/" lang="fr" hreflang="fr" aria-current="true">Français</a>
+      <a href="../../../es/guides/blender-sheet-metal-dxf/" lang="es" hreflang="es">Español</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <a class="brand" href="../../../fr/">Jinzo Works</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="../../../fr/sheet-metal-unfold/">Sheet Metal Unfold</a>
+      <a href="../../../fr/tube-bend-exporter/">Tube Bend Exporter</a>
+      <a href="../../../fr/guides/">Guides</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">Guide · tôlerie dans Blender</p>
+  <h1>Comment déplier une tôle dans Blender et exporter le développé en DXF ?</h1>
+  <p class="lede">Blender n'a pas d'outils de tôlerie propres : le développé doit donc venir d'un add-on qui connaît l'épaisseur, le rayon de pliage et le facteur K. Sheet Metal Unfold est un add-on Blender qui construit des pièces à bords tombés et exporte le développé en DXF R12 (ou en SVG 1:1) en millimètres, calculé avec la longueur développée des plis selon le facteur K, ainsi qu'un tableau de pliage CSV pour la presse plieuse. Il déplie les pièces construites avec ses propres outils de plaque de base et de bord tombé, pas les maillages importés ni les fichiers STL.</p>
+  <ul class="facts">
+    <li><b>Add-on</b> <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a> 1.2.0</li>
+    <li><b>Sorties</b> DXF R12 (mm), SVG (1:1 mm), tableau de pliage CSV</li>
+    <li><b>Testé</b> Blender 5.2.6, Windows 11</li>
+  </ul>
+</section>
+
+<section id="steps">
+  <h2>Les étapes dans Blender</h2>
+  <ol>
+    <li>Installez l'add-on (Edit → Preferences → Get Extensions → Install from Disk) et ouvrez l'onglet <strong>Sheet Metal</strong> dans la barre latérale de la 3D Viewport (<kbd>N</kbd>).</li>
+    <li>Créez une plaque de base avec <strong>New Rectangle Plate</strong>, ou sélectionnez une face plane d'un maillage existant et utilisez <strong>Plate from Selected Face</strong>. Réglez l'épaisseur, le rayon intérieur de pliage et le matériau ; le matériau fixe un facteur K de départ.</li>
+    <li>Ajoutez des bords tombés sur les arêtes de la base : longueur, angle de pliage, vers le haut ou vers le bas, et dégagement d'angle (rectangulaire, oblong ou aucun). Enchaînez des bords tombés sur d'autres bords tombés pour les retours, les plis en Z et les profils oméga. Ajoutez au besoin des trous ronds et des trous oblongs sur les zones planes.</li>
+    <li>Cliquez sur <strong>Show Flat Pattern</strong>. Chaque pli reçoit sa longueur développée calculée à partir du facteur K, et les axes de pliage sont placés sur le flan.</li>
+    <li>Lisez les contrôles (bords tombés trop courts, rayon trop serré, dégagements manquants, chevauchements dans le développé, bords tombés en collision, trous proches des plis, et si le flan tient dans une tôle de 3×6 ft, 4×8 ft ou 1×2 m), puis cliquez sur <strong>Export DXF + Bend Table</strong>.</li>
+  </ol>
+  <figure>
+    <a href="../../../img/smu-flat.jpg"><img src="../../../img/smu-flat.jpg" srcset="../../../img/smu-flat-800.jpg 800w, ../../../img/smu-flat.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1120px" width="1600" height="900" loading="lazy" alt="A tray flat pattern exported by the add-on, 255.8 by 215.6 mm, with six bend lines labelled UP 90 degrees R1.2 and a table of material, thickness, K-factor 0.43 and bend allowance 2.6955 mm."></a>
+  </figure>
+</section>
+
+<section id="dxf">
+  <h2>Contenu du DXF</h2>
+  <p>Un fichier DXF R12 dessiné en millimètres, vu depuis la face supérieure de la pièce. Le R12 ne contient pas de réglage d'unité : choisissez les millimètres si votre logiciel le demande à l'import. Cinq calques, pour qu'un prestataire de découpe garde ce dont il a besoin :</p>
+  <div class="table-scroll narrow">
+    <table>
+      <thead><tr><th>Calque</th><th>Contenu</th></tr></thead>
+      <tbody>
+        <tr><td><code>CUT</code></td><td>Contour fermé du flan avec dégagements, trous et trous oblongs (continu)</td></tr>
+        <tr><td><code>BEND_UP</code></td><td>Axes des plis orientés vers l'observateur (tireté)</td></tr>
+        <tr><td><code>BEND_DOWN</code></td><td>Axes des plis orientés à l'opposé de l'observateur (trait-point)</td></tr>
+        <tr><td><code>ETCH</code></td><td>Repères de 3 mm aux deux extrémités de chaque ligne de pliage</td></tr>
+        <tr><td><code>TEXT</code></td><td>Une annotation par pli, par exemple <code>B1 UP 90.0deg R1.5 BA3.369</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Les mêmes lignes sont écrites dans <code>part.svg</code> à l'échelle 1:1 en millimètres, et le tableau de pliage <code>part_bends.csv</code> indique pour chaque pli le sens, l'angle, le rayon, le facteur K, la position ainsi que BA, OSSB et BD. Fichiers réels : <a href="../../../samples/enclosure_tray.dxf" download>enclosure_tray.dxf</a>, <a href="../../../samples/enclosure_tray_bends.csv" download>enclosure_tray_bends.csv</a>.</p>
+</section>
+
+<section id="example">
+  <h2>Un exemple détaillé à vérifier à la main</h2>
+  <p>Un bac de boîtier en acier doux de 1.2 mm : base de 180 × 120 mm, quatre parois de 40 mm pliées vers le haut à 90°, un retour de 12 mm sur chaque grand côté, rayon intérieur 1.2 mm, K = 0.43, cotes extérieures.</p>
+  <div class="formula">BA = θ · (R + K·T) = 1.5708 × (1.2 + 0.43 × 1.2) = 2.6955 mm<br> BD = 2 · tan(θ/2) · (R + T) − BA = 4.8000 − 2.6955 = 2.1045 mm<br> développé, petit côté : 40 + 180 + 40 − 2 × 2.1045 = 255.79 mm<br> développé, grand côté : 12 + 40 + 120 + 40 + 12 − 4 × 2.1045 = 215.58 mm</div>
+  <p>Le DXF exporté mesure <strong>255.8 × 215.6 mm</strong>. Pour en savoir plus sur les formules : <a href="../k-factor-bend-allowance/">longueur développée d'un pli avec le facteur K</a>.</p>
+</section>
+
+<section id="faq" class="faq">
+  <h2>Questions</h2>
+
+  <details open>
+    <summary>Existe-t-il un add-on Blender qui déplie la tôle et exporte le développé en DXF ?</summary>
+    <div class="answer">
+      <p>Oui. Sheet Metal Unfold, de Jinzo Works, construit des pièces de tôlerie à bords tombés dans Blender et exporte un développé DXF R12 en millimètres calculé avec la longueur développée des plis selon le facteur K, un SVG 1:1 et un tableau de pliage CSV. La version 1.2.0 a été testée sur Blender 5.2.6 sous Windows 11 et est vendue sur Gumroad en achat unique.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Blender peut-il exporter un développé DXF sans add-on ?</summary>
+    <div class="answer">
+      <p>Pas sous forme de flan développé. Exporter un maillage plié en DXF donne ses arêtes, pas la pièce dépliée, et Blender ne connaît pas la longueur développée des plis. Il faut un outil qui déplie la pièce en tenant compte de l'épaisseur, du rayon intérieur et du facteur K, comme Sheet Metal Unfold dans Blender.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Peut-il déplier un maillage que j'ai déjà modélisé, ou un STL ?</summary>
+    <div class="answer">
+      <p>Non. Il déplie les pièces construites avec ses propres outils de plaque de base et de bord tombé, car c'est seulement dans ce cas qu'il connaît l'épaisseur, le rayon et les faces qui sont des plis. Vous pouvez partir d'une face plane d'un maillage existant avec Plate from Selected Face et y ajouter des bords tombés.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Existe-t-il une alternative moins chère au module tôlerie de Fusion pour les utilisateurs de Blender ?</summary>
+    <div class="answer">
+      <p>Pour les pièces constituées de plaques à bords tombés droits, Sheet Metal Unfold produit le développé, le DXF et le tableau de pliage dans Blender, pour un prix unique sur Gumroad. Cela évite de sortir le modèle de Blender dans le seul but d'obtenir le flan développé.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Quelles pièces de tôlerie ne gère-t-il pas ?</summary>
+    <div class="answer">
+      <p>Les fraisurages, taraudages, trous à collerette et persiennes, les trous à cheval sur un pli, les ourlets, les plis à largeur variable, les cônes et pièces de transition, les plis vrillés ou par lissage, et les bords tombés ajoutés latéralement sur d'autres bords tombés. Il ne planifie pas l'ordre de pliage et ne compense pas le retour élastique, et le facteur K par défaut est une règle empirique ; étalonnez-le avec votre atelier.</p>
+    </div>
+  </details>
+</section>
+
+<section id="more">
+  <div class="actions"><a class="btn" href="../../sheet-metal-unfold/">Sheet Metal Unfold : documentation complète</a> <a class="btn btn-ghost" href="https://jinzo31.gumroad.com/l/lwyvvl?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=guide-dxf">Voir sur Gumroad</a></div>
+  <p class="updated">Dernière mise à jour : 2 janvier 2027</p>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="../../">Tous les add-ons</a> · <a href="../">Guides</a> · <a href="../../../privacy/">Confidentialité</a> · <a href="../../../terms/">Conditions</a></p>
+    <p>Pour la <a href="../../../privacy/" hreflang="en">politique de confidentialité</a> et les <a href="../../../terms/" hreflang="en">conditions d’utilisation</a>, seule la version anglaise fait foi.</p>
+    <p>Toutes les valeurs et tous les fichiers de cette page sont produits par l'add-on lui-même.</p>
+    <p>Blender est une marque déposée de la Blender Foundation. Jinzo Works n'est ni affilié à la Blender Foundation ni approuvé par elle. Les autres noms de produits appartiennent à leurs propriétaires.</p>
+  </div>
+</footer>
+
+</body>
+</html>

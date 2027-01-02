@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tube Bend Exporter — add-on Blender pour les données de cintrage de tube LRA / XYZ et la longueur de débit | Jinzo Works</title>
+<meta name="description" content="Tube Bend Exporter est un add-on Blender qui transforme la ligne d&#x27;axe d&#x27;un tube cintré en données de cintrage LRA (avance, rotation, angle de cintrage) et XYZ, avec la longueur de débit, exportées en CSV pour une cintreuse.">
+<link rel="canonical" href="https://jinzoworks.github.io/fr/tube-bend-exporter/">
+<link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/tube-bend-exporter/">
+<link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/tube-bend-exporter/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/tube-bend-exporter/">
+<link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/tube-bend-exporter/">
+<link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/tube-bend-exporter/">
+<link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/tube-bend-exporter/">
+<link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/tube-bend-exporter/">
+<link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/tube-bend-exporter/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tube Bend Exporter — données de cintrage de tube LRA / XYZ depuis Blender">
+<meta property="og:description" content="Transformez la ligne d&#x27;axe d&#x27;un tube cintré tracée dans Blender en données de cintrage LRA et XYZ et en longueur de débit, au format CSV.">
+<meta property="og:url" content="https://jinzoworks.github.io/fr/tube-bend-exporter/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/tube-complex.jpg">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Tube Bend Exporter",
+  "description": "Tube Bend Exporter est un add-on Blender qui transforme la ligne d'axe d'un tube cintré en données de cintrage LRA (avance, rotation, angle de cintrage) et XYZ, avec la longueur de débit, exportées en CSV pour une cintreuse.",
+  "applicationCategory": "DesignApplication",
+  "applicationSubCategory": "Blender add-on",
+  "operatingSystem": "Windows 11 (testé). Fonctionne dans Blender ; macOS et Linux non testés.",
+  "softwareRequirements": "Blender 4.2 ou ultérieur (testé sur Blender 5.2.6)",
+  "softwareVersion": "0.1.3",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "url": "https://jinzoworks.github.io/fr/tube-bend-exporter/",
+  "image": "https://jinzoworks.github.io/img/tube-complex.jpg",
+  "screenshot": "https://jinzoworks.github.io/img/tube-ui.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "video": {
+    "@id": "https://jinzoworks.github.io/fr/tube-bend-exporter/#video"
+  },
+  "inLanguage": "fr"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": "https://jinzoworks.github.io/fr/tube-bend-exporter/#video",
+  "name": "Tube cintré dans Blender → CSV de données de cintrage LRA / XYZ + longueur de débit",
+  "description": "Démonstration de Tube Bend Exporter : un pied à 2 cintrages tracé en extrudant un sommet, les réglages du tube et du galet de cintrage (OD 22, paroi 1.5, CLR 45), Compute Bends et l'aperçu du tube, l'export en CSV LRA / XYZ et un rapport texte, les contrôles, et un cadre de chaise longue à 8 cintrages. Captures d'écran réelles de l'add-on dans Blender.",
+  "thumbnailUrl": "https://jinzoworks.github.io/img/tube-video.jpg",
+  "uploadDate": "2026-12-31",
+  "duration": "PT2M2S",
+  "url": "https://www.youtube.com/watch?v=bxJGihiFGxM",
+  "embedUrl": "https://www.youtube.com/embed/bxJGihiFGxM",
+  "inLanguage": "en",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Comment obtenir des données LRA ou YBC pour une cintreuse depuis Blender ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Blender ne produit pas lui-même de données de cintrage de tube. Modélisez la ligne d'axe du tube comme une ligne à angles vifs, saisissez le diamètre du tube et le rayon de cintrage à l'axe du galet dans Tube Bend Exporter, puis cliquez sur Export Bend Data. Vous obtenez un CSV LRA (avance, rotation, angle de cintrage pour chaque cintrage), un CSV XYZ des sommets et la longueur de débit. Les valeurs LRA sont nominales ; les machines qui tiennent un jeu de valeurs corrigées (souvent appelé YBC) appliquent leurs propres corrections de retour élastique et d'allongement."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Que signifient LRA, YBC et XYZ ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "LRA signifie Length, Rotation, (bend) Angle : pour chaque cintrage, de combien faire avancer le tube, de combien le faire tourner et de combien le cintrer. Advanced Tubular décrit le LRA comme des données nominales et le YBC comme les données de la cintreuse corrigées du retour élastique et de la torsion. XYZ est la liste des points d'intersection de la ligne d'axe qui définissent le même tube. Les deux décrivent la même pièce ; les machines et les ateliers préfèrent l'un ou l'autre."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment calcule-t-on la longueur de débit d'un tube cintré ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Additionnez les longueurs droites entre points de tangence et la longueur d'arc de chaque cintrage, mesurées sur la ligne d'axe. Chaque arc vaut CLR × angle en radians (Machine Design donne la même chose sous la forme 0.01745 × angle en degrés × rayon). Pour un cintrage à 90° avec un CLR de 45 mm, l'arc mesure 70.686 mm. L'add-on suppose que la ligne d'axe ne s'allonge pas ; les tubes réels peuvent s'allonger légèrement : ajustez donc d'après le cintrage d'essai de l'atelier."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quel rayon de cintrage (CLR) saisir ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Le rayon de cintrage à l'axe du galet que votre atelier utilisera réellement. Demandez-le-lui avant de finaliser le modèle, car un atelier ne peut cintrer que les rayons pour lesquels il a l'outillage. Une règle de conception courante veut un CLR d'au moins trois fois le diamètre extérieur ; l'add-on ajoute une remarque quand CLR/OD est entre 2 et 3, un avertissement entre 1 et 2 (un mandrin sera probablement nécessaire) et en dessous de 1 (outillage spécial), et s'arrête sur une erreur quand le CLR n'est pas supérieur à la moitié du diamètre."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pourquoi le signe de la rotation est-il inversé sur ma machine ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Les machines ne comptent pas toutes la rotation dans le même sens, et certaines l'indiquent depuis l'autre côté du tube. L'add-on mesure la rotation selon la règle de la main droite autour de la direction d'avance. Si votre machine fait l'inverse, cochez Flip Rotation. Validez toujours la première pièce par un cintrage d'essai ou par la simulation de la machine."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puis-je utiliser une courbe de Bézier lisse comme tracé ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vous pouvez utiliser une courbe de Bézier, mais seuls ses points d'ancrage sont lus, comme des angles vifs ; les poignées sont ignorées. Les courbes Poly et NURBS utilisent leurs points de contrôle de la même façon. Les courbes lisses ou à rayon variable ne sont pas approximées, car une cintreuse avec un seul galet produit des cintrages à rayon constant reliés par des droites."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Chaque cintrage peut-il avoir un rayon différent ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Un seul CLR est utilisé pour tous les cintrages d'une pièce, comme avec un seul galet. Les cintrages composés, le cintrage par roulage et les courbes à rayon variable ne sont pas pris en charge."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Compense-t-il le retour élastique ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Seulement par un simple facteur d'angle : A_COMMAND = A × votre facteur. Les corrections de retour élastique, d'allongement et de torsion dépendent de l'alliage, de la paroi, du CLR et de la machine, et relèvent de la machine ou de son logiciel de mesure."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Vérifie-t-il les collisions ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Il effectue un test sommaire d'auto-intersection (le tube contre lui-même : segments de ligne d'axe plus proches que le diamètre, en ignorant les voisins le long du tracé). Il ne connaît ni la machine, ni les galets, ni le sol, ni le mors : les collisions pendant le cintrage ne sont donc pas vérifiées."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Avec quelles versions de Blender fonctionne-t-il ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Il a été testé sur Blender 5.2.6 sous Windows 11, et a aussi été installé et utilisé sur Blender 5.0 pour une capture d'écran. Le manifeste d'extension autorise Blender 4.2 et versions ultérieures, mais les autres versions, macOS et Linux n'ont pas encore été testés."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-il écrire des fichiers spécifiques à une machine ou du DXF ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pas encore. La sortie est uniquement en CSV et en texte brut. La plupart des logiciels de cintreuse et des ateliers peuvent lire ou ressaisir un tableau LRA ou XYZ, mais vérifiez d'abord avec le vôtre."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-tube">
+
+<header class="site-header">
+  <div class="wrap lang-row">
+    <nav class="lang-nav" aria-label="Langue">
+      <a href="../../tube-bend-exporter/" lang="en" hreflang="en">English</a>
+      <a href="../../ja/tube-bend-exporter/" lang="ja" hreflang="ja">日本語</a>
+      <a href="../../zh-Hans/tube-bend-exporter/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="../../ko/tube-bend-exporter/" lang="ko" hreflang="ko">한국어</a>
+      <a href="../../de/tube-bend-exporter/" lang="de" hreflang="de">Deutsch</a>
+      <a href="../../fr/tube-bend-exporter/" lang="fr" hreflang="fr" aria-current="true">Français</a>
+      <a href="../../es/tube-bend-exporter/" lang="es" hreflang="es">Español</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <a class="brand" href="../../fr/">Jinzo Works</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="../../fr/sheet-metal-unfold/">Sheet Metal Unfold</a>
+      <a href="../../fr/tube-bend-exporter/" aria-current="page">Tube Bend Exporter</a>
+      <a href="../../fr/guides/">Guides</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">Add-on Blender · version 0.1.3</p>
+  <h1>Tube Bend Exporter</h1>
+  <p class="lede">Tube Bend Exporter est un add-on Blender qui transforme la ligne d'axe d'un tube cintré en données de cintrage LRA (avance, rotation, angle de cintrage) et XYZ, avec la longueur de débit, exportées en CSV pour une cintreuse.</p>
+  <ul class="facts">
+    <li><b>Sorties</b> CSV LRA, CSV XYZ, rapport texte (mm ou pouces)</li>
+    <li><b>Testé</b> Blender 5.2.6, Windows 11</li>
+    <li><b>Licence</b> GPL-3.0-or-later</li>
+  </ul>
+  <div class="actions"><a class="btn" href="https://jinzo31.gumroad.com/l/iowit?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=tube">Voir sur Gumroad</a> <a class="btn btn-ghost" href="#video">Regarder la démo (2:02)</a></div>
+  <figure class="hero-figure">
+    <img src="../../img/tube-complex.jpg" srcset="../../img/tube-complex-800.jpg 800w, ../../img/tube-complex.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1120px" width="1600" height="900" alt="A lounge-chair frame bent from one tube, shown in the Blender viewport with labels B1 to B8 at the bends, next to its LRA table and a cut length of 3945.090 mm.">
+  </figure>
+  <ul class="toc" aria-label="On this page">
+    <li><a href="#video">Vidéo de démonstration</a></li>
+    <li><a href="#who">À qui s'adresse-t-il</a></li>
+    <li><a href="#how">Fonctionnement</a></li>
+    <li><a href="#examples">Exemples détaillés</a></li>
+    <li><a href="#output">Fichiers produits</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#limits">Limites</a></li>
+    <li><a href="#install">Installation</a></li>
+    <li><a href="#changelog">Historique des versions</a></li>
+  </ul>
+</section>
+
+<section id="video">
+  <h2>Vidéo de démonstration</h2>
+  <div class="video">
+    <a class="video-link" href="https://www.youtube.com/watch?v=bxJGihiFGxM"><img src="../../img/tube-video.jpg" srcset="../../img/tube-video-800.jpg 800w, ../../img/tube-video.jpg 1280w" sizes="(max-width: 900px) 100vw, 640px" width="1280" height="720" loading="lazy" alt="Miniature de la vidéo : un cadre de chaise cintré dans un seul tube dans Blender et son tableau LRA, longueur de débit 3945.090 mm."><span class="play">Regarder sur YouTube · 2:02</span></a>
+    <div>
+      <p>Captures d'écran réelles de l'add-on dans Blender, sans commentaire audio. Un pied à deux cintrages, les réglages du tube et du galet, l'export en CSV LRA / XYZ, les contrôles, et un cadre de chaise à 8 cintrages. La séquence de cintrage à la fin est notre propre simulation à partir du LRA exporté, pas une vraie machine.</p>
+      <ol class="chapters">
+        <li><time>0:09</time> Tracer la ligne d'axe</li>
+        <li><time>0:22</time> Réglages du tube et de la machine</li>
+        <li><time>0:30</time> Calcul des cintrages + aperçu</li>
+        <li><time>0:45</time> Export CSV LRA / XYZ</li>
+        <li><time>1:04</time> Contrôles et avertissements</li>
+        <li><time>1:24</time> Exemple complexe</li>
+        <li><time>1:50</time> Limites</li>
+      </ol>
+      <p class="small muted">S'ouvre sur YouTube. Rien n'est chargé depuis YouTube sur cette page.</p>
+    </div>
+  </div>
+</section>
+
+<section id="who">
+  <h2>À qui s'adresse-t-il</h2>
+  <div class="two-col">
+    <div>
+      <p>Aux designers qui modélisent des pièces en tube cintré dans Blender — pieds de table, cadres de chaise, mains courantes, cadres de présentoirs et de stands — et les confient à un atelier équipé d'une cintreuse. L'atelier travaille à partir d'une liste d'avances en ligne droite, de rotations entre plans de cintrage et d'angles de cintrage (LRA), ou à partir des coordonnées des sommets (XYZ), plus la longueur à laquelle débiter le tube avant cintrage.</p>
+      <p>Calculer ces valeurs à la main à partir d'un modèle 3D est long et source d'erreurs dès que les cintrages sortent d'un seul plan. Cet add-on lit la ligne d'axe que vous avez tracée et les écrit pour vous.</p>
+    </div>
+    <figure>
+      <a href="../../img/tube-hero.jpg"><img src="../../img/tube-hero-800.jpg" srcset="../../img/tube-hero-800.jpg 800w, ../../img/tube-hero.jpg 1600w" sizes="(max-width: 900px) 100vw, 540px" width="800" height="450" loading="lazy" alt="Render of a small table with an oak top and black legs, each leg bent from one 22 mm tube with two 90 degree bends."></a>
+      <figcaption>Les pieds de table de l'exemple détaillé 1, rendus à partir des tubes d'aperçu de l'add-on.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="how">
+  <h2>Fonctionnement</h2>
+  <ol class="steps">
+    <li>
+      <div>
+        <h3>Tracer la ligne d'axe</h3>
+        <p>Modélisez uniquement la ligne d'axe du tube, avec des angles vifs aux points d'intersection (sans chanfrein). Soit un maillage avec une seule chaîne d'arêtes ouverte, soit une courbe : Poly et NURBS utilisent leurs points de contrôle, Bézier utilise ses points d'ancrage. Les coordonnées sont lues dans l'espace global et converties avec l'échelle d'unité de la scène.</p>
+      </div>
+      <figure>
+        <a href="../../img/tube-path.jpg"><img src="../../img/tube-path.jpg" srcset="../../img/tube-path-800.jpg 800w, ../../img/tube-path.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Before: an edge chain with four points and sharp corners. After: the preview tube with OD 22 mm and 45 mm centreline-radius bends. Cut length 1901.372 mm."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>Saisir le tube et le galet</h3>
+        <p>Dans l'onglet <strong>Tube Bend</strong> de la barre latérale (<kbd>N</kbd>), saisissez le diamètre extérieur, l'épaisseur de paroi et le matériau, ainsi que le <strong>CLR</strong> (rayon de cintrage à l'axe) du galet que votre atelier utilisera. Si vous les connaissez, ajoutez la longueur du mors de serrage, la prise en bout et l'angle de cintrage maximal de la machine.</p>
+      </div>
+      <figure>
+        <a href="../../img/tube-ui.jpg"><img src="../../img/tube-ui.jpg" srcset="../../img/tube-ui-800.jpg 800w, ../../img/tube-ui.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Blender screenshot of the Tube Bend sidebar tab: tube size, material, CLR, clamp length, end grip, max bend, spring-back factor, rotation range, flip rotation, reverse direction, self-collision check and export units."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>Calculer et prévisualiser</h3>
+        <p><strong>Compute Bends</strong> remplit le tableau de résultats et les contrôles dans le panneau, et écrit un rapport complet dans un bloc de texte. <strong>Build Preview</strong> balaie un tube fermé avec le vrai rayon de cintrage à côté de votre tracé à angles vifs et place une étiquette à chaque cintrage : vous voyez la forme qui sortira réellement de la machine.</p>
+      </div>
+      <figure>
+        <a href="../../img/tube-lra.jpg"><img src="../../img/tube-lra.jpg" srcset="../../img/tube-lra-800.jpg 800w, ../../img/tube-lra.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="The table leg preview with labels LegA_B1 L675.0 R0.0 A90.0 and LegA_B2 L410.0 R0.0 A90.0, next to its LRA and XYZ tables."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>Lire les contrôles</h3>
+        <p>Les résultats sont classés en erreurs, avertissements et remarques : cintrages qui se chevauchent, parties droites plus courtes que le mors, parties droites d'extrémité plus courtes que la prise, CLR serré pour le diamètre, cintrages proches de 0° ou de 180°, cintrages au-delà de la limite de la machine, et un test simple d'auto-intersection.</p>
+      </div>
+      <figure>
+        <a href="../../img/tube-checks.jpg"><img src="../../img/tube-checks.jpg" srcset="../../img/tube-checks-800.jpg 800w, ../../img/tube-checks.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="A test part with two warnings: straight 2 is 60 mm, shorter than the 80 mm clamp length, and a possible self-collision where the tube passes 8.98 mm from itself."></a>
+        <figcaption>Sortie réelle du rapport sur une pièce d'essai conçue pour échouer.</figcaption>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>Export</h3>
+        <p><strong>Export Bend Data</strong> écrit <code>name_lra.csv</code>, <code>name_xyz.csv</code> et <code>name_report_en.txt</code> (ou <code>_ja.txt</code>), en millimètres ou en pouces. Options : inverser le signe de la rotation, inverser le sens (partir de l'autre extrémité), et un facteur de retour élastique pour l'angle commandé.</p>
+      </div>
+      <figure>
+        <a href="../../img/tube-cutlength.jpg"><img src="../../img/tube-cutlength.jpg" srcset="../../img/tube-cutlength-800.jpg 800w, ../../img/tube-cutlength.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Cut length breakdown for the table leg: straights 675, 410 and 675 mm and two bend arcs of 70.686 mm, total 1901.372 mm."></a>
+      </figure>
+    </li>
+  </ol>
+</section>
+
+<section id="examples">
+  <h2>Exemples détaillés</h2>
+  <p>Les deux exemples sont des exports réels de l'add-on. Tube : OD 22 mm, paroi 1.5 mm, acier au carbone, CLR 45 mm (CLR/OD = 2.05).</p>
+
+  <h3>1. Pied de table, deux cintrages dans un même plan</h3>
+  <p>Quatre points : (0, 0, 720), (0, 0, 0), (500, 0, 0), (500, 0, 720) mm. Deux cintrages à 90°. Pour chaque cintrage, le retrait de tangence est la distance entre le sommet et le début de l'arc, et l'arc est la longueur de tube comprise dans le cintrage :</p>
+  <div class="formula">retrait T = CLR · tan(A/2) = 45 × tan 45° = 45.000 mm<br> arc = CLR · A[rad] = 45 × 1.5708 = 70.686 mm<br> avance 1 = 720 − 45 = 675.000 · avance 2 = 500 − 45 − 45 = 410.000 · dernière droite = 675.000<br> longueur de débit = 675 + 70.686 + 410 + 70.686 + 675 = 1901.372 mm</div>
+  <p>Le tracé à angles vifs mesure 1940 mm ; le tube est débité 38.628 mm plus court, car chaque cintrage prend un raccourci. Le fichier LRA exporté dit exactement cela : deux lignes L 675.000 / 410.000, R 0, A 90, une ligne END de 675.000, et <code># CUT_LENGTH,1901.372</code>.</p>
+  <p class="small"><a href="../../samples/LegA_lra.csv" download>LegA_lra.csv</a> · <a href="../../samples/LegA_xyz.csv" download>LegA_xyz.csv</a> · <a href="../../samples/LegA_report_en.txt" download>LegA_report_en.txt</a></p>
+
+  <h3>2. Cadre de chaise longue, huit cintrages dans des plans différents</h3>
+  <p>Dix points, un seul tube continu. Les angles de cintrage vont de 85.998° à 95.193°, et le plan tourne entre les cintrages jusqu'à ±173.429°, là où le calcul manuel se trompe généralement. Le cadre est symétrique, et les rotations sortent en miroir (−173.429 / +173.429, −88.698 / +88.698), ce qui constitue une vérification rapide de cohérence.</p>
+  <div class="table-scroll narrow">
+    <table>
+      <thead><tr><th>Cintrage</th><th class="num">Avance L (mm)</th><th class="num">Rotation R (°)</th><th class="num">Angle A (°)</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td class="num">385.707</td><td class="num">0.000</td><td class="num">85.998</td></tr>
+        <tr><td>2</td><td class="num">324.784</td><td class="num">−173.429</td><td class="num">90.409</td></tr>
+        <tr><td>3</td><td class="num">347.330</td><td class="num">−1.264</td><td class="num">95.193</td></tr>
+        <tr><td>4</td><td class="num">445.725</td><td class="num">−88.698</td><td class="num">90.000</td></tr>
+        <tr><td>5</td><td class="num">370.000</td><td class="num">0.000</td><td class="num">90.000</td></tr>
+        <tr><td>6</td><td class="num">445.725</td><td class="num">88.698</td><td class="num">95.193</td></tr>
+        <tr><td>7</td><td class="num">347.330</td><td class="num">1.264</td><td class="num">90.409</td></tr>
+        <tr><td>8</td><td class="num">324.784</td><td class="num">173.429</td><td class="num">85.998</td></tr>
+        <tr><td>END</td><td class="num">385.707</td><td class="num">—</td><td class="num">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Longueur de débit <strong>3945.090 mm</strong> pour un tracé à angles vifs de 4103.327 mm ; masse estimée 2.992 kg. Aucune auto-collision détectée.</p>
+  <p class="small"><a href="../../samples/ChairFrame_lra.csv" download>ChairFrame_lra.csv</a> · <a href="../../samples/ChairFrame_xyz.csv" download>ChairFrame_xyz.csv</a> · <a href="../../samples/ChairFrame_report_en.txt" download>ChairFrame_report_en.txt</a></p>
+
+  <div class="note">
+    <p>Le noyau de calcul compte 33 tests unitaires, et l'add-on a passé un test de fumée en 42 étapes dans Blender 5.2.6 sous Windows 11. Il n'a pas encore été utilisé sur une vraie cintreuse. Validez la première pièce par un cintrage d'essai ou par la simulation de la machine.</p>
+  </div>
+</section>
+
+<section id="output">
+  <h2>Fichiers produits</h2>
+
+  <h3>Conventions</h3>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Valeur</th><th>Définition utilisée par l'add-on</th></tr></thead>
+      <tbody>
+        <tr><td>Avance L (Y)</td><td>Longueur droite entre points de tangence avant le cintrage ; la première ligne est mesurée depuis le début du tube. La dernière ligne <code>END</code> correspond à la dernière droite.</td></tr>
+        <tr><td>Rotation R (B)</td><td>Rotation signée du plan de ce cintrage par rapport au précédent, selon la règle de la main droite autour de la direction d'avance. Premier cintrage = 0. Deux cintrages tournant dans le même sens dans un même plan donnent 0 ; une forme en S ou en Z donne 180. Plage ±180 ou 0–360.</td></tr>
+        <tr><td>Angle A (C)</td><td>Angle de déviation : de combien tourne la direction du tube, 0–180°. Un coude à angle droit vaut 90, et non l'angle compris entre les branches.</td></tr>
+        <tr><td>CLR</td><td>Rayon de cintrage à l'axe du galet, une seule valeur pour tous les cintrages.</td></tr>
+        <tr><td>A_COMMAND</td><td>A multiplié par votre facteur de retour élastique. Les angles LRA restent nominaux.</td></tr>
+        <tr><td>Longueur de débit</td><td>Somme des droites plus somme des arcs ; de façon équivalente, la longueur du tracé à angles vifs moins 2·T − arc pour chaque cintrage.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="file-label"><a href="../../samples/ChairFrame_lra.csv" download>ChairFrame_lra.csv</a></p>
+<pre><code># Tube Bend Exporter LRA (YBC),units=mm,angles=deg,OD=22.000,WALL=1.500,CLR=45.000
+BEND,L_FEED,R_ROTATION,A_BEND,CLR,A_COMMAND
+1,385.707,0.000,85.998,45.000,85.998
+2,324.784,-173.429,90.409,45.000,90.409
+3,347.330,-1.264,95.193,45.000,95.193
+...
+8,324.784,173.429,85.998,45.000,85.998
+END,385.707,0.000,0.000,0.000,0.000
+# CUT_LENGTH,3945.090</code></pre>
+
+  <p class="file-label"><a href="../../samples/ChairFrame_xyz.csv" download>ChairFrame_xyz.csv</a></p>
+<pre><code># Tube Bend Exporter XYZ (intersection points),units=mm
+POINT,X,Y,Z,CLR
+1,-40.000,0.000,820.000,0.000
+2,0.000,70.000,400.000,45.000
+3,10.000,480.000,440.000,45.000
+...
+10,500.000,0.000,820.000,0.000</code></pre>
+  <p>Le fichier XYZ liste le point de départ, chaque sommet et le point d'arrivée ; le CLR vaut 0 aux deux extrémités.</p>
+
+  <p class="file-label"><a href="../../samples/ChairFrame_report_en.txt" download>ChairFrame_report_en.txt</a> — extrait</p>
+<pre><code>Tube: OD 22.000 mm, wall 1.500 mm, CLR 45.000 mm (CLR/OD 2.05), material carbon steel
+bends: 8
+Cut length (developed): 3945.090 mm
+Sharp-corner path length: 4103.327 mm
+Estimated mass: 2.992 kg
+Checks:
+  [NOTE] CLR/OD = 2.05: below the common 3D design guideline; usually fine, confirm with the shop.
+  [NOTE] Cut length assumes the centreline does not stretch. Real tubes may elongate; adjust with the shop's test bend.
+  [NOTE] Rough self-collision check (tube vs. itself, centreline distance &lt; OD): none found.
+  [NOTE] Not checked: collision with the machine, tooling, floor or clamp during bending.</code></pre>
+</section>
+
+<section id="faq" class="faq">
+  <h2>FAQ</h2>
+
+  <details open>
+    <summary>Comment obtenir des données LRA ou YBC pour une cintreuse depuis Blender ?</summary>
+    <div class="answer">
+      <p>Blender ne produit pas lui-même de données de cintrage de tube. Modélisez la ligne d'axe du tube comme une ligne à angles vifs, saisissez le diamètre du tube et le rayon de cintrage à l'axe du galet dans Tube Bend Exporter, puis cliquez sur Export Bend Data. Vous obtenez un CSV LRA (avance, rotation, angle de cintrage pour chaque cintrage), un CSV XYZ des sommets et la longueur de débit. Les valeurs LRA sont nominales ; les machines qui tiennent un jeu de valeurs corrigées (souvent appelé YBC) appliquent leurs propres corrections de retour élastique et d'allongement.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Que signifient LRA, YBC et XYZ ?</summary>
+    <div class="answer">
+      <p>LRA signifie Length, Rotation, (bend) Angle : pour chaque cintrage, de combien faire avancer le tube, de combien le faire tourner et de combien le cintrer. Advanced Tubular décrit le LRA comme des données nominales et le YBC comme les données de la cintreuse corrigées du retour élastique et de la torsion. XYZ est la liste des points d'intersection de la ligne d'axe qui définissent le même tube. Les deux décrivent la même pièce ; les machines et les ateliers préfèrent l'un ou l'autre.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Comment calcule-t-on la longueur de débit d'un tube cintré ?</summary>
+    <div class="answer">
+      <p>Additionnez les longueurs droites entre points de tangence et la longueur d'arc de chaque cintrage, mesurées sur la ligne d'axe. Chaque arc vaut CLR × angle en radians (Machine Design donne la même chose sous la forme 0.01745 × angle en degrés × rayon). Pour un cintrage à 90° avec un CLR de 45 mm, l'arc mesure 70.686 mm. L'add-on suppose que la ligne d'axe ne s'allonge pas ; les tubes réels peuvent s'allonger légèrement : ajustez donc d'après le cintrage d'essai de l'atelier.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Quel rayon de cintrage (CLR) saisir ?</summary>
+    <div class="answer">
+      <p>Le rayon de cintrage à l'axe du galet que votre atelier utilisera réellement. Demandez-le-lui avant de finaliser le modèle, car un atelier ne peut cintrer que les rayons pour lesquels il a l'outillage. Une règle de conception courante veut un CLR d'au moins trois fois le diamètre extérieur ; l'add-on ajoute une remarque quand CLR/OD est entre 2 et 3, un avertissement entre 1 et 2 (un mandrin sera probablement nécessaire) et en dessous de 1 (outillage spécial), et s'arrête sur une erreur quand le CLR n'est pas supérieur à la moitié du diamètre.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Pourquoi le signe de la rotation est-il inversé sur ma machine ?</summary>
+    <div class="answer">
+      <p>Les machines ne comptent pas toutes la rotation dans le même sens, et certaines l'indiquent depuis l'autre côté du tube. L'add-on mesure la rotation selon la règle de la main droite autour de la direction d'avance. Si votre machine fait l'inverse, cochez Flip Rotation. Validez toujours la première pièce par un cintrage d'essai ou par la simulation de la machine.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Puis-je utiliser une courbe de Bézier lisse comme tracé ?</summary>
+    <div class="answer">
+      <p>Vous pouvez utiliser une courbe de Bézier, mais seuls ses points d'ancrage sont lus, comme des angles vifs ; les poignées sont ignorées. Les courbes Poly et NURBS utilisent leurs points de contrôle de la même façon. Les courbes lisses ou à rayon variable ne sont pas approximées, car une cintreuse avec un seul galet produit des cintrages à rayon constant reliés par des droites.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Chaque cintrage peut-il avoir un rayon différent ?</summary>
+    <div class="answer">
+      <p>Non. Un seul CLR est utilisé pour tous les cintrages d'une pièce, comme avec un seul galet. Les cintrages composés, le cintrage par roulage et les courbes à rayon variable ne sont pas pris en charge.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Compense-t-il le retour élastique ?</summary>
+    <div class="answer">
+      <p>Seulement par un simple facteur d'angle : A_COMMAND = A × votre facteur. Les corrections de retour élastique, d'allongement et de torsion dépendent de l'alliage, de la paroi, du CLR et de la machine, et relèvent de la machine ou de son logiciel de mesure.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Vérifie-t-il les collisions ?</summary>
+    <div class="answer">
+      <p>Il effectue un test sommaire d'auto-intersection (le tube contre lui-même : segments de ligne d'axe plus proches que le diamètre, en ignorant les voisins le long du tracé). Il ne connaît ni la machine, ni les galets, ni le sol, ni le mors : les collisions pendant le cintrage ne sont donc pas vérifiées.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Avec quelles versions de Blender fonctionne-t-il ?</summary>
+    <div class="answer">
+      <p>Il a été testé sur Blender 5.2.6 sous Windows 11, et a aussi été installé et utilisé sur Blender 5.0 pour une capture d'écran. Le manifeste d'extension autorise Blender 4.2 et versions ultérieures, mais les autres versions, macOS et Linux n'ont pas encore été testés.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Peut-il écrire des fichiers spécifiques à une machine ou du DXF ?</summary>
+    <div class="answer">
+      <p>Pas encore. La sortie est uniquement en CSV et en texte brut. La plupart des logiciels de cintreuse et des ateliers peuvent lire ou ressaisir un tableau LRA ou XYZ, mais vérifiez d'abord avec le vôtre.</p>
+    </div>
+  </details>
+</section>
+
+<section id="limits">
+  <h2>Limites</h2>
+  <ul>
+    <li>Les valeurs LRA sont nominales. La compensation du retour élastique, de l'allongement et de la torsion relève de la machine ou de son logiciel de mesure ; ici, vous ne pouvez régler qu'un facteur d'angle.</li>
+    <li>Le signe de la rotation est inversé sur certaines machines. Confirmez toujours par un cintrage d'essai ou par la simulation de la machine avant la production.</li>
+    <li>Un seul galet de cintrage par pièce (le même CLR pour tous les cintrages). Un seul tracé par export (la première spline). Les boucles fermées sont refusées ; modélisez-les ouvertes et indiquez la soudure.</li>
+    <li>Les courbes lisses ne sont pas approximées ; seuls les points de contrôle ou d'ancrage sont utilisés, comme des sommets.</li>
+    <li>Pas d'orientation absolue pour le premier cintrage ; sur les machines qui ont besoin de l'orientation initiale de la pièce, celle-ci doit être réglée à la main.</li>
+    <li>Le contrôle d'auto-intersection est sommaire. Les collisions avec la machine ou l'outillage ne sont pas vérifiées.</li>
+    <li>Testé sous Windows 11 avec Blender 5.2.6. Les autres versions de Blender, macOS et Linux n'ont pas été testés. Il n'a pas encore été utilisé sur une vraie cintreuse.</li>
+  </ul>
+</section>
+
+<section id="install">
+  <h2>Installation</h2>
+  <ol>
+    <li>Téléchargez le zip (<code>tube_bend_exporter-0.1.3.zip</code>) depuis votre reçu Gumroad. Ne le décompressez pas.</li>
+    <li>Dans Blender, ouvrez <strong>Edit → Preferences → Get Extensions</strong>, ouvrez le menu en haut à droite, choisissez <strong>Install from Disk…</strong> et sélectionnez le zip.</li>
+    <li>Dans la 3D Viewport, appuyez sur <kbd>N</kbd> et ouvrez l'onglet <strong>Tube Bend</strong>.</li>
+  </ol>
+  <p>L'interface et le rapport sont en anglais et en japonais. Dans une scène en millimètres vue de loin, le tube d'aperçu peut présenter des rayures parce que le Clip Start de la vue est trop petit ; le panneau propose alors un bouton <strong>Fix Clip Start (this view)</strong> qui ne modifie que la vue courante.</p>
+</section>
+
+<section id="changelog">
+  <h2>Version et historique des versions</h2>
+  <dl class="changelog">
+    <dt>0.1.3 — 17 décembre 2026</dt>
+    <dd>Nouveau réglage « Bend Segments per 90° » (16 par défaut, auparavant fixé à 8), pour que les vues rapprochées de l'aperçu ne montrent plus de facettes. Aperçu uniquement ; la longueur de débit et le tableau de cintrage ne changent pas.</dd>
+    <dt>0.1.2 — 17 décembre 2026</dt>
+    <dd>Corrections de l'aperçu liées au bruit des nombres flottants ; conseil sur le Clip Start et correction en un clic des rayures du tampon de profondeur ; mise en page pour panneau étroit avec libellés sur plusieurs lignes.</dd>
+    <dt>0.1.1 — 17 décembre 2026</dt>
+    <dd>Corrections issues du premier test dans Blender 5.2.6 : l'aperçu est désormais un solide fermé par défaut (creux en option), les étiquettes de cintrage ne sont plus parentées au tube, libellés traduits et messages de contrôle sur plusieurs lignes.</dd>
+    <dt>0.1.0 — 17 décembre 2026</dt>
+    <dd>Première version : LRA, XYZ, longueur de débit, contrôles, aperçu, rapport en anglais et en japonais.</dd>
+  </dl>
+  <p class="updated">Dernière mise à jour : 31 décembre 2026</p>
+</section>
+
+<section id="buy">
+  <h2>Acheter</h2>
+  <p>Tube Bend Exporter est vendu sur Gumroad en achat unique ; le prix actuel, et toute promotion éventuelle, y sont indiqués. Vous recevez le zip installable. Les signalements de bogues sont bienvenus en réponse à l'e-mail de reçu.</p>
+  <div class="actions"><a class="btn" href="https://jinzo31.gumroad.com/l/iowit?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=tube">Voir sur Gumroad</a></div>
+  <p class="small muted">Licence : GPL-3.0-or-later, comme l'exigent les add-ons Blender qui utilisent son API Python.</p>
+</section>
+
+<section id="sources">
+  <h2>Sources</h2>
+  <blockquote>
+    <p>“LRA means Length, Rotation, (Bend) Angle. It is also called ‘bender data.’” … “LRA is considered the nominal (perfect) data, and YBC is considered to as the adjusted bender data.”</p>
+    <cite>— Advanced Tubular, Acronyms for Tube Fabrication <a href="#src-at">[2]</a></cite>
+  </blockquote>
+  <blockquote>
+    <p>“A good guideline regarding bending die selection is to choose a radius at least three times the tube’s outer diameter.” … “The three-times rule, however, is only a guideline.”</p>
+    <cite>— Machine Design, A quick course in bending tubes <a href="#src-md">[1]</a></cite>
+  </blockquote>
+  <ol class="sources">
+    <li id="src-md">Machine Design, A quick course in bending tubes. <a href="https://www.machinedesign.com/archive/article/21818735/a-quick-course-in-bending-tubes">https://www.machinedesign.com/archive/article/21818735/a-quick-course-in-bending-tubes</a></li>
+    <li id="src-at">Advanced Tubular, Acronyms for Tube Fabrication. <a href="https://advancedtubular.helpjuice.com/vtube-general-step-and-laser/acronyms-for-tube-fabrication">https://advancedtubular.helpjuice.com/vtube-general-step-and-laser/acronyms-for-tube-fabrication</a></li>
+  </ol>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="../">Tous les add-ons</a> · <a href="../sheet-metal-unfold/">Sheet Metal Unfold</a> · <a href="../../privacy/">Confidentialité</a> · <a href="../../terms/">Conditions</a></p>
+    <p>Pour la <a href="../../privacy/" hreflang="en">politique de confidentialité</a> et les <a href="../../terms/" hreflang="en">conditions d’utilisation</a>, seule la version anglaise fait foi.</p>
+    <p>Toutes les valeurs et tous les CSV de cette page sont produits par l'add-on lui-même. Les images 3D sont des rendus des tubes d'aperçu de l'add-on ; le plateau de table utilise un matériau bois procédural.</p>
+    <p>Blender est une marque déposée de la Blender Foundation. Jinzo Works n'est ni affilié à la Blender Foundation ni approuvé par elle.</p>
+  </div>
+</footer>
+
+</body>
+</html>

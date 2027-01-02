@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheet Metal Unfold — DXF・SVG の展開図と曲げ表を出す Blender アドオン | Jinzo Works</title>
+<meta name="description" content="Sheet Metal Unfold は、Blender でフランジを足して穴・長穴つきの板金部品を作り、K 係数で曲げ代を計算した展開図を DXF か SVG で、プレスブレーキ用の曲げ表を CSV で書き出すアドオンです。">
+<link rel="canonical" href="https://jinzoworks.github.io/ja/sheet-metal-unfold/">
+<link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/sheet-metal-unfold/">
+<link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/sheet-metal-unfold/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/sheet-metal-unfold/">
+<link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/sheet-metal-unfold/">
+<link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/sheet-metal-unfold/">
+<link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/sheet-metal-unfold/">
+<link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/sheet-metal-unfold/">
+<link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/sheet-metal-unfold/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sheet Metal Unfold — DXF・SVG の展開図と曲げ表を出す Blender アドオン">
+<meta property="og:description" content="Blender でフランジを足して穴・長穴つきの板金部品を作り、K 係数で曲げ代を計算した DXF・SVG の展開図、曲げ表の CSV、重さを書き出します。">
+<meta property="og:url" content="https://jinzoworks.github.io/ja/sheet-metal-unfold/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/smu-complex.jpg">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Sheet Metal Unfold",
+  "description": "Sheet Metal Unfold は、Blender でフランジを足して穴・長穴つきの板金部品を作り、K 係数で曲げ代を計算した展開図を DXF か SVG で、プレスブレーキ用の曲げ表を CSV で書き出すアドオンです。",
+  "applicationCategory": "DesignApplication",
+  "applicationSubCategory": "Blender add-on",
+  "operatingSystem": "Windows 11（試験済み）。Blender の中で動作。macOS と Linux は未試験。",
+  "softwareRequirements": "Blender 4.2 以降（Blender 5.2.6 で試験済み）",
+  "softwareVersion": "1.2.0",
+  "datePublished": "2026-12-31",
+  "dateModified": "2027-01-01",
+  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "url": "https://jinzoworks.github.io/ja/sheet-metal-unfold/",
+  "image": "https://jinzoworks.github.io/img/smu-complex.jpg",
+  "screenshot": "https://jinzoworks.github.io/img/smu-ui.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "featureList": [
+    "四方に壁のある箱とトレー：底板のすべての辺にフランジ。返し、Z 曲げ、ハット曲げにも対応",
+    "コーナーの逃げ：角形、長円形、なし",
+    "底板とどのフランジにも丸穴と長穴を開けられ、曲げとの干渉を確認",
+    "材料ごとの重さを kg で（6 種類の材料、または任意の密度）。穴の分は差し引き",
+    "展開の寸法が 3×6 ft、4×8 ft、1×2 m の板に収まるかを確認",
+    "展開図の重なりと、曲げたフランジどうしの干渉（直線部）を確認",
+    "CUT、BEND_UP、BEND_DOWN、ETCH、TEXT の画層に分けた DXF R12 の展開図",
+    "同じ画層を持つ、mm で原寸（1:1）の SVG の展開図",
+    "曲げごとの BA、OSSB、BD を載せた曲げ表の CSV",
+    "英語と日本語の画面",
+    "スクリプトや AI アシスタントから使える Python API：Claude と blender-mcp で利用可能（関数ごとの JSON Schema、結果は JSON）"
+  ],
+  "video": {
+    "@id": "https://jinzoworks.github.io/ja/sheet-metal-unfold/#video"
+  },
+  "inLanguage": "ja"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": "https://jinzoworks.github.io/ja/sheet-metal-unfold/#video",
+  "name": "Blender で板金を展開 → DXF の展開図と曲げ表",
+  "description": "Sheet Metal Unfold のデモ：四方の壁と 2 つの返しを持つ 180 × 120 mm のトレー、その展開図、DXF と曲げ表の書き出し、チェック、6 角形の板から作った 11 か所曲げのシャーシ。Blender で動くアドオンの実際の画面を録画したものです。",
+  "thumbnailUrl": "https://jinzoworks.github.io/img/smu-video.jpg",
+  "uploadDate": "2026-12-31",
+  "duration": "PT2M24S",
+  "url": "https://www.youtube.com/watch?v=0j5yHful-C4",
+  "embedUrl": "https://www.youtube.com/embed/0j5yHful-C4",
+  "inLanguage": "en",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ja",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "どんな板金部品に向いていて、どんなものに向いていない？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "向いているもの：辺もフランジもまっすぐで、レーザーで切ってプレスブレーキで曲げる板。電子機器のケース、トレーや四方に壁のある箱、カバー、ブラケット、シャーシのパネルなどで、返し、Z 曲げ、ハット曲げ、角を落とした底板や辺の数がいくつでもある底板、平らな部分の丸穴と長穴も含みます。 このバージョンで向いていないもの：皿もみ、ねじ、バーリング、ルーバー、曲げをまたぐ穴、ヘミング曲げ、幅が変わる曲げ、円錐や角丸などのトランジション、ねじれた曲げやロフトでつないだ曲げ、ほかのフランジの横に足すフランジ、別の方法で作ったメッシュ。曲げ順の計画やスプリングバックの補正もしません。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Blender で板金を展開するには？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Blender には板金の機能がないため、展開図は板厚、曲げ半径、K 係数を扱えるものから作る必要があります。このアドオンでは、底板とフランジで部品を作ってから「展開図を表示」（Show Flat Pattern）を押します。アドオンが曲げごとに曲げ代を計算し、展開図を作ります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Blender で展開図を DXF で書き出せる？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Blender だけではできません。曲げた状態のメッシュを DXF に書き出しても、得られるのはその辺で、展開図ではありません。Sheet Metal Unfold は mm 単位の DXF R12 を書き出し、切断の外形を CUT の画層に、曲げ線、曲げのマーク、曲げの注記を別々の画層に置きます。レーザー加工やパンチ加工の業者の多くが求める形です。同じ線を mm で原寸（1:1）の SVG にも書き出せます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "穴や長穴は開けられる？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい、バージョン 1.1 からできます。丸穴と長穴は、底板か、どのフランジの直線部にも開けられ、位置、径、長穴なら長さと角度を決めます。穴は 3D の部品、展開図、DXF、SVG に開きます。曲げや平らな部分の外にかかる穴や、設定が成り立たない穴（例：幅より長くない長穴）は受け付けず、直すまで書き出しはできません。重なった穴はエラーとして知らせますが、書き出しは止まりません。曲げに近すぎる穴（2.5 × 板厚 ＋ 内側の曲げ半径）、縁やほかの穴に近すぎる穴（2 × 板厚）、板厚より小さい穴には警告を出します。これらの距離は目安で、加工先の基準が優先です。皿もみ、ねじ、バーリング、ルーバーには対応していません。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "重さはどうやって計算している？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "重さ ＝（展開の外形の面積 − 開けた穴）× 板厚 × 密度。用意している材料は公称の密度を使います：軟鋼 7.85、ステンレス SUS304 7.93、アルミ 5052 2.68、銅 C1100 8.89、真鍮 C2600 8.53、アクリル 1.19 g/cm³。部品ごとに任意の密度を入れることもでき、カスタムでは入力が必須です。重さは「チェック」（Checks）に表示され、パラメータの JSON に mass_kg として書き出されます。展開の寸法は中立軸で測るため、曲げの部分の体積はわずかに少なめに数えられます。アドオンの試験では、Blender のメッシュの体積との差は 0.1〜0.3 % でした。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "レーザー加工機用に SVG で書き出せる？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい、バージョン 1.1 からできます。SVG には DXF と同じ線を mm で原寸（1:1）に描き、DXF の画層ごとに 1 つのレイヤーにしています。切断線は黒の実線、上向きの曲げは赤の破線、下向きの曲げは青の一点鎖線、刻印は緑、注記は茶色で、線の太さは 0.1 mm です。Inkscape、Illustrator、レーザー加工機のソフトで開けます。色の決め方はレーザー加工の業者ごとに違うので、送る前に確認してください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "K 係数とは？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "板を曲げると、内側は縮み、外側は伸びます。その間に、長さが変わらない層（中立軸）があります。K 係数は、その層の位置を内側から測って板厚に対する比で表した値で、K = t / T です。一般的な値はおよそ 0.3〜0.5 です。アドオンはこれを使って、曲げ 1 か所ごとに平らな材料がどれだけ使われるかを計算します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "曲げ代と曲げ控除の違いは？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "曲げ代（BA）は、曲げの中を通る中立軸の長さで、BA = θ · (R + K·T)（θ はラジアン）です。曲げ控除（BD）は、フランジの外寸の合計から引いて展開長を出すための値で、BD = 2 · OSSB − BA、外側セットバックは OSSB = tan(θ/2) · (R + T) です。板厚 1.5 mm の鋼を R = 1.5 mm、K = 0.43 で 90° 曲げると、BA = 3.3694 mm、BD = 2.6306 mm になります。曲げ表の CSV には、曲げごとに BA、OSSB、BD を載せています。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "K 係数はどの値を使えばよい？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "加工先が実測した値です。既定値は、一般的なエアベンディングの表から取っています。R/T が 1 未満ならアルミ・鋼・ステンレスの順に 0.33 / 0.38 / 0.40、R/T が 1〜3 なら 0.40 / 0.43 / 0.45、それより大きければ 0.50 です。実際の値は、機械、金型、材料のロットで変わります。加工先に K か曲げ控除を聞くか、試し曲げをして、固定の K か BA 補正として入れてください。DIN 6935 に基づくモードも入っていますが、有料の規格の本文とは照合していません。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "モデリング済みのメッシュや STL を展開できる？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "できません。展開できるのは、このアドオンの底板とフランジの機能で作った部品です。任意のメッシュから板厚、曲げの面、内側と外側の面の組を確実に見分けるのは別の問題で、推測を誤ると、警告なしに間違った展開図ができてしまいます。ただし、既存のメッシュの平らな面を 1 つ選んで始め（「選択面から板を作成」（Plate from Selected Face））、そこにフランジを足すことはできます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "どんな曲げに対応している？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "底板の辺に沿った直線の曲げで、角度は任意、上向きか下向き。フランジごとの曲げ半径、オフセット、コーナーの逃げも指定できます。フランジの先につなぐフランジ（返し、Z 曲げ、ハット曲げ）は元のフランジと同じ幅で作れます。底板の直線の辺はいくつでもかまいません。対応していないもの：ヘミング曲げ（180°）、幅が変わる曲げ、円錐、ねじれた曲げやロフトでつないだ曲げ、ほかのフランジの横に足すフランジ。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "スプリングバックの補正や曲げ順の計画はできる？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "できません。スプリングバックの補正は機械の設定で、曲げ順の計画はプレスブレーキとその金型によって決まるので、どちらも加工先に任せます。3D の干渉の確認は、フランジの直線部だけを見て、曲げの円弧は見ません。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "寸法は外寸、内寸、接線のどれを使う？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "既定は外寸です。多くの図面と同じく、底板の辺とフランジの長さをモールドライン（外側の面の延長線）まで測ります。部品ごとに、内寸か直線部のみ（接線）に切り替えられます。どの基準を使ったかは曲げ表に記録されます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "どの Blender のバージョンで使える？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "バージョン 1.2.0 は Windows 11 上の Blender 5.2.6 で試験しました。拡張機能のマニフェストでは Blender 4.2 以降を指定していますが、ほかのバージョン、macOS、Linux はまだ試験していません。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Claude などの AI アシスタントから使える？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。アシスタントが MCP サーバー（無料の blender-mcp など）を通じて Blender の中で Python を実行できれば使えます。アドオンには案内（smu.help()）を組み込んだ Python API があり、結果を JSON で返します。blender-mcp のセーフモードでは、bpy.ops.smu.api_help() と bpy.ops.smu.api_call を使います。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "レーザー加工の業者はこの DXF を受け付けてくれる？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ファイルは外形が閉じた mm 単位の標準的な DXF R12 で、もっとも広く受け付けられている形です。mm で原寸（1:1）の SVG も一緒に書き出します。R12 のファイルには単位の設定がないので、読み込むソフトで単位を聞かれたら mm を選んでください。特定の業者の見積もりシステムにはまだアップロードしていないので、最初の注文は業者と確認してください。外形だけが必要と言われたら、CUT 以外の画層をすべて非表示にするか削除します。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-smu">
+
+<header class="site-header">
+  <div class="wrap lang-row">
+    <nav class="lang-nav" aria-label="言語">
+      <a href="../../sheet-metal-unfold/" lang="en" hreflang="en">English</a>
+      <a href="../../ja/sheet-metal-unfold/" lang="ja" hreflang="ja" aria-current="true">日本語</a>
+      <a href="../../zh-Hans/sheet-metal-unfold/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="../../ko/sheet-metal-unfold/" lang="ko" hreflang="ko">한국어</a>
+      <a href="../../de/sheet-metal-unfold/" lang="de" hreflang="de">Deutsch</a>
+      <a href="../../fr/sheet-metal-unfold/" lang="fr" hreflang="fr">Français</a>
+      <a href="../../es/sheet-metal-unfold/" lang="es" hreflang="es">Español</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <a class="brand" href="../../ja/">Jinzo Works</a>
+    <nav class="site-nav" aria-label="サイト">
+      <a href="../../ja/sheet-metal-unfold/" aria-current="page">Sheet Metal Unfold</a>
+      <a href="../../ja/tube-bend-exporter/">Tube Bend Exporter</a>
+      <a href="../../ja/guides/">ガイド</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">Blender アドオン · バージョン 1.2.0</p>
+  <h1>Sheet Metal Unfold</h1>
+  <p class="lede">Sheet Metal Unfold は、Blender でフランジを足して穴・長穴つきの板金部品を作り、K 係数で曲げ代を計算した展開図を DXF か SVG で、プレスブレーキ用の曲げ表を CSV で書き出すアドオンです。</p>
+  <ul class="highlights four" aria-label="What it does">
+    <li><b>箱とトレー</b>底板のすべての辺にフランジを付けられるので、箱の四方の壁を作れます。返し、Z 曲げ、ハット曲げにも対応します。</li>
+    <li><b>コーナーの逃げ</b>角形、長円形、なしをフランジごとに選べるので、角をきれいに曲げられます。</li>
+    <li><b>穴と長穴</b>底板とどのフランジにも開けられます。曲げにかかる穴、平らな部分からはみ出す穴、設定が成り立たない穴は、書き出しの前にエラーとして止めます。</li>
+    <li><b>材料ごとの重さ</b>6 種類の材料か任意の密度から、穴の分を差し引いた重さを kg で出します。</li>
+    <li><b>DXF と SVG</b>展開図を DXF R12 と、mm で原寸（1:1）の SVG で、同じ画層に分けて書き出します。</li>
+    <li><b>定尺に収まるか</b>展開の寸法が 3×6 ft、4×8 ft、1×2 m の板に収まるかを確認します。</li>
+    <li><b>重なりと干渉</b>展開図の重なりと、曲げたときに干渉するフランジ（直線部）を知らせます。</li>
+    <li><b>英語と日本語</b>画面の言語は Blender の言語の設定に従います。</li>
+  </ul>
+  <ul class="facts">
+    <li><b>出力</b> DXF R12（mm）、SVG（1:1・mm）、曲げ表の CSV、重さを含むパラメータの JSON</li>
+    <li><b>AI アシスタント</b> 説明つきの Python API で、Claude と blender-mcp から使えます</li>
+    <li><b>試験した環境</b> Blender 5.2.6、Windows 11</li>
+    <li><b>ライセンス</b> GPL-3.0-or-later</li>
+  </ul>
+  <div class="actions"><a class="btn" href="https://jinzo31.gumroad.com/l/lwyvvl?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=smu">Gumroad で見る</a> <a class="btn btn-ghost" href="#video">2:24 のデモを見る</a></div>
+  <figure class="hero-figure">
+    <img src="../../img/smu-complex.jpg" srcset="../../img/smu-complex-800.jpg 800w, ../../img/smu-complex.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1120px" width="1600" height="900" alt="A sheet metal chassis built with the add-on, shown folded on the left and as its flat pattern with dashed bend lines on the right. 11 bends, flat 343.5 by 269.8 mm, folded 240 by 170.5 by 60 mm.">
+  </figure>
+  <ul class="toc" aria-label="On this page">
+    <li><a href="#video">デモ動画</a></li>
+    <li><a href="#ai">AI アシスタントから使う</a></li>
+    <li><a href="#new">1.1 の新機能</a></li>
+    <li><a href="#who">向いている人</a></li>
+    <li><a href="#how">使い方</a></li>
+    <li><a href="#examples">実例</a></li>
+    <li><a href="#output">出力ファイル</a></li>
+    <li><a href="#faq">よくある質問</a></li>
+    <li><a href="#limits">制限</a></li>
+    <li><a href="#install">インストール</a></li>
+    <li><a href="#changelog">変更履歴</a></li>
+  </ul>
+</section>
+
+<section id="video">
+  <h2>デモ動画</h2>
+  <div class="video">
+    <a class="video-link" href="https://www.youtube.com/watch?v=0j5yHful-C4"><img src="../../img/smu-video.jpg" srcset="../../img/smu-video-800.jpg 800w, ../../img/smu-video.jpg 1280w" sizes="(max-width: 900px) 100vw, 640px" width="1280" height="720" loading="lazy" alt="動画のサムネイル：Blender の六角形のシャーシと、その展開図（343.5 × 269.8 mm）。"><span class="play">YouTube で見る · 2:24</span></a>
+    <div>
+      <p>Blender で動くアドオンの実際の画面を録画したもので、ナレーションはありません。四方の壁と 2 つの返しを持つ 180 × 120 mm のトレー、その展開図と書き出し、チェック、11 か所曲げのシャーシ。</p>
+      <ol class="chapters">
+        <li><time>0:08</time> 部品を作る</li>
+        <li><time>0:43</time> 展開・展開図</li>
+        <li><time>0:53</time> DXF と曲げ表の書き出し</li>
+        <li><time>1:13</time> チェックと警告</li>
+        <li><time>1:34</time> 複雑な例</li>
+        <li><time>2:12</time> 制限</li>
+      </ol>
+      <p class="small muted">リンクは YouTube で開きます。このページでは YouTube から何も読み込みません。</p>
+    </div>
+  </div>
+</section>
+
+<section id="ai">
+  <h2>1.2 の新機能：AI アシスタントから使う</h2>
+  <p>バージョン 1.2 では、スクリプトや AI アシスタント向けの Python API を追加しました。Python を実行できる MCP サーバー（無料の blender-mcp など）で、Claude やほかの MCP 対応のアシスタントを Blender につないでいれば、部品を作る、チェックを実行する、DXF・SVG・曲げ表を書き出す、といった操作を普段の言葉で頼めます。</p>
+  <ul>
+    <li>アドオンにはアシスタント向けの案内が組み込まれていて、単位、作業の流れ、制限、例を説明しています。関数ごとに JSON Schema もあり、結果とエラーは JSON で返ります。</li>
+    <li>パネルと同じ規則が適用されます。受け付けられない穴があれば書き出しは止まり、既存のファイルは指示したときだけ上書きされます。</li>
+    <li>まず、アシスタントに案内を実行させます。</li>
+  </ul>
+  <pre><code>import bl_ext.user_default.sheet_metal_unfold.api as smu
+print(smu.help())</code></pre>
+  <ul>
+    <li>blender-mcp のセーフモード（<code>bpy</code> しか import できない）では、代わりに <code>import bpy; bpy.ops.smu.api_help()</code> を実行させ、<code>bpy.ops.smu.api_call</code> を使わせます。</li>
+    <li>アドオン自体はネットワークに接続せず、コードも実行しません。コードを実行するのは、自分でインストールした MCP サーバーです。</li>
+    <li>アシスタント、その MCP サーバー、それに必要なアカウントは含まれていません。blender-mcp は別の無料のプロジェクトです。ほかの図面と同じように、発注の前に部品と展開図を自分で確認してください。</li>
+  </ul>
+</section>
+
+<section id="new">
+  <h2>1.1 の新機能：穴、長穴、重さ、SVG</h2>
+  <p>バージョン 1.1.0 では、同じ作業の流れに 3 つの機能を加えました。以前のバージョンで作った部品はそのまま開け、穴のない部品からは以前と同じ DXF と曲げ表が書き出されます。</p>
+  <ol class="steps plain">
+    <li>
+      <div>
+        <h3>穴と長穴</h3>
+        <p>パネルの<strong>穴</strong>（Holes）の欄で<strong>穴を追加</strong>（Add Hole）を押すと、底板か、選択中のフランジの直線部に丸穴ができます。位置と径を決め、長穴なら端から端までの長さと角度も決めます。穴は 3D の部品、展開図、DXF（<code>CUT</code> の画層）、SVG のすべてに開きます。</p>
+        <p>穴は曲げとの位置関係を確認します。曲げの範囲や平らな部分の外にかかる穴や、設定が成り立たない穴（例：幅より長くない長穴）は受け付けません。穴は開けず、直すまで書き出しもできません。重なった穴はエラーとして知らせますが、書き出しはできます。穴の縁が曲げの接線から 2.5 × 板厚 ＋ 内側の曲げ半径より近い場合、縁やほかの穴から 2 × 板厚より近い場合、径が板厚より小さい場合は警告を出します。</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-holes.jpg"><img src="../../img/smu-holes.jpg" srcset="../../img/smu-holes-800.jpg 800w, ../../img/smu-holes.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="An aluminium vent box with six slots in the base and holes and slots in the walls, shown folded and as its flat pattern with bend lines. 18 holes and slots on the DXF CUT layer, flat 274.6 by 219.9 mm, folded 200 by 146.5 by 40 mm."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>材料ごとの重さ</h3>
+        <p>軟鋼、ステンレス SUS304、アルミ 5052、銅 C1100、真鍮 C2600、アクリルから選ぶか、任意の密度を入れます（カスタムのときは必須）。パネルの「チェック」（Checks）に展開の寸法と重さ（kg）が出て、パラメータの JSON には、面積、体積、<code>mass_kg</code> を含む <code>result</code> の項目が加わります。</p>
+        <p>重さ ＝（展開の外形の面積 − 開けた穴）× 板厚 × 密度。板厚 1.5 mm のアルミ 5052 の通気ボックスでは、(51558.9 − 2368.5) mm² × 1.5 mm ＝ 73785.7 mm³、× 2.68 g/cm³ ＝ <strong>0.198 kg</strong> です。密度はハンドブックの公称値です。</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-weight.jpg"><img src="../../img/smu-weight.jpg" srcset="../../img/smu-weight-800.jpg 800w, ../../img/smu-weight.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Weight of the same vent box in six materials, from the add-on's export: mild steel 0.580 kg, stainless 0.586 kg, aluminium 5052 0.198 kg, copper 0.656 kg, brass 0.629 kg, acrylic 0.088 kg, with the area calculation for aluminium."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>SVG の書き出し</h3>
+        <p>書き出しで <code>part.svg</code> も出るようになりました（既定で有効。書き出しのダイアログで切り替え可能）。DXF と同じ線を mm で原寸（1:1）に描き、DXF の画層ごとに 1 つのレイヤーにしています。切断線は黒の実線、上向きの曲げは赤の破線、下向きの曲げは青の一点鎖線、刻印は緑、注記は茶色で、線の太さは 0.1 mm です。Inkscape、Illustrator、レーザー加工機のソフトで開きやすくなります。色の決め方はレーザー加工の業者ごとに違うので、確認してください。</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-svg.jpg"><img src="../../img/smu-svg.jpg" srcset="../../img/smu-svg-800.jpg 800w, ../../img/smu-svg.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="The exported vent_box.svg, 278.6 by 223.9 mm, with an enlarged view of the front wall showing a red dashed up-bend, a blue dash-dot down-bend, round holes and bend notes, and a legend of the five layers."></a>
+        <figcaption>拡大図では、この大きさで見えるように、ファイル（0.1 mm）より線を太く描いています。</figcaption>
+      </figure>
+    </li>
+  </ol>
+  <p class="small"><a href="../../samples/vent_box.dxf" download>vent_box.dxf</a> · <a href="../../samples/vent_box.svg" download>vent_box.svg</a> · <a href="../../samples/vent_box_bends.csv" download>vent_box_bends.csv</a></p>
+</section>
+
+<section id="who">
+  <h2>向いている人</h2>
+  <p>すでに Blender でモデリングをしていて、板から切り出して曲げる部品が必要な人。電子機器のケース、トレーや四方に壁のある箱、ブラケット、展示用のシャーシのパネルなどです。部品を底板とフランジで作ると、レーザーやパンチで切る展開図が曲げ線の位置つきで得られ、プレスブレーキの担当者にどこをどう曲げるかを伝える表も付きます。</p>
+  <p>すでに板金機能のある CAD を使っている人や、別の方法で作ったメッシュ（読み込んだ STL、スカルプト、モディファイアーで作った形）を展開したい人には、おそらく向きません。このアドオンが展開できるのは自分で作った部品だけです。そうでないと、板厚、曲げ半径、どの面が曲げかを知る方法がないためです。</p>
+</section>
+
+<section id="how">
+  <h2>使い方</h2>
+  <ol class="steps">
+    <li>
+      <div>
+        <h3>底板を作る</h3>
+        <p>3D ビューポートのサイドバー（<kbd>N</kbd>）で<strong>板金</strong>（Sheet Metal）タブを開きます。<strong>長方形の板を作成</strong>（New Rectangle Plate）を使うか、既存のメッシュの平らな面を編集モードで 1 つ選び、<strong>選択面から板を作成</strong>（Plate from Selected Face）を使います。元のメッシュは変わりません。</p>
+        <p>板厚、内側の曲げ半径、材料を決めます。材料を選ぶと、K 係数の初期値と重さの計算用の密度が決まります（軟鋼、ステンレス SUS304、アルミ 5052、銅 C1100、真鍮 C2600、線ヒーター曲げ用のアクリル、カスタム）。</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-ui.jpg"><img src="../../img/smu-ui.jpg" srcset="../../img/smu-ui-800.jpg 800w, ../../img/smu-ui.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Blender screenshot: the Sheet Metal Unfold panel in the sidebar with material, thickness, inner radius, dimension mode, K-factor mode and relief settings, next to a tray and its flat preview."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>フランジを足す</h3>
+        <p>底板の辺を選んでフランジを足します。フランジごとに、長さ、曲げ角、上向きか下向きか、必要なら個別の内側の曲げ半径、始端と終端のオフセット、コーナーの逃げ（角形、長円形、なし）を決めます。</p>
+        <p>フランジの先にフランジをつなげば、返し、Z 曲げ、ハット曲げになります（幅は元のフランジと同じ）。丸穴と長穴は底板にもどのフランジにも開けられます（<a href="#new">前述</a>）。設定はすべてオブジェクトに保存されるので、値を変えると部品が作り直されます。元に戻す・やり直しも使えます。</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-build.jpg"><img src="../../img/smu-build.jpg" srcset="../../img/smu-build-800.jpg 800w, ../../img/smu-build.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="An enclosure tray with four 40 mm flanges and two 12 mm return lips, next to a table listing each flange, its edge, length and direction."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>展開図を表示する</h3>
+        <p><strong>展開図を表示</strong>（Show Flat Pattern）で部品を展開します。曲げごとに K 係数から曲げ代を計算し、曲げの中心線を展開図に配置します。長さは外寸（既定）、内寸、直線部のみのいずれの基準でも読めます。</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-unfold.jpg"><img src="../../img/smu-unfold.jpg" srcset="../../img/smu-unfold-800.jpg 800w, ../../img/smu-unfold.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="The tray folded, 180 by 120 by 40 mm, and its flat pattern, 255.8 by 215.6 mm with 6 bend lines."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>チェックを読む</h3>
+        <p>書き出しの前に、加工先から差し戻されるような問題をパネルに一覧で出します。</p>
+        <ul>
+          <li>V 幅に対して最小値より短いフランジ</li>
+          <li>板厚に対して小さい内側の曲げ半径</li>
+          <li>逃げがない、または小さすぎる、1 点で接している角</li>
+          <li>展開図の重なり</li>
+          <li>曲げたフランジどうしの干渉（直線部のみ）</li>
+          <li>曲げの中やその近くの穴、重なった穴、縁やほかの穴に近い穴、小さすぎる穴</li>
+          <li>展開の寸法が 3×6 ft、4×8 ft、1×2 m の板に収まるか</li>
+        </ul>
+      </div>
+      <figure>
+        <a href="../../img/smu-checks.jpg"><img src="../../img/smu-checks.jpg" srcset="../../img/smu-checks-800.jpg 800w, ../../img/smu-checks.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Check results: the tray as built passes with no errors or warnings; edited copies show warnings for a 4 mm flange below the 5.04 mm minimum, flanges meeting at a point, and an inner radius of 0.4 mm on 1.2 mm sheet."></a>
+        <figcaption>トレーと、わざと不具合を入れた 3 つのコピーでの実際のチェックの出力。</figcaption>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>書き出す</h3>
+        <p><strong>DXF と曲げ表を書き出し</strong>（Export DXF + Bend Table）で、切断用の <code>part.dxf</code> と <code>part.svg</code>、曲げ用の <code>part_bends.csv</code>、すべてのパラメータと重さを含む <code>part.smu.json</code> を同じ場所に書き出します。受け付けられない穴があると、直すまで何も書き出しません。重なった穴はエラーとして報告しますが、書き出しは止まりません。各形式の説明は<a href="#output">後述</a>します。</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-export.jpg"><img src="../../img/smu-export.jpg" srcset="../../img/smu-export-800.jpg 800w, ../../img/smu-export.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="The exported DXF drawn with CUT outline, BEND_UP and BEND_DOWN lines, next to the first eight columns of the bend table CSV for 11 bends."></a>
+      </figure>
+    </li>
+  </ol>
+</section>
+
+<section id="examples">
+  <h2>実例</h2>
+  <p>下の 2 つの部品は、どちらもアドオンの機能で作り、アドオンで書き出したものです。数値は書き出したファイルから写したもので、計算は手で確かめられます。</p>
+
+  <h3>1. 機器のトレー、板厚 1.2 mm の軟鋼</h3>
+  <p>底板 180 × 120 mm、四方に 40 mm のフランジを上向きに 90° 曲げ、長い辺の両側に 12 mm の返し。板厚 T = 1.2 mm、内側の曲げ半径 R = 1.2 mm。軟鋼で R/T = 1 なので、アドオンの目安の表から K = 0.43。寸法は外寸です。</p>
+  <div class="formula">BA = θ · (R + K·T) = 1.5708 × (1.2 + 0.43 × 1.2) = 2.6955 mm<br> OSSB = tan(θ/2) · (R + T) = 1 × 2.4 = 2.4000 mm<br> BD = 2 · OSSB − BA = 4.8000 − 2.6955 = 2.1045 mm</div>
+  <p>外寸で指定した場合、各方向の展開の長さは、外寸の合計から曲げ 1 か所ごとに曲げ控除を 1 つずつ引いた値です。</p>
+  <div class="formula">短いフランジの方向：40 + 180 + 40 − 2 × 2.1045 = 255.79 mm<br> 長いフランジと返しの方向：12 + 40 + 120 + 40 + 12 − 4 × 2.1045 = 215.58 mm</div>
+  <p>書き出した DXF の寸法は <strong>255.8 × 215.6 mm</strong> で、曲げ表のどの行にも BA 2.6955、OSSB 2.4000、BD 2.1045 が載っています。展開の寸法は、アドオンが確認する 3 つの定尺のどれにも収まります。</p>
+  <figure>
+    <a href="../../img/smu-flat.jpg"><img src="../../img/smu-flat.jpg" srcset="../../img/smu-flat-800.jpg 800w, ../../img/smu-flat.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1120px" width="1600" height="900" loading="lazy" alt="The tray flat pattern as exported, dimensioned 255.8 by 215.6 mm, with six bend lines labelled UP 90 degrees R1.2 and a table of material, thickness, K-factor 0.43 and BA 2.6955 mm."></a>
+  </figure>
+  <p class="small"><a href="../../samples/enclosure_tray.dxf" download>enclosure_tray.dxf</a> · <a href="../../samples/enclosure_tray_bends.csv" download>enclosure_tray_bends.csv</a></p>
+
+  <h3>2. Z 曲げとコの字形（C チャンネル）を持つシャーシ、板厚 1.5 mm の軟鋼</h3>
+  <p>前の角を落とした六角形の底板（前の辺 180 mm、後ろの辺 240 mm、側面 130 mm、斜めの辺 42.4 mm が 2 つ）に、前側の Z 曲げ、後ろ側のコの字形、両側面の返し。<strong>曲げは 11 か所</strong>（上向き 10、下向き 1）、すべて 90°、R = 1.5 mm、K = 0.43。</p>
+  <div class="formula">BA = 1.5708 × (1.5 + 0.43 × 1.5) = 3.3694 mm · BD = 2 × 3.0 − 3.3694 = 2.6306 mm<br> 左右方向：12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
+  <p>書き出した展開図は <strong>343.5 × 269.8 mm</strong>、曲げた部品は <strong>240 × 170.5 × 60 mm</strong> です。DXF の図形は 45 個で、閉じた外形 1 つ、曲げ線 11 本、曲げ位置のマーク 22 個、曲げの注記 11 個です。</p>
+  <p class="small"><a href="../../samples/chassis.dxf" download>chassis.dxf</a> · <a href="../../samples/chassis_bends.csv" download>chassis_bends.csv</a></p>
+
+  <div class="note">
+    <p>曲げの計算式は、アドオンの単体テストで、SendCutSend が公開している例（6 in の底と 2 in のフランジ 2 つを持つアルミ 5052 の部品。BA 0.1326 in、BD 0.1274 in、展開長 9.7452 in）と、上のような手計算の両方と照合しています。これで計算が正しいことは確かめられますが、加工先に合った K であることまでは保証しません。<a href="#faq-k">K 係数はどの値を使えばよい？</a>を参照してください。</p>
+  </div>
+</section>
+
+<section id="output">
+  <h2>出力ファイル</h2>
+
+  <h3>DXF の展開図</h3>
+  <p>DXF R12（AC1009）、mm で作図し、部品の表面から見た向き（UP の曲げは手前に起きる）です。R12 のファイルには単位の設定がないので、読み込むソフトで単位を聞かれたら mm を選んでください。画層は 5 つあり、加工業者が必要なものだけを残せます。</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>画層</th><th>線種</th><th>ACI 色</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td><code>CUT</code></td><td>実線（Continuous）</td><td class="num">7</td><td>逃げを含む展開の閉じた外形。穴は円、長穴は閉じたポリライン</td></tr>
+        <tr><td><code>BEND_UP</code></td><td>破線（Dashed）</td><td class="num">1</td><td>手前に曲げる曲げの中心線</td></tr>
+        <tr><td><code>BEND_DOWN</code></td><td>一点鎖線（Dash-dot）</td><td class="num">5</td><td>奥に曲げる曲げの中心線</td></tr>
+        <tr><td><code>ETCH</code></td><td>実線（Continuous）</td><td class="num">3</td><td>各曲げ線の両端に 3 mm のマーク</td></tr>
+        <tr><td><code>TEXT</code></td><td>実線（Continuous）</td><td class="num">2</td><td>曲げごとに 1 つの注記、文字高さ 3 mm</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>シャーシのファイルの曲げの注記は <code>B1 UP 90.0deg R1.5 BA3.369</code> のようになります。見積もりには <code>CUT</code> の画層しか要らないという加工業者も多いので、確認して、そうであればほかの画層を消してから送ってください。</p>
+
+  <h3>SVG の展開図</h3>
+  <p>DXF と同じ線を <code>part.svg</code> に書き出します。幅と高さを mm で指定し、viewBox もそれに合わせているので、1 単位 ＝ 1 mm となり、原寸（1:1）で開きます。DXF の画層ごとに 1 つのレイヤー（Inkscape のレイヤーのグループ）にし、線の太さは 0.1 mm です。</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>画層</th><th>線</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td><code>CUT</code></td><td>黒、実線</td><td>外形、穴、長穴</td></tr>
+        <tr><td><code>BEND_UP</code></td><td>赤、破線</td><td>上向きの曲げの中心線</td></tr>
+        <tr><td><code>BEND_DOWN</code></td><td>青、一点鎖線</td><td>下向きの曲げの中心線</td></tr>
+        <tr><td><code>ETCH</code></td><td>緑</td><td>曲げ線のマーク</td></tr>
+        <tr><td><code>TEXT</code></td><td>茶</td><td>曲げの注記</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>レーザー加工の業者には、切断線と彫刻線の色について独自の規則があります。送る前に確認してください。<a href="../../samples/vent_box.svg" download>vent_box.svg</a> は実際に書き出したファイルです。</p>
+
+  <h3>曲げ表の CSV</h3>
+  <p>BOM 付きの UTF-8（Excel できちんと開けるように）、見出しの行が 1 行、曲げごとに 1 行、長さは mm。列名は英語か日本語を選べます。</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>列</th><th>意味</th></tr></thead>
+      <tbody>
+        <tr><td><code>bend_no</code></td><td>曲げの番号</td></tr>
+        <tr><td><code>flange_id</code>、<code>edge</code>、<code>chain_index</code></td><td>どのフランジか、底板のどの辺か、つながりの何段目か（0 ＝ 底板に直接）</td></tr>
+        <tr><td><code>direction</code></td><td>表面から見て UP か DOWN</td></tr>
+        <tr><td><code>bend_angle_deg</code>、<code>opening_angle_deg</code></td><td>平らな状態から曲げた量（90 ＝ 直角）と、180 からそれを引いた値</td></tr>
+        <tr><td><code>inner_R_mm</code>、<code>T_mm</code>、<code>K</code>、<code>K_source</code></td><td>内側の曲げ半径、板厚、K 係数と、K の出どころ（表、固定値、DIN 6935）</td></tr>
+        <tr><td><code>flange_length_mm</code>、<code>dim_mode</code></td><td>入力したフランジの長さと、その基準（OUTSIDE、INSIDE、TANGENT）</td></tr>
+        <tr><td><code>flat_straight_mm</code></td><td>展開図でのフランジの直線部</td></tr>
+        <tr><td><code>dist_from_flange_edge_mm</code></td><td>展開図での、フランジの先端の縁から曲げの中心線までの距離</td></tr>
+        <tr><td><code>dist_from_base_tangent_mm</code></td><td>展開図での、底板側の曲げの接線から曲げの中心線までの距離</td></tr>
+        <tr><td><code>bend_line_length_mm</code></td><td>曲げ線の長さ</td></tr>
+        <tr><td><code>BA_mm</code>、<code>OSSB_mm</code>、<code>BD_mm</code></td><td>曲げ代、外側セットバック、曲げ控除</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="file-label"><a href="../../samples/chassis_bends.csv" download>chassis_bends.csv</a> — 最初の 3 行</p>
+<pre><code>bend_no,flange_id,edge,chain_index,direction,bend_angle_deg,opening_angle_deg,inner_R_mm,T_mm,K,K_source,flange_length_mm,dim_mode,flat_straight_mm,dist_from_flange_edge_mm,dist_from_base_tangent_mm,bend_line_length_mm,BA_mm,OSSB_mm,BD_mm
+1,F1,0,0,UP,90.00,90.00,1.500,1.500,0.4300,table,25.000,OUTSIDE,19.000,33.054,1.685,171.515,3.3694,3.0000,2.6306
+2,F2,0,1,DOWN,90.00,90.00,1.500,1.500,0.4300,table,12.000,OUTSIDE,9.000,10.685,24.054,171.515,3.3694,3.0000,2.6306
+3,F3,1,0,UP,90.00,90.00,1.500,1.500,0.4300,table,25.000,OUTSIDE,22.000,23.685,1.685,33.941,3.3694,3.0000,2.6306</code></pre>
+
+  <h3>パラメータの JSON</h3>
+  <p><code>part.smu.json</code> には、底板の外形、すべてのフランジと穴、材料、K の決め方、寸法の基準が入っているので、あとで部品を確認したり作り直したりできます。1.1 からは、展開の寸法、面積、体積、重さ（<code>mass_kg</code>）を含む <code>result</code> の項目も入ります。これは人が読むためのもので、ファイルを読み込むときには無視されます。<code>vent_box.smu.json</code> からの抜粋：</p>
+<pre><code>{
+ "thickness": 1.5,
+ "radius": 1.5,
+ "flanges": [
+  { "id": "F1", "length": 40.0, "angle": 90.0, "direction": "UP", "edge": 0,
+    "parent": null, "offset_start": 3.0, "offset_end": 3.0, "relief": "RECT", ... },
+  ...
+ ],
+ "material": "AL5052",
+ "k_mode": "TABLE",
+ "dim_mode": "OUTSIDE",
+ "holes": [
+  { "id": "H1", "face": "BASE", "x": 60.0, "y": 65.0, "diameter": 5.0,
+    "kind": "SLOT", "length": 50.0, "angle": 90.0 },
+  ...
+  { "id": "H18", "face": "F5", "x": 174.0, "y": 11.0, "diameter": 4.5,
+    "kind": "ROUND", "length": 15.0, "angle": 0.0 }
+ ],
+ "density": 0.0,
+ "schema": "jinzo.sheet_metal_unfold/1",
+ "result": {
+  "material": "AL5052",
+  "density_g_cm3": 2.68,
+  "density_source": "material",
+  "thickness_mm": 1.5,
+  "flat_bbox_mm": [274.597, 219.896],
+  "flat_area_gross_mm2": 51558.938,
+  "holes_area_mm2": 2368.501,
+  "flat_area_net_mm2": 49190.437,
+  "volume_mm3": 73785.655,
+  "mass_kg": 0.1977,
+  "holes_cut": 18,
+  "holes_rejected": 0
+ }
+}</code></pre>
+</section>
+
+<section id="faq" class="faq">
+  <h2>よくある質問</h2>
+
+  <details id="faq-fit" open>
+    <summary>どんな板金部品に向いていて、どんなものに向いていない？</summary>
+    <div class="answer">
+      <p>向いているもの：辺もフランジもまっすぐで、レーザーで切ってプレスブレーキで曲げる板。電子機器のケース、トレーや四方に壁のある箱、カバー、ブラケット、シャーシのパネルなどで、返し、Z 曲げ、ハット曲げ、角を落とした底板や辺の数がいくつでもある底板、平らな部分の丸穴と長穴も含みます。</p>
+      <p>このバージョンで向いていないもの：皿もみ、ねじ、バーリング、ルーバー、曲げをまたぐ穴、ヘミング曲げ、幅が変わる曲げ、円錐や角丸などのトランジション、ねじれた曲げやロフトでつないだ曲げ、ほかのフランジの横に足すフランジ、別の方法で作ったメッシュ。曲げ順の計画やスプリングバックの補正もしません。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Blender で板金を展開するには？</summary>
+    <div class="answer">
+      <p>Blender には板金の機能がないため、展開図は板厚、曲げ半径、K 係数を扱えるものから作る必要があります。このアドオンでは、底板とフランジで部品を作ってから「展開図を表示」（Show Flat Pattern）を押します。アドオンが曲げごとに曲げ代を計算し、展開図を作ります。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Blender で展開図を DXF で書き出せる？</summary>
+    <div class="answer">
+      <p>Blender だけではできません。曲げた状態のメッシュを DXF に書き出しても、得られるのはその辺で、展開図ではありません。Sheet Metal Unfold は mm 単位の DXF R12 を書き出し、切断の外形を <code>CUT</code> の画層に、曲げ線、曲げのマーク、曲げの注記を別々の画層に置きます。レーザー加工やパンチ加工の業者の多くが求める形です。同じ線を mm で原寸（1:1）の SVG にも書き出せます。</p>
+    </div>
+  </details>
+
+  <details id="faq-holes" open>
+    <summary>穴や長穴は開けられる？</summary>
+    <div class="answer">
+      <p>はい、バージョン 1.1 からできます。丸穴と長穴は、底板か、どのフランジの直線部にも開けられ、位置、径、長穴なら長さと角度を決めます。穴は 3D の部品、展開図、DXF、SVG に開きます。曲げや平らな部分の外にかかる穴や、設定が成り立たない穴（例：幅より長くない長穴）は受け付けず、直すまで書き出しはできません。重なった穴はエラーとして知らせますが、書き出しは止まりません。曲げに近すぎる穴（2.5 × 板厚 ＋ 内側の曲げ半径）、縁やほかの穴に近すぎる穴（2 × 板厚）、板厚より小さい穴には警告を出します。これらの距離は目安で、加工先の基準が優先です。皿もみ、ねじ、バーリング、ルーバーには対応していません。</p>
+    </div>
+  </details>
+
+  <details id="faq-weight" open>
+    <summary>重さはどうやって計算している？</summary>
+    <div class="answer">
+      <p>重さ ＝（展開の外形の面積 − 開けた穴）× 板厚 × 密度。用意している材料は公称の密度を使います：軟鋼 7.85、ステンレス SUS304 7.93、アルミ 5052 2.68、銅 C1100 8.89、真鍮 C2600 8.53、アクリル 1.19 g/cm³。部品ごとに任意の密度を入れることもでき、カスタムでは入力が必須です。重さは「チェック」（Checks）に表示され、パラメータの JSON に <code>mass_kg</code> として書き出されます。展開の寸法は中立軸で測るため、曲げの部分の体積はわずかに少なめに数えられます。アドオンの試験では、Blender のメッシュの体積との差は 0.1〜0.3 % でした。</p>
+    </div>
+  </details>
+
+  <details id="faq-svg" open>
+    <summary>レーザー加工機用に SVG で書き出せる？</summary>
+    <div class="answer">
+      <p>はい、バージョン 1.1 からできます。SVG には DXF と同じ線を mm で原寸（1:1）に描き、DXF の画層ごとに 1 つのレイヤーにしています。切断線は黒の実線、上向きの曲げは赤の破線、下向きの曲げは青の一点鎖線、刻印は緑、注記は茶色で、線の太さは 0.1 mm です。Inkscape、Illustrator、レーザー加工機のソフトで開けます。色の決め方はレーザー加工の業者ごとに違うので、送る前に確認してください。</p>
+    </div>
+  </details>
+
+  <details id="faq-kfactor" open>
+    <summary>K 係数とは？</summary>
+    <div class="answer">
+      <p>板を曲げると、内側は縮み、外側は伸びます。その間に、長さが変わらない層（中立軸）があります。K 係数は、その層の位置を内側から測って板厚に対する比で表した値で、K = t / T です。一般的な値はおよそ 0.3〜0.5 です。アドオンはこれを使って、曲げ 1 か所ごとに平らな材料がどれだけ使われるかを計算します。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>曲げ代と曲げ控除の違いは？</summary>
+    <div class="answer">
+      <p>曲げ代（BA）は、曲げの中を通る中立軸の長さで、BA = θ · (R + K·T)（θ はラジアン）です。曲げ控除（BD）は、フランジの外寸の合計から引いて展開長を出すための値で、BD = 2 · OSSB − BA、外側セットバックは OSSB = tan(θ/2) · (R + T) です。板厚 1.5 mm の鋼を R = 1.5 mm、K = 0.43 で 90° 曲げると、BA = 3.3694 mm、BD = 2.6306 mm になります。曲げ表の CSV には、曲げごとに BA、OSSB、BD を載せています。</p>
+    </div>
+  </details>
+
+  <details id="faq-k" open>
+    <summary>K 係数はどの値を使えばよい？</summary>
+    <div class="answer">
+      <p>加工先が実測した値です。既定値は、一般的なエアベンディングの表から取っています。R/T が 1 未満ならアルミ・鋼・ステンレスの順に 0.33 / 0.38 / 0.40、R/T が 1〜3 なら 0.40 / 0.43 / 0.45、それより大きければ 0.50 です。実際の値は、機械、金型、材料のロットで変わります。加工先に K か曲げ控除を聞くか、試し曲げをして、固定の K か BA 補正として入れてください。DIN 6935 に基づくモードも入っていますが、有料の規格の本文とは照合していません。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>モデリング済みのメッシュや STL を展開できる？</summary>
+    <div class="answer">
+      <p>できません。展開できるのは、このアドオンの底板とフランジの機能で作った部品です。任意のメッシュから板厚、曲げの面、内側と外側の面の組を確実に見分けるのは別の問題で、推測を誤ると、警告なしに間違った展開図ができてしまいます。ただし、既存のメッシュの平らな面を 1 つ選んで始め（「選択面から板を作成」（Plate from Selected Face））、そこにフランジを足すことはできます。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>どんな曲げに対応している？</summary>
+    <div class="answer">
+      <p>底板の辺に沿った直線の曲げで、角度は任意、上向きか下向き。フランジごとの曲げ半径、オフセット、コーナーの逃げも指定できます。フランジの先につなぐフランジ（返し、Z 曲げ、ハット曲げ）は元のフランジと同じ幅で作れます。底板の直線の辺はいくつでもかまいません。対応していないもの：ヘミング曲げ（180°）、幅が変わる曲げ、円錐、ねじれた曲げやロフトでつないだ曲げ、ほかのフランジの横に足すフランジ。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>スプリングバックの補正や曲げ順の計画はできる？</summary>
+    <div class="answer">
+      <p>できません。スプリングバックの補正は機械の設定で、曲げ順の計画はプレスブレーキとその金型によって決まるので、どちらも加工先に任せます。3D の干渉の確認は、フランジの直線部だけを見て、曲げの円弧は見ません。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>寸法は外寸、内寸、接線のどれを使う？</summary>
+    <div class="answer">
+      <p>既定は外寸です。多くの図面と同じく、底板の辺とフランジの長さをモールドライン（外側の面の延長線）まで測ります。部品ごとに、内寸か直線部のみ（接線）に切り替えられます。どの基準を使ったかは曲げ表に記録されます。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>どの Blender のバージョンで使える？</summary>
+    <div class="answer">
+      <p>バージョン 1.2.0 は Windows 11 上の Blender 5.2.6 で試験しました。拡張機能のマニフェストでは Blender 4.2 以降を指定していますが、ほかのバージョン、macOS、Linux はまだ試験していません。</p>
+    </div>
+  </details>
+
+  <details id="faq-ai" open>
+    <summary>Claude などの AI アシスタントから使える？</summary>
+    <div class="answer">
+      <p>はい。アシスタントが MCP サーバー（無料の blender-mcp など）を通じて Blender の中で Python を実行できれば使えます。アドオンには案内（<code>smu.help()</code>）を組み込んだ Python API があり、結果を JSON で返します。blender-mcp のセーフモードでは、<code>bpy.ops.smu.api_help()</code> と <code>bpy.ops.smu.api_call</code> を使います。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>レーザー加工の業者はこの DXF を受け付けてくれる？</summary>
+    <div class="answer">
+      <p>ファイルは外形が閉じた mm 単位の標準的な DXF R12 で、もっとも広く受け付けられている形です。mm で原寸（1:1）の SVG も一緒に書き出します。R12 のファイルには単位の設定がないので、読み込むソフトで単位を聞かれたら mm を選んでください。特定の業者の見積もりシステムにはまだアップロードしていないので、最初の注文は業者と確認してください。外形だけが必要と言われたら、<code>CUT</code> 以外の画層をすべて非表示にするか削除します。</p>
+    </div>
+  </details>
+</section>
+
+<section id="limits">
+  <h2>制限</h2>
+  <ul>
+    <li>既定の K 係数は、一般的な目安の表から取っています。実際の曲げ代は、加工先の機械、金型、材料で変わります。加工先で試し曲げをして、校正した K か BA 補正を入れてから部品を発注してください。</li>
+    <li>穴の距離と重さの数値は、目安と公称の密度です。加工先の基準が優先です。</li>
+    <li>展開できるのは、このアドオンで作った部品です。任意のメッシュは解析しません。</li>
+    <li>穴は平らな部分にだけ開けられます。皿もみ、ねじ、バーリング、ルーバーはありません。</li>
+    <li>対応していないもの：ヘミング曲げ（180°）、幅が変わる曲げ、円錐、ねじれ、ほかのフランジの横に足すフランジ。スプリングバックの補正と曲げ順の計画はしません。</li>
+    <li>3D の干渉の確認は直線部だけで、曲げの円弧は対象外です。</li>
+    <li>アクリル：線ヒーター曲げについて信頼できる公開の曲げ代が見つからなかったため、K = 0.5 は仮定の値です。試し曲げで校正してください。</li>
+    <li>Windows 11 上の Blender 5.2.6 で試験しています。拡張機能のマニフェストでは Blender 4.2 以降を指定していますが、ほかのバージョン、macOS、Linux は試験していません。</li>
+    <li>DXF は、まだ特定の加工業者の見積もりシステムに通していません。</li>
+  </ul>
+</section>
+
+<section id="install">
+  <h2>インストール</h2>
+  <ol>
+    <li>Gumroad の購入確認から zip（<code>sheet_metal_unfold-1.2.0.zip</code>）をダウンロードします。展開（解凍）はしません。</li>
+    <li>Blender で <strong>Edit → Preferences → Get Extensions</strong> を開き、右上のメニューから <strong>Install from Disk…</strong> を選んで zip を指定します。</li>
+    <li>3D ビューポートで <kbd>N</kbd> を押し、<strong>板金</strong>（Sheet Metal）タブを開きます。</li>
+  </ol>
+  <p>画面は英語と日本語で、Blender の言語の設定に従います。アドオンがファイルへのアクセスを求めるのは、書き出す DXF、SVG、CSV、JSON のファイルを書くときだけです。以前のバージョンで作った部品はそのまま開けます。</p>
+</section>
+
+<section id="changelog">
+  <h2>バージョンと変更履歴</h2>
+  <dl class="changelog">
+    <dt>1.2.0 — 2027 年 1 月 1 日</dt>
+    <dd>スクリプトと AI アシスタント向けの Python API（<code>import bl_ext.user_default.sheet_metal_unfold.api as smu</code>）：長さは mm、結果は JSON、JSON Schema による確認、エラーコード、組み込みの案内（<code>smu.help()</code>、日本語もあり）、各スキーマを返す <code>smu.describe()</code>。blender-mcp のセーフモードのように <code>bpy</code> しか import できない場所向けのオペレーター：<code>bpy.ops.smu.api_call</code> と <code>bpy.ops.smu.api_help</code>。アドオンは引き続きネットワークに接続しません。パネル、計算、書き出すファイルは 1.1.0 と同じです。</dd>
+    <dt>1.1.0 — 2026 年 12 月 31 日</dt>
+    <dd>底板と、どのフランジの直線部にも丸穴と長穴を開けられるようにし、3D の部品、展開図、DXF、SVG に開くようにしました。曲げや平らな部分の外にかかる穴、設定が成り立たない穴は受け付けず、直すまで書き出しを止めます。重なった穴はエラーとして知らせます。曲げ、縁、ほかの穴に近い穴と、板厚より小さい穴に対する警告を追加しました。材料ごとの重さ：材料に銅 C1100 と真鍮 C2600 を追加し、密度を任意に上書きできるようにし、「チェック」（Checks）に展開の寸法と kg を表示し、JSON に <code>result</code> の項目を加えました。mm で原寸（1:1）の SVG を、DXF と同じ画層で書き出せるようにしました。変更なし：既存の DXF の画層、CSV の列、穴のない部品。0.1.2 で保存した部品を書き出し直すと、バイト単位で同じ DXF と CSV になります。</dd>
+    <dt>0.1.2 — 2026 年 12 月 17 日</dt>
+    <dd>アクティブなオブジェクトが板金の部品でないとき、パネルに始め方の説明と対応するボタンを出すようにしました。展開図のプレビューを選んでいるときは、パネルに曲げた部品の名前を出し、「曲げた部品を選択」（Select Folded Part）を表示します。zip は Blender 自身の拡張機能のビルドコマンドで作りました。</dd>
+    <dt>0.1.1 — 2026 年 12 月 17 日</dt>
+    <dd>Blender 5.2.6 での最初の試験で見つかった、画面の import のエラーを直しました。その後、試験計画の全項目（バックグラウンドと GUI）に合格しました。</dd>
+    <dt>0.1.0 — 2026 年 12 月 17 日</dt>
+    <dd>最初のバージョン：フランジで作る部品、K 係数による曲げ代、DXF R12 と曲げ表の CSV、チェック。</dd>
+  </dl>
+  <p class="updated">最終更新：2027 年 1 月 1 日</p>
+</section>
+
+<section id="buy">
+  <h2>購入</h2>
+  <p>Sheet Metal Unfold は Gumroad で買い切りで販売しています。現在の価格とセールの有無はそちらに表示されます。インストール用の zip が届きます。不具合の報告は、購入確認メールへの返信でお寄せください。</p>
+  <div class="actions"><a class="btn" href="https://jinzo31.gumroad.com/l/lwyvvl?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=smu">Gumroad で見る</a></div>
+  <p class="small muted">ライセンス：GPL-3.0-or-later。Blender の Python API を使うアドオンに求められるライセンスです。</p>
+</section>
+
+<section id="sources">
+  <h2>出典</h2>
+  <p>K 係数について、Wikipedia の曲げ加工の記事は、一般的な定義を次のようにまとめています。</p>
+  <blockquote>
+    <p>“K-factor is a ratio of the location of the neutral line to the material thickness as defined by t/T.” It “is typically between 0.3 and 0.5.”</p>
+    <cite>— Wikipedia「Bending (metalworking)」<a href="#src-wiki">[1]</a></cite>
+  </blockquote>
+  <blockquote>
+    <p>“The term K-factor is used to show how much the neutral axis moves off center in a bend.”</p>
+    <cite>— SendCutSend、曲げ代と曲げ控除の計算の手引き <a href="#src-scs">[2]</a></cite>
+  </blockquote>
+  <ol class="sources">
+    <li id="src-wiki">Wikipedia, Bending (metalworking). <a href="https://en.wikipedia.org/wiki/Bending_(metalworking)">https://en.wikipedia.org/wiki/Bending_(metalworking)</a></li>
+    <li id="src-scs">SendCutSend、曲げ代と曲げ控除の計算の手引き（5052 の例：T 0.080 in、R 0.050 in、K 0.43、BA 0.1326 in、BD 0.1274 in、展開 9.7452 in）。<a href="https://sendcutsend.com/blog/guide-to-calculating-bend-allowance-and-bend-deduction/">https://sendcutsend.com/blog/guide-to-calculating-bend-allowance-and-bend-deduction/</a></li>
+  </ol>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="../">アドオン一覧</a> · <a href="../tube-bend-exporter/">Tube Bend Exporter</a> · <a href="../../privacy/">Privacy</a> · <a href="../../terms/">Terms</a></p>
+    <p><a href="../../privacy/" hreflang="en">プライバシーポリシー</a>と<a href="../../terms/" hreflang="en">利用条件</a>は英語の原文が正です。</p>
+    <p>このページの部品、数値、DXF、SVG、CSV はすべてアドオン自身の出力です。3D の画像はその部品をレンダリングしたもので、鋼板の上の破線は曲げの中心線を示しています。</p>
+    <p>Blender は Blender Foundation の商標です。Jinzo Works は Blender Foundation と提携しておらず、推奨も受けていません。Claude は Anthropic の商標です。blender-mcp は独立したオープンソースのプロジェクトです。Jinzo Works はどちらとも提携しておらず、推奨も受けていません。</p>
+  </div>
+</footer>
+
+</body>
+</html>

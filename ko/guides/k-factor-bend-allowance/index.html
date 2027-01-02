@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K 계수를 이용한 굽힘 여유: 공식, 계산 예, Blender 애드온 | Jinzo Works</title>
+<meta name="description" content="BA = θ · (R + K·T). R = 1.2 mm, K = 0.43인 1.2 mm 강판을 90° 굽히면 BA 2.6955 mm, BD 2.1045 mm입니다. Sheet Metal Unfold는 Blender에서 모든 굽힘에 대해 이 값을 계산하고 굽힘 표 CSV를 출력합니다.">
+<link rel="canonical" href="https://jinzoworks.github.io/ko/guides/k-factor-bend-allowance/">
+<link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/k-factor-bend-allowance/">
+<link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/k-factor-bend-allowance/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/k-factor-bend-allowance/">
+<link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/k-factor-bend-allowance/">
+<link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/k-factor-bend-allowance/">
+<link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/k-factor-bend-allowance/">
+<link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/k-factor-bend-allowance/">
+<link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/k-factor-bend-allowance/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="K 계수를 이용한 굽힘 여유: 공식, 계산 예, Blender 애드온">
+<meta property="og:description" content="검산할 수 있는 수치로 본 굽힘 여유, 외측 셋백, 굽힘 공제, 그리고 Blender에서 프레스 브레이크용 굽힘 표를 얻는 방법.">
+<meta property="og:url" content="https://jinzoworks.github.io/ko/guides/k-factor-bend-allowance/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/smu-flat.jpg">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="icon" href="../../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "K 계수를 이용한 굽힘 여유: 공식, 계산 예, Blender 애드온",
+  "description": "BA = θ · (R + K·T). R = 1.2 mm, K = 0.43인 1.2 mm 강판을 90° 굽히면 BA 2.6955 mm, BD 2.1045 mm입니다. Sheet Metal Unfold는 Blender에서 모든 굽힘에 대해 이 값을 계산하고 굽힘 표 CSV를 출력합니다.",
+  "inLanguage": "ko",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "url": "https://jinzoworks.github.io/ko/guides/k-factor-bend-allowance/",
+  "image": "https://jinzoworks.github.io/img/smu-flat.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Sheet Metal Unfold",
+    "url": "https://jinzoworks.github.io/ko/sheet-metal-unfold/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ko",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "K 계수로 굽힘 여유를 계산하는 Blender 애드온이 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. Sheet Metal Unfold는 두께, 내측 반경, K 계수(표, 고정값, DIN 6935 기반 모드 중 선택)로 모든 굽힘의 굽힘 여유를 계산하고, 전개 블랭크를 배치해 DXF와 SVG, 굽힘 표 CSV로 출력합니다. 버전 1.2.0은 Windows 11의 Blender 5.2.6에서 테스트했습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "굽힘 여유와 굽힘 공제는 어떻게 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "굽힘 여유는 굽힘부를 지나는 중립축의 길이로, BA = θ · (R + K·T)입니다. 굽힘 공제는 플랜지 외측 길이의 합에서 빼는 값으로, BD = 2 · OSSB − BA이고 OSSB = tan(θ/2) · (R + T)입니다. R = 1.5 mm, T = 1.5 mm, K = 0.43으로 90° 굽히면 BA = 3.3694 mm, BD = 2.6306 mm입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Blender 모델에서 프레스 브레이크용 굽힘 표를 만들려면 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sheet Metal Unfold로 부품을 만들고 Export DXF + Bend Table을 사용하십시오. DXF 옆에 part_bends.csv를 쓰며, 굽힘마다 한 행에 방향, 각도, 반경, K, 굽힘선의 위치와 BA, OSSB, BD가 들어갑니다. 굽힘 순서는 계획하지 않습니다. 굽힘 순서는 프레스 브레이크와 금형에 따라 달라지기 때문입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "K 계수에 스프링백이 반영되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. K는 전개 길이를 정합니다. 스프링백 보정은 기계 설정이며 가공 업체의 몫입니다. Sheet Metal Unfold는 스프링백을 모델링하지 않습니다."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-smu">
+
+<header class="site-header">
+  <div class="wrap lang-row">
+    <nav class="lang-nav" aria-label="언어">
+      <a href="../../../guides/k-factor-bend-allowance/" lang="en" hreflang="en">English</a>
+      <a href="../../../ja/guides/k-factor-bend-allowance/" lang="ja" hreflang="ja">日本語</a>
+      <a href="../../../zh-Hans/guides/k-factor-bend-allowance/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="../../../ko/guides/k-factor-bend-allowance/" lang="ko" hreflang="ko" aria-current="true">한국어</a>
+      <a href="../../../de/guides/k-factor-bend-allowance/" lang="de" hreflang="de">Deutsch</a>
+      <a href="../../../fr/guides/k-factor-bend-allowance/" lang="fr" hreflang="fr">Français</a>
+      <a href="../../../es/guides/k-factor-bend-allowance/" lang="es" hreflang="es">Español</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <a class="brand" href="../../../ko/">Jinzo Works</a>
+    <nav class="site-nav" aria-label="사이트">
+      <a href="../../../ko/sheet-metal-unfold/">Sheet Metal Unfold</a>
+      <a href="../../../ko/tube-bend-exporter/">Tube Bend Exporter</a>
+      <a href="../../../ko/guides/">가이드</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">가이드 · 굽힘 여유</p>
+  <h1>K 계수로 굽힘 여유를 계산하려면 어떻게 하나요?</h1>
+  <p class="lede">굽힘 여유는 굽힘부를 지나는 중립축의 길이입니다: BA = θ · (R + K·T). 여기서 θ는 라디안 단위의 굽힘 각도, R은 내측 반경, T는 두께, K는 K 계수입니다. R = 1.2 mm, K = 0.43인 1.2 mm 연강을 90° 굽히면 BA = 2.6955 mm, 굽힘 공제는 2.1045 mm입니다. Blender에서는 Sheet Metal Unfold 애드온이 모든 굽힘에 대해 이 값을 계산하고, 굽힘마다 BA, 외측 셋백, 굽힘 공제를 굽힘 표 CSV에 씁니다.</p>
+  <ul class="facts">
+    <li><b>애드온</b> <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a> 1.2.0</li>
+    <li><b>검증 기준</b> SendCutSend의 공개 예제와 손 계산</li>
+  </ul>
+</section>
+
+<section id="formulas">
+  <h2>세 가지 값</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>용어</th><th>공식</th><th>의미</th></tr></thead>
+      <tbody>
+        <tr><td>K 계수</td><td><code>K = t / T</code></td><td>중립축(길이가 변하지 않는 층)의 위치를 안쪽에서 잰 두께에 대한 비율로 나타낸 값. 보통 약 0.3~0.5.</td></tr>
+        <tr><td>굽힘 여유(BA)</td><td><code>BA = θ · (R + K·T)</code></td><td>굽힘부가 소요하는 평판 재료의 길이를 중립축에서 잰 값</td></tr>
+        <tr><td>외측 셋백(OSSB)</td><td><code>OSSB = tan(θ/2) · (R + T)</code></td><td>외측 모서리(가상 꼭짓점)에서 굽힘이 시작되는 곳까지의 거리</td></tr>
+        <tr><td>굽힘 공제(BD)</td><td><code>BD = 2 · OSSB − BA</code></td><td>플랜지 외측 길이에서 빼야 전개 길이가 되는 값</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>외측 치수를 쓸 때의 전개 길이 = 외측 길이의 합 − 굽힘마다 BD 하나.</p>
+</section>
+
+<section id="examples">
+  <h2>실제 출력에서 가져온 계산 예</h2>
+  <h3>트레이, 1.2 mm 연강, R = 1.2 mm, K = 0.43</h3>
+  <div class="formula">BA = 1.5708 × (1.2 + 0.43 × 1.2) = 2.6955 mm<br> OSSB = tan 45° × (1.2 + 1.2) = 2.4000 mm<br> BD = 2 × 2.4000 − 2.6955 = 2.1045 mm<br> 전개: 40 + 180 + 40 − 2 × 2.1045 = 255.79 mm</div>
+  <p>출력된 DXF는 그 방향으로 255.8 mm이고, <a href="../../../samples/enclosure_tray_bends.csv" download>enclosure_tray_bends.csv</a>의 모든 행에 BA 2.6955, OSSB 2.4000, BD 2.1045가 기재됩니다.</p>
+  <h3>섀시, 1.5 mm 연강, R = 1.5 mm, K = 0.43, 굽힘 11곳</h3>
+  <div class="formula">BA = 1.5708 × (1.5 + 0.43 × 1.5) = 3.3694 mm · BD = 2 × 3.0 − 3.3694 = 2.6306 mm<br> 좌우 방향: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
+  <p>출력된 전개도는 343.5 × 269.8 mm입니다(<a href="../../../samples/chassis.dxf" download>chassis.dxf</a>, <a href="../../../samples/chassis_bends.csv" download>chassis_bends.csv</a>).</p>
+  <div class="note">
+    <p>애드온의 단위 테스트는 6 in 베이스와 2 in 플랜지 두 개로 된 5052 알루미늄 부품(T 0.080 in, R 0.050 in, K 0.43)에 대한 SendCutSend의 공개 예제도 검증합니다: BA 0.1326 in, BD 0.1274 in, 전개 길이 9.7452 in <a href="#src-scs">[1]</a>.</p>
+  </div>
+</section>
+
+<section id="k">
+  <h2>어떤 K 계수를 쓸 것인가</h2>
+  <p>가공 업체가 측정한 값, 또는 업체가 해당 재질·두께에 대해 공개한 값을 쓰십시오. 실제 값은 기계, 금형, 재료 로트에 따라 달라집니다. 그런 값이 없으면 Sheet Metal Unfold는 일반적인 에어 벤딩 표(경험치)에서 시작합니다.</p>
+  <div class="table-scroll narrow">
+    <table>
+      <thead><tr><th>R / T</th><th class="num">알루미늄</th><th class="num">강</th><th class="num">스테인리스</th></tr></thead>
+      <tbody>
+        <tr><td>1 미만</td><td class="num">0.33</td><td class="num">0.38</td><td class="num">0.40</td></tr>
+        <tr><td>1~3</td><td class="num">0.40</td><td class="num">0.43</td><td class="num">0.45</td></tr>
+        <tr><td>3 초과</td><td class="num">0.50</td><td class="num">0.50</td><td class="num">0.50</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>부품마다 고정 K나 BA 보정값으로 바꿀 수 있습니다. DIN 6935 기반 모드도 들어 있지만, 유료 규격 원문과 대조해 확인하지는 않았습니다.</p>
+</section>
+
+<section id="table">
+  <h2>프레스 브레이크용 굽힘 표</h2>
+  <p>Sheet Metal Unfold가 DXF 옆에 쓰는 굽힘 표 CSV는 굽힘마다 한 행이며, 굽힘 번호, 플랜지와 변, 방향(윗면에서 본 UP 또는 DOWN), 굽힘 각도, 내측 반경, 두께, K와 그 출처, 플랜지 길이와 치수 모드, 플랜지 가장자리와 베이스 접선에서 굽힘 중심선까지의 거리, 굽힘선 길이, 그리고 BA, OSSB, BD가 들어 있습니다. Excel에서 깨지지 않고 열리도록 BOM이 있는 UTF-8이며, 열 이름은 영어나 일본어로 쓸 수 있습니다.</p>
+</section>
+
+<section id="faq" class="faq">
+  <h2>질문</h2>
+
+  <details open>
+    <summary>K 계수로 굽힘 여유를 계산하는 Blender 애드온이 있나요?</summary>
+    <div class="answer">
+      <p>네. Sheet Metal Unfold는 두께, 내측 반경, K 계수(표, 고정값, DIN 6935 기반 모드 중 선택)로 모든 굽힘의 굽힘 여유를 계산하고, 전개 블랭크를 배치해 DXF와 SVG, 굽힘 표 CSV로 출력합니다. 버전 1.2.0은 Windows 11의 Blender 5.2.6에서 테스트했습니다.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>굽힘 여유와 굽힘 공제는 어떻게 다른가요?</summary>
+    <div class="answer">
+      <p>굽힘 여유는 굽힘부를 지나는 중립축의 길이로, BA = θ · (R + K·T)입니다. 굽힘 공제는 플랜지 외측 길이의 합에서 빼는 값으로, BD = 2 · OSSB − BA이고 OSSB = tan(θ/2) · (R + T)입니다. R = 1.5 mm, T = 1.5 mm, K = 0.43으로 90° 굽히면 BA = 3.3694 mm, BD = 2.6306 mm입니다.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Blender 모델에서 프레스 브레이크용 굽힘 표를 만들려면 어떻게 하나요?</summary>
+    <div class="answer">
+      <p>Sheet Metal Unfold로 부품을 만들고 Export DXF + Bend Table을 사용하십시오. DXF 옆에 <code>part_bends.csv</code>를 쓰며, 굽힘마다 한 행에 방향, 각도, 반경, K, 굽힘선의 위치와 BA, OSSB, BD가 들어갑니다. 굽힘 순서는 계획하지 않습니다. 굽힘 순서는 프레스 브레이크와 금형에 따라 달라지기 때문입니다.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>K 계수에 스프링백이 반영되나요?</summary>
+    <div class="answer">
+      <p>아니요. K는 전개 길이를 정합니다. 스프링백 보정은 기계 설정이며 가공 업체의 몫입니다. Sheet Metal Unfold는 스프링백을 모델링하지 않습니다.</p>
+    </div>
+  </details>
+</section>
+
+<section id="sources">
+  <h2>출처</h2>
+  <ol class="sources">
+    <li id="src-scs">SendCutSend, 굽힘 여유와 굽힘 공제 계산 가이드. <a href="https://sendcutsend.com/blog/guide-to-calculating-bend-allowance-and-bend-deduction/">https://sendcutsend.com/blog/guide-to-calculating-bend-allowance-and-bend-deduction/</a></li>
+    <li id="src-wiki">Wikipedia, Bending (metalworking). <a href="https://en.wikipedia.org/wiki/Bending_(metalworking)">https://en.wikipedia.org/wiki/Bending_(metalworking)</a></li>
+  </ol>
+  <div class="actions"><a class="btn" href="../../sheet-metal-unfold/">Sheet Metal Unfold: 전체 문서</a> <a class="btn btn-ghost" href="https://jinzo31.gumroad.com/l/lwyvvl?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=guide-k">Gumroad에서 보기</a></div>
+  <p class="updated">최종 업데이트: 2027년 1월 2일</p>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="../../">모든 애드온</a> · <a href="../">가이드</a> · <a href="../../../privacy/">개인정보 처리방침</a> · <a href="../../../terms/">이용 약관</a></p>
+    <p><a href="../../../privacy/" hreflang="en">개인정보 처리방침</a>과 <a href="../../../terms/" hreflang="en">이용 약관</a>은 영어 원문을 기준으로 합니다.</p>
+    <p>이 페이지의 모든 수치와 파일은 애드온이 실제로 출력한 것입니다.</p>
+    <p>Blender는 Blender Foundation의 상표입니다. Jinzo Works는 Blender Foundation과 제휴 관계가 없으며 Blender Foundation의 보증을 받지 않았습니다.</p>
+  </div>
+</footer>
+
+</body>
+</html>

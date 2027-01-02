@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K 係数による曲げ代の計算：式、実例、Blender アドオン | Jinzo Works</title>
+<meta name="description" content="BA = θ · (R + K·T)。板厚 1.2 mm の鋼を R = 1.2 mm、K = 0.43 で 90° 曲げると、BA は 2.6955 mm、BD は 2.1045 mm です。Sheet Metal Unfold は Blender でこれを曲げごとに計算し、曲げ表の CSV を書き出します。">
+<link rel="canonical" href="https://jinzoworks.github.io/ja/guides/k-factor-bend-allowance/">
+<link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/k-factor-bend-allowance/">
+<link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/k-factor-bend-allowance/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/k-factor-bend-allowance/">
+<link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/k-factor-bend-allowance/">
+<link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/k-factor-bend-allowance/">
+<link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/k-factor-bend-allowance/">
+<link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/k-factor-bend-allowance/">
+<link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/k-factor-bend-allowance/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="K 係数による曲げ代の計算：式、実例、Blender アドオン">
+<meta property="og:description" content="曲げ代、外側セットバック、曲げ控除を、確かめられる数値で説明し、Blender からプレスブレーキ用の曲げ表を得る方法も紹介します。">
+<meta property="og:url" content="https://jinzoworks.github.io/ja/guides/k-factor-bend-allowance/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/smu-flat.jpg">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="icon" href="../../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "K 係数による曲げ代の計算：式、実例、Blender アドオン",
+  "description": "BA = θ · (R + K·T)。板厚 1.2 mm の鋼を R = 1.2 mm、K = 0.43 で 90° 曲げると、BA は 2.6955 mm、BD は 2.1045 mm です。Sheet Metal Unfold は Blender でこれを曲げごとに計算し、曲げ表の CSV を書き出します。",
+  "inLanguage": "ja",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "url": "https://jinzoworks.github.io/ja/guides/k-factor-bend-allowance/",
+  "image": "https://jinzoworks.github.io/img/smu-flat.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Sheet Metal Unfold",
+    "url": "https://jinzoworks.github.io/ja/sheet-metal-unfold/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ja",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "K 係数で曲げ代を計算できる Blender アドオンはある？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "あります。Sheet Metal Unfold は、板厚、内側の曲げ半径、K 係数（表、固定値、DIN 6935 に基づくモードのいずれか）から曲げごとに曲げ代を計算し、展開図を作って、DXF と SVG で曲げ表の CSV とともに書き出します。バージョン 1.2.0 は Windows 11 上の Blender 5.2.6 で試験しています。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "曲げ代と曲げ控除の違いは？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "曲げ代は、曲げの中を通る中立軸の長さで、BA = θ · (R + K·T) です。曲げ控除は、フランジの外寸の合計から引く値で、BD = 2 · OSSB − BA、OSSB = tan(θ/2) · (R + T) です。R = 1.5 mm、T = 1.5 mm、K = 0.43 で 90° 曲げると、BA = 3.3694 mm、BD = 2.6306 mm です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Blender のモデルからプレスブレーキ用の曲げ表を作るには？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sheet Metal Unfold で部品を作り、「DXF と曲げ表を書き出し」（Export DXF + Bend Table）を使います。DXF と同じ場所に、曲げごとに 1 行の part_bends.csv を書き出し、向き、角度、半径、K、曲げ線の位置と、BA、OSSB、BD を載せます。曲げ順の計画はしません。曲げ順はプレスブレーキとその金型によって決まるためです。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "K 係数でスプリングバックも補正される？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "されません。K が決めるのは展開長です。スプリングバックの補正は機械の設定で、加工先に任せます。Sheet Metal Unfold はスプリングバックを扱いません。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-smu">
+
+<header class="site-header">
+  <div class="wrap lang-row">
+    <nav class="lang-nav" aria-label="言語">
+      <a href="../../../guides/k-factor-bend-allowance/" lang="en" hreflang="en">English</a>
+      <a href="../../../ja/guides/k-factor-bend-allowance/" lang="ja" hreflang="ja" aria-current="true">日本語</a>
+      <a href="../../../zh-Hans/guides/k-factor-bend-allowance/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="../../../ko/guides/k-factor-bend-allowance/" lang="ko" hreflang="ko">한국어</a>
+      <a href="../../../de/guides/k-factor-bend-allowance/" lang="de" hreflang="de">Deutsch</a>
+      <a href="../../../fr/guides/k-factor-bend-allowance/" lang="fr" hreflang="fr">Français</a>
+      <a href="../../../es/guides/k-factor-bend-allowance/" lang="es" hreflang="es">Español</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <a class="brand" href="../../../ja/">Jinzo Works</a>
+    <nav class="site-nav" aria-label="サイト">
+      <a href="../../../ja/sheet-metal-unfold/">Sheet Metal Unfold</a>
+      <a href="../../../ja/tube-bend-exporter/">Tube Bend Exporter</a>
+      <a href="../../../ja/guides/">ガイド</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">ガイド · 曲げ代</p>
+  <h1>K 係数で曲げ代を計算するには？</h1>
+  <p class="lede">曲げ代は、曲げの中を通る中立軸の長さで、BA = θ · (R + K·T) です（θ は曲げ角をラジアンで、R は内側の曲げ半径、T は板厚、K は K 係数）。板厚 1.2 mm の軟鋼を R = 1.2 mm、K = 0.43 で 90° 曲げると、BA = 2.6955 mm、曲げ控除は 2.1045 mm になります。Blender では、Sheet Metal Unfold アドオンがこれを曲げごとに計算し、曲げごとの BA、外側セットバック、曲げ控除を曲げ表の CSV に書き出します。</p>
+  <ul class="facts">
+    <li><b>アドオン</b> <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a> 1.2.0</li>
+    <li><b>照合の対象</b> SendCutSend が公開している例と手計算</li>
+  </ul>
+</section>
+
+<section id="formulas">
+  <h2>3 つの値</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>用語</th><th>式</th><th>意味</th></tr></thead>
+      <tbody>
+        <tr><td>K 係数</td><td><code>K = t / T</code></td><td>中立軸（長さが変わらない層）の位置を、内側から測って板厚に対する比で表した値。一般的におよそ 0.3〜0.5。</td></tr>
+        <tr><td>曲げ代（BA）</td><td><code>BA = θ · (R + K·T)</code></td><td>曲げで使われる平らな材料の長さ。中立軸で測る</td></tr>
+        <tr><td>外側セットバック（OSSB）</td><td><code>OSSB = tan(θ/2) · (R + T)</code></td><td>外側の角（仮想の角）から曲げの始まりまで戻った距離</td></tr>
+        <tr><td>曲げ控除（BD）</td><td><code>BD = 2 · OSSB − BA</code></td><td>フランジの外寸から引いて展開長を出すための値</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>外寸で指定した場合の展開長 ＝ 外寸の合計 − 曲げ 1 か所ごとに BD を 1 つ。</p>
+</section>
+
+<section id="examples">
+  <h2>実際の書き出しからの実例</h2>
+  <h3>トレー、板厚 1.2 mm の軟鋼、R = 1.2 mm、K = 0.43</h3>
+  <div class="formula">BA = 1.5708 × (1.2 + 0.43 × 1.2) = 2.6955 mm<br> OSSB = tan 45° × (1.2 + 1.2) = 2.4000 mm<br> BD = 2 × 2.4000 − 2.6955 = 2.1045 mm<br> 展開：40 + 180 + 40 − 2 × 2.1045 = 255.79 mm</div>
+  <p>書き出した DXF のその方向の寸法は 255.8 mm で、<a href="../../../samples/enclosure_tray_bends.csv" download>enclosure_tray_bends.csv</a> のどの行にも BA 2.6955、OSSB 2.4000、BD 2.1045 が載っています。</p>
+  <h3>シャーシ、板厚 1.5 mm の軟鋼、R = 1.5 mm、K = 0.43、曲げ 11 か所</h3>
+  <div class="formula">BA = 1.5708 × (1.5 + 0.43 × 1.5) = 3.3694 mm · BD = 2 × 3.0 − 3.3694 = 2.6306 mm<br> 左右方向：12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
+  <p>書き出した展開図は 343.5 × 269.8 mm です（<a href="../../../samples/chassis.dxf" download>chassis.dxf</a>、<a href="../../../samples/chassis_bends.csv" download>chassis_bends.csv</a>）。</p>
+  <div class="note">
+    <p>アドオンの単体テストでは、SendCutSend が公開している例（6 in の底と 2 in のフランジ 2 つを持つアルミ 5052 の部品。T 0.080 in、R 0.050 in、K 0.43）も照合しています：BA 0.1326 in、BD 0.1274 in、展開長 9.7452 in <a href="#src-scs">[1]</a>。</p>
+  </div>
+</section>
+
+<section id="k">
+  <h2>どの K 係数を使うか</h2>
+  <p>加工先が実測した値か、加工サービスがその材料と板厚について公開している値です。実際の値は、機械、金型、材料のロットで変わります。値がない場合、Sheet Metal Unfold は一般的なエアベンディングの表（目安）から始めます。</p>
+  <div class="table-scroll narrow">
+    <table>
+      <thead><tr><th>R / T</th><th class="num">アルミ</th><th class="num">鋼</th><th class="num">ステンレス</th></tr></thead>
+      <tbody>
+        <tr><td>1 未満</td><td class="num">0.33</td><td class="num">0.38</td><td class="num">0.40</td></tr>
+        <tr><td>1〜3</td><td class="num">0.40</td><td class="num">0.43</td><td class="num">0.45</td></tr>
+        <tr><td>3 より大きい</td><td class="num">0.50</td><td class="num">0.50</td><td class="num">0.50</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>部品ごとに、固定の K か BA 補正に置き換えられます。DIN 6935 に基づくモードも入っていますが、有料の規格の本文とは照合していません。</p>
+</section>
+
+<section id="table">
+  <h2>プレスブレーキ用の曲げ表</h2>
+  <p>Sheet Metal Unfold が DXF と同じ場所に書き出す曲げ表の CSV は、曲げごとに 1 行です。曲げの番号、フランジと辺、向き（表面から見て UP か DOWN）、曲げ角、内側の曲げ半径、板厚、K とその出どころ、フランジの長さと寸法の基準、フランジの縁と底板側の接線から曲げの中心線までの距離、曲げ線の長さ、BA、OSSB、BD を載せます。Excel できちんと開けるように BOM 付きの UTF-8 で、列名は英語か日本語を選べます。</p>
+</section>
+
+<section id="faq" class="faq">
+  <h2>よくある質問</h2>
+
+  <details open>
+    <summary>K 係数で曲げ代を計算できる Blender アドオンはある？</summary>
+    <div class="answer">
+      <p>あります。Sheet Metal Unfold は、板厚、内側の曲げ半径、K 係数（表、固定値、DIN 6935 に基づくモードのいずれか）から曲げごとに曲げ代を計算し、展開図を作って、DXF と SVG で曲げ表の CSV とともに書き出します。バージョン 1.2.0 は Windows 11 上の Blender 5.2.6 で試験しています。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>曲げ代と曲げ控除の違いは？</summary>
+    <div class="answer">
+      <p>曲げ代は、曲げの中を通る中立軸の長さで、BA = θ · (R + K·T) です。曲げ控除は、フランジの外寸の合計から引く値で、BD = 2 · OSSB − BA、OSSB = tan(θ/2) · (R + T) です。R = 1.5 mm、T = 1.5 mm、K = 0.43 で 90° 曲げると、BA = 3.3694 mm、BD = 2.6306 mm です。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Blender のモデルからプレスブレーキ用の曲げ表を作るには？</summary>
+    <div class="answer">
+      <p>Sheet Metal Unfold で部品を作り、「DXF と曲げ表を書き出し」（Export DXF + Bend Table）を使います。DXF と同じ場所に、曲げごとに 1 行の <code>part_bends.csv</code> を書き出し、向き、角度、半径、K、曲げ線の位置と、BA、OSSB、BD を載せます。曲げ順の計画はしません。曲げ順はプレスブレーキとその金型によって決まるためです。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>K 係数でスプリングバックも補正される？</summary>
+    <div class="answer">
+      <p>されません。K が決めるのは展開長です。スプリングバックの補正は機械の設定で、加工先に任せます。Sheet Metal Unfold はスプリングバックを扱いません。</p>
+    </div>
+  </details>
+</section>
+
+<section id="sources">
+  <h2>出典</h2>
+  <ol class="sources">
+    <li id="src-scs">SendCutSend、曲げ代と曲げ控除の計算の手引き。<a href="https://sendcutsend.com/blog/guide-to-calculating-bend-allowance-and-bend-deduction/">https://sendcutsend.com/blog/guide-to-calculating-bend-allowance-and-bend-deduction/</a></li>
+    <li id="src-wiki">Wikipedia, Bending (metalworking). <a href="https://en.wikipedia.org/wiki/Bending_(metalworking)">https://en.wikipedia.org/wiki/Bending_(metalworking)</a></li>
+  </ol>
+  <div class="actions"><a class="btn" href="../../sheet-metal-unfold/">Sheet Metal Unfold の詳しい説明</a> <a class="btn btn-ghost" href="https://jinzo31.gumroad.com/l/lwyvvl?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=guide-k">Gumroad で見る</a></div>
+  <p class="updated">最終更新：2027 年 1 月 2 日</p>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="../../">アドオン一覧</a> · <a href="../">ガイド</a> · <a href="../../../privacy/">Privacy</a> · <a href="../../../terms/">Terms</a></p>
+    <p><a href="../../../privacy/" hreflang="en">プライバシーポリシー</a>と<a href="../../../terms/" hreflang="en">利用条件</a>は英語の原文が正です。</p>
+    <p>このページの数値とファイルはすべてアドオン自身の出力です。</p>
+    <p>Blender は Blender Foundation の商標です。Jinzo Works は Blender Foundation と提携しておらず、推奨も受けていません。</p>
+  </div>
+</footer>
+
+</body>
+</html>

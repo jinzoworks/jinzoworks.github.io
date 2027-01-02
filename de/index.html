@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jinzo Works — Blender-Add-ons für Blechbearbeitung und Rohrbiegen</title>
+<meta name="description" content="Jinzo Works entwickelt kleine Blender-Add-ons, die aus Modellen Dateien machen, mit denen ein Fertigungsbetrieb arbeiten kann: Sheet Metal Unfold (Abwicklungen als DXF und SVG, Biegetabellen und Gewicht) und Tube Bend Exporter (LRA-/XYZ-Biegedaten und Zuschnittlänge).">
+<link rel="canonical" href="https://jinzoworks.github.io/de/">
+<link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/">
+<link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/">
+<link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/">
+<link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/">
+<link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/">
+<link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/">
+<link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jinzo Works — Blender-Add-ons für die Fertigung">
+<meta property="og:description" content="Sheet Metal Unfold und Tube Bend Exporter: vom Blender-Modell zu den Dateien, mit denen der Fertigungsbetrieb arbeitet.">
+<meta property="og:url" content="https://jinzoworks.github.io/de/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/og-jinzoworks.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo von Jinzo Works: die aus einem Block ausgeschnittenen Buchstaben JZW neben dem Namen JINZO WORKS.">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Jinzo Works",
+  "url": "https://jinzoworks.github.io/",
+  "description": "Jinzo Works entwickelt kleine Blender-Add-ons, die aus Modellen Dateien machen, mit denen ein Fertigungsbetrieb arbeiten kann.",
+  "sameAs": [
+    "https://jinzo31.gumroad.com/"
+  ]
+}
+</script>
+</head>
+<body class="theme-index">
+
+<header class="site-header">
+  <div class="wrap lang-row">
+    <nav class="lang-nav" aria-label="Sprache">
+      <a href="../" lang="en" hreflang="en">English</a>
+      <a href="../ja/" lang="ja" hreflang="ja">日本語</a>
+      <a href="../zh-Hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="../ko/" lang="ko" hreflang="ko">한국어</a>
+      <a href="../de/" lang="de" hreflang="de" aria-current="true">Deutsch</a>
+      <a href="../fr/" lang="fr" hreflang="fr">Français</a>
+      <a href="../es/" lang="es" hreflang="es">Español</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <a class="brand" href="../de/" aria-current="page">Jinzo Works</a>
+    <nav class="site-nav" aria-label="Website">
+      <a href="../de/sheet-metal-unfold/">Sheet Metal Unfold</a>
+      <a href="../de/tube-bend-exporter/">Tube Bend Exporter</a>
+      <a href="../de/guides/">Anleitungen</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">Blender-Add-ons</p>
+  <h1>Vom Blender-Modell zu den Dateien, mit denen der Fertigungsbetrieb arbeitet</h1>
+  <p class="lede">Jinzo Works entwickelt kleine Blender-Add-ons, die aus Modellen Dateien machen, mit denen ein Fertigungsbetrieb arbeiten kann.</p>
+  <p class="sub">Sheet Metal Unfold erstellt Kästen und Wannen mit Flanschen an jeder Kante, Eckfreistichen, Bohrungen und Langlöchern, berechnet das Gewicht und prüft den Zuschnitt vor der Bestellung gegen Ihr Tafelformat. Tube Bend Exporter schreibt die LRA-Tabelle und die Zuschnittlänge für eine Rohrbiegemaschine. Jedes Add-on erfüllt eine eng umrissene Aufgabe, schreibt einfache Dateien (DXF, SVG, CSV, Text) und sagt, was es nicht kann.</p>
+</section>
+
+<section aria-label="Add-ons">
+  <div class="cards">
+    <article class="card smu">
+      <a href="sheet-metal-unfold/"><img src="../img/smu-complex-800.jpg" srcset="../img/smu-complex-800.jpg 800w, ../img/smu-complex.jpg 1600w" sizes="(max-width: 900px) 100vw, 548px" width="800" height="450" alt="A sheet metal chassis folded and as its flat pattern with bend lines."></a>
+      <div class="card-body">
+        <h2>Sheet Metal Unfold</h2>
+        <p>Sheet Metal Unfold ist ein Blender-Add-on, das Blechteile aus Grundplatte und Flanschen mit Bohrungen und Langlöchern aufbaut und eine Abwicklung als DXF oder SVG mit Biegezugabe nach K-Faktor exportiert, dazu eine Biegetabelle (CSV) für die Abkantpresse.</p>
+        <ul class="highlights">
+          <li><b>Kästen und Wannen:</b> Flansche an jeder Kante, mit Rückkantungen, Z-Kantungen und Hutprofilen</li>
+          <li><b>Eckfreistiche:</b> rechteckig, langlochförmig oder keiner</li>
+          <li><b>Bohrungen und Langlöcher</b> in der Grundplatte und in jedem Flansch, geprüft gegen die Biegungen</li>
+          <li><b>Gewicht nach Werkstoff</b> in kg, Bohrungen abgezogen</li>
+          <li><b>DXF und SVG</b>: Abwicklungen im Maßstab 1:1 in Millimetern</li>
+          <li><b>Tafelformat-Prüfung:</b> Passt der Zuschnitt auf 3×6 ft, 4×8 ft oder 1×2 m?</li>
+          <li><b>Prüfung auf Überlappungen und Kollisionen</b> in der Abwicklung und im gekanteten Teil</li>
+          <li>Oberfläche auf <b>Englisch und Japanisch</b></li>
+          <li><b>Mit Claude und blender-mcp nutzbar</b> über eine Python-API</li>
+        </ul>
+        <ul class="facts">
+          <li><b>v1.2.0</b></li>
+          <li>Beispiel: 11 Biegungen → Abwicklung 343.5 × 269.8 mm</li>
+        </ul>
+        <div class="actions"><a class="btn" href="sheet-metal-unfold/">So funktioniert es</a> <a class="btn btn-ghost" href="https://jinzo31.gumroad.com/l/lwyvvl?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=index">Auf Gumroad ansehen</a></div>
+      </div>
+    </article>
+    <article class="card tube">
+      <a href="tube-bend-exporter/"><img src="../img/tube-complex-800.jpg" srcset="../img/tube-complex-800.jpg 800w, ../img/tube-complex.jpg 1600w" sizes="(max-width: 900px) 100vw, 548px" width="800" height="450" alt="A chair frame bent from one tube with eight labelled bends and its LRA table."></a>
+      <div class="card-body">
+        <h2>Tube Bend Exporter</h2>
+        <p>Tube Bend Exporter ist ein Blender-Add-on, das die Mittellinie eines gebogenen Rohrs in LRA-Biegedaten (Vorschub, Drehung, Biegewinkel) und XYZ-Biegedaten samt Zuschnittlänge umrechnet und als CSV für eine Rohrbiegemaschine exportiert.</p>
+        <ul class="highlights">
+          <li><b>LRA- und XYZ-CSV</b> aus einer Mittellinie, gezeichnet als Linienzug mit Ecken</li>
+          <li><b>Zuschnittlänge</b> des geraden Rohrs vor dem Biegen</li>
+          <li><b>Prüfungen:</b> Geraden kürzer als die Spannbacke, zu enger CLR, eine grobe Prüfung auf Selbstkollision</li>
+          <li>Oberfläche und Bericht auf <b>Englisch und Japanisch</b></li>
+        </ul>
+        <ul class="facts">
+          <li><b>v0.1.3</b></li>
+          <li>Beispiel: 8 Biegungen → Zuschnittlänge 3945.090 mm</li>
+        </ul>
+        <div class="actions"><a class="btn" href="tube-bend-exporter/">So funktioniert es</a> <a class="btn btn-ghost" href="https://jinzo31.gumroad.com/l/iowit?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=index">Auf Gumroad ansehen</a></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="guides">
+  <h2>Anleitungen</h2>
+  <ul>
+    <li><a href="guides/blender-sheet-metal-dxf/">Wie wickle ich Blech in Blender ab und exportiere die Abwicklung als DXF?</a></li>
+    <li><a href="guides/sendcutsend-dxf-from-blender/">Wie schicke ich ein Blechteil aus Blender als DXF an SendCutSend?</a></li>
+    <li><a href="guides/k-factor-bend-allowance/">Wie berechne ich die Biegezugabe mit dem K-Faktor?</a></li>
+    <li><a href="guides/tube-bending-data-blender/">Wie bekomme ich Rohrbiegedaten (LRA, XYZ) und die Zuschnittlänge aus Blender?</a></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Über diese Add-ons</h2>
+  <ul>
+    <li>Getestet mit Blender 5.2.6 unter Windows 11. Laut Extension-Manifest ist Blender 4.2 oder neuer zulässig; andere Versionen, macOS und Linux wurden noch nicht getestet.</li>
+    <li>Alle Zahlen und Dateien auf diesen Seiten sind echte Ausgaben der Add-ons, und die Beispieldateien können auf der jeweiligen Seite heruntergeladen werden.</li>
+    <li>Lizenziert unter GPL-3.0-or-later, wie bei Blender-Add-ons üblich. Verkauf über Gumroad; die Preise stehen dort.</li>
+    <li>Demovideos: <a href="https://www.youtube.com/watch?v=0j5yHful-C4">Sheet Metal Unfold (2:24)</a> und <a href="https://www.youtube.com/watch?v=bxJGihiFGxM">Tube Bend Exporter (2:02)</a> auf YouTube.</li>
+    <li>Fehlermeldungen und Fragen: Antworten Sie auf Ihre Gumroad-Kaufbestätigung per E-Mail oder eröffnen Sie ein Issue auf <a href="https://github.com/jinzoworks/jinzoworks.github.io/issues">GitHub</a>.</li>
+  </ul>
+  <p class="updated">Zuletzt aktualisiert: 2. Januar 2027</p>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="sheet-metal-unfold/">Sheet Metal Unfold</a> · <a href="tube-bend-exporter/">Tube Bend Exporter</a> · <a href="guides/">Anleitungen</a> · <a href="../privacy/">Datenschutz</a> · <a href="../terms/">Nutzungsbedingungen</a></p>
+    <p>Für die <a href="../privacy/" hreflang="en">Datenschutzerklärung</a> und die <a href="../terms/" hreflang="en">Nutzungsbedingungen</a> ist allein die englische Fassung maßgeblich.</p>
+    <p>Blender ist eine Marke der Blender Foundation. Jinzo Works steht in keiner Verbindung zur Blender Foundation und wird von ihr nicht unterstützt.</p>
+  </div>
+</footer>
+
+</body>
+</html>

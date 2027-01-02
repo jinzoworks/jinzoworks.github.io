@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ein Blechteil aus Blender als DXF an SendCutSend schicken | Jinzo Works</title>
+<meta name="description" content="Schicken Sie die Abwicklung, nicht das gekantete Modell. So erhalten Sie mit Sheet Metal Unfold aus Blender einen ebenen DXF-Zuschnitt im Maßstab 1:1 mit Biegemittellinien, stellen ihn auf die Biegewerte von SendCutSend ein und bereinigen die Layer vor dem Hochladen.">
+<link rel="canonical" href="https://jinzoworks.github.io/de/guides/sendcutsend-dxf-from-blender/">
+<link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/sendcutsend-dxf-from-blender/">
+<link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/sendcutsend-dxf-from-blender/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/sendcutsend-dxf-from-blender/">
+<link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/sendcutsend-dxf-from-blender/">
+<link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/sendcutsend-dxf-from-blender/">
+<link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/sendcutsend-dxf-from-blender/">
+<link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/sendcutsend-dxf-from-blender/">
+<link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/sendcutsend-dxf-from-blender/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ein Blechteil aus Blender als DXF an SendCutSend schicken">
+<meta property="og:description" content="Der ebene Zuschnitt im Maßstab 1:1, Biegelinien in der Mitte jeder Biegung, K und Radius des Betriebs und was Sie vor dem Hochladen in der Datei ändern sollten.">
+<meta property="og:url" content="https://jinzoworks.github.io/de/guides/sendcutsend-dxf-from-blender/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/smu-export.jpg">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="icon" href="../../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Ein Blechteil aus Blender als DXF an SendCutSend schicken",
+  "description": "Schicken Sie die Abwicklung, nicht das gekantete Modell. So erhalten Sie mit Sheet Metal Unfold aus Blender einen ebenen DXF-Zuschnitt im Maßstab 1:1 mit Biegemittellinien, stellen ihn auf die Biegewerte von SendCutSend ein und bereinigen die Layer vor dem Hochladen.",
+  "inLanguage": "de",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "url": "https://jinzoworks.github.io/de/guides/sendcutsend-dxf-from-blender/",
+  "image": "https://jinzoworks.github.io/img/smu-export.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Sheet Metal Unfold",
+    "url": "https://jinzoworks.github.io/de/sheet-metal-unfold/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "de",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Lade ich das gekantete 3D-Modell oder die Abwicklung hoch?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Für Teile, die gekantet werden sollen, beschreiben die Richtlinien von SendCutSend eine 2D-Datei des ebenen Zuschnitts mit Biegelinien in der Mitte jeder Biegung. Der eigene DXF-Export von Blender für das gekantete Mesh ist kein ebener Zuschnitt; ein Add-on wie Sheet Metal Unfold wickelt das Teil zuerst mit Biegezugabe ab."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Welchen K-Faktor sollte ich für SendCutSend verwenden?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Den aus deren Biegerechner für Ihren Werkstoff und Ihre Blechdicke, zusammen mit deren Innenbiegeradius. Geben Sie ihn in Sheet Metal Unfold als festes K ein. Mit einem allgemeinen K passt der ebene Zuschnitt möglicherweise nicht zu dem, was deren Abkantpresse fertigt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Gilt das auch für andere Laserschneid-Dienstleister?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Das Prinzip ist dasselbe: ein ebener Zuschnitt im Maßstab 1:1 mit geschlossener Schnittkontur und Biegemittellinien, mit dem K oder der Biegeverkürzung des jeweiligen Betriebs. Die Regeln für Layer, Farben und Linientypen unterscheiden sich von Betrieb zu Betrieb; lesen Sie die jeweiligen Vorgaben. Will ein Betrieb nur die Außenkontur, löschen Sie alle Layer außer CUT."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann ich stattdessen ein SVG schicken?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sheet Metal Unfold schreibt die Abwicklung auch als SVG im Maßstab 1:1 in Millimetern mit denselben Layern wie die DXF. Ob ein Dienstleister SVG für gekantete Teile annimmt und welche Farben er erwartet, entscheidet der Dienstleister. Die Richtlinien von SendCutSend nennen ihre DXF-Regeln für Biegelinien, wie in der Tabelle oben."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-smu">
+
+<header class="site-header">
+  <div class="wrap lang-row">
+    <nav class="lang-nav" aria-label="Sprache">
+      <a href="../../../guides/sendcutsend-dxf-from-blender/" lang="en" hreflang="en">English</a>
+      <a href="../../../ja/guides/sendcutsend-dxf-from-blender/" lang="ja" hreflang="ja">日本語</a>
+      <a href="../../../zh-Hans/guides/sendcutsend-dxf-from-blender/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="../../../ko/guides/sendcutsend-dxf-from-blender/" lang="ko" hreflang="ko">한국어</a>
+      <a href="../../../de/guides/sendcutsend-dxf-from-blender/" lang="de" hreflang="de" aria-current="true">Deutsch</a>
+      <a href="../../../fr/guides/sendcutsend-dxf-from-blender/" lang="fr" hreflang="fr">Français</a>
+      <a href="../../../es/guides/sendcutsend-dxf-from-blender/" lang="es" hreflang="es">Español</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <a class="brand" href="../../../de/">Jinzo Works</a>
+    <nav class="site-nav" aria-label="Website">
+      <a href="../../../de/sheet-metal-unfold/">Sheet Metal Unfold</a>
+      <a href="../../../de/tube-bend-exporter/">Tube Bend Exporter</a>
+      <a href="../../../de/guides/">Anleitungen</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">Anleitung · Laserschneid- und Biegedienstleister</p>
+  <h1>Wie schicke ich ein Blechteil aus Blender als DXF an SendCutSend?</h1>
+  <p class="lede">Schicken Sie die Abwicklung, nicht das gekantete Modell: Die Biegerichtlinien von SendCutSend verlangen eine 2D-Datei des ebenen Zuschnitts im Maßstab 1:1 mit durchgezogenen Schnittlinien und einer gestrichelten Biegelinie in der Mitte jeder Biegung. Sheet Metal Unfold schreibt diesen ebenen Zuschnitt aus Blender als DXF R12 in Millimetern, mit den aus dem K-Faktor platzierten Biegemittellinien. Stellen Sie zuerst Blechdicke, Innenradius und K auf die Werte ein, die SendCutSend für Ihren Werkstoff angibt, und bereinigen Sie die Layer vor dem Hochladen.</p>
+  <ul class="facts">
+    <li><b>Add-on</b> <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a> 1.2.0</li>
+    <li><b>Richtlinien gelesen am</b> 2. Januar 2027</li>
+  </ul>
+</section>
+
+<section id="steps">
+  <h2>Schritt für Schritt</h2>
+  <ol>
+    <li><strong>Wählen Sie einen Werkstoff und eine Blechdicke, die der Dienstleister anbietet.</strong> SendCutSend biegt nur die Blechdicken aus seiner Biegetabelle und bietet keine individuellen Biegeradien an. Suchen Sie Ihren Werkstoff und Ihre Blechdicke in deren Biegerechner und notieren Sie Innenbiegeradius und K-Faktor.</li>
+    <li><strong>Geben Sie diese Werte im Add-on ein.</strong> Stellen Sie im Panel Sheet Metal Blechdicke und Innenradius ein und setzen Sie den K-Faktor-Modus auf einen festen Wert mit deren K. Der Standard-K-Wert des Add-ons stammt aus einer allgemeinen Faustwerttabelle, nicht aus der des Betriebs.</li>
+    <li><strong>Bauen Sie das Teil auf und lesen Sie die Prüfungen.</strong> Fügen Sie Flansche, Bohrungen und Langlöcher hinzu, klicken Sie auf Show Flat Pattern und beheben Sie, was die Prüfungen melden. Halten Sie die Biegewinkel in dem Bereich, den der Dienstleister biegt (laut Richtlinien 5° bis 130°).</li>
+    <li><strong>Exportieren.</strong> Export DXF + Bend Table schreibt <code>part.dxf</code> (und <code>part.svg</code>) im Maßstab 1:1 in Millimetern.</li>
+    <li><strong>Bereinigen Sie die Datei nach deren Regeln</strong> (Tabelle unten), laden Sie sie in Millimetern hoch und prüfen Sie die Abwicklungsgröße mit deren Biegerechner.</li>
+  </ol>
+</section>
+
+<section id="match">
+  <h2>Was die Richtlinien verlangen und was das Add-on schreibt</h2>
+  <p>Die Richtlinien von SendCutSend, gelesen am 2. Januar 2027 <a href="#src-scs-bend">[1]</a> <a href="#src-scs-lines">[2]</a>, im Vergleich mit der DXF aus Sheet Metal Unfold 1.2:</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Deren Richtlinie</th><th>Sheet Metal Unfold 1.2 DXF</th><th>Was zu tun ist</th></tr></thead>
+      <tbody>
+        <tr><td>Ebener Zuschnitt im Maßstab 1:1, in Zoll oder Millimetern</td><td>1:1, Millimeter (R12 hat keine Einheiteneinstellung)</td><td>Beim Hochladen Millimeter wählen</td></tr>
+        <tr><td>Schnittlinien durchgezogen</td><td>Außenkontur, Bohrungen und Langlöcher auf <code>CUT</code>, durchgezogen</td><td>Nichts</td></tr>
+        <tr><td>Eine gestrichelte Biegelinie in der Mitte jeder Biegung</td><td>Biegemittellinien auf <code>BEND_UP</code> (gestrichelt) und <code>BEND_DOWN</code> (strichpunktiert)</td><td>Die Linien auf <code>BEND_DOWN</code> auf einen gestrichelten Linientyp umstellen</td></tr>
+        <tr><td>Nur Schnitt- und Biegelinien</td><td>Zusätzlich <code>ETCH</code> (Marken an den Enden der Biegelinien) und <code>TEXT</code> (eine Beschriftung je Biegung)</td><td>Die Layer <code>ETCH</code> und <code>TEXT</code> löschen</td></tr>
+        <tr><td>Alle Objekte auf demselben Layer</td><td>Fünf Layer</td><td>Die verbleibenden Linien auf einen Layer verschieben</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Diese Änderungen lassen sich in jedem 2D-CAD-Programm vornehmen, das DXF öffnet. Behalten Sie den Originalexport: Die Biegebeschriftungen in <code>TEXT</code> und die Biegetabelle (CSV) sind für die Prüfung der Bestellung weiterhin nützlich. Die Unterstützung eigener Einstellungen von Fertigungsbetrieben ist für die nächste Version geplant (in Vorbereitung).</p>
+  <div class="note">
+    <p>Wir haben noch keine Datei aus dem Add-on in das Angebotssystem von SendCutSend hochgeladen; betrachten Sie die erste Bestellung deshalb als Test. Die Richtlinien können sich ändern; lesen Sie vor der Bestellung die aktuelle Seite. SendCutSend steht in keiner Verbindung zu Jinzo Works und hat dieses Add-on nicht geprüft.</p>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <h2>Fragen</h2>
+
+  <details open>
+    <summary>Lade ich das gekantete 3D-Modell oder die Abwicklung hoch?</summary>
+    <div class="answer">
+      <p>Für Teile, die gekantet werden sollen, beschreiben die Richtlinien von SendCutSend eine 2D-Datei des ebenen Zuschnitts mit Biegelinien in der Mitte jeder Biegung. Der eigene DXF-Export von Blender für das gekantete Mesh ist kein ebener Zuschnitt; ein Add-on wie Sheet Metal Unfold wickelt das Teil zuerst mit Biegezugabe ab.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Welchen K-Faktor sollte ich für SendCutSend verwenden?</summary>
+    <div class="answer">
+      <p>Den aus deren Biegerechner für Ihren Werkstoff und Ihre Blechdicke, zusammen mit deren Innenbiegeradius. Geben Sie ihn in Sheet Metal Unfold als festes K ein. Mit einem allgemeinen K passt der ebene Zuschnitt möglicherweise nicht zu dem, was deren Abkantpresse fertigt.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Gilt das auch für andere Laserschneid-Dienstleister?</summary>
+    <div class="answer">
+      <p>Das Prinzip ist dasselbe: ein ebener Zuschnitt im Maßstab 1:1 mit geschlossener Schnittkontur und Biegemittellinien, mit dem K oder der Biegeverkürzung des jeweiligen Betriebs. Die Regeln für Layer, Farben und Linientypen unterscheiden sich von Betrieb zu Betrieb; lesen Sie die jeweiligen Vorgaben. Will ein Betrieb nur die Außenkontur, löschen Sie alle Layer außer <code>CUT</code>.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Kann ich stattdessen ein SVG schicken?</summary>
+    <div class="answer">
+      <p>Sheet Metal Unfold schreibt die Abwicklung auch als SVG im Maßstab 1:1 in Millimetern mit denselben Layern wie die DXF. Ob ein Dienstleister SVG für gekantete Teile annimmt und welche Farben er erwartet, entscheidet der Dienstleister. Die Richtlinien von SendCutSend nennen ihre DXF-Regeln für Biegelinien, wie in der Tabelle oben.</p>
+    </div>
+  </details>
+</section>
+
+<section id="sources">
+  <h2>Quellen</h2>
+  <ol class="sources">
+    <li id="src-scs-bend">SendCutSend, Biegerichtlinien (gelesen am 2. Januar 2027). <a href="https://sendcutsend.com/guidelines/bending/">https://sendcutsend.com/guidelines/bending/</a> — Biegerechner und Biegetabelle: <a href="https://sendcutsend.com/bending-calculator/">https://sendcutsend.com/bending-calculator/</a></li>
+    <li id="src-scs-lines">SendCutSend, Why aren't my bend lines showing up (gelesen am 2. Januar 2027). <a href="https://sendcutsend.com/faq/why-arent-my-bend-lines-showing-up">https://sendcutsend.com/faq/why-arent-my-bend-lines-showing-up</a></li>
+  </ol>
+  <div class="actions"><a class="btn" href="../../sheet-metal-unfold/">Sheet Metal Unfold: vollständige Dokumentation</a> <a class="btn btn-ghost" href="https://jinzo31.gumroad.com/l/lwyvvl?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=guide-scs">Auf Gumroad ansehen</a></div>
+  <p class="updated">Zuletzt aktualisiert: 2. Januar 2027</p>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="../../">Alle Add-ons</a> · <a href="../">Anleitungen</a> · <a href="../../../privacy/">Datenschutz</a> · <a href="../../../terms/">Nutzungsbedingungen</a></p>
+    <p>Für die <a href="../../../privacy/" hreflang="en">Datenschutzerklärung</a> und die <a href="../../../terms/" hreflang="en">Nutzungsbedingungen</a> ist allein die englische Fassung maßgeblich.</p>
+    <p>Blender ist eine Marke der Blender Foundation. Jinzo Works steht in keiner Verbindung zur Blender Foundation oder zu SendCutSend und wird von keiner der beiden unterstützt. Andere Produktnamen gehören ihren jeweiligen Inhabern.</p>
+  </div>
+</footer>
+
+</body>
+</html>

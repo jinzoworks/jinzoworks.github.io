@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ガイド：Blender で板金とパイプ曲げのデータを作る | Jinzo Works</title>
+<meta name="description" content="短く直接答えるガイド：Blender で板金を展開して DXF の展開図を書き出す、SendCutSend に入稿する、K 係数で曲げ代を計算する、パイプの曲げデータ（LRA、XYZ）と切断長を出す。">
+<link rel="canonical" href="https://jinzoworks.github.io/ja/guides/">
+<link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/">
+<link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/">
+<link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/">
+<link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/">
+<link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/">
+<link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/">
+<link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ガイド：Blender で板金とパイプ曲げのデータを作る">
+<meta property="og:description" content="手で確かめられる実例つきで、直接答えます。">
+<meta property="og:url" content="https://jinzoworks.github.io/ja/guides/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/og-jinzoworks.png">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+</head>
+<body class="theme-index">
+
+<header class="site-header">
+  <div class="wrap lang-row">
+    <nav class="lang-nav" aria-label="言語">
+      <a href="../../guides/" lang="en" hreflang="en">English</a>
+      <a href="../../ja/guides/" lang="ja" hreflang="ja" aria-current="true">日本語</a>
+      <a href="../../zh-Hans/guides/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="../../ko/guides/" lang="ko" hreflang="ko">한국어</a>
+      <a href="../../de/guides/" lang="de" hreflang="de">Deutsch</a>
+      <a href="../../fr/guides/" lang="fr" hreflang="fr">Français</a>
+      <a href="../../es/guides/" lang="es" hreflang="es">Español</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <a class="brand" href="../../ja/">Jinzo Works</a>
+    <nav class="site-nav" aria-label="サイト">
+      <a href="../../ja/sheet-metal-unfold/">Sheet Metal Unfold</a>
+      <a href="../../ja/tube-bend-exporter/">Tube Bend Exporter</a>
+      <a href="../../ja/guides/" aria-current="page">ガイド</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">ガイド</p>
+  <h1>Blender で板金とパイプ曲げのデータを作る</h1>
+  <p class="lede">どのガイドも最初の数文で問いに答え、そのあとに手順と実例を示します。実例の数値はアドオンで実際に書き出したものです。</p>
+</section>
+
+<section aria-label="Guides">
+  <dl class="guide-list">
+    <dt><a href="blender-sheet-metal-dxf/">Blender で板金を展開して、展開図を DXF で書き出すには？</a></dt>
+    <dd>Blender には板金の機能がありません。Sheet Metal Unfold アドオンは、フランジで部品を作り、K 係数で曲げ代を計算した展開図を DXF R12 か原寸（1:1）の SVG で、あわせて曲げ表の CSV を書き出します。</dd>
+    <dt><a href="sendcutsend-dxf-from-blender/">Blender で作った板金部品を DXF で SendCutSend に入稿するには？</a></dt>
+    <dd>加工先の K 係数と曲げ半径で作った、曲げの中心線つきの原寸（1:1）の展開図を送ります。アップロードの前に、加工先の手引きに合わせて画層を整理します。</dd>
+    <dt><a href="k-factor-bend-allowance/">K 係数で曲げ代を計算するには？</a></dt>
+    <dd>BA = θ · (R + K·T)。板厚 1.2 mm の鋼を R = 1.2 mm、K = 0.43 で 90° 曲げると、BA は 2.6955 mm、BD は 2.1045 mm です。</dd>
+    <dt><a href="tube-bending-data-blender/">Blender からパイプの曲げデータ（LRA、XYZ）と切断長を出すには？</a></dt>
+    <dd>中心線を角の立った形でモデリングします。Tube Bend Exporter アドオンが、曲げごとの送り・回転・曲げ角と切断長を CSV で書き出します。</dd>
+    <dt><a href="../../ja/qa/">Blender で板金の展開図（DXF）と曲げパイプの曲げデータを出す方法</a></dt>
+    <dd>板金の展開と曲げ代（K 係数）、パイプの LRA と切断長についての質問に、日本語で答えています。</dd>
+  </dl>
+  <p class="updated">最終更新：2027 年 1 月 2 日</p>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="../">アドオン一覧</a> · <a href="../sheet-metal-unfold/">Sheet Metal Unfold</a> · <a href="../tube-bend-exporter/">Tube Bend Exporter</a> · <a href="../../privacy/">Privacy</a> · <a href="../../terms/">Terms</a></p>
+    <p><a href="../../privacy/" hreflang="en">プライバシーポリシー</a>と<a href="../../terms/" hreflang="en">利用条件</a>は英語の原文が正です。</p>
+    <p>Blender は Blender Foundation の商標です。Jinzo Works は Blender Foundation と提携しておらず、推奨も受けていません。</p>
+  </div>
+</footer>
+
+</body>
+</html>

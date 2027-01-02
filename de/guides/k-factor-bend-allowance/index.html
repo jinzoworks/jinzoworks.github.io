@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biegezugabe mit dem K-Faktor: Formel, Rechenbeispiel und ein Blender-Add-on | Jinzo Works</title>
+<meta name="description" content="BA = θ · (R + K·T). Eine 90°-Biegung in 1.2 mm Stahl mit R = 1.2 mm und K = 0.43 hat BA 2.6955 mm und BD 2.1045 mm. Sheet Metal Unfold berechnet das in Blender für jede Biegung und schreibt eine Biegetabelle als CSV.">
+<link rel="canonical" href="https://jinzoworks.github.io/de/guides/k-factor-bend-allowance/">
+<link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/k-factor-bend-allowance/">
+<link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/k-factor-bend-allowance/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/k-factor-bend-allowance/">
+<link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/k-factor-bend-allowance/">
+<link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/k-factor-bend-allowance/">
+<link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/k-factor-bend-allowance/">
+<link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/k-factor-bend-allowance/">
+<link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/k-factor-bend-allowance/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Biegezugabe mit dem K-Faktor: Formel, Rechenbeispiel und ein Blender-Add-on">
+<meta property="og:description" content="Biegezugabe, äußerer Rücksprung und Biegeverkürzung mit nachprüfbaren Zahlen, und wie Sie aus Blender eine Biegetabelle für die Abkantpresse erhalten.">
+<meta property="og:url" content="https://jinzoworks.github.io/de/guides/k-factor-bend-allowance/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/smu-flat.jpg">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="icon" href="../../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Biegezugabe mit dem K-Faktor: Formel, Rechenbeispiel und ein Blender-Add-on",
+  "description": "BA = θ · (R + K·T). Eine 90°-Biegung in 1.2 mm Stahl mit R = 1.2 mm und K = 0.43 hat BA 2.6955 mm und BD 2.1045 mm. Sheet Metal Unfold berechnet das in Blender für jede Biegung und schreibt eine Biegetabelle als CSV.",
+  "inLanguage": "de",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "url": "https://jinzoworks.github.io/de/guides/k-factor-bend-allowance/",
+  "image": "https://jinzoworks.github.io/img/smu-flat.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Sheet Metal Unfold",
+    "url": "https://jinzoworks.github.io/de/sheet-metal-unfold/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "de",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Gibt es ein Blender-Add-on, das die Biegezugabe mit dem K-Faktor berechnet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Sheet Metal Unfold berechnet die Biegezugabe für jede Biegung aus Blechdicke, Innenradius und K-Faktor (aus einer Tabelle, als fester Wert oder in einem Modus nach DIN 6935), legt den ebenen Zuschnitt an und exportiert ihn als DXF und SVG mit einer Biegetabelle als CSV. Version 1.2.0 wurde mit Blender 5.2.6 unter Windows 11 getestet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was ist der Unterschied zwischen Biegezugabe und Biegeverkürzung?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Die Biegezugabe ist die Länge der neutralen Faser im Biegebereich, BA = θ · (R + K·T). Die Biegeverkürzung ist der Wert, den Sie von der Summe der äußeren Flanschlängen abziehen, BD = 2 · OSSB − BA mit OSSB = tan(θ/2) · (R + T). Für eine 90°-Biegung mit R = 1.5 mm, T = 1.5 mm und K = 0.43: BA = 3.3694 mm, BD = 2.6306 mm."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie erstelle ich aus einem Blender-Modell eine Biegetabelle für die Abkantpresse?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bauen Sie das Teil mit Sheet Metal Unfold auf und verwenden Sie Export DXF + Bend Table. Neben die DXF schreibt es part_bends.csv mit einer Zeile je Biegung: Richtung, Winkel, Radius, K, Lage der Biegelinie sowie BA, OSSB und BD. Die Biegefolge plant es nicht; sie hängt von der Abkantpresse und ihren Werkzeugen ab."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Berücksichtigt der K-Faktor die Rückfederung?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. K bestimmt die gestreckte Länge. Die Kompensation der Rückfederung ist eine Maschineneinstellung und bleibt beim Betrieb; Sheet Metal Unfold bildet sie nicht ab."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-smu">
+
+<header class="site-header">
+  <div class="wrap lang-row">
+    <nav class="lang-nav" aria-label="Sprache">
+      <a href="../../../guides/k-factor-bend-allowance/" lang="en" hreflang="en">English</a>
+      <a href="../../../ja/guides/k-factor-bend-allowance/" lang="ja" hreflang="ja">日本語</a>
+      <a href="../../../zh-Hans/guides/k-factor-bend-allowance/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="../../../ko/guides/k-factor-bend-allowance/" lang="ko" hreflang="ko">한국어</a>
+      <a href="../../../de/guides/k-factor-bend-allowance/" lang="de" hreflang="de" aria-current="true">Deutsch</a>
+      <a href="../../../fr/guides/k-factor-bend-allowance/" lang="fr" hreflang="fr">Français</a>
+      <a href="../../../es/guides/k-factor-bend-allowance/" lang="es" hreflang="es">Español</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <a class="brand" href="../../../de/">Jinzo Works</a>
+    <nav class="site-nav" aria-label="Website">
+      <a href="../../../de/sheet-metal-unfold/">Sheet Metal Unfold</a>
+      <a href="../../../de/tube-bend-exporter/">Tube Bend Exporter</a>
+      <a href="../../../de/guides/">Anleitungen</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">Anleitung · Biegezugabe</p>
+  <h1>Wie berechne ich die Biegezugabe mit dem K-Faktor?</h1>
+  <p class="lede">Die Biegezugabe ist die Länge der neutralen Faser im Biegebereich: BA = θ · (R + K·T), mit dem Biegewinkel θ im Bogenmaß, dem Innenradius R, der Blechdicke T und dem K-Faktor K. Für eine 90°-Biegung in 1.2 mm Baustahl mit R = 1.2 mm und K = 0.43 ist BA = 2.6955 mm, und die Biegeverkürzung beträgt 2.1045 mm. In Blender berechnet das Add-on Sheet Metal Unfold dies für jede Biegung und schreibt Biegezugabe, äußeren Rücksprung und Biegeverkürzung je Biegung in eine Biegetabelle (CSV).</p>
+  <ul class="facts">
+    <li><b>Add-on</b> <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a> 1.2.0</li>
+    <li><b>Geprüft gegen</b> das veröffentlichte Beispiel von SendCutSend und Handrechnungen</li>
+  </ul>
+</section>
+
+<section id="formulas">
+  <h2>Die drei Kennwerte</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Begriff</th><th>Formel</th><th>Bedeutung</th></tr></thead>
+      <tbody>
+        <tr><td>K-Faktor</td><td><code>K = t / T</code></td><td>Lage der neutralen Faser (der Schicht, die ihre Länge behält) als Anteil der Blechdicke, von der Innenseite gemessen. Üblicherweise etwa 0.3 bis 0.5.</td></tr>
+        <tr><td>Biegezugabe (BA)</td><td><code>BA = θ · (R + K·T)</code></td><td>Ebenes Material, das die Biegung verbraucht, gemessen auf der neutralen Faser</td></tr>
+        <tr><td>Äußerer Rücksprung (OSSB)</td><td><code>OSSB = tan(θ/2) · (R + T)</code></td><td>Vom äußeren Schnittpunkt der Schenkel (virtuelle scharfe Kante) zurück bis zum Beginn der Biegung</td></tr>
+        <tr><td>Biegeverkürzung (BD)</td><td><code>BD = 2 · OSSB − BA</code></td><td>Der Wert, den Sie von den äußeren Flanschlängen abziehen, um die gestreckte Länge zu erhalten</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Gestreckte Länge bei Außenmaßen = Summe der Außenlängen − eine BD je Biegung.</p>
+</section>
+
+<section id="examples">
+  <h2>Rechenbeispiele aus echten Exporten</h2>
+  <h3>Wanne, 1.2 mm Baustahl, R = 1.2 mm, K = 0.43</h3>
+  <div class="formula">BA = 1.5708 × (1.2 + 0.43 × 1.2) = 2.6955 mm<br> OSSB = tan 45° × (1.2 + 1.2) = 2.4000 mm<br> BD = 2 × 2.4000 − 2.6955 = 2.1045 mm<br> Abwicklung: 40 + 180 + 40 − 2 × 2.1045 = 255.79 mm</div>
+  <p>Die exportierte DXF misst in dieser Richtung 255.8 mm, und jede Zeile von <a href="../../../samples/enclosure_tray_bends.csv" download>enclosure_tray_bends.csv</a> enthält BA 2.6955, OSSB 2.4000 und BD 2.1045.</p>
+  <h3>Gehäuse, 1.5 mm Baustahl, R = 1.5 mm, K = 0.43, 11 Biegungen</h3>
+  <div class="formula">BA = 1.5708 × (1.5 + 0.43 × 1.5) = 3.3694 mm · BD = 2 × 3.0 − 3.3694 = 2.6306 mm<br> von Seite zu Seite: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
+  <p>Die exportierte Abwicklung misst 343.5 × 269.8 mm (<a href="../../../samples/chassis.dxf" download>chassis.dxf</a>, <a href="../../../samples/chassis_bends.csv" download>chassis_bends.csv</a>).</p>
+  <div class="note">
+    <p>Die Unit-Tests des Add-ons prüfen außerdem das von SendCutSend veröffentlichte Beispiel, ein Teil aus Aluminium 5052 mit 6 in Grundfläche und zwei 2-in-Flanschen (T 0.080 in, R 0.050 in, K 0.43): BA 0.1326 in, BD 0.1274 in, gestreckte Länge 9.7452 in <a href="#src-scs">[1]</a>.</p>
+  </div>
+</section>
+
+<section id="k">
+  <h2>Welcher K-Faktor zu verwenden ist</h2>
+  <p>Der, den Ihr Betrieb gemessen hat, oder der, den der Dienstleister für Ihren Werkstoff und Ihre Blechdicke veröffentlicht. Die tatsächlichen Werte hängen von Maschine, Werkzeug und Materialcharge ab. Liegt keiner vor, startet Sheet Metal Unfold mit einer allgemeinen Tabelle für das Freibiegen (ein Faustwert):</p>
+  <div class="table-scroll narrow">
+    <table>
+      <thead><tr><th>R / T</th><th class="num">Aluminium</th><th class="num">Stahl</th><th class="num">Edelstahl</th></tr></thead>
+      <tbody>
+        <tr><td>unter 1</td><td class="num">0.33</td><td class="num">0.38</td><td class="num">0.40</td></tr>
+        <tr><td>1 bis 3</td><td class="num">0.40</td><td class="num">0.43</td><td class="num">0.45</td></tr>
+        <tr><td>über 3</td><td class="num">0.50</td><td class="num">0.50</td><td class="num">0.50</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Sie können ihn je Teil durch ein festes K oder eine BA-Korrektur ersetzen. Ein Modus nach DIN 6935 ist enthalten, wurde aber nicht gegen den kostenpflichtigen Normtext geprüft.</p>
+</section>
+
+<section id="table">
+  <h2>Eine Biegetabelle für die Abkantpresse</h2>
+  <p>Die Biegetabelle (CSV), die Sheet Metal Unfold neben die DXF schreibt, hat eine Zeile je Biegung: Nummer der Biegung, Flansch und Kante, Richtung (UP oder DOWN, gesehen von der Oberseite), Biegewinkel, Innenradius, Blechdicke, K und Herkunft von K, Flanschlänge und Bemaßungsmodus, Abstand von der Flanschkante und von der Tangentenlinie der Grundplatte zur Biegemittellinie, Länge der Biegelinie sowie BA, OSSB und BD. Sie ist in UTF-8 mit Byte-Order-Mark gespeichert, damit Excel sie sauber öffnet, und die Spaltennamen können auf Englisch oder Japanisch sein.</p>
+</section>
+
+<section id="faq" class="faq">
+  <h2>Fragen</h2>
+
+  <details open>
+    <summary>Gibt es ein Blender-Add-on, das die Biegezugabe mit dem K-Faktor berechnet?</summary>
+    <div class="answer">
+      <p>Ja. Sheet Metal Unfold berechnet die Biegezugabe für jede Biegung aus Blechdicke, Innenradius und K-Faktor (aus einer Tabelle, als fester Wert oder in einem Modus nach DIN 6935), legt den ebenen Zuschnitt an und exportiert ihn als DXF und SVG mit einer Biegetabelle als CSV. Version 1.2.0 wurde mit Blender 5.2.6 unter Windows 11 getestet.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Was ist der Unterschied zwischen Biegezugabe und Biegeverkürzung?</summary>
+    <div class="answer">
+      <p>Die Biegezugabe ist die Länge der neutralen Faser im Biegebereich, BA = θ · (R + K·T). Die Biegeverkürzung ist der Wert, den Sie von der Summe der äußeren Flanschlängen abziehen, BD = 2 · OSSB − BA mit OSSB = tan(θ/2) · (R + T). Für eine 90°-Biegung mit R = 1.5 mm, T = 1.5 mm und K = 0.43: BA = 3.3694 mm, BD = 2.6306 mm.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Wie erstelle ich aus einem Blender-Modell eine Biegetabelle für die Abkantpresse?</summary>
+    <div class="answer">
+      <p>Bauen Sie das Teil mit Sheet Metal Unfold auf und verwenden Sie Export DXF + Bend Table. Neben die DXF schreibt es <code>part_bends.csv</code> mit einer Zeile je Biegung: Richtung, Winkel, Radius, K, Lage der Biegelinie sowie BA, OSSB und BD. Die Biegefolge plant es nicht; sie hängt von der Abkantpresse und ihren Werkzeugen ab.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Berücksichtigt der K-Faktor die Rückfederung?</summary>
+    <div class="answer">
+      <p>Nein. K bestimmt die gestreckte Länge. Die Kompensation der Rückfederung ist eine Maschineneinstellung und bleibt beim Betrieb; Sheet Metal Unfold bildet sie nicht ab.</p>
+    </div>
+  </details>
+</section>
+
+<section id="sources">
+  <h2>Quellen</h2>
+  <ol class="sources">
+    <li id="src-scs">SendCutSend, Leitfaden zur Berechnung von Biegezugabe und Biegeverkürzung. <a href="https://sendcutsend.com/blog/guide-to-calculating-bend-allowance-and-bend-deduction/">https://sendcutsend.com/blog/guide-to-calculating-bend-allowance-and-bend-deduction/</a></li>
+    <li id="src-wiki">Wikipedia, Bending (metalworking). <a href="https://en.wikipedia.org/wiki/Bending_(metalworking)">https://en.wikipedia.org/wiki/Bending_(metalworking)</a></li>
+  </ol>
+  <div class="actions"><a class="btn" href="../../sheet-metal-unfold/">Sheet Metal Unfold: vollständige Dokumentation</a> <a class="btn btn-ghost" href="https://jinzo31.gumroad.com/l/lwyvvl?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=guide-k">Auf Gumroad ansehen</a></div>
+  <p class="updated">Zuletzt aktualisiert: 2. Januar 2027</p>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="../../">Alle Add-ons</a> · <a href="../">Anleitungen</a> · <a href="../../../privacy/">Datenschutz</a> · <a href="../../../terms/">Nutzungsbedingungen</a></p>
+    <p>Für die <a href="../../../privacy/" hreflang="en">Datenschutzerklärung</a> und die <a href="../../../terms/" hreflang="en">Nutzungsbedingungen</a> ist allein die englische Fassung maßgeblich.</p>
+    <p>Alle Zahlen und Dateien auf dieser Seite sind echte Ausgaben des Add-ons.</p>
+    <p>Blender ist eine Marke der Blender Foundation. Jinzo Works steht in keiner Verbindung zur Blender Foundation und wird von ihr nicht unterstützt.</p>
+  </div>
+</footer>
+
+</body>
+</html>

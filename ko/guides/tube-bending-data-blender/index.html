@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blender 모델에서 파이프 벤딩 데이터(LRA, XYZ)와 절단 길이 얻기 | Jinzo Works</title>
+<meta name="description" content="파이프를 날카로운 모서리가 있는 중심선으로 모델링합니다. 벤더에는 굽힘마다 이송, 회전, 굽힘 각도(LRA)가 필요하고, 절단 길이는 직선부에 굽힘마다 CLR × 각도를 더한 값입니다. Tube Bend Exporter는 Blender에서 둘 다 CSV로 출력합니다.">
+<link rel="canonical" href="https://jinzoworks.github.io/ko/guides/tube-bending-data-blender/">
+<link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/tube-bending-data-blender/">
+<link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/tube-bending-data-blender/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/tube-bending-data-blender/">
+<link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/tube-bending-data-blender/">
+<link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/tube-bending-data-blender/">
+<link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/tube-bending-data-blender/">
+<link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/tube-bending-data-blender/">
+<link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/tube-bending-data-blender/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Blender 모델에서 파이프 벤딩 데이터(LRA, XYZ)와 절단 길이 얻기">
+<meta property="og:description" content="굽힌 파이프 부품에 가공 업체가 필요로 하는 것, 절단 길이 계산법, 계산 예, 그리고 데이터를 얻는 다른 방법.">
+<meta property="og:url" content="https://jinzoworks.github.io/ko/guides/tube-bending-data-blender/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/tube-cutlength.jpg">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="icon" href="../../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Blender 모델에서 파이프 벤딩 데이터(LRA, XYZ)와 절단 길이 얻기",
+  "description": "파이프를 날카로운 모서리가 있는 중심선으로 모델링합니다. 벤더에는 굽힘마다 이송, 회전, 굽힘 각도(LRA)가 필요하고, 절단 길이는 직선부에 굽힘마다 CLR × 각도를 더한 값입니다. Tube Bend Exporter는 Blender에서 둘 다 CSV로 출력합니다.",
+  "inLanguage": "ko",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "url": "https://jinzoworks.github.io/ko/guides/tube-bending-data-blender/",
+  "image": "https://jinzoworks.github.io/img/tube-cutlength.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Tube Bend Exporter",
+    "url": "https://jinzoworks.github.io/ko/tube-bend-exporter/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ko",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Blender에서 파이프 벤딩 데이터(LRA / YBC)를 내보내려면 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Blender에는 자체 파이프 벤딩 출력 기능이 없습니다. 파이프의 중심선을 날카로운 모서리로 그리고, Tube Bend Exporter에 외경과 금형의 CLR을 입력한 뒤 Export Bend Data를 누르십시오. LRA CSV, XYZ CSV, 절단 길이를 얻을 수 있습니다. LRA 값은 공칭값이며, 보정된 데이터(흔히 YBC라고 부름)를 관리하는 기계는 자체적으로 스프링백과 연신 보정을 적용합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "굽힌 파이프의 절단 길이는 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "중심선 기준으로 잰, 접점 사이의 직선 길이와 모든 굽힘의 원호를 더합니다. 각 원호는 CLR × 라디안 단위 굽힘 각도입니다. CLR 45 mm로 90° 굽히면 원호는 70.686 mm입니다. 이 계산은 중심선이 늘어나지 않는다고 가정하므로, 가공 업체의 시험 굽힘으로 보정하십시오."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "강철 파이프를 굽혀 만든 의자나 테이블 프레임은 가공 업체에 어떤 데이터를 줘야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "파이프 규격, 두께, 재질, 업체 금형의 CLR, LRA 표(굽힘마다 이송, 회전, 각도) 또는 XYZ 꺾인 점, 그리고 절단 길이입니다. Tube Bend Exporter는 Blender의 중심선에서 이 모두를 출력하며, 클램프보다 짧은 직선부와 지름에 비해 작은 CLR을 검사한 보고서도 함께 씁니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "굽힘마다 반경을 다르게 하거나 매끄러운 커브를 쓸 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 금형 하나로 작업하는 것처럼, 모든 굽힘에 하나의 CLR을 씁니다. Bézier 커브를 경로로 쓸 수는 있지만 앵커 포인트만 날카로운 모서리로 읽으며, 매끄러운 커브나 반경이 변하는 커브는 근사하지 않습니다."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-tube">
+
+<header class="site-header">
+  <div class="wrap lang-row">
+    <nav class="lang-nav" aria-label="언어">
+      <a href="../../../guides/tube-bending-data-blender/" lang="en" hreflang="en">English</a>
+      <a href="../../../ja/guides/tube-bending-data-blender/" lang="ja" hreflang="ja">日本語</a>
+      <a href="../../../zh-Hans/guides/tube-bending-data-blender/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="../../../ko/guides/tube-bending-data-blender/" lang="ko" hreflang="ko" aria-current="true">한국어</a>
+      <a href="../../../de/guides/tube-bending-data-blender/" lang="de" hreflang="de">Deutsch</a>
+      <a href="../../../fr/guides/tube-bending-data-blender/" lang="fr" hreflang="fr">Français</a>
+      <a href="../../../es/guides/tube-bending-data-blender/" lang="es" hreflang="es">Español</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <a class="brand" href="../../../ko/">Jinzo Works</a>
+    <nav class="site-nav" aria-label="사이트">
+      <a href="../../../ko/sheet-metal-unfold/">Sheet Metal Unfold</a>
+      <a href="../../../ko/tube-bend-exporter/">Tube Bend Exporter</a>
+      <a href="../../../ko/guides/">가이드</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">가이드 · Blender에서 굽힌 파이프</p>
+  <h1>Blender에서 파이프 벤딩 데이터(LRA, XYZ)와 절단 길이를 얻으려면 어떻게 하나요?</h1>
+  <p class="lede">파이프를 날카로운 모서리가 있는 중심선으로 모델링한 뒤 변환합니다. 파이프 벤더에는 굽힘마다 이송 길이, 굽힘 평면 사이의 회전, 굽힘 각도(LRA)가 필요하고, 파이프는 직선부에 각 굽힘의 원호(CLR × 라디안 단위 각도)를 더한 길이로 자릅니다. Tube Bend Exporter는 중심선을 읽어 LRA와 XYZ 굽힘 데이터를 절단 길이, 텍스트 보고서와 함께 CSV로 출력하는 Blender 애드온입니다. 아직 실제 파이프 벤더에서 돌려 본 적이 없으므로, 첫 부품은 시험 굽힘으로 확인하십시오.</p>
+  <ul class="facts">
+    <li><b>애드온</b> <a href="../../tube-bend-exporter/">Tube Bend Exporter</a> 0.1.3</li>
+    <li><b>출력</b> LRA CSV, XYZ CSV, 보고서(mm 또는 인치)</li>
+    <li><b>테스트 환경</b> Blender 5.2.6, Windows 11</li>
+  </ul>
+</section>
+
+<section id="needs">
+  <h2>가공 업체에 필요한 것</h2>
+  <ul>
+    <li><strong>파이프:</strong> 외경, 두께, 재질.</li>
+    <li><strong>금형:</strong> 업체가 굽힐 때 쓸 중심선 굽힘 반경(CLR). 가공 업체는 금형이 있는 반경으로만 굽힐 수 있으므로, 모델을 마무리하기 전에 물어보십시오.</li>
+    <li><strong>굽힘:</strong> LRA 표(굽힘마다 이송, 회전, 각도, 그리고 마지막 직선부), 또는 같은 파이프를 정의하는 꺾인 점(XYZ).</li>
+    <li>굽히기 전 직관의 <strong>절단 길이</strong>.</li>
+    <li><strong>회전 방향 규약:</strong> 기계마다 회전을 세는 방향이 다릅니다. Tube Bend Exporter는 이송 방향을 축으로 한 오른손 법칙으로 회전을 재며, 부호를 반전할 수 있습니다.</li>
+  </ul>
+</section>
+
+<section id="example">
+  <h2>계산 예: 테이블 다리</h2>
+  <p>파이프 OD 22 mm, 두께 1.5 mm, 탄소강, CLR 45 mm. 중심선의 점 (0, 0, 720), (0, 0, 0), (500, 0, 0), (500, 0, 720) mm: 한 평면에서 90° 굽힘 2곳.</p>
+  <div class="formula">셋백 = CLR · tan(A/2) = 45 × tan 45° = 45.000 mm<br> 원호 = CLR · A[rad] = 45 × 1.5708 = 70.686 mm<br> 이송: 720 − 45 = 675.000 · 500 − 45 − 45 = 410.000 · 마지막 직선부 675.000<br> 절단 길이 = 675 + 70.686 + 410 + 70.686 + 675 = 1901.372 mm</div>
+  <p>출력된 LRA 파일에는 L 675.000 / 410.000, R 0, A 90의 두 행, 675.000의 END 행, 그리고 <code># CUT_LENGTH,1901.372</code>가 있습니다(<a href="../../../samples/LegA_lra.csv" download>LegA_lra.csv</a>, <a href="../../../samples/LegA_xyz.csv" download>LegA_xyz.csv</a>). 서로 다른 평면에 굽힘 8곳이 있어 손으로는 회전값이 어려운 의자 프레임의 경우, 애드온이 구한 절단 길이는 3945.090 mm입니다(<a href="../../../samples/ChairFrame_lra.csv" download>ChairFrame_lra.csv</a>).</p>
+  <figure>
+    <a href="../../../img/tube-cutlength.jpg"><img src="../../../img/tube-cutlength.jpg" srcset="../../../img/tube-cutlength-800.jpg 800w, ../../../img/tube-cutlength.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1120px" width="1600" height="900" loading="lazy" alt="Cut length breakdown for the table leg: straights 675, 410 and 675 mm and two bend arcs of 70.686 mm, total 1901.372 mm."></a>
+  </figure>
+</section>
+
+<section id="faq" class="faq">
+  <h2>질문</h2>
+
+  <details open>
+    <summary>Blender에서 파이프 벤딩 데이터(LRA / YBC)를 내보내려면 어떻게 하나요?</summary>
+    <div class="answer">
+      <p>Blender에는 자체 파이프 벤딩 출력 기능이 없습니다. 파이프의 중심선을 날카로운 모서리로 그리고, Tube Bend Exporter에 외경과 금형의 CLR을 입력한 뒤 Export Bend Data를 누르십시오. LRA CSV, XYZ CSV, 절단 길이를 얻을 수 있습니다. LRA 값은 공칭값이며, 보정된 데이터(흔히 YBC라고 부름)를 관리하는 기계는 자체적으로 스프링백과 연신 보정을 적용합니다.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>굽힌 파이프의 절단 길이는 어떻게 계산하나요?</summary>
+    <div class="answer">
+      <p>중심선 기준으로 잰, 접점 사이의 직선 길이와 모든 굽힘의 원호를 더합니다. 각 원호는 CLR × 라디안 단위 굽힘 각도입니다. CLR 45 mm로 90° 굽히면 원호는 70.686 mm입니다. 이 계산은 중심선이 늘어나지 않는다고 가정하므로, 가공 업체의 시험 굽힘으로 보정하십시오.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>강철 파이프를 굽혀 만든 의자나 테이블 프레임은 가공 업체에 어떤 데이터를 줘야 하나요?</summary>
+    <div class="answer">
+      <p>파이프 규격, 두께, 재질, 업체 금형의 CLR, LRA 표(굽힘마다 이송, 회전, 각도) 또는 XYZ 꺾인 점, 그리고 절단 길이입니다. Tube Bend Exporter는 Blender의 중심선에서 이 모두를 출력하며, 클램프보다 짧은 직선부와 지름에 비해 작은 CLR을 검사한 보고서도 함께 씁니다.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>굽힘마다 반경을 다르게 하거나 매끄러운 커브를 쓸 수 있나요?</summary>
+    <div class="answer">
+      <p>아니요. 금형 하나로 작업하는 것처럼, 모든 굽힘에 하나의 CLR을 씁니다. Bézier 커브를 경로로 쓸 수는 있지만 앵커 포인트만 날카로운 모서리로 읽으며, 매끄러운 커브나 반경이 변하는 커브는 근사하지 않습니다.</p>
+    </div>
+  </details>
+</section>
+
+<section id="more">
+  <div class="actions"><a class="btn" href="../../tube-bend-exporter/">Tube Bend Exporter: 전체 문서</a> <a class="btn btn-ghost" href="https://jinzo31.gumroad.com/l/iowit?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=guide-tube">Gumroad에서 보기</a></div>
+  <p class="updated">최종 업데이트: 2027년 1월 2일</p>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="../../">모든 애드온</a> · <a href="../">가이드</a> · <a href="../../../privacy/">개인정보 처리방침</a> · <a href="../../../terms/">이용 약관</a></p>
+    <p><a href="../../../privacy/" hreflang="en">개인정보 처리방침</a>과 <a href="../../../terms/" hreflang="en">이용 약관</a>은 영어 원문을 기준으로 합니다.</p>
+    <p>이 페이지의 모든 수치와 CSV는 애드온이 실제로 출력한 것입니다.</p>
+    <p>Blender는 Blender Foundation의 상표입니다. Jinzo Works는 Blender Foundation과 제휴 관계가 없으며 Blender Foundation의 보증을 받지 않았습니다. 그 밖의 제품명은 각 소유자의 것입니다.</p>
+  </div>
+</footer>
+
+</body>
+</html>

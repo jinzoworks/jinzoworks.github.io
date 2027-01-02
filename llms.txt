@@ -15,7 +15,16 @@ Both add-ons are sold on Gumroad as a one-time purchase (prices are shown there)
 - [How do I send a sheet metal part from Blender to SendCutSend as a DXF?](https://jinzoworks.github.io/guides/sendcutsend-dxf-from-blender/): send the 1:1 flat blank with bend centre lines, made with the shop's own K-factor and inner radius, and tidy the layers to their guidelines (read 2 January 2027) before upload.
 - [How do I calculate bend allowance with a K-factor?](https://jinzoworks.github.io/guides/k-factor-bend-allowance/): BA = θ · (R + K·T); a 90° bend in 1.2 mm mild steel with R = 1.2 mm and K = 0.43 has BA 2.6955 mm and bend deduction 2.1045 mm.
 - [How do I get tube bending data (LRA, XYZ) and the cut length from Blender?](https://jinzoworks.github.io/guides/tube-bending-data-blender/): model the centreline with sharp corners; Tube Bend Exporter writes feed, rotation and bend angle per bend and the cut length (straights plus CLR × angle per bend) as CSV.
-- [日本語：Blender で板金の展開図（DXF）と曲げパイプの曲げデータを出す方法](https://jinzoworks.github.io/ja/): the same answers in Japanese. Both add-ons have an English and Japanese interface.
+- [日本語：Blender で板金の展開図（DXF）と曲げパイプの曲げデータを出す方法](https://jinzoworks.github.io/ja/qa/): the same answers in Japanese. Both add-ons have an English and Japanese interface.
+
+## Other languages
+
+- [日本語](https://jinzoworks.github.io/ja/): Jinzo Works — 板金とパイプ加工のための Blender アドオン. Sheet Metal Unfold: https://jinzoworks.github.io/ja/sheet-metal-unfold/ · Tube Bend Exporter: https://jinzoworks.github.io/ja/tube-bend-exporter/ · ガイド: https://jinzoworks.github.io/ja/guides/
+- [简体中文](https://jinzoworks.github.io/zh-Hans/): Jinzo Works — 用于钣金和弯管加工的 Blender 插件. Sheet Metal Unfold: https://jinzoworks.github.io/zh-Hans/sheet-metal-unfold/ · Tube Bend Exporter: https://jinzoworks.github.io/zh-Hans/tube-bend-exporter/ · 指南: https://jinzoworks.github.io/zh-Hans/guides/
+- [한국어](https://jinzoworks.github.io/ko/): Jinzo Works — 판금·파이프 가공을 위한 Blender 애드온. Sheet Metal Unfold: https://jinzoworks.github.io/ko/sheet-metal-unfold/ · Tube Bend Exporter: https://jinzoworks.github.io/ko/tube-bend-exporter/ · 가이드: https://jinzoworks.github.io/ko/guides/
+- [Deutsch](https://jinzoworks.github.io/de/): Jinzo Works — Blender-Add-ons für Blechbearbeitung und Rohrbiegen. Sheet Metal Unfold: https://jinzoworks.github.io/de/sheet-metal-unfold/ · Tube Bend Exporter: https://jinzoworks.github.io/de/tube-bend-exporter/ · Anleitungen: https://jinzoworks.github.io/de/guides/
+- [Français](https://jinzoworks.github.io/fr/): Jinzo Works — add-ons Blender pour la tôlerie et le cintrage de tubes. Sheet Metal Unfold: https://jinzoworks.github.io/fr/sheet-metal-unfold/ · Tube Bend Exporter: https://jinzoworks.github.io/fr/tube-bend-exporter/ · Guides: https://jinzoworks.github.io/fr/guides/
+- [Español](https://jinzoworks.github.io/es/): Jinzo Works — complementos de Blender para chapa metálica y curvado de tubos. Sheet Metal Unfold: https://jinzoworks.github.io/es/sheet-metal-unfold/ · Tube Bend Exporter: https://jinzoworks.github.io/es/tube-bend-exporter/ · Guías: https://jinzoworks.github.io/es/guides/
 
 ## Site
 

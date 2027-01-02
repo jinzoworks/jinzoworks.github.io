@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo enviar una pieza de chapa de Blender a SendCutSend en DXF | Jinzo Works</title>
+<meta name="description" content="Envíe el desarrollo, no el modelo plegado. Cómo obtener desde Blender, con Sheet Metal Unfold, una pieza plana a escala 1:1 en DXF con las líneas centrales de doblez, ajustarla a los valores de doblado de SendCutSend y ordenar las capas antes de subirla.">
+<link rel="canonical" href="https://jinzoworks.github.io/es/guides/sendcutsend-dxf-from-blender/">
+<link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/sendcutsend-dxf-from-blender/">
+<link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/sendcutsend-dxf-from-blender/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/sendcutsend-dxf-from-blender/">
+<link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/sendcutsend-dxf-from-blender/">
+<link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/sendcutsend-dxf-from-blender/">
+<link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/sendcutsend-dxf-from-blender/">
+<link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/sendcutsend-dxf-from-blender/">
+<link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/sendcutsend-dxf-from-blender/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cómo enviar una pieza de chapa de Blender a SendCutSend en DXF">
+<meta property="og:description" content="La pieza plana a escala 1:1, las líneas de doblez en el centro de cada doblez, el K y el radio del propio taller, y qué cambiar en el archivo antes de subirlo.">
+<meta property="og:url" content="https://jinzoworks.github.io/es/guides/sendcutsend-dxf-from-blender/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/smu-export.jpg">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="icon" href="../../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Cómo enviar una pieza de chapa de Blender a SendCutSend en DXF",
+  "description": "Envíe el desarrollo, no el modelo plegado. Cómo obtener desde Blender, con Sheet Metal Unfold, una pieza plana a escala 1:1 en DXF con las líneas centrales de doblez, ajustarla a los valores de doblado de SendCutSend y ordenar las capas antes de subirla.",
+  "inLanguage": "es",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "url": "https://jinzoworks.github.io/es/guides/sendcutsend-dxf-from-blender/",
+  "image": "https://jinzoworks.github.io/img/smu-export.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Sheet Metal Unfold",
+    "url": "https://jinzoworks.github.io/es/sheet-metal-unfold/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "es",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Subo el modelo 3D plegado o el desarrollo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Para las piezas que quiere dobladas, las directrices de SendCutSend describen un archivo 2D de la pieza plana con líneas de doblez en el centro de cada doblez. La exportación DXF propia de Blender de la malla plegada no es una pieza plana; un complemento como Sheet Metal Unfold primero despliega la pieza aplicando el margen de doblado."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué factor K debo usar para SendCutSend?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "El de su calculadora de doblado para su material y espesor, junto con su radio interior de doblado. Introdúzcalo en Sheet Metal Unfold como K fijo. Con un K genérico, la pieza plana puede no coincidir con lo que produce su plegadora."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Vale lo mismo para otros servicios de corte láser?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La idea es la misma: una pieza plana a escala 1:1 con un contorno de corte cerrado y líneas centrales de doblez, usando el K o la deducción de doblado del propio taller. Las normas de capas, colores y tipos de línea cambian de un taller a otro, así que lea las suyas. Si un taller solo quiere el contorno, elimine todas las capas excepto CUT."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puedo enviar un SVG en su lugar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sheet Metal Unfold también escribe el desarrollo como SVG a escala 1:1 en milímetros con las mismas capas que el DXF. Si un servicio acepta SVG para piezas dobladas, y qué colores espera, depende de cada servicio. Las directrices de SendCutSend dan sus normas DXF para las líneas de doblez, como en la tabla anterior."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-smu">
+
+<header class="site-header">
+  <div class="wrap lang-row">
+    <nav class="lang-nav" aria-label="Idioma">
+      <a href="../../../guides/sendcutsend-dxf-from-blender/" lang="en" hreflang="en">English</a>
+      <a href="../../../ja/guides/sendcutsend-dxf-from-blender/" lang="ja" hreflang="ja">日本語</a>
+      <a href="../../../zh-Hans/guides/sendcutsend-dxf-from-blender/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="../../../ko/guides/sendcutsend-dxf-from-blender/" lang="ko" hreflang="ko">한국어</a>
+      <a href="../../../de/guides/sendcutsend-dxf-from-blender/" lang="de" hreflang="de">Deutsch</a>
+      <a href="../../../fr/guides/sendcutsend-dxf-from-blender/" lang="fr" hreflang="fr">Français</a>
+      <a href="../../../es/guides/sendcutsend-dxf-from-blender/" lang="es" hreflang="es" aria-current="true">Español</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <a class="brand" href="../../../es/">Jinzo Works</a>
+    <nav class="site-nav" aria-label="Sitio">
+      <a href="../../../es/sheet-metal-unfold/">Sheet Metal Unfold</a>
+      <a href="../../../es/tube-bend-exporter/">Tube Bend Exporter</a>
+      <a href="../../../es/guides/">Guías</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">Guía · servicios de corte láser y doblado</p>
+  <h1>¿Cómo envío una pieza de chapa de Blender a SendCutSend en DXF?</h1>
+  <p class="lede">Envíe el desarrollo, no el modelo plegado: las directrices de doblado de SendCutSend piden un archivo 2D de la pieza plana a escala 1:1, con las líneas de corte continuas y una línea de doblez discontinua en el centro de cada doblez. Sheet Metal Unfold escribe esa pieza plana desde Blender como DXF R12 en milímetros, con las líneas centrales de doblez situadas según el factor K. Antes, ajuste el espesor, el radio interior y el K a los valores que SendCutSend indica para su material, y ordene las capas antes de subir el archivo.</p>
+  <ul class="facts">
+    <li><b>Complemento</b> <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a> 1.2.0</li>
+    <li><b>Directrices consultadas el</b> 2 de enero de 2027</li>
+  </ul>
+</section>
+
+<section id="steps">
+  <h2>Paso a paso</h2>
+  <ol>
+    <li><strong>Elija un material y un espesor que el servicio ofrezca.</strong> SendCutSend solo dobla los espesores de su tabla de doblado y no ofrece radios de doblado personalizados. Busque su material y espesor en su calculadora de doblado y anote el radio interior de doblado y el factor K.</li>
+    <li><strong>Introduzca esos valores en el complemento.</strong> En el panel Sheet Metal defina el espesor y el radio interior, y ponga el modo del factor K en un valor fijo con el K de SendCutSend. El K por defecto del complemento procede de una tabla genérica orientativa, que no es la del taller.</li>
+    <li><strong>Construya la pieza y lea las comprobaciones.</strong> Añada las pestañas, los agujeros y las ranuras, pulse Show Flat Pattern y corrija lo que indiquen las comprobaciones. Mantenga los ángulos de doblado dentro de lo que dobla el servicio (de 5° a 130° según sus directrices).</li>
+    <li><strong>Exporte.</strong> Export DXF + Bend Table escribe <code>part.dxf</code> (y <code>part.svg</code>) a escala 1:1 en milímetros.</li>
+    <li><strong>Ajuste el archivo a sus normas</strong> (tabla siguiente), súbalo en milímetros y compruebe el tamaño del desarrollo con su calculadora de doblado.</li>
+  </ol>
+</section>
+
+<section id="match">
+  <h2>Qué piden sus directrices y qué escribe el complemento</h2>
+  <p>Las directrices de SendCutSend consultadas el 2 de enero de 2027 <a href="#src-scs-bend">[1]</a> <a href="#src-scs-lines">[2]</a>, frente al DXF de Sheet Metal Unfold 1.2:</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Su directriz</th><th>Sheet Metal Unfold 1.2 DXF</th><th>Qué hacer</th></tr></thead>
+      <tbody>
+        <tr><td>Pieza plana a escala 1:1, en pulgadas o milímetros</td><td>1:1, milímetros (R12 no guarda la unidad)</td><td>Elegir milímetros al subirlo</td></tr>
+        <tr><td>Líneas de corte continuas</td><td>Contorno, agujeros y ranuras en <code>CUT</code>, continuas</td><td>Nada</td></tr>
+        <tr><td>Una línea de doblez discontinua en el centro de cada doblez</td><td>Líneas centrales de doblez en <code>BEND_UP</code> (discontinua) y <code>BEND_DOWN</code> (trazo y punto)</td><td>Cambiar las líneas de <code>BEND_DOWN</code> a un tipo de línea discontinua</td></tr>
+        <tr><td>Solo líneas de corte y líneas de doblez</td><td>También <code>ETCH</code> (marcas en los extremos de las líneas de doblez) y <code>TEXT</code> (una nota por doblez)</td><td>Eliminar las capas <code>ETCH</code> y <code>TEXT</code></td></tr>
+        <tr><td>Todos los objetos en la misma capa</td><td>Cinco capas</td><td>Pasar las líneas restantes a una sola capa</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Estos cambios pueden hacerse en cualquier programa CAD 2D que abra DXF. Conserve la exportación original: las notas de doblez de <code>TEXT</code> y la tabla de doblado en CSV siguen siendo útiles para revisar el pedido. La compatibilidad con los ajustes propios de cada taller está prevista para la próxima versión (en preparación).</p>
+  <div class="note">
+    <p>Todavía no hemos subido ningún archivo del complemento al sistema de presupuestos de SendCutSend, así que tome el primer pedido como una comprobación. Sus directrices pueden cambiar; lea la página vigente antes de hacer el pedido. SendCutSend no está afiliada a Jinzo Works y no ha revisado este complemento.</p>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <h2>Preguntas</h2>
+
+  <details open>
+    <summary>¿Subo el modelo 3D plegado o el desarrollo?</summary>
+    <div class="answer">
+      <p>Para las piezas que quiere dobladas, las directrices de SendCutSend describen un archivo 2D de la pieza plana con líneas de doblez en el centro de cada doblez. La exportación DXF propia de Blender de la malla plegada no es una pieza plana; un complemento como Sheet Metal Unfold primero despliega la pieza aplicando el margen de doblado.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>¿Qué factor K debo usar para SendCutSend?</summary>
+    <div class="answer">
+      <p>El de su calculadora de doblado para su material y espesor, junto con su radio interior de doblado. Introdúzcalo en Sheet Metal Unfold como K fijo. Con un K genérico, la pieza plana puede no coincidir con lo que produce su plegadora.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>¿Vale lo mismo para otros servicios de corte láser?</summary>
+    <div class="answer">
+      <p>La idea es la misma: una pieza plana a escala 1:1 con un contorno de corte cerrado y líneas centrales de doblez, usando el K o la deducción de doblado del propio taller. Las normas de capas, colores y tipos de línea cambian de un taller a otro, así que lea las suyas. Si un taller solo quiere el contorno, elimine todas las capas excepto <code>CUT</code>.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>¿Puedo enviar un SVG en su lugar?</summary>
+    <div class="answer">
+      <p>Sheet Metal Unfold también escribe el desarrollo como SVG a escala 1:1 en milímetros con las mismas capas que el DXF. Si un servicio acepta SVG para piezas dobladas, y qué colores espera, depende de cada servicio. Las directrices de SendCutSend dan sus normas DXF para las líneas de doblez, como en la tabla anterior.</p>
+    </div>
+  </details>
+</section>
+
+<section id="sources">
+  <h2>Fuentes</h2>
+  <ol class="sources">
+    <li id="src-scs-bend">SendCutSend, directrices de doblado (consultadas el 2 de enero de 2027). <a href="https://sendcutsend.com/guidelines/bending/">https://sendcutsend.com/guidelines/bending/</a> — calculadora y tabla de doblado: <a href="https://sendcutsend.com/bending-calculator/">https://sendcutsend.com/bending-calculator/</a></li>
+    <li id="src-scs-lines">SendCutSend, por qué no aparecen mis líneas de doblez (consultado el 2 de enero de 2027). <a href="https://sendcutsend.com/faq/why-arent-my-bend-lines-showing-up">https://sendcutsend.com/faq/why-arent-my-bend-lines-showing-up</a></li>
+  </ol>
+  <div class="actions"><a class="btn" href="../../sheet-metal-unfold/">Sheet Metal Unfold: documentación completa</a> <a class="btn btn-ghost" href="https://jinzo31.gumroad.com/l/lwyvvl?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=guide-scs">Ver en Gumroad</a></div>
+  <p class="updated">Última actualización: 2 de enero de 2027</p>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="../../">Todos los complementos</a> · <a href="../">Guías</a> · <a href="../../../privacy/">Privacidad</a> · <a href="../../../terms/">Condiciones</a></p>
+    <p>Para la <a href="../../../privacy/" hreflang="en">política de privacidad</a> y las <a href="../../../terms/" hreflang="en">condiciones de uso</a>, prevalece la versión original en inglés.</p>
+    <p>Blender es una marca registrada de la Blender Foundation. Jinzo Works no está afiliada a la Blender Foundation ni a SendCutSend, ni cuenta con su respaldo. Los demás nombres de productos pertenecen a sus respectivos propietarios.</p>
+  </div>
+</footer>
+
+</body>
+</html>

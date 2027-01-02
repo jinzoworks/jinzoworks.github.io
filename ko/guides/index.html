@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가이드: Blender에서 판금과 파이프 벤딩 | Jinzo Works</title>
+<meta name="description" content="짧고 직접적인 답변: Blender에서 판금을 전개해 DXF 전개도로 내보내기, SendCutSend로 보내기, K 계수를 이용한 굽힘 여유, 파이프 벤딩 데이터(LRA, XYZ)와 절단 길이.">
+<link rel="canonical" href="https://jinzoworks.github.io/ko/guides/">
+<link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/">
+<link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/">
+<link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/">
+<link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/">
+<link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/">
+<link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/">
+<link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="가이드: Blender에서 판금과 파이프 벤딩">
+<meta property="og:description" content="손으로 검산할 수 있는 계산 예와 함께 제공하는 직접적인 답변.">
+<meta property="og:url" content="https://jinzoworks.github.io/ko/guides/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/og-jinzoworks.png">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+</head>
+<body class="theme-index">
+
+<header class="site-header">
+  <div class="wrap lang-row">
+    <nav class="lang-nav" aria-label="언어">
+      <a href="../../guides/" lang="en" hreflang="en">English</a>
+      <a href="../../ja/guides/" lang="ja" hreflang="ja">日本語</a>
+      <a href="../../zh-Hans/guides/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="../../ko/guides/" lang="ko" hreflang="ko" aria-current="true">한국어</a>
+      <a href="../../de/guides/" lang="de" hreflang="de">Deutsch</a>
+      <a href="../../fr/guides/" lang="fr" hreflang="fr">Français</a>
+      <a href="../../es/guides/" lang="es" hreflang="es">Español</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <a class="brand" href="../../ko/">Jinzo Works</a>
+    <nav class="site-nav" aria-label="사이트">
+      <a href="../../ko/sheet-metal-unfold/">Sheet Metal Unfold</a>
+      <a href="../../ko/tube-bend-exporter/">Tube Bend Exporter</a>
+      <a href="../../ko/guides/" aria-current="page">가이드</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">가이드</p>
+  <h1>Blender에서 판금과 파이프 벤딩</h1>
+  <p class="lede">각 가이드는 처음 몇 문장에서 질문 하나에 답한 뒤, 절차와 계산 예를 보여 줍니다. 계산 예의 수치는 애드온의 실제 출력에서 가져왔습니다.</p>
+</section>
+
+<section aria-label="Guides">
+  <dl class="guide-list">
+    <dt><a href="blender-sheet-metal-dxf/">Blender에서 판금을 전개해 DXF 전개도로 내보내려면 어떻게 하나요?</a></dt>
+    <dd>Blender에는 자체 판금 도구가 없습니다. Sheet Metal Unfold 애드온은 플랜지 기반 부품을 만들고, K 계수로 굽힘 여유를 반영한 DXF R12 또는 1:1 SVG 전개도와 굽힘 표 CSV를 출력합니다.</dd>
+    <dt><a href="sendcutsend-dxf-from-blender/">Blender에서 만든 판금 부품을 DXF로 SendCutSend에 보내려면 어떻게 하나요?</a></dt>
+    <dd>가공 업체의 K 계수와 반경으로 만든, 굽힘 중심선이 들어간 1:1 전개 블랭크를 보내고, 업로드 전에 업체 지침에 맞게 레이어를 정리하십시오.</dd>
+    <dt><a href="k-factor-bend-allowance/">K 계수로 굽힘 여유를 계산하려면 어떻게 하나요?</a></dt>
+    <dd>BA = θ · (R + K·T). R = 1.2 mm, K = 0.43인 1.2 mm 강판을 90° 굽히면 BA 2.6955 mm, BD 2.1045 mm입니다.</dd>
+    <dt><a href="tube-bending-data-blender/">Blender에서 파이프 벤딩 데이터(LRA, XYZ)와 절단 길이를 얻으려면 어떻게 하나요?</a></dt>
+    <dd>중심선을 날카로운 모서리로 모델링하면, Tube Bend Exporter 애드온이 굽힘마다 이송, 회전, 각도와 절단 길이를 CSV로 출력합니다.</dd></dt>
+  </dl>
+  <p class="updated">최종 업데이트: 2027년 1월 2일</p>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="../">모든 애드온</a> · <a href="../sheet-metal-unfold/">Sheet Metal Unfold</a> · <a href="../tube-bend-exporter/">Tube Bend Exporter</a> · <a href="../../privacy/">개인정보 처리방침</a> · <a href="../../terms/">이용 약관</a></p>
+    <p><a href="../../privacy/" hreflang="en">개인정보 처리방침</a>과 <a href="../../terms/" hreflang="en">이용 약관</a>은 영어 원문을 기준으로 합니다.</p>
+    <p>Blender는 Blender Foundation의 상표입니다. Jinzo Works는 Blender Foundation과 제휴 관계가 없으며 Blender Foundation의 보증을 받지 않았습니다.</p>
+  </div>
+</footer>
+
+</body>
+</html>

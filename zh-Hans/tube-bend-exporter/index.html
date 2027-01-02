@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tube Bend Exporter — 输出 LRA / XYZ 弯管数据和下料长度的 Blender 插件 | Jinzo Works</title>
+<meta name="description" content="Tube Bend Exporter 是一款 Blender 插件，把弯管的中心线转换成 LRA（送料、旋转、弯曲角度）和 XYZ 弯管数据以及下料长度，并以 CSV 导出供弯管机使用。">
+<link rel="canonical" href="https://jinzoworks.github.io/zh-Hans/tube-bend-exporter/">
+<link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/tube-bend-exporter/">
+<link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/tube-bend-exporter/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/tube-bend-exporter/">
+<link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/tube-bend-exporter/">
+<link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/tube-bend-exporter/">
+<link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/tube-bend-exporter/">
+<link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/tube-bend-exporter/">
+<link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/tube-bend-exporter/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tube Bend Exporter — 从 Blender 输出 LRA / XYZ 弯管数据">
+<meta property="og:description" content="把在 Blender 中画的弯管中心线转换成 LRA 和 XYZ 弯管数据以及下料长度，以 CSV 输出。">
+<meta property="og:url" content="https://jinzoworks.github.io/zh-Hans/tube-bend-exporter/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/tube-complex.jpg">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Tube Bend Exporter",
+  "description": "Tube Bend Exporter 是一款 Blender 插件，把弯管的中心线转换成 LRA（送料、旋转、弯曲角度）和 XYZ 弯管数据以及下料长度，并以 CSV 导出供弯管机使用。",
+  "applicationCategory": "DesignApplication",
+  "applicationSubCategory": "Blender add-on",
+  "operatingSystem": "Windows 11（已测试）。在 Blender 内运行；macOS 和 Linux 未测试。",
+  "softwareRequirements": "Blender 4.2 或更高版本（已在 Blender 5.2.6 上测试）",
+  "softwareVersion": "0.1.3",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "url": "https://jinzoworks.github.io/zh-Hans/tube-bend-exporter/",
+  "image": "https://jinzoworks.github.io/img/tube-complex.jpg",
+  "screenshot": "https://jinzoworks.github.io/img/tube-ui.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "video": {
+    "@id": "https://jinzoworks.github.io/zh-Hans/tube-bend-exporter/#video"
+  },
+  "inLanguage": "zh-Hans"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": "https://jinzoworks.github.io/zh-Hans/tube-bend-exporter/#video",
+  "name": "Blender 中的弯管 → LRA / XYZ 弯管数据 CSV + 下料长度",
+  "description": "Tube Bend Exporter 演示：通过挤出一个顶点画出带 2 处弯曲的桌腿，设置管材和弯管模参数（OD 22、壁厚 1.5、CLR 45），Compute Bends 与管材预览，导出 LRA / XYZ CSV 和文本报告，各项检查，以及一个 8 处弯曲的躺椅框架。全部为插件在 Blender 中的真实录屏。",
+  "thumbnailUrl": "https://jinzoworks.github.io/img/tube-video.jpg",
+  "uploadDate": "2026-12-31",
+  "duration": "PT2M2S",
+  "url": "https://www.youtube.com/watch?v=bxJGihiFGxM",
+  "embedUrl": "https://www.youtube.com/embed/bxJGihiFGxM",
+  "inLanguage": "en",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "zh-Hans",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "如何从 Blender 得到弯管机用的 LRA 或 YBC 数据？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Blender 本身没有弯管数据输出功能。把管子的中心线建模成带尖角的折线，在 Tube Bend Exporter 中输入管径和弯管模的中心线弯曲半径，然后点击 Export Bend Data。你会得到 LRA CSV（每处弯曲的送料、旋转、弯曲角度）、转角点的 XYZ CSV 以及下料长度。LRA 数值是名义值；保存修正数据（通常称为 YBC）的设备会自行施加回弹和伸长修正。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "LRA、YBC 和 XYZ 分别是什么意思？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "LRA 是 Length、Rotation、(bend) Angle 的缩写：对每处弯曲，管子送多长、转多少、弯多少。Advanced Tubular 把 LRA 描述为名义数据，把 YBC 描述为经过回弹和扭转修正的弯管机数据。XYZ 是定义同一根管子的中心线交点列表。两者描述的是同一个零件；不同的设备和加工厂偏好其中一种。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "弯管的下料长度怎么计算？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "在中心线上测量，把各切点之间的直段长度与每处弯曲的弧长相加。每段弧长 = CLR × 以弧度计的角度（Machine Design 给出的等价公式是 0.01745 × 以度计的角度 × 半径）。CLR 45 mm 的 90° 弯曲，弧长为 70.686 mm。插件假设中心线不伸长；实际管材可能略有伸长，请根据加工厂的试弯结果调整。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "应该输入哪个弯曲半径（CLR）？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "输入加工厂实际要用的弯管模的中心线弯曲半径。请在模型定稿前向他们确认，因为加工厂只能弯出他们有模具的半径。常见的设计准则是 CLR 至少为外径的三倍；当 CLR/OD 在 2 到 3 之间时插件会给出提示，在 1 到 2 之间（可能需要芯棒）和小于 1（需要特殊模具）时会给出警告，当 CLR 不大于管径的一半时会报错并停止。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么在我的设备上旋转方向的正负号是反的？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "各设备计旋转方向的方式不同，有些还是从管子的另一侧来表示。插件以送料方向为轴按右手定则计旋转。如果你的设备正好相反，勾选 Flip Rotation。务必用试弯或设备模拟验证首件。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "可以用平滑的 Bézier 曲线作为路径吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以使用 Bézier 曲线，但只会读取它的锚点，并作为尖角处理；控制柄会被忽略。Poly 和 NURBS 曲线同样使用控制点。平滑或变半径的曲线不会被拟合，因为只用一个模具的弯管机只能做出由直段连接的等半径弯曲。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "每处弯曲可以用不同的半径吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不可以。与使用单个模具一样，一个零件的所有弯曲都使用同一个 CLR。不支持复合弯曲、滚弯和变半径曲线。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "它会补偿回弹吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "只能用一个简单的角度系数：A_COMMAND = A × 你的系数。回弹、伸长和扭转修正取决于合金、壁厚、CLR 和设备，应在设备或其测量软件中处理。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "它会检查干涉吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "它会做一项粗略的自相交检测（管子与自身，即间距小于管径的中心线段，忽略路径上相邻的段）。它不知道设备、模具、地面或夹具的情况，因此不检查弯曲过程中的干涉。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "支持哪些 Blender 版本？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "已在 Windows 11 下的 Blender 5.2.6 上测试，另外为了截图也在 Blender 5.0 上安装并使用过。扩展清单允许 Blender 4.2 及以上版本，但其他版本、macOS 和 Linux 尚未测试。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "能输出特定设备的文件或 DXF 吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "目前还不能。只输出 CSV 和纯文本。大多数弯管软件和加工厂都能读取或重新录入 LRA 或 XYZ 表，但请先与你的加工厂确认。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-tube">
+
+<header class="site-header">
+  <div class="wrap lang-row">
+    <nav class="lang-nav" aria-label="语言">
+      <a href="../../tube-bend-exporter/" lang="en" hreflang="en">English</a>
+      <a href="../../ja/tube-bend-exporter/" lang="ja" hreflang="ja">日本語</a>
+      <a href="../../zh-Hans/tube-bend-exporter/" lang="zh-Hans" hreflang="zh-Hans" aria-current="true">简体中文</a>
+      <a href="../../ko/tube-bend-exporter/" lang="ko" hreflang="ko">한국어</a>
+      <a href="../../de/tube-bend-exporter/" lang="de" hreflang="de">Deutsch</a>
+      <a href="../../fr/tube-bend-exporter/" lang="fr" hreflang="fr">Français</a>
+      <a href="../../es/tube-bend-exporter/" lang="es" hreflang="es">Español</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <a class="brand" href="../../zh-Hans/">Jinzo Works</a>
+    <nav class="site-nav" aria-label="网站">
+      <a href="../../zh-Hans/sheet-metal-unfold/">Sheet Metal Unfold</a>
+      <a href="../../zh-Hans/tube-bend-exporter/" aria-current="page">Tube Bend Exporter</a>
+      <a href="../../zh-Hans/guides/">指南</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">Blender 插件 · 版本 0.1.3</p>
+  <h1>Tube Bend Exporter</h1>
+  <p class="lede">Tube Bend Exporter 是一款 Blender 插件，把弯管的中心线转换成 LRA（送料、旋转、弯曲角度）和 XYZ 弯管数据以及下料长度，并以 CSV 导出供弯管机使用。</p>
+  <ul class="facts">
+    <li><b>输出</b> LRA CSV、XYZ CSV、文本报告（毫米或英寸）</li>
+    <li><b>已测试</b> Blender 5.2.6、Windows 11</li>
+    <li><b>许可证</b> GPL-3.0-or-later</li>
+  </ul>
+  <div class="actions"><a class="btn" href="https://jinzo31.gumroad.com/l/iowit?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=tube">在 Gumroad 上查看</a> <a class="btn btn-ghost" href="#video">观看 2:02 的演示</a></div>
+  <figure class="hero-figure">
+    <img src="../../img/tube-complex.jpg" srcset="../../img/tube-complex-800.jpg 800w, ../../img/tube-complex.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1120px" width="1600" height="900" alt="A lounge-chair frame bent from one tube, shown in the Blender viewport with labels B1 to B8 at the bends, next to its LRA table and a cut length of 3945.090 mm.">
+  </figure>
+  <ul class="toc" aria-label="On this page">
+    <li><a href="#video">演示视频</a></li>
+    <li><a href="#who">适用人群</a></li>
+    <li><a href="#how">工作原理</a></li>
+    <li><a href="#examples">计算实例</a></li>
+    <li><a href="#output">输出文件</a></li>
+    <li><a href="#faq">常见问题</a></li>
+    <li><a href="#limits">限制</a></li>
+    <li><a href="#install">安装</a></li>
+    <li><a href="#changelog">更新日志</a></li>
+  </ul>
+</section>
+
+<section id="video">
+  <h2>演示视频</h2>
+  <div class="video">
+    <a class="video-link" href="https://www.youtube.com/watch?v=bxJGihiFGxM"><img src="../../img/tube-video.jpg" srcset="../../img/tube-video-800.jpg 800w, ../../img/tube-video.jpg 1280w" sizes="(max-width: 900px) 100vw, 640px" width="1280" height="720" loading="lazy" alt="视频缩略图：Blender 中用一根管弯成的椅子框架及其 LRA 表，下料长度 3945.090 mm。"><span class="play">在 YouTube 上观看 · 2:02</span></a>
+    <div>
+      <p>插件在 Blender 中的真实录屏，无旁白。一个带两处弯曲的桌腿、管材和模具设置、导出 LRA / XYZ CSV、各项检查，以及一个 8 处弯曲的椅子框架。结尾的弯管过程是我们根据导出的 LRA 自行制作的模拟，并非真实设备。</p>
+      <ol class="chapters">
+        <li><time>0:09</time> 绘制中心线</li>
+        <li><time>0:22</time> 管材和设备设置</li>
+        <li><time>0:30</time> 计算弯曲 + 预览</li>
+        <li><time>0:45</time> 导出 LRA / XYZ CSV</li>
+        <li><time>1:04</time> 检查与警告</li>
+        <li><time>1:24</time> 复杂示例</li>
+        <li><time>1:50</time> 限制</li>
+      </ol>
+      <p class="small muted">在 YouTube 上打开。本页面不加载任何来自 YouTube 的内容。</p>
+    </div>
+  </div>
+</section>
+
+<section id="who">
+  <h2>适用人群</h2>
+  <div class="two-col">
+    <div>
+      <p>在 Blender 中为弯管零件建模——桌腿、椅子框架、扶手、展示和展会框架——并交给有弯管机的加工厂制作的设计师。加工厂依据的是一份清单：直段送料长度、弯曲平面之间的旋转角和弯曲角度（LRA），或者转角坐标（XYZ），再加上弯曲前直管的下料长度。</p>
+      <p>从 3D 模型手工算出这些数值很慢，一旦弯曲不在同一平面内就很容易出错。这款插件读取你画的中心线，把这些数值写出来。</p>
+    </div>
+    <figure>
+      <a href="../../img/tube-hero.jpg"><img src="../../img/tube-hero-800.jpg" srcset="../../img/tube-hero-800.jpg 800w, ../../img/tube-hero.jpg 1600w" sizes="(max-width: 900px) 100vw, 540px" width="800" height="450" loading="lazy" alt="Render of a small table with an oak top and black legs, each leg bent from one 22 mm tube with two 90 degree bends."></a>
+      <figcaption>计算实例 1 中的桌腿，用插件的预览管渲染。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="how">
+  <h2>工作原理</h2>
+  <ol class="steps">
+    <li>
+      <div>
+        <h3>绘制中心线</h3>
+        <p>只为管子的中心线建模，在交点处保留尖角（不要倒角）。可以是只有一条开放边链的网格，也可以是曲线：Poly 和 NURBS 曲线使用控制点，Bézier 曲线使用锚点。坐标按世界空间读取，并按场景的单位缩放换算。</p>
+      </div>
+      <figure>
+        <a href="../../img/tube-path.jpg"><img src="../../img/tube-path.jpg" srcset="../../img/tube-path-800.jpg 800w, ../../img/tube-path.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Before: an edge chain with four points and sharp corners. After: the preview tube with OD 22 mm and 45 mm centreline-radius bends. Cut length 1901.372 mm."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>输入管材和弯管模参数</h3>
+        <p>在侧栏（<kbd>N</kbd>）的 <strong>Tube Bend</strong> 选项卡中，输入外径、壁厚和材料，以及加工厂将使用的弯管模的 <strong>CLR</strong>（中心线弯曲半径）。如果知道的话，再填入夹持长度、末端夹持长度和设备的最大弯曲角度。</p>
+      </div>
+      <figure>
+        <a href="../../img/tube-ui.jpg"><img src="../../img/tube-ui.jpg" srcset="../../img/tube-ui-800.jpg 800w, ../../img/tube-ui.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Blender screenshot of the Tube Bend sidebar tab: tube size, material, CLR, clamp length, end grip, max bend, spring-back factor, rotation range, flip rotation, reverse direction, self-collision check and export units."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>计算与预览</h3>
+        <p><strong>Compute Bends</strong> 会填写面板中的结果表和检查项，并把完整报告写入一个文本块。<strong>Build Preview</strong> 会在你的尖角路径旁，按真实弯曲半径扫掠出一根实心管，并在每处弯曲放置标签，让你看到实际从设备上下来的形状。</p>
+      </div>
+      <figure>
+        <a href="../../img/tube-lra.jpg"><img src="../../img/tube-lra.jpg" srcset="../../img/tube-lra-800.jpg 800w, ../../img/tube-lra.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="The table leg preview with labels LegA_B1 L675.0 R0.0 A90.0 and LegA_B2 L410.0 R0.0 A90.0, next to its LRA and XYZ tables."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>查看检查结果</h3>
+        <p>结果分为错误、警告和提示：相互重叠的弯曲、短于夹持长度的直段、短于末端夹持长度的末端直段、相对管径过小的 CLR、接近 0° 或 180° 的弯曲、超出设备上限的弯曲，以及一项简易的自相交检测。</p>
+      </div>
+      <figure>
+        <a href="../../img/tube-checks.jpg"><img src="../../img/tube-checks.jpg" srcset="../../img/tube-checks-800.jpg 800w, ../../img/tube-checks.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="A test part with two warnings: straight 2 is 60 mm, shorter than the 80 mm clamp length, and a possible self-collision where the tube passes 8.98 mm from itself."></a>
+        <figcaption>一个故意做成无法通过的测试零件的真实报告输出。</figcaption>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>导出</h3>
+        <p><strong>Export Bend Data</strong> 会写出 <code>name_lra.csv</code>、<code>name_xyz.csv</code> 和 <code>name_report_en.txt</code>（或 <code>_ja.txt</code>），单位为毫米或英寸。选项：反转旋转方向的正负号、反向（从另一端开始），以及用于指令角度的回弹系数。</p>
+      </div>
+      <figure>
+        <a href="../../img/tube-cutlength.jpg"><img src="../../img/tube-cutlength.jpg" srcset="../../img/tube-cutlength-800.jpg 800w, ../../img/tube-cutlength.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Cut length breakdown for the table leg: straights 675, 410 and 675 mm and two bend arcs of 70.686 mm, total 1901.372 mm."></a>
+      </figure>
+    </li>
+  </ol>
+</section>
+
+<section id="examples">
+  <h2>计算实例</h2>
+  <p>两个示例都是插件的真实导出结果。管材：OD 22 mm，壁厚 1.5 mm，碳钢，CLR 45 mm（CLR/OD = 2.05）。</p>
+
+  <h3>1. 桌腿，同一平面内两处弯曲</h3>
+  <p>四个点：(0, 0, 720)、(0, 0, 0)、(500, 0, 0)、(500, 0, 720) mm。两处 90° 弯曲。对每处弯曲，切线长是从转角退回到圆弧起点的距离，弧长是弯曲段内管子的长度：</p>
+  <div class="formula">切线长 T = CLR · tan(A/2) = 45 × tan 45° = 45.000 mm<br> 弧长 = CLR · A[rad] = 45 × 1.5708 = 70.686 mm<br> 送料 1 = 720 − 45 = 675.000 · 送料 2 = 500 − 45 − 45 = 410.000 · 末段直段 = 675.000<br> 下料长度 = 675 + 70.686 + 410 + 70.686 + 675 = 1901.372 mm</div>
+  <p>尖角路径长 1940 mm；由于每处弯曲都走了捷径，管子的下料长度要短 38.628 mm。导出的 LRA 文件写的正是这些：两行 L 675.000 / 410.000、R 0、A 90，一行值为 675.000 的 END，以及 <code># CUT_LENGTH,1901.372</code>。</p>
+  <p class="small"><a href="../../samples/LegA_lra.csv" download>LegA_lra.csv</a> · <a href="../../samples/LegA_xyz.csv" download>LegA_xyz.csv</a> · <a href="../../samples/LegA_report_en.txt" download>LegA_report_en.txt</a></p>
+
+  <h3>2. 躺椅框架，不同平面内八处弯曲</h3>
+  <p>十个点，一根连续的管子。弯曲角度从 85.998° 到 95.193° 不等，弯曲之间的平面旋转最大达 ±173.429°，这正是手工计算最容易出错的地方。框架左右对称，旋转角也成镜像（−173.429 / +173.429、−88.698 / +88.698），可以用来快速核对。</p>
+  <div class="table-scroll narrow">
+    <table>
+      <thead><tr><th>弯曲</th><th class="num">送料 L（mm）</th><th class="num">旋转 R（°）</th><th class="num">角度 A（°）</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td class="num">385.707</td><td class="num">0.000</td><td class="num">85.998</td></tr>
+        <tr><td>2</td><td class="num">324.784</td><td class="num">−173.429</td><td class="num">90.409</td></tr>
+        <tr><td>3</td><td class="num">347.330</td><td class="num">−1.264</td><td class="num">95.193</td></tr>
+        <tr><td>4</td><td class="num">445.725</td><td class="num">−88.698</td><td class="num">90.000</td></tr>
+        <tr><td>5</td><td class="num">370.000</td><td class="num">0.000</td><td class="num">90.000</td></tr>
+        <tr><td>6</td><td class="num">445.725</td><td class="num">88.698</td><td class="num">95.193</td></tr>
+        <tr><td>7</td><td class="num">347.330</td><td class="num">1.264</td><td class="num">90.409</td></tr>
+        <tr><td>8</td><td class="num">324.784</td><td class="num">173.429</td><td class="num">85.998</td></tr>
+        <tr><td>END</td><td class="num">385.707</td><td class="num">—</td><td class="num">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>下料长度 <strong>3945.090 mm</strong>，尖角路径为 4103.327 mm；估算质量 2.992 kg。未发现自干涉。</p>
+  <p class="small"><a href="../../samples/ChairFrame_lra.csv" download>ChairFrame_lra.csv</a> · <a href="../../samples/ChairFrame_xyz.csv" download>ChairFrame_xyz.csv</a> · <a href="../../samples/ChairFrame_report_en.txt" download>ChairFrame_report_en.txt</a></p>
+
+  <div class="note">
+    <p>计算核心有 33 个单元测试，插件在 Windows 11 下的 Blender 5.2.6 中通过了 42 步的冒烟测试。它尚未在真实的弯管机上运行过。请用试弯或设备自带的模拟来验证首件。</p>
+  </div>
+</section>
+
+<section id="output">
+  <h2>输出文件</h2>
+
+  <h3>约定</h3>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>数值</th><th>插件采用的定义</th></tr></thead>
+      <tbody>
+        <tr><td>送料 L（Y）</td><td>弯曲前两切点之间的直段长度；第一行从管子起点量起。最后的 <code>END</code> 行是末段直段。</td></tr>
+        <tr><td>旋转 R（B）</td><td>本次弯曲平面相对上一个弯曲平面的带符号扭转角，以送料方向为轴按右手定则计。第一处弯曲 = 0。同一平面内朝同一方向的两处弯曲为 0；S 形或 Z 形为 180。范围为 ±180 或 0–360。</td></tr>
+        <tr><td>角度 A（C）</td><td>偏转角：管子方向转过的角度，0–180°。直角弯头为 90，而不是两段直管之间的夹角。</td></tr>
+        <tr><td>CLR</td><td>弯管模的中心线弯曲半径，所有弯曲使用同一个值。</td></tr>
+        <tr><td>A_COMMAND</td><td>A 乘以你设定的回弹系数。LRA 中的角度保持为名义值。</td></tr>
+        <tr><td>下料长度</td><td>各直段之和加各弧长之和；等价于尖角路径长度减去每处弯曲的 2·T − 弧长。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="file-label"><a href="../../samples/ChairFrame_lra.csv" download>ChairFrame_lra.csv</a></p>
+<pre><code># Tube Bend Exporter LRA (YBC),units=mm,angles=deg,OD=22.000,WALL=1.500,CLR=45.000
+BEND,L_FEED,R_ROTATION,A_BEND,CLR,A_COMMAND
+1,385.707,0.000,85.998,45.000,85.998
+2,324.784,-173.429,90.409,45.000,90.409
+3,347.330,-1.264,95.193,45.000,95.193
+...
+8,324.784,173.429,85.998,45.000,85.998
+END,385.707,0.000,0.000,0.000,0.000
+# CUT_LENGTH,3945.090</code></pre>
+
+  <p class="file-label"><a href="../../samples/ChairFrame_xyz.csv" download>ChairFrame_xyz.csv</a></p>
+<pre><code># Tube Bend Exporter XYZ (intersection points),units=mm
+POINT,X,Y,Z,CLR
+1,-40.000,0.000,820.000,0.000
+2,0.000,70.000,400.000,45.000
+3,10.000,480.000,440.000,45.000
+...
+10,500.000,0.000,820.000,0.000</code></pre>
+  <p>XYZ 文件列出起点、每个转角和终点；两端的 CLR 为 0。</p>
+
+  <p class="file-label"><a href="../../samples/ChairFrame_report_en.txt" download>ChairFrame_report_en.txt</a> — 摘录</p>
+<pre><code>Tube: OD 22.000 mm, wall 1.500 mm, CLR 45.000 mm (CLR/OD 2.05), material carbon steel
+bends: 8
+Cut length (developed): 3945.090 mm
+Sharp-corner path length: 4103.327 mm
+Estimated mass: 2.992 kg
+Checks:
+  [NOTE] CLR/OD = 2.05: below the common 3D design guideline; usually fine, confirm with the shop.
+  [NOTE] Cut length assumes the centreline does not stretch. Real tubes may elongate; adjust with the shop's test bend.
+  [NOTE] Rough self-collision check (tube vs. itself, centreline distance &lt; OD): none found.
+  [NOTE] Not checked: collision with the machine, tooling, floor or clamp during bending.</code></pre>
+</section>
+
+<section id="faq" class="faq">
+  <h2>常见问题</h2>
+
+  <details open>
+    <summary>如何从 Blender 得到弯管机用的 LRA 或 YBC 数据？</summary>
+    <div class="answer">
+      <p>Blender 本身没有弯管数据输出功能。把管子的中心线建模成带尖角的折线，在 Tube Bend Exporter 中输入管径和弯管模的中心线弯曲半径，然后点击 Export Bend Data。你会得到 LRA CSV（每处弯曲的送料、旋转、弯曲角度）、转角点的 XYZ CSV 以及下料长度。LRA 数值是名义值；保存修正数据（通常称为 YBC）的设备会自行施加回弹和伸长修正。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>LRA、YBC 和 XYZ 分别是什么意思？</summary>
+    <div class="answer">
+      <p>LRA 是 Length、Rotation、(bend) Angle 的缩写：对每处弯曲，管子送多长、转多少、弯多少。Advanced Tubular 把 LRA 描述为名义数据，把 YBC 描述为经过回弹和扭转修正的弯管机数据。XYZ 是定义同一根管子的中心线交点列表。两者描述的是同一个零件；不同的设备和加工厂偏好其中一种。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>弯管的下料长度怎么计算？</summary>
+    <div class="answer">
+      <p>在中心线上测量，把各切点之间的直段长度与每处弯曲的弧长相加。每段弧长 = CLR × 以弧度计的角度（Machine Design 给出的等价公式是 0.01745 × 以度计的角度 × 半径）。CLR 45 mm 的 90° 弯曲，弧长为 70.686 mm。插件假设中心线不伸长；实际管材可能略有伸长，请根据加工厂的试弯结果调整。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>应该输入哪个弯曲半径（CLR）？</summary>
+    <div class="answer">
+      <p>输入加工厂实际要用的弯管模的中心线弯曲半径。请在模型定稿前向他们确认，因为加工厂只能弯出他们有模具的半径。常见的设计准则是 CLR 至少为外径的三倍；当 CLR/OD 在 2 到 3 之间时插件会给出提示，在 1 到 2 之间（可能需要芯棒）和小于 1（需要特殊模具）时会给出警告，当 CLR 不大于管径的一半时会报错并停止。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>为什么在我的设备上旋转方向的正负号是反的？</summary>
+    <div class="answer">
+      <p>各设备计旋转方向的方式不同，有些还是从管子的另一侧来表示。插件以送料方向为轴按右手定则计旋转。如果你的设备正好相反，勾选 Flip Rotation。务必用试弯或设备模拟验证首件。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>可以用平滑的 Bézier 曲线作为路径吗？</summary>
+    <div class="answer">
+      <p>可以使用 Bézier 曲线，但只会读取它的锚点，并作为尖角处理；控制柄会被忽略。Poly 和 NURBS 曲线同样使用控制点。平滑或变半径的曲线不会被拟合，因为只用一个模具的弯管机只能做出由直段连接的等半径弯曲。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>每处弯曲可以用不同的半径吗？</summary>
+    <div class="answer">
+      <p>不可以。与使用单个模具一样，一个零件的所有弯曲都使用同一个 CLR。不支持复合弯曲、滚弯和变半径曲线。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>它会补偿回弹吗？</summary>
+    <div class="answer">
+      <p>只能用一个简单的角度系数：A_COMMAND = A × 你的系数。回弹、伸长和扭转修正取决于合金、壁厚、CLR 和设备，应在设备或其测量软件中处理。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>它会检查干涉吗？</summary>
+    <div class="answer">
+      <p>它会做一项粗略的自相交检测（管子与自身，即间距小于管径的中心线段，忽略路径上相邻的段）。它不知道设备、模具、地面或夹具的情况，因此不检查弯曲过程中的干涉。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>支持哪些 Blender 版本？</summary>
+    <div class="answer">
+      <p>已在 Windows 11 下的 Blender 5.2.6 上测试，另外为了截图也在 Blender 5.0 上安装并使用过。扩展清单允许 Blender 4.2 及以上版本，但其他版本、macOS 和 Linux 尚未测试。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>能输出特定设备的文件或 DXF 吗？</summary>
+    <div class="answer">
+      <p>目前还不能。只输出 CSV 和纯文本。大多数弯管软件和加工厂都能读取或重新录入 LRA 或 XYZ 表，但请先与你的加工厂确认。</p>
+    </div>
+  </details>
+</section>
+
+<section id="limits">
+  <h2>限制</h2>
+  <ul>
+    <li>LRA 数值是名义值。回弹、伸长和扭转补偿应在设备上或其测量软件中进行；这里只能设置一个角度系数。</li>
+    <li>部分设备上旋转方向的正负号相反。量产前务必用试弯或设备模拟确认。</li>
+    <li>每个零件一个弯管模（所有弯曲使用同一个 CLR）。每次导出一条路径（第一条样条）。闭合环会被拒绝；请建模成开放路径并注明焊接位置。</li>
+    <li>不拟合平滑曲线；只把控制点或锚点作为转角使用。</li>
+    <li>第一处弯曲没有绝对方向；需要零件初始转角的设备必须手动设置。</li>
+    <li>自相交检查比较简单。不检查与设备或模具的干涉。</li>
+    <li>已在 Windows 11 下的 Blender 5.2.6 上测试。其他 Blender 版本、macOS 和 Linux 未经测试。尚未在真实的弯管机上运行过。</li>
+  </ul>
+</section>
+
+<section id="install">
+  <h2>安装</h2>
+  <ol>
+    <li>从 Gumroad 购买收据中下载 zip 文件（<code>tube_bend_exporter-0.1.3.zip</code>）。不要解压。</li>
+    <li>在 Blender 中打开 <strong>Edit → Preferences → Get Extensions</strong>，点击右上角的菜单，选择 <strong>Install from Disk…</strong>，然后选中该 zip 文件。</li>
+    <li>在 3D 视图中按 <kbd>N</kbd>，打开 <strong>Tube Bend</strong> 选项卡。</li>
+  </ol>
+  <p>界面和报告提供英文和日文。在以毫米为单位的场景中从远处观察时，由于视图的 Clip Start 过小，预览管上可能出现条纹；这时面板会提供一个 <strong>Fix Clip Start (this view)</strong> 按钮，只修改当前视图。</p>
+</section>
+
+<section id="changelog">
+  <h2>版本与更新日志</h2>
+  <dl class="changelog">
+    <dt>0.1.3 — 2026 年 12 月 17 日</dt>
+    <dd>新增设置“Bend Segments per 90°”（默认 16，以前固定为 8），放大查看预览时不再出现棱面。仅影响预览；下料长度和弯管数据表不变。</dd>
+    <dt>0.1.2 — 2026 年 12 月 17 日</dt>
+    <dd>修复预览中的浮点误差问题；针对深度缓冲条纹提供 Clip Start 建议和一键修复；窄面板布局下标签自动换行。</dd>
+    <dt>0.1.1 — 2026 年 12 月 17 日</dt>
+    <dd>修复在 Blender 5.2.6 中首次测试发现的问题：预览默认改为闭合实体（空心为可选），弯曲标签不再以管子为父级，标签已翻译，检查信息自动换行。</dd>
+    <dt>0.1.0 — 2026 年 12 月 17 日</dt>
+    <dd>第一个版本：LRA、XYZ、下料长度、检查、预览、英文和日文报告。</dd>
+  </dl>
+  <p class="updated">最后更新：2026 年 12 月 31 日</p>
+</section>
+
+<section id="buy">
+  <h2>购买</h2>
+  <p>Tube Bend Exporter 在 Gumroad 上以一次性购买方式销售；当前价格和任何促销都以 Gumroad 页面为准。购买后可获得可安装的 zip 文件。欢迎直接回复收据邮件反馈问题。</p>
+  <div class="actions"><a class="btn" href="https://jinzo31.gumroad.com/l/iowit?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=tube">在 Gumroad 上查看</a></div>
+  <p class="small muted">许可证：GPL-3.0-or-later，这是使用 Blender Python API 的插件所必须采用的许可证。</p>
+</section>
+
+<section id="sources">
+  <h2>参考资料</h2>
+  <blockquote>
+    <p>“LRA means Length, Rotation, (Bend) Angle. It is also called ‘bender data.’” … “LRA is considered the nominal (perfect) data, and YBC is considered to as the adjusted bender data.”</p>
+    <cite>— Advanced Tubular，Acronyms for Tube Fabrication <a href="#src-at">[2]</a></cite>
+  </blockquote>
+  <blockquote>
+    <p>“A good guideline regarding bending die selection is to choose a radius at least three times the tube’s outer diameter.” … “The three-times rule, however, is only a guideline.”</p>
+    <cite>— Machine Design，A quick course in bending tubes <a href="#src-md">[1]</a></cite>
+  </blockquote>
+  <ol class="sources">
+    <li id="src-md">Machine Design，A quick course in bending tubes。<a href="https://www.machinedesign.com/archive/article/21818735/a-quick-course-in-bending-tubes">https://www.machinedesign.com/archive/article/21818735/a-quick-course-in-bending-tubes</a></li>
+    <li id="src-at">Advanced Tubular，Acronyms for Tube Fabrication。<a href="https://advancedtubular.helpjuice.com/vtube-general-step-and-laser/acronyms-for-tube-fabrication">https://advancedtubular.helpjuice.com/vtube-general-step-and-laser/acronyms-for-tube-fabrication</a></li>
+  </ol>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="../">全部插件</a> · <a href="../sheet-metal-unfold/">Sheet Metal Unfold</a> · <a href="../../privacy/">隐私政策</a> · <a href="../../terms/">使用条款</a></p>
+    <p><a href="../../privacy/" hreflang="en">隐私政策</a>和<a href="../../terms/" hreflang="en">使用条款</a>以英文原文为准。</p>
+    <p>本页面上的所有数值和 CSV 都来自插件自身的输出。3D 图像是插件预览管的渲染图；桌面使用程序化木纹材质。</p>
+    <p>Blender 是 Blender Foundation 的商标。Jinzo Works 与 Blender Foundation 无关联，也未获得其认可。</p>
+  </div>
+</footer>
+
+</body>
+</html>

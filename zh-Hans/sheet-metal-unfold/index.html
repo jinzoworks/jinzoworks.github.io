@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheet Metal Unfold — 导出 DXF、SVG 展开图和折弯表的 Blender 插件 | Jinzo Works</title>
+<meta name="description" content="Sheet Metal Unfold 是一款 Blender 插件，用于创建以法兰为基础、带孔和长圆孔的钣金件，并导出按 K 因子计算折弯余量的 DXF 或 SVG 展开图，以及供折弯机使用的折弯表（CSV）。">
+<link rel="canonical" href="https://jinzoworks.github.io/zh-Hans/sheet-metal-unfold/">
+<link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/sheet-metal-unfold/">
+<link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/sheet-metal-unfold/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/sheet-metal-unfold/">
+<link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/sheet-metal-unfold/">
+<link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/sheet-metal-unfold/">
+<link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/sheet-metal-unfold/">
+<link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/sheet-metal-unfold/">
+<link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/sheet-metal-unfold/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sheet Metal Unfold — 导出 DXF、SVG 展开图和折弯表的 Blender 插件">
+<meta property="og:description" content="在 Blender 中创建以法兰为基础、带孔和长圆孔的钣金件，并导出按 K 因子计算折弯余量的 DXF 或 SVG 展开图、折弯表 CSV 和重量。">
+<meta property="og:url" content="https://jinzoworks.github.io/zh-Hans/sheet-metal-unfold/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/smu-complex.jpg">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Sheet Metal Unfold",
+  "description": "Sheet Metal Unfold 是一款 Blender 插件，用于创建以法兰为基础、带孔和长圆孔的钣金件，并导出按 K 因子计算折弯余量的 DXF 或 SVG 展开图，以及供折弯机使用的折弯表（CSV）。",
+  "applicationCategory": "DesignApplication",
+  "applicationSubCategory": "Blender add-on",
+  "operatingSystem": "Windows 11（已测试）。在 Blender 内运行；macOS 和 Linux 未测试。",
+  "softwareRequirements": "Blender 4.2 或更高版本（已在 Blender 5.2.6 上测试）",
+  "softwareVersion": "1.2.0",
+  "datePublished": "2026-12-31",
+  "dateModified": "2027-01-01",
+  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "url": "https://jinzoworks.github.io/zh-Hans/sheet-metal-unfold/",
+  "image": "https://jinzoworks.github.io/img/smu-complex.jpg",
+  "screenshot": "https://jinzoworks.github.io/img/smu-ui.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "featureList": [
+    "四面围合的箱体和托盘：基板每条边都可加法兰，支持回折边、Z 折弯和帽形截面",
+    "角部止裂槽：矩形、长圆形或不加",
+    "基板和任意法兰上的圆孔和长圆孔，并对照折弯位置检查",
+    "按材料计算重量，单位 kg（6 种预设材料或自定义密度），已扣除孔",
+    "检查展开坯料能否放进 3×6 ft、4×8 ft 或 1×2 m 的板材",
+    "检查展开图中的重叠以及折弯后法兰之间的干涉（仅直段）",
+    "DXF R12 展开图，含 CUT、BEND_UP、BEND_DOWN、ETCH 和 TEXT 图层",
+    "SVG 展开图，1:1，单位毫米，图层与 DXF 相同",
+    "折弯表 CSV，每道折弯列出 BA、OSSB 和 BD",
+    "英文和日文界面",
+    "面向脚本和 AI 助手的 Python API：可配合 Claude 和 blender-mcp 使用（每个函数都有 JSON Schema，结果以 JSON 返回）"
+  ],
+  "video": {
+    "@id": "https://jinzoworks.github.io/zh-Hans/sheet-metal-unfold/#video"
+  },
+  "inLanguage": "zh-Hans"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": "https://jinzoworks.github.io/zh-Hans/sheet-metal-unfold/#video",
+  "name": "在 Blender 中展开钣金 → DXF 展开图 + 折弯表",
+  "description": "Sheet Metal Unfold 演示：一个 180 × 120 mm、四面围边并带两条回折边的托盘，它的展开图、DXF 和折弯表的导出、各项检查，以及由 6 条边的基板做成、共 11 道折弯的机箱。全部为插件在 Blender 中的真实录屏。",
+  "thumbnailUrl": "https://jinzoworks.github.io/img/smu-video.jpg",
+  "uploadDate": "2026-12-31",
+  "duration": "PT2M24S",
+  "url": "https://www.youtube.com/watch?v=0j5yHful-C4",
+  "embedUrl": "https://www.youtube.com/embed/0j5yHful-C4",
+  "inLanguage": "en",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "zh-Hans",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "它适合做哪些钣金件，不适合做哪些？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "适合：边为直线、法兰为直边，由激光切割、折弯机折弯的板件。包括外壳、托盘和四面围边的箱体、盖板、支架和机箱面板，也包括回折边、Z 折弯和帽形截面，带切角或任意多条直边的基板，以及平面区域上的圆孔和长圆孔。 当前版本不适合：沉头孔、螺纹、翻孔和百叶窗、横跨折弯的孔、压死边、宽度变化的折弯、圆锥和过渡件、扭曲或放样折弯、在其他法兰侧面添加的法兰，以及用其他方式建模的网格。它不规划折弯顺序，也不做回弹补偿。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "如何在 Blender 中展开钣金？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Blender 本身没有钣金工具，所以展开图必须由知道板厚、折弯半径和 K 因子的工具来生成。用这款插件，你先用基板和法兰建模零件，再点 Show Flat Pattern；插件会计算每道折弯的折弯余量并排出坯料。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Blender 能导出 DXF 展开图吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "单靠 Blender 不行。把折弯后的网格导出为 DXF，得到的只是它的边线，而不是展开坯料。Sheet Metal Unfold 会写出单位为毫米的 DXF R12 文件，切割外轮廓在 CUT 图层，折弯线、折弯标记和折弯注释分别放在各自的图层上，这正是大多数激光切割和冲压服务商要求的格式。它还可以把相同的线条写成 1:1、单位毫米的 SVG。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "可以加孔和长圆孔吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以，从 1.1 版开始支持。圆孔和长圆孔可以开在基板或任意法兰的直段上，需设置位置、直径；长圆孔还要设置长度和角度。孔会同时切在 3D 零件、展开图、DXF 和 SVG 中。伸入折弯区或超出所在平面区域的孔，以及参数无法成立的孔（例如长度不大于宽度的长圆孔）会被拒绝，导出会等到你修正后才进行。相互重叠的孔会标为错误，但不会阻止导出。离折弯过近（2.5 × 板厚 + 内半径）、离边缘或其他孔过近（2 × 板厚），或孔径小于板厚的孔，会给出警告。这些距离都是经验值，请以你的加工厂自己的规定为准。不支持沉头孔、螺纹、翻孔和百叶窗。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "重量是怎么算出来的？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "重量 =（展开外轮廓面积 − 所开孔面积）× 板厚 × 密度。预设材料采用标称密度：低碳钢 7.85、不锈钢 SUS304 7.93、铝 5052 2.68、铜 C1100 8.89、黄铜 C2600 8.53、亚克力 1.19 g/cm³。每个零件都可以输入自定义密度，选 Custom 时必须输入。重量显示在 Checks 下，并以 mass_kg 写入参数 JSON。由于坯料按中性层计算，折弯部分的体积会略微偏小；在插件的测试中，与 Blender 网格体积相比差异为 0.1 至 0.3 %。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "能导出激光切割用的 SVG 吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以，从 1.1 版开始支持。SVG 中的线条与 DXF 相同，1:1、单位毫米，每个 DXF 图层对应一个图层：切割线为黑色实线，向上折弯为红色虚线，向下折弯为蓝色点划线，刻线为绿色，注释为棕色，线宽 0.1 mm。可以在 Inkscape、Illustrator 或激光切割机的软件中打开。激光切割服务商有各自的颜色规则，发送前请确认。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "什么是 K 因子？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "板材折弯时，内侧受压、外侧受拉，两者之间有一层长度保持不变，这就是中性层。K 因子表示这一层的位置，即从内侧量起的距离占板厚的比例：K = t / T。常见数值大约在 0.3 到 0.5 之间。插件用它来计算每道折弯消耗多少展开长度。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "折弯余量和折弯扣除有什么区别？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "折弯余量（BA）是中性层在折弯处的长度：BA = θ · (R + K·T)，θ 以弧度计。折弯扣除（BD）是从法兰外尺寸之和中减去、以得到展开长度的量：BD = 2 · OSSB − BA，其中外侧退让量 OSSB = tan(θ/2) · (R + T)。以 1.5 mm 钢板、R = 1.5 mm、K = 0.43 的 90° 折弯为例，BA = 3.3694 mm，BD = 2.6306 mm。折弯表 CSV 会列出每道折弯的 BA、OSSB 和 BD。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "应该用哪个 K 因子？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "用你的加工厂实测的值。默认值来自一张通用的自由折弯表：R/T 小于 1 时，铝 / 钢 / 不锈钢分别为 0.33 / 0.38 / 0.40；R/T 在 1 到 3 之间时为 0.40 / 0.43 / 0.45；大于 3 时为 0.50。实际数值取决于设备、模具和材料批次。请向加工厂要他们的 K 值或折弯扣除，或折一条试片，再以固定 K 值或 BA 修正量的形式输入。插件还提供一个基于 DIN 6935 的模式，但尚未对照付费的标准原文核实。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "能展开我已经建好的网格或 STL 吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不能。它只展开用自身的基板和法兰工具创建的零件。要在任意网格上可靠地识别板厚、折弯面以及内外表面的对应关系，是另一个问题；一旦判断错误，就会在没有任何警告的情况下得到错误的坯料。不过，你可以从现有网格的一个平面开始（Plate from Selected Face），再在上面添加法兰。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "支持哪些折弯？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "沿基板边的任意角度直线折弯，向上或向下，可按法兰单独设置半径、偏移量和角部止裂槽；在法兰上接续的法兰（回折边、Z 折弯、帽形截面），宽度与上一级法兰相同；具有任意多条直边的基板。不支持：压死边（180°）、宽度变化的折弯、圆锥、扭曲或放样折弯，以及在其他法兰侧面添加的法兰。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "它会考虑回弹或规划折弯顺序吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不会。回弹补偿属于设备设置，折弯顺序规划取决于折弯机及其模具，这两者都交给加工厂处理。3D 干涉检查只检查法兰的直段，不检查折弯圆弧。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "外尺寸、内尺寸还是切线尺寸——用的是哪一种？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "默认使用外尺寸：基板边和法兰长度都量到外模线，与大多数图纸一致。你可以把零件切换为内尺寸，或仅直段（切线）。折弯表会记录所用的标注方式。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "支持哪些 Blender 版本？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1.2.0 版已在 Windows 11 下的 Blender 5.2.6 上测试。扩展清单允许 Blender 4.2 及以上版本，但其他版本、macOS 和 Linux 尚未测试。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "可以配合 Claude 这类 AI 助手使用吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以，前提是助手能通过 MCP 服务器（例如免费的 blender-mcp）在 Blender 中运行 Python。插件提供带内置说明（smu.help()）的 Python API，并返回 JSON。在 blender-mcp 的安全模式下，请使用 bpy.ops.smu.api_help() 和 bpy.ops.smu.api_call。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "激光切割服务商会接受这个 DXF 吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "文件是单位为毫米、外轮廓闭合的普通 DXF R12，这是接受度最广的格式；同时还会写出一份 1:1、单位毫米的 SVG。R12 文件不带单位设置，如果软件在导入时询问单位，请选择毫米。该文件尚未上传到任何特定服务商的报价系统测试过，因此第一次下单时请与对方确认。如果对方只要外轮廓，请隐藏或删除 CUT 以外的所有图层。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-smu">
+
+<header class="site-header">
+  <div class="wrap lang-row">
+    <nav class="lang-nav" aria-label="语言">
+      <a href="../../sheet-metal-unfold/" lang="en" hreflang="en">English</a>
+      <a href="../../ja/sheet-metal-unfold/" lang="ja" hreflang="ja">日本語</a>
+      <a href="../../zh-Hans/sheet-metal-unfold/" lang="zh-Hans" hreflang="zh-Hans" aria-current="true">简体中文</a>
+      <a href="../../ko/sheet-metal-unfold/" lang="ko" hreflang="ko">한국어</a>
+      <a href="../../de/sheet-metal-unfold/" lang="de" hreflang="de">Deutsch</a>
+      <a href="../../fr/sheet-metal-unfold/" lang="fr" hreflang="fr">Français</a>
+      <a href="../../es/sheet-metal-unfold/" lang="es" hreflang="es">Español</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <a class="brand" href="../../zh-Hans/">Jinzo Works</a>
+    <nav class="site-nav" aria-label="网站">
+      <a href="../../zh-Hans/sheet-metal-unfold/" aria-current="page">Sheet Metal Unfold</a>
+      <a href="../../zh-Hans/tube-bend-exporter/">Tube Bend Exporter</a>
+      <a href="../../zh-Hans/guides/">指南</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">Blender 插件 · 版本 1.2.0</p>
+  <h1>Sheet Metal Unfold</h1>
+  <p class="lede">Sheet Metal Unfold 是一款 Blender 插件，用于创建以法兰为基础、带孔和长圆孔的钣金件，并导出按 K 因子计算折弯余量的 DXF 或 SVG 展开图，以及供折弯机使用的折弯表（CSV）。</p>
+  <ul class="highlights four" aria-label="What it does">
+    <li><b>箱体和托盘</b>基板的每条边都可以加法兰，箱体四面围边都能做出来，还支持回折边、Z 折弯和帽形截面。</li>
+    <li><b>角部止裂槽</b>可按每个法兰单独设置为矩形、长圆形或不加，使角部能干净地折弯。</li>
+    <li><b>孔和长圆孔</b>可开在基板和任意法兰上。伸入折弯区、超出所在平面区域或参数无法成立的孔，会在导出前被拒绝。</li>
+    <li><b>按材料计算重量</b>6 种预设材料或自定义密度；重量以 kg 计，已扣除孔。</li>
+    <li><b>DXF 和 SVG</b>展开图输出为 DXF R12，以及 1:1、单位毫米的 SVG，两者图层相同。</li>
+    <li><b>板材放得下吗？</b>对照 3×6 ft、4×8 ft 和 1×2 m 的板材检查展开坯料。</li>
+    <li><b>重叠与干涉</b>标出展开图中的重叠，以及折弯后相互干涉的法兰（直段）。</li>
+    <li><b>英文和日文</b>界面语言跟随 Blender 的语言设置。</li>
+  </ul>
+  <ul class="facts">
+    <li><b>输出</b> DXF R12（mm）、SVG（1:1 mm）、折弯表 CSV、含重量的参数 JSON</li>
+    <li><b>AI 助手</b> 通过有文档说明的 Python API 配合 Claude 和 blender-mcp 使用</li>
+    <li><b>已测试</b> Blender 5.2.6、Windows 11</li>
+    <li><b>许可证</b> GPL-3.0-or-later</li>
+  </ul>
+  <div class="actions"><a class="btn" href="https://jinzo31.gumroad.com/l/lwyvvl?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=smu">在 Gumroad 上查看</a> <a class="btn btn-ghost" href="#video">观看 2:24 的演示</a></div>
+  <figure class="hero-figure">
+    <img src="../../img/smu-complex.jpg" srcset="../../img/smu-complex-800.jpg 800w, ../../img/smu-complex.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1120px" width="1600" height="900" alt="A sheet metal chassis built with the add-on, shown folded on the left and as its flat pattern with dashed bend lines on the right. 11 bends, flat 343.5 by 269.8 mm, folded 240 by 170.5 by 60 mm.">
+  </figure>
+  <ul class="toc" aria-label="On this page">
+    <li><a href="#video">演示视频</a></li>
+    <li><a href="#ai">通过 AI 助手使用</a></li>
+    <li><a href="#new">1.1 新增功能</a></li>
+    <li><a href="#who">适用人群</a></li>
+    <li><a href="#how">工作原理</a></li>
+    <li><a href="#examples">计算实例</a></li>
+    <li><a href="#output">输出文件</a></li>
+    <li><a href="#faq">常见问题</a></li>
+    <li><a href="#limits">限制</a></li>
+    <li><a href="#install">安装</a></li>
+    <li><a href="#changelog">更新日志</a></li>
+  </ul>
+</section>
+
+<section id="video">
+  <h2>演示视频</h2>
+  <div class="video">
+    <a class="video-link" href="https://www.youtube.com/watch?v=0j5yHful-C4"><img src="../../img/smu-video.jpg" srcset="../../img/smu-video-800.jpg 800w, ../../img/smu-video.jpg 1280w" sizes="(max-width: 900px) 100vw, 640px" width="1280" height="720" loading="lazy" alt="视频缩略图：Blender 中的六边形机箱及其展开图，343.5 × 269.8 mm。"><span class="play">在 YouTube 上观看 · 2:24</span></a>
+    <div>
+      <p>插件在 Blender 中的真实录屏，无旁白。一个 180 × 120 mm、四面围边并带两条回折边的托盘，它的展开图和导出、各项检查，以及一个 11 道折弯的机箱。</p>
+      <ol class="chapters">
+        <li><time>0:08</time> 建模零件</li>
+        <li><time>0:43</time> 展开 / 展开图</li>
+        <li><time>0:53</time> 导出 DXF + 折弯表</li>
+        <li><time>1:13</time> 检查与警告</li>
+        <li><time>1:34</time> 复杂示例</li>
+        <li><time>2:12</time> 限制</li>
+      </ol>
+      <p class="small muted">在 YouTube 上打开。本页面不加载任何来自 YouTube 的内容。</p>
+    </div>
+  </div>
+</section>
+
+<section id="ai">
+  <h2>1.2 新增：通过 AI 助手使用</h2>
+  <p>1.2 版新增了面向脚本和 AI 助手的 Python API。如果你已经通过能运行 Python 的 MCP 服务器（例如免费的 blender-mcp）把 Claude 或其他兼容 MCP 的助手连接到 Blender，就可以用日常语言让它建模零件、运行检查，并导出 DXF、SVG 和折弯表。</p>
+  <ul>
+    <li>插件内置了一份给助手看的说明，涵盖单位、工作流程、限制和示例，并为每个函数提供 JSON Schema。结果和错误都以 JSON 返回。</li>
+    <li>规则与面板操作完全相同。被拒绝的孔会阻止导出，已有文件只有在明确要求时才会被覆盖。</li>
+    <li>首先让助手运行这份说明：</li>
+  </ul>
+  <pre><code>import bl_ext.user_default.sheet_metal_unfold.api as smu
+print(smu.help())</code></pre>
+  <ul>
+    <li>在 blender-mcp 的安全模式下只能导入 <code>bpy</code>，此时应改为运行 <code>import bpy; bpy.ops.smu.api_help()</code>，并使用 <code>bpy.ops.smu.api_call</code>。</li>
+    <li>插件本身不建立任何网络连接，也不执行任何代码。执行代码的是你安装的 MCP 服务器。</li>
+    <li>助手、它的 MCP 服务器以及所需的任何账户均不包含在内。blender-mcp 是另一个独立的免费项目。和对待任何图纸一样，下单前请自己检查零件和展开图。</li>
+  </ul>
+</section>
+
+<section id="new">
+  <h2>1.1 新增：孔、长圆孔、重量和 SVG</h2>
+  <p>1.1.0 版在原有工作流程中新增了三项功能。用旧版本做的零件打开后保持不变，没有孔的零件导出的 DXF 和折弯表与以前完全相同。</p>
+  <ol class="steps plain">
+    <li>
+      <div>
+        <h3>孔和长圆孔</h3>
+        <p>在面板的 <strong>Holes</strong> 区域，<strong>Add Hole</strong> 会在基板或当前法兰的直段上添加一个圆孔。设置位置、直径；如果是长圆孔，还要设置两端总长和角度。孔会同时切在 3D 零件、展开图、DXF（<code>CUT</code> 图层）和 SVG 中。</p>
+        <p>孔会对照折弯位置进行检查。伸入折弯区或超出所在平面区域的孔，以及参数无法成立的孔（例如长度不大于宽度的长圆孔）会被拒绝：不会被切出，导出也会等到你修正后才进行。相互重叠的孔会标为错误，但仍可导出。孔边到折弯切线的距离小于 2.5 × 板厚 + 内半径、到边缘或其他孔的距离小于 2 × 板厚，或孔径小于板厚时，会给出警告。</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-holes.jpg"><img src="../../img/smu-holes.jpg" srcset="../../img/smu-holes-800.jpg 800w, ../../img/smu-holes.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="An aluminium vent box with six slots in the base and holes and slots in the walls, shown folded and as its flat pattern with bend lines. 18 holes and slots on the DXF CUT layer, flat 274.6 by 219.9 mm, folded 200 by 146.5 by 40 mm."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>按材料计算重量</h3>
+        <p>可选择低碳钢、不锈钢 SUS304、铝 5052、铜 C1100、黄铜 C2600 或亚克力，也可以输入自定义密度（选 Custom 时必填）。面板的 Checks 下会显示展开尺寸和以 kg 计的重量，参数 JSON 中会增加一个 <code>result</code> 块，包含各面积、体积和 <code>mass_kg</code>。</p>
+        <p>重量 =（展开外轮廓面积 − 所开孔面积）× 板厚 × 密度。以 1.5 mm 铝 5052 的通风盒为例：(51558.9 − 2368.5) mm² × 1.5 mm = 73785.7 mm³，× 2.68 g/cm³ = <strong>0.198 kg</strong>。密度采用手册中的标称值。</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-weight.jpg"><img src="../../img/smu-weight.jpg" srcset="../../img/smu-weight-800.jpg 800w, ../../img/smu-weight.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Weight of the same vent box in six materials, from the add-on's export: mild steel 0.580 kg, stainless 0.586 kg, aluminium 5052 0.198 kg, copper 0.656 kg, brass 0.629 kg, acrylic 0.088 kg, with the area calculation for aluminium."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>SVG 导出</h3>
+        <p>导出时现在还会写出 <code>part.svg</code>（默认开启，可在导出对话框中关闭）。其中的线条与 DXF 相同，1:1、单位毫米，每个 DXF 图层对应一个图层：切割线为黑色实线，向上折弯为红色虚线，向下折弯为蓝色点划线，刻线为绿色，注释为棕色，线宽 0.1 mm。因此可以方便地在 Inkscape、Illustrator 或激光切割机的软件中打开。请确认你所用激光切割服务商的颜色规则。</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-svg.jpg"><img src="../../img/smu-svg.jpg" srcset="../../img/smu-svg-800.jpg 800w, ../../img/smu-svg.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="The exported vent_box.svg, 278.6 by 223.9 mm, with an enlarged view of the front wall showing a red dashed up-bend, a blue dash-dot down-bend, round holes and bend notes, and a legend of the five layers."></a>
+        <figcaption>放大图中的线条画得比文件中（0.1 mm）更粗，以便在此尺寸下看清。</figcaption>
+      </figure>
+    </li>
+  </ol>
+  <p class="small"><a href="../../samples/vent_box.dxf" download>vent_box.dxf</a> · <a href="../../samples/vent_box.svg" download>vent_box.svg</a> · <a href="../../samples/vent_box_bends.csv" download>vent_box_bends.csv</a></p>
+</section>
+
+<section id="who">
+  <h2>适用人群</h2>
+  <p>已经在用 Blender 建模、需要把零件用板材切割并折弯的人：电子设备外壳、托盘或四面围边的箱体、支架、装置用的机箱面板。你把零件画成基板加法兰，插件就会给出激光或冲床要切割的展开坯料，折弯线位于正确位置，并附带一张告诉折弯机操作员在哪里、怎么折的表。</p>
+  <p>如果你已经在使用带钣金模块的 CAD 软件，或者需要展开用其他方式建模的网格（导入的 STL、雕刻模型、用修改器做出的形状），它可能不适合你。插件只展开它自己创建的零件，因为只有这样它才能确切知道板厚、折弯半径以及哪些面是折弯。</p>
+</section>
+
+<section id="how">
+  <h2>工作原理</h2>
+  <ol class="steps">
+    <li>
+      <div>
+        <h3>创建基板</h3>
+        <p>在 3D 视图侧栏（<kbd>N</kbd>）中打开 <strong>Sheet Metal</strong> 选项卡。使用 <strong>New Rectangle Plate</strong>，或在编辑模式下选中现有网格的一个平面，然后使用 <strong>Plate from Selected Face</strong>。原网格不会被修改。</p>
+        <p>设置板厚、折弯内半径和材料。材料决定初始 K 因子和用于计算重量的密度（低碳钢、不锈钢 SUS304、铝 5052、铜 C1100、黄铜 C2600、用于线性热弯的亚克力，或自定义）。</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-ui.jpg"><img src="../../img/smu-ui.jpg" srcset="../../img/smu-ui-800.jpg 800w, ../../img/smu-ui.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Blender screenshot: the Sheet Metal Unfold panel in the sidebar with material, thickness, inner radius, dimension mode, K-factor mode and relief settings, next to a tray and its flat preview."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>添加法兰</h3>
+        <p>选择一条基板边，添加法兰。每个法兰都有长度、折弯角度、向上或向下、必要时单独设置的内半径、起止偏移量，以及角部止裂槽（矩形、长圆形或不加）。</p>
+        <p>法兰上还可以接续法兰，做出回折边、Z 折弯和帽形截面（宽度与上一级法兰相同）。基板和任意法兰上都可以添加圆孔和长圆孔（<a href="#new">见上文</a>）。所有参数都保存在对象上，修改任何数值都会重建零件；撤销和重做均可正常使用。</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-build.jpg"><img src="../../img/smu-build.jpg" srcset="../../img/smu-build-800.jpg 800w, ../../img/smu-build.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="An enclosure tray with four 40 mm flanges and two 12 mm return lips, next to a table listing each flange, its edge, length and direction."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>显示展开图</h3>
+        <p><strong>Show Flat Pattern</strong> 会展开零件。每道折弯都根据 K 因子单独计算折弯余量，折弯中心线会标在坯料上。长度可以按外尺寸（默认）、内尺寸或仅直段来解读。</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-unfold.jpg"><img src="../../img/smu-unfold.jpg" srcset="../../img/smu-unfold-800.jpg 800w, ../../img/smu-unfold.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="The tray folded, 180 by 120 by 40 mm, and its flat pattern, 255.8 by 215.6 mm with 6 bend lines."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>查看检查结果</h3>
+        <p>导出之前，面板会列出那些原本会被加工厂退回的问题：</p>
+        <ul>
+          <li>法兰短于 V 形下模所需的最小长度；</li>
+          <li>内半径相对板厚过小；</li>
+          <li>止裂槽缺失或尺寸不足、角部仅在一点相接；</li>
+          <li>展开图中的重叠；</li>
+          <li>折弯后法兰相互干涉（仅直段）；</li>
+          <li>孔位于折弯内或靠近折弯、相互重叠、靠近边缘或其他孔，或孔径过小；</li>
+          <li>坯料能否放进 3×6 ft、4×8 ft 或 1×2 m 的板材。</li>
+        </ul>
+      </div>
+      <figure>
+        <a href="../../img/smu-checks.jpg"><img src="../../img/smu-checks.jpg" srcset="../../img/smu-checks-800.jpg 800w, ../../img/smu-checks.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Check results: the tray as built passes with no errors or warnings; edited copies show warnings for a 4 mm flange below the 5.04 mm minimum, flanges meeting at a point, and an inner radius of 0.4 mm on 1.2 mm sheet."></a>
+        <figcaption>托盘及三个故意改错的副本的真实检查输出。</figcaption>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>导出</h3>
+        <p><strong>Export DXF + Bend Table</strong> 会把文件并排写出：用于切割的 <code>part.dxf</code> 和 <code>part.svg</code>，用于折弯的 <code>part_bends.csv</code>，以及包含全部参数和重量的 <code>part.smu.json</code>。如果有孔被拒绝，在修正之前不会写出任何文件；相互重叠的孔会报告为错误，但不会阻止导出。文件格式见<a href="#output">下文</a>。</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-export.jpg"><img src="../../img/smu-export.jpg" srcset="../../img/smu-export-800.jpg 800w, ../../img/smu-export.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="The exported DXF drawn with CUT outline, BEND_UP and BEND_DOWN lines, next to the first eight columns of the bend table CSV for 11 bends."></a>
+      </figure>
+    </li>
+  </ol>
+</section>
+
+<section id="examples">
+  <h2>计算实例</h2>
+  <p>下面两个零件都是用插件自身的操作创建并由插件导出的。数值直接取自导出的文件，你可以手工重新验算。</p>
+
+  <h3>1. 外壳托盘，1.2 mm 低碳钢</h3>
+  <p>基板 180 × 120 mm，四个 40 mm 法兰向上折 90°，两条长边各有一条 12 mm 回折边。板厚 T = 1.2 mm，内半径 R = 1.2 mm。低碳钢在 R/T = 1 时，按插件的经验值表取 K = 0.43。尺寸均为外尺寸。</p>
+  <div class="formula">BA = θ · (R + K·T) = 1.5708 × (1.2 + 0.43 × 1.2) = 2.6955 mm<br> OSSB = tan(θ/2) · (R + T) = 1 × 2.4 = 2.4000 mm<br> BD = 2 · OSSB − BA = 4.8000 − 2.6955 = 2.1045 mm</div>
+  <p>按外尺寸计算时，每个方向的展开长度等于各外尺寸之和减去每道折弯一个折弯扣除：</p>
+  <div class="formula">短法兰方向：40 + 180 + 40 − 2 × 2.1045 = 255.79 mm<br> 长法兰和回折边方向：12 + 40 + 120 + 40 + 12 − 4 × 2.1045 = 215.58 mm</div>
+  <p>导出的 DXF 尺寸为 <strong>255.8 × 215.6 mm</strong>，折弯表的每一行都列出 BA 2.6955、OSSB 2.4000 和 BD 2.1045。该坯料能放进插件检查的全部三种标准板材规格。</p>
+  <figure>
+    <a href="../../img/smu-flat.jpg"><img src="../../img/smu-flat.jpg" srcset="../../img/smu-flat-800.jpg 800w, ../../img/smu-flat.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1120px" width="1600" height="900" loading="lazy" alt="The tray flat pattern as exported, dimensioned 255.8 by 215.6 mm, with six bend lines labelled UP 90 degrees R1.2 and a table of material, thickness, K-factor 0.43 and BA 2.6955 mm."></a>
+  </figure>
+  <p class="small"><a href="../../samples/enclosure_tray.dxf" download>enclosure_tray.dxf</a> · <a href="../../samples/enclosure_tray_bends.csv" download>enclosure_tray_bends.csv</a></p>
+
+  <h3>2. 带 Z 折弯和 C 形槽的机箱，1.5 mm 低碳钢</h3>
+  <p>六边形基板，前侧两角切角（前边 180 mm、后边 240 mm、两侧边 130 mm、两条斜边 42.4 mm），前边做 Z 折弯，后边做 C 形槽，两侧各有一条回折边。共 <strong>11 道折弯</strong>，10 道向上、1 道向下，全部为 90°，R = 1.5 mm，K = 0.43。</p>
+  <div class="formula">BA = 1.5708 × (1.5 + 0.43 × 1.5) = 3.3694 mm · BD = 2 × 3.0 − 3.3694 = 2.6306 mm<br> 左右方向：12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
+  <p>导出的展开图尺寸为 <strong>343.5 × 269.8 mm</strong>；折弯后零件尺寸为 <strong>240 × 170.5 × 60 mm</strong>。DXF 中共有 45 个图元：1 条闭合外轮廓、11 条折弯线、22 个折弯标记短线和 11 条折弯注释。</p>
+  <p class="small"><a href="../../samples/chassis.dxf" download>chassis.dxf</a> · <a href="../../samples/chassis_bends.csv" download>chassis_bends.csv</a></p>
+
+  <div class="note">
+    <p>折弯公式在插件的单元测试中经过验证：一是 SendCutSend 公开的示例——5052 铝零件，6 in 基板加两个 2 in 法兰（BA 0.1326 in、BD 0.1274 in、展开长度 9.7452 in）；二是类似上文的手工计算。这只能说明算术是对的，并不能说明 K 值适合你的加工厂。参见<a href="#faq-k">应该用哪个 K 因子？</a></p>
+  </div>
+</section>
+
+<section id="output">
+  <h2>输出文件</h2>
+
+  <h3>DXF 展开图</h3>
+  <p>DXF R12（AC1009），以毫米绘制，从零件顶面方向看（UP 折弯朝向观察者）。R12 文件不带单位设置，如果软件在导入时询问单位，请选择毫米。共 5 个图层，方便切割服务商保留或删除所需内容：</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>图层</th><th>线型</th><th>ACI 颜色</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td><code>CUT</code></td><td>实线</td><td class="num">7</td><td>坯料的闭合外轮廓，含止裂槽；孔为圆，长圆孔为闭合多段线</td></tr>
+        <tr><td><code>BEND_UP</code></td><td>虚线</td><td class="num">1</td><td>朝向观察者折弯的折弯中心线</td></tr>
+        <tr><td><code>BEND_DOWN</code></td><td>点划线</td><td class="num">5</td><td>背离观察者折弯的折弯中心线</td></tr>
+        <tr><td><code>ETCH</code></td><td>实线</td><td class="num">3</td><td>每条折弯线两端各有一个 3 mm 标记</td></tr>
+        <tr><td><code>TEXT</code></td><td>实线</td><td class="num">2</td><td>每道折弯一条注释，字高 3 mm</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>机箱文件中的一条折弯注释为 <code>B1 UP 90.0deg R1.5 BA3.369</code>。许多加工厂报价时只需要 <code>CUT</code> 图层；请先问清楚，如果是这样，发送前关闭其他图层。</p>
+
+  <h3>SVG 展开图</h3>
+  <p>线条与 DXF 相同，写入 <code>part.svg</code>。宽度和高度以 mm 标注，并配有相应的 viewBox，因此 1 个单位 = 1 mm，文件按 1:1 打开。每个 DXF 图层各自成为一个图层（Inkscape 图层组），线宽 0.1 mm：</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>图层</th><th>描边</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td><code>CUT</code></td><td>黑色，实线</td><td>外轮廓、孔和长圆孔</td></tr>
+        <tr><td><code>BEND_UP</code></td><td>红色，虚线</td><td>向上折弯的中心线</td></tr>
+        <tr><td><code>BEND_DOWN</code></td><td>蓝色，点划线</td><td>向下折弯的中心线</td></tr>
+        <tr><td><code>ETCH</code></td><td>绿色</td><td>折弯线标记短线</td></tr>
+        <tr><td><code>TEXT</code></td><td>棕色</td><td>折弯注释</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>激光切割服务商对切割线和雕刻线有各自的颜色规则，发送前请确认。<a href="../../samples/vent_box.svg" download>vent_box.svg</a> 是真实的导出文件。</p>
+
+  <h3>折弯表 CSV</h3>
+  <p>UTF-8 带 BOM（这样 Excel 能正确打开），一行表头，每道折弯一行，长度单位 mm。列名可以用英文或日文。</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>列</th><th>含义</th></tr></thead>
+      <tbody>
+        <tr><td><code>bend_no</code></td><td>折弯编号</td></tr>
+        <tr><td><code>flange_id</code>、<code>edge</code>、<code>chain_index</code></td><td>哪个法兰、在哪条基板边上，以及在接续链中的层级（0 = 直接在基板上）</td></tr>
+        <tr><td><code>direction</code></td><td>UP 或 DOWN，从顶面方向看</td></tr>
+        <tr><td><code>bend_angle_deg</code>、<code>opening_angle_deg</code></td><td>从平板状态折弯的角度（90 = 直角），以及 180 减去该值</td></tr>
+        <tr><td><code>inner_R_mm</code>、<code>T_mm</code>、<code>K</code>、<code>K_source</code></td><td>内半径、板厚、K 因子及 K 值来源（表格、固定值、DIN 6935）</td></tr>
+        <tr><td><code>flange_length_mm</code>、<code>dim_mode</code></td><td>输入的法兰长度，以及其标注方式为 OUTSIDE、INSIDE 还是 TANGENT</td></tr>
+        <tr><td><code>flat_straight_mm</code></td><td>展开状态下法兰的直段长度</td></tr>
+        <tr><td><code>dist_from_flange_edge_mm</code></td><td>展开状态下从法兰自由边到折弯中心线的距离</td></tr>
+        <tr><td><code>dist_from_base_tangent_mm</code></td><td>展开状态下从基板一侧的折弯切线到折弯中心线的距离</td></tr>
+        <tr><td><code>bend_line_length_mm</code></td><td>折弯线长度</td></tr>
+        <tr><td><code>BA_mm</code>、<code>OSSB_mm</code>、<code>BD_mm</code></td><td>折弯余量、外侧退让量和折弯扣除</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="file-label"><a href="../../samples/chassis_bends.csv" download>chassis_bends.csv</a> — 前三行</p>
+<pre><code>bend_no,flange_id,edge,chain_index,direction,bend_angle_deg,opening_angle_deg,inner_R_mm,T_mm,K,K_source,flange_length_mm,dim_mode,flat_straight_mm,dist_from_flange_edge_mm,dist_from_base_tangent_mm,bend_line_length_mm,BA_mm,OSSB_mm,BD_mm
+1,F1,0,0,UP,90.00,90.00,1.500,1.500,0.4300,table,25.000,OUTSIDE,19.000,33.054,1.685,171.515,3.3694,3.0000,2.6306
+2,F2,0,1,DOWN,90.00,90.00,1.500,1.500,0.4300,table,12.000,OUTSIDE,9.000,10.685,24.054,171.515,3.3694,3.0000,2.6306
+3,F3,1,0,UP,90.00,90.00,1.500,1.500,0.4300,table,25.000,OUTSIDE,22.000,23.685,1.685,33.941,3.3694,3.0000,2.6306</code></pre>
+
+  <h3>参数 JSON</h3>
+  <p><code>part.smu.json</code> 保存基板外轮廓、每个法兰和孔、材料、K 模式和尺寸标注方式，以便日后检查或重建零件。从 1.1 开始，它还包含一个 <code>result</code> 块，记录展开尺寸、各面积、体积和重量（<code>mass_kg</code>）；这部分仅供阅读，读回文件时会被忽略。以下摘自 <code>vent_box.smu.json</code>：</p>
+<pre><code>{
+ "thickness": 1.5,
+ "radius": 1.5,
+ "flanges": [
+  { "id": "F1", "length": 40.0, "angle": 90.0, "direction": "UP", "edge": 0,
+    "parent": null, "offset_start": 3.0, "offset_end": 3.0, "relief": "RECT", ... },
+  ...
+ ],
+ "material": "AL5052",
+ "k_mode": "TABLE",
+ "dim_mode": "OUTSIDE",
+ "holes": [
+  { "id": "H1", "face": "BASE", "x": 60.0, "y": 65.0, "diameter": 5.0,
+    "kind": "SLOT", "length": 50.0, "angle": 90.0 },
+  ...
+  { "id": "H18", "face": "F5", "x": 174.0, "y": 11.0, "diameter": 4.5,
+    "kind": "ROUND", "length": 15.0, "angle": 0.0 }
+ ],
+ "density": 0.0,
+ "schema": "jinzo.sheet_metal_unfold/1",
+ "result": {
+  "material": "AL5052",
+  "density_g_cm3": 2.68,
+  "density_source": "material",
+  "thickness_mm": 1.5,
+  "flat_bbox_mm": [274.597, 219.896],
+  "flat_area_gross_mm2": 51558.938,
+  "holes_area_mm2": 2368.501,
+  "flat_area_net_mm2": 49190.437,
+  "volume_mm3": 73785.655,
+  "mass_kg": 0.1977,
+  "holes_cut": 18,
+  "holes_rejected": 0
+ }
+}</code></pre>
+</section>
+
+<section id="faq" class="faq">
+  <h2>常见问题</h2>
+
+  <details id="faq-fit" open>
+    <summary>它适合做哪些钣金件，不适合做哪些？</summary>
+    <div class="answer">
+      <p>适合：边为直线、法兰为直边，由激光切割、折弯机折弯的板件。包括外壳、托盘和四面围边的箱体、盖板、支架和机箱面板，也包括回折边、Z 折弯和帽形截面，带切角或任意多条直边的基板，以及平面区域上的圆孔和长圆孔。</p>
+      <p>当前版本不适合：沉头孔、螺纹、翻孔和百叶窗、横跨折弯的孔、压死边、宽度变化的折弯、圆锥和过渡件、扭曲或放样折弯、在其他法兰侧面添加的法兰，以及用其他方式建模的网格。它不规划折弯顺序，也不做回弹补偿。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>如何在 Blender 中展开钣金？</summary>
+    <div class="answer">
+      <p>Blender 本身没有钣金工具，所以展开图必须由知道板厚、折弯半径和 K 因子的工具来生成。用这款插件，你先用基板和法兰建模零件，再点 Show Flat Pattern；插件会计算每道折弯的折弯余量并排出坯料。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Blender 能导出 DXF 展开图吗？</summary>
+    <div class="answer">
+      <p>单靠 Blender 不行。把折弯后的网格导出为 DXF，得到的只是它的边线，而不是展开坯料。Sheet Metal Unfold 会写出单位为毫米的 DXF R12 文件，切割外轮廓在 <code>CUT</code> 图层，折弯线、折弯标记和折弯注释分别放在各自的图层上，这正是大多数激光切割和冲压服务商要求的格式。它还可以把相同的线条写成 1:1、单位毫米的 SVG。</p>
+    </div>
+  </details>
+
+  <details id="faq-holes" open>
+    <summary>可以加孔和长圆孔吗？</summary>
+    <div class="answer">
+      <p>可以，从 1.1 版开始支持。圆孔和长圆孔可以开在基板或任意法兰的直段上，需设置位置、直径；长圆孔还要设置长度和角度。孔会同时切在 3D 零件、展开图、DXF 和 SVG 中。伸入折弯区或超出所在平面区域的孔，以及参数无法成立的孔（例如长度不大于宽度的长圆孔）会被拒绝，导出会等到你修正后才进行。相互重叠的孔会标为错误，但不会阻止导出。离折弯过近（2.5 × 板厚 + 内半径）、离边缘或其他孔过近（2 × 板厚），或孔径小于板厚的孔，会给出警告。这些距离都是经验值，请以你的加工厂自己的规定为准。不支持沉头孔、螺纹、翻孔和百叶窗。</p>
+    </div>
+  </details>
+
+  <details id="faq-weight" open>
+    <summary>重量是怎么算出来的？</summary>
+    <div class="answer">
+      <p>重量 =（展开外轮廓面积 − 所开孔面积）× 板厚 × 密度。预设材料采用标称密度：低碳钢 7.85、不锈钢 SUS304 7.93、铝 5052 2.68、铜 C1100 8.89、黄铜 C2600 8.53、亚克力 1.19 g/cm³。每个零件都可以输入自定义密度，选 Custom 时必须输入。重量显示在 Checks 下，并以 <code>mass_kg</code> 写入参数 JSON。由于坯料按中性层计算，折弯部分的体积会略微偏小；在插件的测试中，与 Blender 网格体积相比差异为 0.1 至 0.3 %。</p>
+    </div>
+  </details>
+
+  <details id="faq-svg" open>
+    <summary>能导出激光切割用的 SVG 吗？</summary>
+    <div class="answer">
+      <p>可以，从 1.1 版开始支持。SVG 中的线条与 DXF 相同，1:1、单位毫米，每个 DXF 图层对应一个图层：切割线为黑色实线，向上折弯为红色虚线，向下折弯为蓝色点划线，刻线为绿色，注释为棕色，线宽 0.1 mm。可以在 Inkscape、Illustrator 或激光切割机的软件中打开。激光切割服务商有各自的颜色规则，发送前请确认。</p>
+    </div>
+  </details>
+
+  <details id="faq-kfactor" open>
+    <summary>什么是 K 因子？</summary>
+    <div class="answer">
+      <p>板材折弯时，内侧受压、外侧受拉，两者之间有一层长度保持不变，这就是中性层。K 因子表示这一层的位置，即从内侧量起的距离占板厚的比例：K = t / T。常见数值大约在 0.3 到 0.5 之间。插件用它来计算每道折弯消耗多少展开长度。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>折弯余量和折弯扣除有什么区别？</summary>
+    <div class="answer">
+      <p>折弯余量（BA）是中性层在折弯处的长度：BA = θ · (R + K·T)，θ 以弧度计。折弯扣除（BD）是从法兰外尺寸之和中减去、以得到展开长度的量：BD = 2 · OSSB − BA，其中外侧退让量 OSSB = tan(θ/2) · (R + T)。以 1.5 mm 钢板、R = 1.5 mm、K = 0.43 的 90° 折弯为例，BA = 3.3694 mm，BD = 2.6306 mm。折弯表 CSV 会列出每道折弯的 BA、OSSB 和 BD。</p>
+    </div>
+  </details>
+
+  <details id="faq-k" open>
+    <summary>应该用哪个 K 因子？</summary>
+    <div class="answer">
+      <p>用你的加工厂实测的值。默认值来自一张通用的自由折弯表：R/T 小于 1 时，铝 / 钢 / 不锈钢分别为 0.33 / 0.38 / 0.40；R/T 在 1 到 3 之间时为 0.40 / 0.43 / 0.45；大于 3 时为 0.50。实际数值取决于设备、模具和材料批次。请向加工厂要他们的 K 值或折弯扣除，或折一条试片，再以固定 K 值或 BA 修正量的形式输入。插件还提供一个基于 DIN 6935 的模式，但尚未对照付费的标准原文核实。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>能展开我已经建好的网格或 STL 吗？</summary>
+    <div class="answer">
+      <p>不能。它只展开用自身的基板和法兰工具创建的零件。要在任意网格上可靠地识别板厚、折弯面以及内外表面的对应关系，是另一个问题；一旦判断错误，就会在没有任何警告的情况下得到错误的坯料。不过，你可以从现有网格的一个平面开始（Plate from Selected Face），再在上面添加法兰。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>支持哪些折弯？</summary>
+    <div class="answer">
+      <p>沿基板边的任意角度直线折弯，向上或向下，可按法兰单独设置半径、偏移量和角部止裂槽；在法兰上接续的法兰（回折边、Z 折弯、帽形截面），宽度与上一级法兰相同；具有任意多条直边的基板。不支持：压死边（180°）、宽度变化的折弯、圆锥、扭曲或放样折弯，以及在其他法兰侧面添加的法兰。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>它会考虑回弹或规划折弯顺序吗？</summary>
+    <div class="answer">
+      <p>不会。回弹补偿属于设备设置，折弯顺序规划取决于折弯机及其模具，这两者都交给加工厂处理。3D 干涉检查只检查法兰的直段，不检查折弯圆弧。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>外尺寸、内尺寸还是切线尺寸——用的是哪一种？</summary>
+    <div class="answer">
+      <p>默认使用外尺寸：基板边和法兰长度都量到外模线，与大多数图纸一致。你可以把零件切换为内尺寸，或仅直段（切线）。折弯表会记录所用的标注方式。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>支持哪些 Blender 版本？</summary>
+    <div class="answer">
+      <p>1.2.0 版已在 Windows 11 下的 Blender 5.2.6 上测试。扩展清单允许 Blender 4.2 及以上版本，但其他版本、macOS 和 Linux 尚未测试。</p>
+    </div>
+  </details>
+
+  <details id="faq-ai" open>
+    <summary>可以配合 Claude 这类 AI 助手使用吗？</summary>
+    <div class="answer">
+      <p>可以，前提是助手能通过 MCP 服务器（例如免费的 blender-mcp）在 Blender 中运行 Python。插件提供带内置说明（<code>smu.help()</code>）的 Python API，并返回 JSON。在 blender-mcp 的安全模式下，请使用 <code>bpy.ops.smu.api_help()</code> 和 <code>bpy.ops.smu.api_call</code>。</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>激光切割服务商会接受这个 DXF 吗？</summary>
+    <div class="answer">
+      <p>文件是单位为毫米、外轮廓闭合的普通 DXF R12，这是接受度最广的格式；同时还会写出一份 1:1、单位毫米的 SVG。R12 文件不带单位设置，如果软件在导入时询问单位，请选择毫米。该文件尚未上传到任何特定服务商的报价系统测试过，因此第一次下单时请与对方确认。如果对方只要外轮廓，请隐藏或删除 <code>CUT</code> 以外的所有图层。</p>
+    </div>
+  </details>
+</section>
+
+<section id="limits">
+  <h2>限制</h2>
+  <ul>
+    <li>默认 K 因子来自一张通用的经验值表。实际的折弯余量取决于加工厂的设备、模具和材料。请先与加工厂做一次试折，再输入校准后的 K 值或 BA 修正量，然后再订购零件。</li>
+    <li>孔距和重量的数值分别基于经验规则和标称密度。请以你的加工厂自己的规定为准。</li>
+    <li>它只展开用插件创建的零件，不分析任意网格。</li>
+    <li>孔只能开在平面区域上。不支持沉头孔、螺纹、翻孔或百叶窗。</li>
+    <li>不支持：压死边（180°）、宽度变化的折弯、圆锥、扭曲，以及在其他法兰侧面添加的法兰。不做回弹补偿，也不规划折弯顺序。</li>
+    <li>3D 干涉检查只覆盖直段，不包括折弯圆弧。</li>
+    <li>亚克力：没有找到可靠的、已公开的线性热弯折弯余量数据，因此 K = 0.5 只是假设值。请用试片校准。</li>
+    <li>已在 Windows 11 下的 Blender 5.2.6 上测试。扩展清单允许 Blender 4.2+，但其他版本、macOS 和 Linux 未经测试。</li>
+    <li>该 DXF 尚未在任何特定切割服务商的报价系统中测试过。</li>
+  </ul>
+</section>
+
+<section id="install">
+  <h2>安装</h2>
+  <ol>
+    <li>从 Gumroad 购买收据中下载 zip 文件（<code>sheet_metal_unfold-1.2.0.zip</code>）。不要解压。</li>
+    <li>在 Blender 中打开 <strong>Edit → Preferences → Get Extensions</strong>，点击右上角的菜单，选择 <strong>Install from Disk…</strong>，然后选中该 zip 文件。</li>
+    <li>在 3D 视图中按 <kbd>N</kbd>，打开 <strong>Sheet Metal</strong> 选项卡。</li>
+  </ol>
+  <p>界面提供英文和日文，跟随 Blender 的语言设置。插件只在写出你导出的 DXF、SVG、CSV 和 JSON 文件时请求文件访问权限。用旧版本做的零件打开后保持不变。</p>
+</section>
+
+<section id="changelog">
+  <h2>版本与更新日志</h2>
+  <dl class="changelog">
+    <dt>1.2.0 — 2027 年 1 月 1 日</dt>
+    <dd>新增面向脚本和 AI 助手的 Python API（<code>import bl_ext.user_default.sheet_metal_unfold.api as smu</code>）：长度单位为 mm，结果为 JSON，带 JSON Schema 校验、错误代码、内置说明（<code>smu.help()</code>，也有日文版），以及可查看每个 schema 的 <code>smu.describe()</code>。还为只能导入 <code>bpy</code> 的环境（例如 blender-mcp 的安全模式）提供了操作符：<code>bpy.ops.smu.api_call</code> 和 <code>bpy.ops.smu.api_help</code>。插件仍然不建立任何网络连接。面板、计算和导出的文件与 1.1.0 相同。</dd>
+    <dt>1.1.0 — 2026 年 12 月 31 日</dt>
+    <dd>在基板和任意法兰的直段上开孔和长圆孔，并同时切在 3D 零件、展开图、DXF 和 SVG 中。伸入折弯区或超出所在平面区域的孔，以及参数无法成立的孔会被拒绝，导出会等到修正后才进行；相互重叠的孔会标为错误；新增了对靠近折弯、边缘或其他孔的孔，以及孔径小于板厚的孔的警告。按材料计算重量：材料中新增铜 C1100 和黄铜 C2600，可选择覆盖密度，Checks 下显示展开尺寸和 kg，JSON 中增加 <code>result</code> 块。新增 SVG 导出，1:1、单位毫米，图层与 DXF 相同。保持不变：现有的 DXF 图层、CSV 列以及没有孔的零件；用 0.1.2 保存的零件重新导出的 DXF 和 CSV 逐字节相同。</dd>
+    <dt>0.1.2 — 2026 年 12 月 17 日</dt>
+    <dd>当活动对象不是钣金件时，面板会说明如何开始，并显示相应的按钮。选中展开图预览时，面板会显示对应的折弯零件名称，并提供 Select Folded Part。zip 由 Blender 自带的扩展构建命令生成。</dd>
+    <dt>0.1.1 — 2026 年 12 月 17 日</dt>
+    <dd>修复了在 Blender 5.2.6 上首次测试时发现的界面导入错误。之后完整的测试计划（后台和 GUI）全部通过。</dd>
+    <dt>0.1.0 — 2026 年 12 月 17 日</dt>
+    <dd>第一个版本：以法兰创建零件、按 K 因子计算折弯余量、DXF R12 和折弯表 CSV、各项检查。</dd>
+  </dl>
+  <p class="updated">最后更新：2027 年 1 月 1 日</p>
+</section>
+
+<section id="buy">
+  <h2>购买</h2>
+  <p>Sheet Metal Unfold 在 Gumroad 上以一次性购买方式销售；当前价格和任何促销都以 Gumroad 页面为准。购买后可获得可安装的 zip 文件。欢迎直接回复收据邮件反馈问题。</p>
+  <div class="actions"><a class="btn" href="https://jinzo31.gumroad.com/l/lwyvvl?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=smu">在 Gumroad 上查看</a></div>
+  <p class="small muted">许可证：GPL-3.0-or-later，这是使用 Blender Python API 的插件所必须采用的许可证。</p>
+</section>
+
+<section id="sources">
+  <h2>参考资料</h2>
+  <p>关于 K 因子，Wikipedia 的折弯词条概括了通常的定义：</p>
+  <blockquote>
+    <p>“K-factor is a ratio of the location of the neutral line to the material thickness as defined by t/T.” It “is typically between 0.3 and 0.5.”</p>
+    <cite>— Wikipedia，“Bending (metalworking)” <a href="#src-wiki">[1]</a></cite>
+  </blockquote>
+  <blockquote>
+    <p>“The term K-factor is used to show how much the neutral axis moves off center in a bend.”</p>
+    <cite>— SendCutSend，折弯余量与折弯扣除计算指南 <a href="#src-scs">[2]</a></cite>
+  </blockquote>
+  <ol class="sources">
+    <li id="src-wiki">Wikipedia，Bending (metalworking)。<a href="https://en.wikipedia.org/wiki/Bending_(metalworking)">https://en.wikipedia.org/wiki/Bending_(metalworking)</a></li>
+    <li id="src-scs">SendCutSend，折弯余量与折弯扣除计算指南（5052 示例：T 0.080 in、R 0.050 in、K 0.43、BA 0.1326 in、BD 0.1274 in、展开长度 9.7452 in）。<a href="https://sendcutsend.com/blog/guide-to-calculating-bend-allowance-and-bend-deduction/">https://sendcutsend.com/blog/guide-to-calculating-bend-allowance-and-bend-deduction/</a></li>
+  </ol>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="../">全部插件</a> · <a href="../tube-bend-exporter/">Tube Bend Exporter</a> · <a href="../../privacy/">隐私政策</a> · <a href="../../terms/">使用条款</a></p>
+    <p><a href="../../privacy/" hreflang="en">隐私政策</a>和<a href="../../terms/" hreflang="en">使用条款</a>以英文原文为准。</p>
+    <p>本页面上的所有零件、数值、DXF、SVG 和 CSV 都来自插件自身的输出。3D 图像是这些零件的渲染图；钢板上的虚线表示折弯中心线。</p>
+    <p>Blender 是 Blender Foundation 的商标。Jinzo Works 与 Blender Foundation 无关联，也未获得其认可。Claude 是 Anthropic 的商标。blender-mcp 是一个独立的开源项目。Jinzo Works 与上述两者均无关联，也未获得其认可。</p>
+  </div>
+</footer>
+
+</body>
+</html>

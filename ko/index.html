@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jinzo Works — 판금·파이프 가공을 위한 Blender 애드온</title>
+<meta name="description" content="Jinzo Works는 모델을 가공 업체가 바로 쓸 수 있는 파일로 바꿔 주는 작은 Blender 애드온을 만듭니다. Sheet Metal Unfold(DXF·SVG 전개도, 굽힘 표, 중량)와 Tube Bend Exporter(LRA / XYZ 굽힘 데이터와 절단 길이)입니다.">
+<link rel="canonical" href="https://jinzoworks.github.io/ko/">
+<link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/">
+<link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/">
+<link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/">
+<link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/">
+<link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/">
+<link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/">
+<link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jinzo Works — 가공을 위한 Blender 애드온">
+<meta property="og:description" content="Sheet Metal Unfold와 Tube Bend Exporter: Blender 모델에서 가공 업체가 작업에 쓰는 파일까지.">
+<meta property="og:url" content="https://jinzoworks.github.io/ko/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/og-jinzoworks.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jinzo Works 로고: 블록을 도려내 만든 JZW 글자와 그 옆의 JINZO WORKS 이름.">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Jinzo Works",
+  "url": "https://jinzoworks.github.io/",
+  "description": "Jinzo Works는 모델을 가공 업체가 바로 쓸 수 있는 파일로 바꿔 주는 작은 Blender 애드온을 만듭니다.",
+  "sameAs": [
+    "https://jinzo31.gumroad.com/"
+  ]
+}
+</script>
+</head>
+<body class="theme-index">
+
+<header class="site-header">
+  <div class="wrap lang-row">
+    <nav class="lang-nav" aria-label="언어">
+      <a href="../" lang="en" hreflang="en">English</a>
+      <a href="../ja/" lang="ja" hreflang="ja">日本語</a>
+      <a href="../zh-Hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="../ko/" lang="ko" hreflang="ko" aria-current="true">한국어</a>
+      <a href="../de/" lang="de" hreflang="de">Deutsch</a>
+      <a href="../fr/" lang="fr" hreflang="fr">Français</a>
+      <a href="../es/" lang="es" hreflang="es">Español</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <a class="brand" href="../ko/" aria-current="page">Jinzo Works</a>
+    <nav class="site-nav" aria-label="사이트">
+      <a href="../ko/sheet-metal-unfold/">Sheet Metal Unfold</a>
+      <a href="../ko/tube-bend-exporter/">Tube Bend Exporter</a>
+      <a href="../ko/guides/">가이드</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">Blender 애드온</p>
+  <h1>Blender 모델에서 가공 업체가 작업에 쓰는 파일까지</h1>
+  <p class="lede">Jinzo Works는 모델을 가공 업체가 바로 쓸 수 있는 파일로 바꿔 주는 작은 Blender 애드온을 만듭니다.</p>
+  <p class="sub">Sheet Metal Unfold는 모든 변에 플랜지가 달린 박스와 트레이를 코너 릴리프, 구멍, 장공과 함께 만들고, 중량을 계산하며, 주문하기 전에 블랭크가 판재에 들어가는지 확인합니다. Tube Bend Exporter는 파이프 벤더용 LRA 표와 절단 길이를 출력합니다. 각 애드온은 좁은 범위의 일만 하고, 일반 파일(DXF, SVG, CSV, 텍스트)을 출력하며, 하지 않는 일을 밝혀 둡니다.</p>
+</section>
+
+<section aria-label="Add-ons">
+  <div class="cards">
+    <article class="card smu">
+      <a href="sheet-metal-unfold/"><img src="../img/smu-complex-800.jpg" srcset="../img/smu-complex-800.jpg 800w, ../img/smu-complex.jpg 1600w" sizes="(max-width: 900px) 100vw, 548px" width="800" height="450" alt="A sheet metal chassis folded and as its flat pattern with bend lines."></a>
+      <div class="card-body">
+        <h2>Sheet Metal Unfold</h2>
+        <p>Sheet Metal Unfold는 플랜지 기반의 판금 부품을 구멍·장공과 함께 만들고, K 계수로 굽힘 여유를 반영한 DXF 또는 SVG 전개도와 프레스 브레이크용 굽힘 표(CSV)를 출력하는 Blender 애드온입니다.</p>
+        <ul class="highlights">
+          <li><b>박스와 트레이:</b> 모든 변에 플랜지, 리턴 립, Z 벤딩, 햇 단면</li>
+          <li><b>코너 릴리프:</b> 사각형, 장원형 또는 없음</li>
+          <li>베이스와 모든 플랜지에 <b>구멍과 장공</b>, 굽힘부와의 간섭 검사</li>
+          <li><b>재질별 중량</b>(kg), 구멍 제외</li>
+          <li>밀리미터 단위 1:1 <b>DXF와 SVG</b> 전개도</li>
+          <li><b>판재 규격 검사:</b> 블랭크가 3×6 ft, 4×8 ft, 1×2 m 판재에 들어가는가?</li>
+          <li>전개 상태와 굽힌 상태의 <b>겹침·간섭 검사</b></li>
+          <li><b>영어와 일본어</b> 인터페이스</li>
+          <li>Python API를 통해 <b>Claude와 blender-mcp에서 사용</b></li>
+        </ul>
+        <ul class="facts">
+          <li><b>v1.2.0</b></li>
+          <li>예: 굽힘 11곳 → 전개 343.5 × 269.8 mm</li>
+        </ul>
+        <div class="actions"><a class="btn" href="sheet-metal-unfold/">작동 방식</a> <a class="btn btn-ghost" href="https://jinzo31.gumroad.com/l/lwyvvl?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=index">Gumroad에서 보기</a></div>
+      </div>
+    </article>
+    <article class="card tube">
+      <a href="tube-bend-exporter/"><img src="../img/tube-complex-800.jpg" srcset="../img/tube-complex-800.jpg 800w, ../img/tube-complex.jpg 1600w" sizes="(max-width: 900px) 100vw, 548px" width="800" height="450" alt="A chair frame bent from one tube with eight labelled bends and its LRA table."></a>
+      <div class="card-body">
+        <h2>Tube Bend Exporter</h2>
+        <p>Tube Bend Exporter는 굽힌 파이프의 중심선을 LRA(이송, 회전, 굽힘 각도)와 XYZ 굽힘 데이터, 절단 길이로 바꾸어 파이프 벤더용 CSV로 출력하는 Blender 애드온입니다.</p>
+        <ul class="highlights">
+          <li>꺾인 점이 있는 선으로 그린 중심선에서 <b>LRA·XYZ CSV</b> 출력</li>
+          <li>굽히기 전 직관의 <b>절단 길이</b></li>
+          <li><b>검사:</b> 클램프보다 짧은 직선부, 작은 CLR, 간이 자기 간섭 검사</li>
+          <li><b>영어와 일본어</b> 인터페이스와 보고서</li>
+        </ul>
+        <ul class="facts">
+          <li><b>v0.1.3</b></li>
+          <li>예: 굽힘 8곳 → 절단 길이 3945.090 mm</li>
+        </ul>
+        <div class="actions"><a class="btn" href="tube-bend-exporter/">작동 방식</a> <a class="btn btn-ghost" href="https://jinzo31.gumroad.com/l/iowit?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=index">Gumroad에서 보기</a></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="guides">
+  <h2>가이드</h2>
+  <ul>
+    <li><a href="guides/blender-sheet-metal-dxf/">Blender에서 판금을 전개해 DXF 전개도로 내보내려면 어떻게 하나요?</a></li>
+    <li><a href="guides/sendcutsend-dxf-from-blender/">Blender에서 만든 판금 부품을 DXF로 SendCutSend에 보내려면 어떻게 하나요?</a></li>
+    <li><a href="guides/k-factor-bend-allowance/">K 계수로 굽힘 여유를 계산하려면 어떻게 하나요?</a></li>
+    <li><a href="guides/tube-bending-data-blender/">Blender에서 파이프 벤딩 데이터(LRA, XYZ)와 절단 길이를 얻으려면 어떻게 하나요?</a></li>
+  </ul>
+</section>
+
+<section>
+  <h2>애드온 정보</h2>
+  <ul>
+    <li>Windows 11의 Blender 5.2.6에서 테스트했습니다. 확장 매니페스트상으로는 Blender 4.2 이상을 허용하지만, 다른 버전과 macOS, Linux에서는 아직 테스트하지 않았습니다.</li>
+    <li>이 페이지에 나오는 모든 수치와 파일은 애드온이 실제로 출력한 것이며, 샘플 파일은 각 페이지에서 내려받을 수 있습니다.</li>
+    <li>Blender 애드온과 마찬가지로 GPL-3.0-or-later 라이선스입니다. Gumroad에서 판매하며, 가격은 Gumroad에 표시되어 있습니다.</li>
+    <li>데모 영상: YouTube의 <a href="https://www.youtube.com/watch?v=0j5yHful-C4">Sheet Metal Unfold (2:24)</a>와 <a href="https://www.youtube.com/watch?v=bxJGihiFGxM">Tube Bend Exporter (2:02)</a>.</li>
+    <li>버그 신고와 문의: Gumroad 영수증 메일에 회신하거나 <a href="https://github.com/jinzoworks/jinzoworks.github.io/issues">GitHub</a>에 이슈를 등록해 주십시오.</li>
+  </ul>
+  <p class="updated">최종 업데이트: 2027년 1월 2일</p>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="sheet-metal-unfold/">Sheet Metal Unfold</a> · <a href="tube-bend-exporter/">Tube Bend Exporter</a> · <a href="guides/">가이드</a> · <a href="../privacy/">개인정보 처리방침</a> · <a href="../terms/">이용 약관</a></p>
+    <p><a href="../privacy/" hreflang="en">개인정보 처리방침</a>과 <a href="../terms/" hreflang="en">이용 약관</a>은 영어 원문을 기준으로 합니다.</p>
+    <p>Blender는 Blender Foundation의 상표입니다. Jinzo Works는 Blender Foundation과 제휴 관계가 없으며 Blender Foundation의 보증을 받지 않았습니다.</p>
+  </div>
+</footer>
+
+</body>
+</html>

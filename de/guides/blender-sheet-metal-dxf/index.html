@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blech in Blender abwickeln und die Abwicklung als DXF exportieren | Jinzo Works</title>
+<meta name="description" content="Blender hat keine eigenen Blechwerkzeuge. Sheet Metal Unfold ist ein Blender-Add-on, das Teile aus Grundplatte und Flanschen aufbaut und eine Abwicklung als DXF R12 oder SVG im Maßstab 1:1 mit Biegezugabe nach K-Faktor exportiert, dazu eine Biegetabelle als CSV.">
+<link rel="canonical" href="https://jinzoworks.github.io/de/guides/blender-sheet-metal-dxf/">
+<link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/blender-sheet-metal-dxf/">
+<link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/blender-sheet-metal-dxf/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/blender-sheet-metal-dxf/">
+<link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/blender-sheet-metal-dxf/">
+<link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/blender-sheet-metal-dxf/">
+<link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/blender-sheet-metal-dxf/">
+<link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/blender-sheet-metal-dxf/">
+<link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/blender-sheet-metal-dxf/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Blech in Blender abwickeln und die Abwicklung als DXF exportieren">
+<meta property="og:description" content="Die Schritte, der Inhalt der DXF, ein Rechenbeispiel zum Nachprüfen von Hand und die anderen Wege zu einer Abwicklung.">
+<meta property="og:url" content="https://jinzoworks.github.io/de/guides/blender-sheet-metal-dxf/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/smu-flat.jpg">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="icon" href="../../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Blech in Blender abwickeln und die Abwicklung als DXF exportieren",
+  "description": "Blender hat keine eigenen Blechwerkzeuge. Sheet Metal Unfold ist ein Blender-Add-on, das Teile aus Grundplatte und Flanschen aufbaut und eine Abwicklung als DXF R12 oder SVG im Maßstab 1:1 mit Biegezugabe nach K-Faktor exportiert, dazu eine Biegetabelle als CSV.",
+  "inLanguage": "de",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "url": "https://jinzoworks.github.io/de/guides/blender-sheet-metal-dxf/",
+  "image": "https://jinzoworks.github.io/img/smu-flat.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Sheet Metal Unfold",
+    "url": "https://jinzoworks.github.io/de/sheet-metal-unfold/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "de",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Gibt es ein Blender-Add-on, das Blech abwickelt und die Abwicklung als DXF exportiert?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Sheet Metal Unfold von Jinzo Works baut in Blender Blechteile aus Grundplatte und Flanschen auf und exportiert eine Abwicklung als DXF R12 in Millimetern mit Biegezugabe nach K-Faktor, ein SVG im Maßstab 1:1 und eine Biegetabelle als CSV. Version 1.2.0 wurde mit Blender 5.2.6 unter Windows 11 getestet und wird auf Gumroad als Einmalkauf verkauft."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann Blender ohne Add-on eine Abwicklung als DXF exportieren?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nicht als ebenen Zuschnitt. Wenn Sie ein gekantetes Mesh als DXF exportieren, erhalten Sie seine Kanten, nicht das abgewickelte Teil, und Blender kennt keine Biegezugabe. Sie brauchen ein Werkzeug, das das Teil mit Blechdicke, Innenradius und K-Faktor abwickelt, etwa Sheet Metal Unfold in Blender."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann es ein Mesh abwickeln, das ich bereits modelliert habe, oder eine STL-Datei?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Es wickelt Teile ab, die mit seinen eigenen Werkzeugen für Grundplatte und Flansche aufgebaut wurden, denn nur dann kennt es Blechdicke und Radius und weiß, welche Flächen Biegungen sind. Sie können mit Plate from Selected Face von einer ebenen Fläche eines vorhandenen Meshs ausgehen und daran Flansche anfügen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Gibt es für Blender-Nutzer eine günstigere Alternative zu den Blechfunktionen von Fusion?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Für Teile, die aus Platten mit geraden Flanschen bestehen, erstellt Sheet Metal Unfold Abwicklung, DXF und Biegetabelle direkt in Blender, zu einem einmaligen Preis auf Gumroad. Sie müssen das Modell also nicht nur für den ebenen Zuschnitt aus Blender heraus übertragen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Welche Blechteile kann es nicht verarbeiten?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Senkungen, Gewinde, Durchzüge und Kiemen, Bohrungen über eine Biegung hinweg, Umschläge, Biegungen mit sich ändernder Breite, Kegel und Übergangsstücke, verwundene oder Loft-Biegungen und seitlich an andere Flansche angesetzte Flansche. Es plant keine Biegefolge und kompensiert keine Rückfederung, und der Standard-K-Faktor ist ein Faustwert; kalibrieren Sie ihn mit Ihrem Betrieb."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-smu">
+
+<header class="site-header">
+  <div class="wrap lang-row">
+    <nav class="lang-nav" aria-label="Sprache">
+      <a href="../../../guides/blender-sheet-metal-dxf/" lang="en" hreflang="en">English</a>
+      <a href="../../../ja/guides/blender-sheet-metal-dxf/" lang="ja" hreflang="ja">日本語</a>
+      <a href="../../../zh-Hans/guides/blender-sheet-metal-dxf/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="../../../ko/guides/blender-sheet-metal-dxf/" lang="ko" hreflang="ko">한국어</a>
+      <a href="../../../de/guides/blender-sheet-metal-dxf/" lang="de" hreflang="de" aria-current="true">Deutsch</a>
+      <a href="../../../fr/guides/blender-sheet-metal-dxf/" lang="fr" hreflang="fr">Français</a>
+      <a href="../../../es/guides/blender-sheet-metal-dxf/" lang="es" hreflang="es">Español</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <a class="brand" href="../../../de/">Jinzo Works</a>
+    <nav class="site-nav" aria-label="Website">
+      <a href="../../../de/sheet-metal-unfold/">Sheet Metal Unfold</a>
+      <a href="../../../de/tube-bend-exporter/">Tube Bend Exporter</a>
+      <a href="../../../de/guides/">Anleitungen</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">Anleitung · Blech in Blender</p>
+  <h1>Wie wickle ich Blech in Blender ab und exportiere die Abwicklung als DXF?</h1>
+  <p class="lede">Blender hat keine eigenen Blechwerkzeuge, also muss die Abwicklung von einem Add-on kommen, das Blechdicke, Biegeradius und K-Faktor kennt. Sheet Metal Unfold ist ein Blender-Add-on, das Teile aus Grundplatte und Flanschen aufbaut und die Abwicklung als DXF R12 (oder SVG im Maßstab 1:1) in Millimetern mit Biegezugabe nach K-Faktor exportiert, dazu eine Biegetabelle als CSV für die Abkantpresse. Es wickelt Teile ab, die mit seinen eigenen Werkzeugen für Grundplatte und Flansche aufgebaut wurden, keine importierten Meshes oder STL-Dateien.</p>
+  <ul class="facts">
+    <li><b>Add-on</b> <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a> 1.2.0</li>
+    <li><b>Ausgabe</b> DXF R12 (mm), SVG (1:1, mm), Biegetabelle als CSV</li>
+    <li><b>Getestet</b> Blender 5.2.6, Windows 11</li>
+  </ul>
+</section>
+
+<section id="steps">
+  <h2>Die Schritte in Blender</h2>
+  <ol>
+    <li>Installieren Sie das Add-on (Edit → Preferences → Get Extensions → Install from Disk) und öffnen Sie den Reiter <strong>Sheet Metal</strong> in der Seitenleiste des 3D Viewport (<kbd>N</kbd>).</li>
+    <li>Legen Sie mit <strong>New Rectangle Plate</strong> eine Grundplatte an, oder wählen Sie eine ebene Fläche eines vorhandenen Meshs und verwenden Sie <strong>Plate from Selected Face</strong>. Legen Sie Blechdicke, Innenbiegeradius und Werkstoff fest; der Werkstoff bestimmt einen Start-K-Faktor.</li>
+    <li>Fügen Sie an den Kanten der Grundplatte Flansche hinzu: Länge, Biegewinkel, nach oben oder unten und ein Eckfreistich (rechteckig, langlochförmig oder keiner). Hängen Sie Flansche an Flansche an, für Rückkantungen, Z-Kantungen und Hutprofile. Ergänzen Sie bei Bedarf runde Bohrungen und Langlöcher in den ebenen Flächen.</li>
+    <li>Klicken Sie auf <strong>Show Flat Pattern</strong>. Jede Biegung erhält ihre Biegezugabe aus dem K-Faktor, und die Biegemittellinien werden auf den Zuschnitt gelegt.</li>
+    <li>Lesen Sie die Prüfungen (kurze Flansche, enger Radius, fehlende Freistiche, Überlappungen in der Abwicklung, kollidierende Flansche, Bohrungen nahe an Biegungen und ob der Zuschnitt auf eine Blechtafel 3×6 ft, 4×8 ft oder 1×2 m passt) und klicken Sie dann auf <strong>Export DXF + Bend Table</strong>.</li>
+  </ol>
+  <figure>
+    <a href="../../../img/smu-flat.jpg"><img src="../../../img/smu-flat.jpg" srcset="../../../img/smu-flat-800.jpg 800w, ../../../img/smu-flat.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1120px" width="1600" height="900" loading="lazy" alt="A tray flat pattern exported by the add-on, 255.8 by 215.6 mm, with six bend lines labelled UP 90 degrees R1.2 and a table of material, thickness, K-factor 0.43 and bend allowance 2.6955 mm."></a>
+  </figure>
+</section>
+
+<section id="dxf">
+  <h2>Was die DXF enthält</h2>
+  <p>Eine DXF-R12-Datei, in Millimetern gezeichnet, gesehen von der Oberseite des Teils. R12 enthält keine Einheiteneinstellung; wählen Sie daher Millimeter, wenn Ihre Software beim Import fragt. Fünf Layer, damit ein Schneiddienstleister behalten kann, was er braucht:</p>
+  <div class="table-scroll narrow">
+    <table>
+      <thead><tr><th>Layer</th><th>Inhalt</th></tr></thead>
+      <tbody>
+        <tr><td><code>CUT</code></td><td>Geschlossene Außenkontur des Zuschnitts mit Freistichen, Bohrungen und Langlöchern (durchgezogen)</td></tr>
+        <tr><td><code>BEND_UP</code></td><td>Mittellinien der Biegungen zum Betrachter hin (gestrichelt)</td></tr>
+        <tr><td><code>BEND_DOWN</code></td><td>Mittellinien der Biegungen vom Betrachter weg (strichpunktiert)</td></tr>
+        <tr><td><code>ETCH</code></td><td>3 mm lange Marken an beiden Enden jeder Biegelinie</td></tr>
+        <tr><td><code>TEXT</code></td><td>Eine Beschriftung je Biegung, zum Beispiel <code>B1 UP 90.0deg R1.5 BA3.369</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Dieselben Linien werden als <code>part.svg</code> im Maßstab 1:1 in Millimetern geschrieben, und die Biegetabelle <code>part_bends.csv</code> listet für jede Biegung Richtung, Winkel, Radius, K-Faktor, Position sowie BA, OSSB und BD. Echte Dateien: <a href="../../../samples/enclosure_tray.dxf" download>enclosure_tray.dxf</a>, <a href="../../../samples/enclosure_tray_bends.csv" download>enclosure_tray_bends.csv</a>.</p>
+</section>
+
+<section id="example">
+  <h2>Ein Rechenbeispiel zum Nachprüfen von Hand</h2>
+  <p>Eine Gehäusewanne aus 1.2 mm Baustahl: Grundplatte 180 × 120 mm, vier 40 mm hohe Wände um 90° nach oben gekantet, an jeder Längsseite eine 12-mm-Rückkantung, Innenradius 1.2 mm, K = 0.43, Außenmaße.</p>
+  <div class="formula">BA = θ · (R + K·T) = 1.5708 × (1.2 + 0.43 × 1.2) = 2.6955 mm<br> BD = 2 · tan(θ/2) · (R + T) − BA = 4.8000 − 2.6955 = 2.1045 mm<br> Abwicklung, kurze Richtung: 40 + 180 + 40 − 2 × 2.1045 = 255.79 mm<br> Abwicklung, lange Richtung: 12 + 40 + 120 + 40 + 12 − 4 × 2.1045 = 215.58 mm</div>
+  <p>Die exportierte DXF misst <strong>255.8 × 215.6 mm</strong>. Mehr zu den Formeln: <a href="../k-factor-bend-allowance/">Biegezugabe mit dem K-Faktor</a>.</p>
+</section>
+
+<section id="faq" class="faq">
+  <h2>Fragen</h2>
+
+  <details open>
+    <summary>Gibt es ein Blender-Add-on, das Blech abwickelt und die Abwicklung als DXF exportiert?</summary>
+    <div class="answer">
+      <p>Ja. Sheet Metal Unfold von Jinzo Works baut in Blender Blechteile aus Grundplatte und Flanschen auf und exportiert eine Abwicklung als DXF R12 in Millimetern mit Biegezugabe nach K-Faktor, ein SVG im Maßstab 1:1 und eine Biegetabelle als CSV. Version 1.2.0 wurde mit Blender 5.2.6 unter Windows 11 getestet und wird auf Gumroad als Einmalkauf verkauft.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Kann Blender ohne Add-on eine Abwicklung als DXF exportieren?</summary>
+    <div class="answer">
+      <p>Nicht als ebenen Zuschnitt. Wenn Sie ein gekantetes Mesh als DXF exportieren, erhalten Sie seine Kanten, nicht das abgewickelte Teil, und Blender kennt keine Biegezugabe. Sie brauchen ein Werkzeug, das das Teil mit Blechdicke, Innenradius und K-Faktor abwickelt, etwa Sheet Metal Unfold in Blender.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Kann es ein Mesh abwickeln, das ich bereits modelliert habe, oder eine STL-Datei?</summary>
+    <div class="answer">
+      <p>Nein. Es wickelt Teile ab, die mit seinen eigenen Werkzeugen für Grundplatte und Flansche aufgebaut wurden, denn nur dann kennt es Blechdicke und Radius und weiß, welche Flächen Biegungen sind. Sie können mit Plate from Selected Face von einer ebenen Fläche eines vorhandenen Meshs ausgehen und daran Flansche anfügen.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Gibt es für Blender-Nutzer eine günstigere Alternative zu den Blechfunktionen von Fusion?</summary>
+    <div class="answer">
+      <p>Für Teile, die aus Platten mit geraden Flanschen bestehen, erstellt Sheet Metal Unfold Abwicklung, DXF und Biegetabelle direkt in Blender, zu einem einmaligen Preis auf Gumroad. Sie müssen das Modell also nicht nur für den ebenen Zuschnitt aus Blender heraus übertragen.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Welche Blechteile kann es nicht verarbeiten?</summary>
+    <div class="answer">
+      <p>Senkungen, Gewinde, Durchzüge und Kiemen, Bohrungen über eine Biegung hinweg, Umschläge, Biegungen mit sich ändernder Breite, Kegel und Übergangsstücke, verwundene oder Loft-Biegungen und seitlich an andere Flansche angesetzte Flansche. Es plant keine Biegefolge und kompensiert keine Rückfederung, und der Standard-K-Faktor ist ein Faustwert; kalibrieren Sie ihn mit Ihrem Betrieb.</p>
+    </div>
+  </details>
+</section>
+
+<section id="more">
+  <div class="actions"><a class="btn" href="../../sheet-metal-unfold/">Sheet Metal Unfold: vollständige Dokumentation</a> <a class="btn btn-ghost" href="https://jinzo31.gumroad.com/l/lwyvvl?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=guide-dxf">Auf Gumroad ansehen</a></div>
+  <p class="updated">Zuletzt aktualisiert: 2. Januar 2027</p>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="../../">Alle Add-ons</a> · <a href="../">Anleitungen</a> · <a href="../../../privacy/">Datenschutz</a> · <a href="../../../terms/">Nutzungsbedingungen</a></p>
+    <p>Für die <a href="../../../privacy/" hreflang="en">Datenschutzerklärung</a> und die <a href="../../../terms/" hreflang="en">Nutzungsbedingungen</a> ist allein die englische Fassung maßgeblich.</p>
+    <p>Alle Zahlen und Dateien auf dieser Seite sind echte Ausgaben des Add-ons.</p>
+    <p>Blender ist eine Marke der Blender Foundation. Jinzo Works steht in keiner Verbindung zur Blender Foundation und wird von ihr nicht unterstützt. Andere Produktnamen gehören ihren jeweiligen Inhabern.</p>
+  </div>
+</footer>
+
+</body>
+</html>

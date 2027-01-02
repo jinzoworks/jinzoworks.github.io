@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheet Metal Unfold — add-on Blender pour développés DXF et SVG et tableaux de pliage | Jinzo Works</title>
+<meta name="description" content="Sheet Metal Unfold est un add-on Blender qui construit des pièces de tôlerie à bords tombés, avec trous et trous oblongs, et exporte un développé DXF ou SVG calculé avec la longueur développée des plis selon le facteur K, ainsi qu&#x27;un tableau de pliage (CSV) pour la presse plieuse.">
+<link rel="canonical" href="https://jinzoworks.github.io/fr/sheet-metal-unfold/">
+<link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/sheet-metal-unfold/">
+<link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/sheet-metal-unfold/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/sheet-metal-unfold/">
+<link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/sheet-metal-unfold/">
+<link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/sheet-metal-unfold/">
+<link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/sheet-metal-unfold/">
+<link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/sheet-metal-unfold/">
+<link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/sheet-metal-unfold/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sheet Metal Unfold — add-on Blender pour développés DXF et SVG et tableaux de pliage">
+<meta property="og:description" content="Construisez dans Blender des pièces de tôlerie à bords tombés avec trous et trous oblongs, et exportez un développé DXF ou SVG calculé avec le facteur K, un tableau de pliage CSV et la masse.">
+<meta property="og:url" content="https://jinzoworks.github.io/fr/sheet-metal-unfold/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/smu-complex.jpg">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Sheet Metal Unfold",
+  "description": "Sheet Metal Unfold est un add-on Blender qui construit des pièces de tôlerie à bords tombés, avec trous et trous oblongs, et exporte un développé DXF ou SVG calculé avec la longueur développée des plis selon le facteur K, ainsi qu'un tableau de pliage (CSV) pour la presse plieuse.",
+  "applicationCategory": "DesignApplication",
+  "applicationSubCategory": "Blender add-on",
+  "operatingSystem": "Windows 11 (testé). Fonctionne dans Blender ; macOS et Linux non testés.",
+  "softwareRequirements": "Blender 4.2 ou ultérieur (testé sur Blender 5.2.6)",
+  "softwareVersion": "1.2.0",
+  "datePublished": "2026-12-31",
+  "dateModified": "2027-01-01",
+  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "url": "https://jinzoworks.github.io/fr/sheet-metal-unfold/",
+  "image": "https://jinzoworks.github.io/img/smu-complex.jpg",
+  "screenshot": "https://jinzoworks.github.io/img/smu-ui.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "featureList": [
+    "Boîtiers et bacs à quatre parois : bords tombés sur chaque arête de la base, avec retours, plis en Z et profils oméga",
+    "Dégagements d'angle : rectangulaires, oblongs ou aucun",
+    "Trous ronds et trous oblongs sur la base et sur n'importe quel bord tombé, vérifiés par rapport aux plis",
+    "Masse en kg selon le matériau (six préréglages ou votre propre masse volumique), trous déduits",
+    "Vérifie si le flan développé tient dans une tôle de 3×6 ft, 4×8 ft ou 1×2 m",
+    "Vérifie les chevauchements dans le développé et les collisions entre bords tombés pliés (parties planes)",
+    "Développé DXF R12 avec les calques CUT, BEND_UP, BEND_DOWN, ETCH et TEXT",
+    "Développé SVG à l'échelle 1:1 en millimètres avec les mêmes calques",
+    "Tableau de pliage CSV avec BA, OSSB et BD pour chaque pli",
+    "Interface en anglais et en japonais",
+    "API Python pour scripts et assistants IA : utilisable avec Claude et blender-mcp (JSON Schema par fonction, résultats en JSON)"
+  ],
+  "video": {
+    "@id": "https://jinzoworks.github.io/fr/sheet-metal-unfold/#video"
+  },
+  "inLanguage": "fr"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": "https://jinzoworks.github.io/fr/sheet-metal-unfold/#video",
+  "name": "Déplier une tôle dans Blender → développé DXF + tableau de pliage",
+  "description": "Démonstration de Sheet Metal Unfold : un bac de 180 × 120 mm à quatre parois et deux retours, son développé, l'export DXF et du tableau de pliage, les contrôles, et un châssis à 11 plis issu d'une plaque à 6 côtés. Captures d'écran réelles de l'add-on dans Blender.",
+  "thumbnailUrl": "https://jinzoworks.github.io/img/smu-video.jpg",
+  "uploadDate": "2026-12-31",
+  "duration": "PT2M24S",
+  "url": "https://www.youtube.com/watch?v=0j5yHful-C4",
+  "embedUrl": "https://www.youtube.com/embed/0j5yHful-C4",
+  "inLanguage": "en",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Pour quelles pièces de tôlerie convient-il, et pour lesquelles non ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Adapté : des plaques à bords droits et des bords tombés droits, découpées au laser et pliées à la presse plieuse. Cela couvre les boîtiers, les bacs et les boîtes avec des parois sur les quatre côtés, les capots, les équerres et les panneaux de châssis, y compris les retours, les plis en Z et les profils oméga, les plaques de base aux angles coupés ou avec un nombre quelconque de bords droits, ainsi que les trous ronds et les trous oblongs sur les zones planes. Peu adapté, dans cette version : fraisurages, taraudages, trous à collerette et persiennes, trous à cheval sur un pli, ourlets, plis à largeur variable, cônes et pièces de transition, plis vrillés ou par lissage, bords tombés ajoutés latéralement sur d'autres bords tombés, et maillages modélisés autrement. Il ne planifie pas l'ordre de pliage et ne compense pas le retour élastique."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment déplier une tôle dans Blender ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Blender n'a pas d'outils de tôlerie propres : le développé doit donc venir d'un outil qui connaît l'épaisseur, le rayon de pliage et le facteur K. Avec cet add-on, vous construisez la pièce à partir d'une plaque de base et de bords tombés, puis vous cliquez sur Show Flat Pattern ; l'add-on calcule la longueur développée de chaque pli et met le flan à plat."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Blender peut-il exporter un développé en DXF ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pas à lui seul. Exporter un maillage plié en DXF donne ses arêtes, pas un flan développé. Sheet Metal Unfold écrit un fichier DXF R12 en millimètres avec le contour de découpe sur un calque CUT et les lignes de pliage, les repères de pli et les annotations de pli sur des calques séparés, ce qui correspond à la forme demandée par la plupart des prestataires de découpe laser et de poinçonnage. Il peut aussi écrire les mêmes lignes dans un SVG 1:1 en millimètres."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puis-je ajouter des trous et des trous oblongs ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, depuis la version 1.1. Les trous ronds et les trous oblongs se placent sur la plaque de base ou sur la partie plane de n'importe quel bord tombé, avec une position, un diamètre et, pour un trou oblong, une longueur et un angle. Ils sont découpés dans la pièce 3D, le développé, le DXF et le SVG. Un trou qui empiète sur un pli ou sort de sa zone plane, ou dont les réglages sont impossibles (par exemple un trou oblong pas plus long que sa largeur), est refusé, et l'export attend que vous le corrigiez. Les trous qui se chevauchent sont signalés comme une erreur mais ne bloquent pas l'export. Les trous trop proches d'un pli (2.5 × épaisseur + rayon intérieur), d'un bord ou d'un autre trou (2 × épaisseur), ou plus petits que l'épaisseur, déclenchent un avertissement. Ces distances sont des règles empiriques ; les règles de votre atelier priment. Les fraisurages, taraudages, trous à collerette et persiennes ne sont pas pris en charge."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment calcule-t-il la masse ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Masse = (surface du contour développé − trous découpés) × épaisseur × masse volumique. Les préréglages utilisent des masses volumiques nominales : acier doux 7.85, inox SUS304 7.93, aluminium 5052 2.68, cuivre C1100 8.89, laiton C2600 8.53 et acrylique 1.19 g/cm³. Vous pouvez saisir votre propre masse volumique pour chaque pièce, et Custom en exige une. La masse est affichée sous Checks et écrite dans le JSON des paramètres sous mass_kg. Comme le flan est mesuré sur la fibre neutre, le volume des plis est légèrement sous-estimé ; dans les tests de l'add-on, l'écart avec le volume du maillage Blender était de 0.1 à 0.3 %."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-il exporter un SVG pour une découpeuse laser ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, depuis la version 1.1. Le SVG contient les mêmes lignes que le DXF à l'échelle 1:1 en millimètres, un calque par calque DXF : lignes de coupe en noir continu, plis vers le haut en rouge tireté, plis vers le bas en bleu trait-point, gravure en vert et annotations en marron, avec des traits de 0.1 mm. Il s'ouvre dans Inkscape, Illustrator ou le logiciel d'une découpeuse laser. Les prestataires de découpe laser ont leurs propres règles de couleurs : vérifiez-les avant l'envoi."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qu'est-ce que le facteur K ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Quand une tôle est pliée, l'intérieur est comprimé et l'extérieur est étiré. Entre les deux se trouve une couche qui conserve sa longueur : la fibre neutre. Le facteur K est la position de cette couche exprimée en fraction de l'épaisseur, mesurée depuis l'intérieur : K = t / T. Les valeurs courantes se situent entre environ 0.3 et 0.5. L'add-on s'en sert pour calculer la quantité de matière à plat que consomme chaque pli."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle est la différence entre la longueur développée d'un pli (bend allowance) et la déduction de pli ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La longueur développée du pli (BA, bend allowance) est la longueur de la fibre neutre dans le pli : BA = θ · (R + K·T), avec θ en radians. La déduction de pli (BD) est ce que l'on retranche à la somme des longueurs extérieures des bords tombés pour obtenir la longueur développée : BD = 2 · OSSB − BA, où le retrait extérieur OSSB = tan(θ/2) · (R + T). Pour un pli à 90° dans de l'acier de 1.5 mm avec R = 1.5 mm et K = 0.43, BA = 3.3694 mm et BD = 2.6306 mm. Le tableau de pliage CSV indique BA, OSSB et BD pour chaque pli."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quel facteur K utiliser ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Celui que votre atelier a mesuré. La valeur par défaut provient d'une table générique de pliage en l'air : 0.33 / 0.38 / 0.40 pour aluminium / acier / inox quand R/T est inférieur à 1, 0.40 / 0.43 / 0.45 pour R/T de 1 à 3, et 0.50 au-delà. Les valeurs réelles dépendent de la machine, de l'outillage et du lot de matière. Demandez à l'atelier son facteur K ou sa déduction de pli, ou pliez une éprouvette, et saisissez-le comme K fixe ou comme correction de BA. Un mode basé sur la DIN 6935 est inclus, mais il n'a pas été vérifié par rapport au texte payant de la norme."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-il déplier un maillage que j'ai déjà modélisé, ou un STL ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Il déplie les pièces construites avec ses propres outils de plaque de base et de bord tombé. Détecter de façon fiable l'épaisseur, les faces de pli et les paires intérieur/extérieur sur un maillage quelconque est un problème à part, et une mauvaise estimation donnerait un flan faux sans avertissement. Vous pouvez en revanche partir d'une face plane d'un maillage existant (Plate from Selected Face) et y ajouter des bords tombés."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quels plis sont pris en charge ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Les plis droits le long des arêtes de la base, à n'importe quel angle, vers le haut ou vers le bas, avec en option un rayon, des décalages et des dégagements d'angle propres à chaque bord tombé ; les bords tombés enchaînés sur d'autres bords tombés (retours, plis en Z, profils oméga) de même largeur que le parent ; les plaques de base avec un nombre quelconque de bords droits. Non pris en charge : ourlets (180°), plis à largeur variable, cônes, plis vrillés ou par lissage, et bords tombés ajoutés latéralement sur d'autres bords tombés."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Tient-il compte du retour élastique ou planifie-t-il l'ordre de pliage ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. La compensation du retour élastique est un réglage machine, et l'ordre de pliage dépend de la presse plieuse et de son outillage ; les deux restent du ressort de l'atelier. Le contrôle de collision 3D ne porte que sur les parties planes des bords tombés, pas sur les arcs de pli."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Cotes extérieures, intérieures ou tangentes : lesquelles utilise-t-il ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Les cotes extérieures par défaut : les arêtes de la base et les longueurs des bords tombés sont mesurées à la peau extérieure, comme sur la plupart des plans. Vous pouvez passer la pièce en cotes intérieures ou en longueurs des parties droites seules (tangent). Le tableau de pliage indique le mode utilisé."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Avec quelles versions de Blender fonctionne-t-il ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La version 1.2.0 a été testée sur Blender 5.2.6 sous Windows 11. Le manifeste d'extension autorise Blender 4.2 et versions ultérieures, mais les autres versions, macOS et Linux n'ont pas encore été testés."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puis-je l'utiliser avec un assistant IA comme Claude ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, si l'assistant peut exécuter du Python dans Blender via un serveur MCP comme blender-mcp (gratuit). L'add-on dispose d'une API Python avec un guide intégré (smu.help()) et renvoie du JSON. En mode sécurisé de blender-mcp, utilisez bpy.ops.smu.api_help() et bpy.ops.smu.api_call."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mon prestataire de découpe laser acceptera-t-il le DXF ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Le fichier est un DXF R12 simple en millimètres avec un contour fermé, la forme la plus largement acceptée ; un SVG à l'échelle 1:1 en millimètres est écrit à côté. Les fichiers R12 ne contiennent pas de réglage d'unité : si votre logiciel demande l'unité à l'import, choisissez les millimètres. Il n'a pas encore été chargé dans le système de devis d'un prestataire en particulier : vérifiez donc la première commande avec lui. S'il ne veut que le contour, masquez ou supprimez tous les calques sauf CUT."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-smu">
+
+<header class="site-header">
+  <div class="wrap lang-row">
+    <nav class="lang-nav" aria-label="Langue">
+      <a href="../../sheet-metal-unfold/" lang="en" hreflang="en">English</a>
+      <a href="../../ja/sheet-metal-unfold/" lang="ja" hreflang="ja">日本語</a>
+      <a href="../../zh-Hans/sheet-metal-unfold/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="../../ko/sheet-metal-unfold/" lang="ko" hreflang="ko">한국어</a>
+      <a href="../../de/sheet-metal-unfold/" lang="de" hreflang="de">Deutsch</a>
+      <a href="../../fr/sheet-metal-unfold/" lang="fr" hreflang="fr" aria-current="true">Français</a>
+      <a href="../../es/sheet-metal-unfold/" lang="es" hreflang="es">Español</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <a class="brand" href="../../fr/">Jinzo Works</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="../../fr/sheet-metal-unfold/" aria-current="page">Sheet Metal Unfold</a>
+      <a href="../../fr/tube-bend-exporter/">Tube Bend Exporter</a>
+      <a href="../../fr/guides/">Guides</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">Add-on Blender · version 1.2.0</p>
+  <h1>Sheet Metal Unfold</h1>
+  <p class="lede">Sheet Metal Unfold est un add-on Blender qui construit des pièces de tôlerie à bords tombés, avec trous et trous oblongs, et exporte un développé DXF ou SVG calculé avec la longueur développée des plis selon le facteur K, ainsi qu'un tableau de pliage (CSV) pour la presse plieuse.</p>
+  <ul class="highlights four" aria-label="What it does">
+    <li><b>Boîtiers et bacs</b>Des bords tombés sur chaque arête de la base, pour qu'un boîtier ait ses quatre parois, plus des retours, des plis en Z et des profils oméga.</li>
+    <li><b>Dégagements d'angle</b>Rectangulaires, oblongs ou aucun, réglés pour chaque bord tombé, afin que les angles se plient proprement.</li>
+    <li><b>Trous et trous oblongs</b>Sur la base et sur n'importe quel bord tombé. Un trou qui empiète sur un pli, déborde de sa zone plane ou a des réglages impossibles est refusé avant l'export.</li>
+    <li><b>Masse selon le matériau</b>Six préréglages de matériau ou votre propre masse volumique ; la masse en kg, trous déduits.</li>
+    <li><b>DXF et SVG</b>Le développé en DXF R12 et en SVG 1:1 en millimètres, avec les mêmes calques.</li>
+    <li><b>Tient dans votre tôle ?</b>Vérifie le flan développé par rapport aux formats de tôle 3×6 ft, 4×8 ft et 1×2 m.</li>
+    <li><b>Chevauchements et collisions</b>Signale les chevauchements dans le développé et les bords tombés pliés qui entrent en collision (parties planes).</li>
+    <li><b>Anglais et japonais</b>L'interface suit le réglage de langue de Blender.</li>
+  </ul>
+  <ul class="facts">
+    <li><b>Sorties</b> DXF R12 (mm), SVG (1:1 mm), tableau de pliage CSV, JSON des paramètres avec la masse</li>
+    <li><b>Assistants IA</b> Utilisable avec Claude et blender-mcp via une API Python documentée</li>
+    <li><b>Testé</b> Blender 5.2.6, Windows 11</li>
+    <li><b>Licence</b> GPL-3.0-or-later</li>
+  </ul>
+  <div class="actions"><a class="btn" href="https://jinzo31.gumroad.com/l/lwyvvl?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=smu">Voir sur Gumroad</a> <a class="btn btn-ghost" href="#video">Regarder la démo (2:24)</a></div>
+  <figure class="hero-figure">
+    <img src="../../img/smu-complex.jpg" srcset="../../img/smu-complex-800.jpg 800w, ../../img/smu-complex.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1120px" width="1600" height="900" alt="A sheet metal chassis built with the add-on, shown folded on the left and as its flat pattern with dashed bend lines on the right. 11 bends, flat 343.5 by 269.8 mm, folded 240 by 170.5 by 60 mm.">
+  </figure>
+  <ul class="toc" aria-label="On this page">
+    <li><a href="#video">Vidéo de démonstration</a></li>
+    <li><a href="#ai">Utilisation depuis un assistant IA</a></li>
+    <li><a href="#new">Nouveautés de la 1.1</a></li>
+    <li><a href="#who">À qui s'adresse-t-il</a></li>
+    <li><a href="#how">Fonctionnement</a></li>
+    <li><a href="#examples">Exemples détaillés</a></li>
+    <li><a href="#output">Fichiers produits</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#limits">Limites</a></li>
+    <li><a href="#install">Installation</a></li>
+    <li><a href="#changelog">Historique des versions</a></li>
+  </ul>
+</section>
+
+<section id="video">
+  <h2>Vidéo de démonstration</h2>
+  <div class="video">
+    <a class="video-link" href="https://www.youtube.com/watch?v=0j5yHful-C4"><img src="../../img/smu-video.jpg" srcset="../../img/smu-video-800.jpg 800w, ../../img/smu-video.jpg 1280w" sizes="(max-width: 900px) 100vw, 640px" width="1280" height="720" loading="lazy" alt="Miniature de la vidéo : un châssis à six côtés dans Blender et son développé de 343.5 par 269.8 mm."><span class="play">Regarder sur YouTube · 2:24</span></a>
+    <div>
+      <p>Captures d'écran réelles de l'add-on dans Blender, sans commentaire audio. Un bac de 180 × 120 mm à quatre parois et deux retours, son développé et son export, les contrôles, et un châssis à 11 plis.</p>
+      <ol class="chapters">
+        <li><time>0:08</time> Construire la pièce</li>
+        <li><time>0:43</time> Dépliage / développé</li>
+        <li><time>0:53</time> Export DXF + tableau de pliage</li>
+        <li><time>1:13</time> Contrôles et avertissements</li>
+        <li><time>1:34</time> Exemple complexe</li>
+        <li><time>2:12</time> Limites</li>
+      </ol>
+      <p class="small muted">S'ouvre sur YouTube. Rien n'est chargé depuis YouTube sur cette page.</p>
+    </div>
+  </div>
+</section>
+
+<section id="ai">
+  <h2>Nouveau dans la 1.2 : utilisation depuis un assistant IA</h2>
+  <p>La version 1.2 ajoute une API Python pour les scripts et les assistants IA. Si vous connectez déjà Claude ou un autre assistant compatible MCP à Blender via un serveur MCP capable d'exécuter du Python, comme blender-mcp (gratuit), vous pouvez lui demander en langage courant de construire une pièce, de lancer les contrôles et d'exporter le DXF, le SVG et le tableau de pliage.</p>
+  <ul>
+    <li>L'add-on intègre un guide destiné à l'assistant, qui couvre les unités, le déroulement du travail, les limites et des exemples, ainsi qu'un JSON Schema pour chaque fonction. Les résultats et les erreurs sont renvoyés en JSON.</li>
+    <li>Les mêmes règles que dans le panneau s'appliquent. Les trous refusés bloquent l'export, et les fichiers existants ne sont écrasés que sur demande.</li>
+    <li>Commencez par demander à l'assistant d'exécuter le guide :</li>
+  </ul>
+  <pre><code>import bl_ext.user_default.sheet_metal_unfold.api as smu
+print(smu.help())</code></pre>
+  <ul>
+    <li>En mode sécurisé de blender-mcp, où seul <code>bpy</code> peut être importé, il doit plutôt exécuter <code>import bpy; bpy.ops.smu.api_help()</code> et utiliser <code>bpy.ops.smu.api_call</code>.</li>
+    <li>L'add-on lui-même n'ouvre aucune connexion réseau et n'exécute aucun code. C'est le serveur MCP que vous installez qui exécute le code.</li>
+    <li>L'assistant, son serveur MCP et tout compte nécessaire ne sont pas inclus. blender-mcp est un projet gratuit distinct. Vérifiez vous-même la pièce et le développé avant de commander, comme pour n'importe quel plan.</li>
+  </ul>
+</section>
+
+<section id="new">
+  <h2>Nouveau dans la 1.1 : trous, trous oblongs, masse et SVG</h2>
+  <p>La version 1.1.0 ajoute trois choses au même déroulement. Les pièces créées avec la version précédente s'ouvrent sans modification, et une pièce sans trous exporte le même DXF et le même tableau de pliage qu'avant.</p>
+  <ol class="steps plain">
+    <li>
+      <div>
+        <h3>Trous et trous oblongs</h3>
+        <p>Dans la section <strong>Holes</strong> du panneau, <strong>Add Hole</strong> place un trou rond sur la plaque de base ou sur la partie plane du bord tombé actif. Réglez la position, le diamètre et, pour un trou oblong, sa longueur hors tout et son angle. Les trous sont découpés dans la pièce 3D, le développé, le DXF (sur <code>CUT</code>) et le SVG.</p>
+        <p>Les trous sont vérifiés par rapport aux plis. Un trou qui empiète sur une zone de pli ou sort de sa zone plane, ou dont les réglages sont impossibles (par exemple un trou oblong pas plus long que sa largeur), est refusé : il n'est pas découpé, et l'export attend que vous le corrigiez. Les trous qui se chevauchent sont signalés comme une erreur, mais l'export s'exécute quand même. Un bord de trou à moins de 2.5 × épaisseur + rayon intérieur d'une ligne de tangence de pli, à moins de 2 × épaisseur d'un bord ou d'un autre trou, ou un diamètre inférieur à l'épaisseur, déclenche un avertissement.</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-holes.jpg"><img src="../../img/smu-holes.jpg" srcset="../../img/smu-holes-800.jpg 800w, ../../img/smu-holes.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="An aluminium vent box with six slots in the base and holes and slots in the walls, shown folded and as its flat pattern with bend lines. 18 holes and slots on the DXF CUT layer, flat 274.6 by 219.9 mm, folded 200 by 146.5 by 40 mm."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>Masse selon le matériau</h3>
+        <p>Choisissez acier doux, inox SUS304, aluminium 5052, cuivre C1100, laiton C2600 ou acrylique, ou saisissez votre propre masse volumique (obligatoire pour Custom). Le panneau affiche les dimensions du développé et la masse en kg sous Checks, et le JSON des paramètres reçoit un bloc <code>result</code> avec les surfaces, le volume et <code>mass_kg</code>.</p>
+        <p>Masse = (surface du contour développé − trous découpés) × épaisseur × masse volumique. Pour le boîtier de ventilation en aluminium 5052 de 1.5 mm : (51558.9 − 2368.5) mm² × 1.5 mm = 73785.7 mm³, × 2.68 g/cm³ = <strong>0.198 kg</strong>. Les masses volumiques sont des valeurs nominales tirées de manuels.</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-weight.jpg"><img src="../../img/smu-weight.jpg" srcset="../../img/smu-weight-800.jpg 800w, ../../img/smu-weight.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Weight of the same vent box in six materials, from the add-on's export: mild steel 0.580 kg, stainless 0.586 kg, aluminium 5052 0.198 kg, copper 0.656 kg, brass 0.629 kg, acrylic 0.088 kg, with the area calculation for aluminium."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>Export SVG</h3>
+        <p>L'export écrit désormais aussi <code>part.svg</code> (activé par défaut ; une option de la boîte de dialogue d'export). Il contient les mêmes lignes que le DXF à l'échelle 1:1 en millimètres, un calque par calque DXF : lignes de coupe en noir continu, plis vers le haut en rouge tireté, plis vers le bas en bleu trait-point, gravure en vert, annotations en marron, traits de 0.1 mm. Il s'ouvre ainsi facilement dans Inkscape, Illustrator ou le logiciel d'une découpeuse laser. Vérifiez les règles de couleurs de votre prestataire de découpe laser.</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-svg.jpg"><img src="../../img/smu-svg.jpg" srcset="../../img/smu-svg-800.jpg 800w, ../../img/smu-svg.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="The exported vent_box.svg, 278.6 by 223.9 mm, with an enlarged view of the front wall showing a red dashed up-bend, a blue dash-dot down-bend, round holes and bend notes, and a legend of the five layers."></a>
+        <figcaption>Dans la vue rapprochée, les lignes sont dessinées plus épaisses que dans le fichier (0.1 mm) pour rester visibles à cette taille.</figcaption>
+      </figure>
+    </li>
+  </ol>
+  <p class="small"><a href="../../samples/vent_box.dxf" download>vent_box.dxf</a> · <a href="../../samples/vent_box.svg" download>vent_box.svg</a> · <a href="../../samples/vent_box_bends.csv" download>vent_box_bends.csv</a></p>
+</section>
+
+<section id="who">
+  <h2>À qui s'adresse-t-il</h2>
+  <p>Aux personnes qui modélisent déjà dans Blender et ont besoin d'une pièce découpée dans la tôle puis pliée : un boîtier électronique, un bac ou une boîte avec des parois sur les quatre côtés, une équerre, un panneau de châssis pour une installation. Vous dessinez la pièce comme une plaque de base avec des bords tombés, et l'add-on vous donne le flan développé que découpe un laser ou une poinçonneuse, avec les lignes de pliage au bon endroit, et un tableau qui indique au plieur quoi plier et où.</p>
+  <p>Il ne vous conviendra probablement pas si vous travaillez déjà dans un logiciel de CAO doté d'un module de tôlerie, ou si vous devez déplier un maillage modélisé autrement (un STL importé, une sculpture, une forme construite avec des modificateurs). L'add-on ne déplie que les pièces qu'il a lui-même construites, car c'est la seule façon pour lui de connaître l'épaisseur, le rayon de pliage et les faces qui sont des plis.</p>
+</section>
+
+<section id="how">
+  <h2>Fonctionnement</h2>
+  <ol class="steps">
+    <li>
+      <div>
+        <h3>Créer une plaque de base</h3>
+        <p>Ouvrez l'onglet <strong>Sheet Metal</strong> dans la barre latérale de la 3D Viewport (<kbd>N</kbd>). Utilisez <strong>New Rectangle Plate</strong>, ou sélectionnez une face plane d'un maillage existant en Edit Mode et utilisez <strong>Plate from Selected Face</strong>. Le maillage d'origine n'est pas modifié.</p>
+        <p>Réglez l'épaisseur, le rayon intérieur de pliage et le matériau. Le matériau fixe un facteur K de départ et la masse volumique utilisée pour la masse (acier doux, inox SUS304, aluminium 5052, cuivre C1100, laiton C2600, acrylique pour le pliage à la résistance chauffante, ou personnalisé).</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-ui.jpg"><img src="../../img/smu-ui.jpg" srcset="../../img/smu-ui-800.jpg 800w, ../../img/smu-ui.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Blender screenshot: the Sheet Metal Unfold panel in the sidebar with material, thickness, inner radius, dimension mode, K-factor mode and relief settings, next to a tray and its flat preview."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>Ajouter des bords tombés</h3>
+        <p>Choisissez une arête de la base et ajoutez un bord tombé. Chaque bord tombé a une longueur, un angle de pliage, un sens (vers le haut ou vers le bas), son propre rayon intérieur si nécessaire, des décalages de début et de fin, et un dégagement d'angle (rectangulaire, oblong ou aucun).</p>
+        <p>Les bords tombés peuvent s'enchaîner sur d'autres bords tombés pour former des retours, des plis en Z et des profils oméga (même largeur que le bord parent). Des trous ronds et des trous oblongs peuvent être ajoutés sur la base et sur n'importe quel bord tombé (<a href="#new">voir plus haut</a>). Tout est enregistré sur l'objet : modifier une valeur reconstruit la pièce ; annuler et rétablir fonctionnent.</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-build.jpg"><img src="../../img/smu-build.jpg" srcset="../../img/smu-build-800.jpg 800w, ../../img/smu-build.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="An enclosure tray with four 40 mm flanges and two 12 mm return lips, next to a table listing each flange, its edge, length and direction."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>Afficher le développé</h3>
+        <p><strong>Show Flat Pattern</strong> déplie la pièce. Chaque pli reçoit sa propre longueur développée calculée à partir du facteur K, et les axes de pliage sont placés sur le flan. Les longueurs peuvent être lues comme cotes extérieures (par défaut), cotes intérieures ou longueurs des parties droites seules.</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-unfold.jpg"><img src="../../img/smu-unfold.jpg" srcset="../../img/smu-unfold-800.jpg 800w, ../../img/smu-unfold.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="The tray folded, 180 by 120 by 40 mm, and its flat pattern, 255.8 by 215.6 mm with 6 bend lines."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>Lire les contrôles</h3>
+        <p>Avant l'export, le panneau liste les problèmes pour lesquels un atelier vous renverrait le dossier :</p>
+        <ul>
+          <li>bord tombé plus court que le minimum pour la matrice en V ;</li>
+          <li>rayon intérieur trop petit pour l'épaisseur ;</li>
+          <li>dégagements absents ou trop petits, angles qui se touchent en un seul point ;</li>
+          <li>chevauchements dans le développé ;</li>
+          <li>collision entre bords tombés pliés (parties planes uniquement) ;</li>
+          <li>trous dans un pli ou trop près, qui se chevauchent, proches d'un bord ou d'un autre trou, ou trop petits ;</li>
+          <li>si le flan tient dans une tôle de 3×6 ft, 4×8 ft ou 1×2 m.</li>
+        </ul>
+      </div>
+      <figure>
+        <a href="../../img/smu-checks.jpg"><img src="../../img/smu-checks.jpg" srcset="../../img/smu-checks-800.jpg 800w, ../../img/smu-checks.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Check results: the tray as built passes with no errors or warnings; edited copies show warnings for a 4 mm flange below the 5.04 mm minimum, flanges meeting at a point, and an inner radius of 0.4 mm on 1.2 mm sheet."></a>
+        <figcaption>Résultat réel des contrôles sur le bac et sur trois copies volontairement défectueuses.</figcaption>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>Export</h3>
+        <p><strong>Export DXF + Bend Table</strong> écrit les fichiers côte à côte : <code>part.dxf</code> et <code>part.svg</code> pour la découpe, <code>part_bends.csv</code> pour le pliage, et <code>part.smu.json</code> avec tous les paramètres et la masse. Si un trou est refusé, rien n'est écrit tant qu'il n'est pas corrigé ; les trous qui se chevauchent sont signalés comme une erreur mais ne bloquent pas l'export. Les formats sont décrits <a href="#output">plus bas</a>.</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-export.jpg"><img src="../../img/smu-export.jpg" srcset="../../img/smu-export-800.jpg 800w, ../../img/smu-export.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="The exported DXF drawn with CUT outline, BEND_UP and BEND_DOWN lines, next to the first eight columns of the bend table CSV for 11 bends."></a>
+      </figure>
+    </li>
+  </ol>
+</section>
+
+<section id="examples">
+  <h2>Exemples détaillés</h2>
+  <p>Les deux pièces ci-dessous ont été construites avec les opérateurs de l'add-on et exportées par lui. Les valeurs sont recopiées des fichiers exportés, et vous pouvez refaire le calcul à la main.</p>
+
+  <h3>1. Bac de boîtier, acier doux de 1.2 mm</h3>
+  <p>Base de 180 × 120 mm, quatre bords tombés de 40 mm pliés vers le haut à 90°, et un retour de 12 mm sur chaque grand côté. Épaisseur T = 1.2 mm, rayon intérieur R = 1.2 mm. L'acier doux avec R/T = 1 prend K = 0.43 dans la table empirique de l'add-on. Les cotes sont des cotes extérieures.</p>
+  <div class="formula">BA = θ · (R + K·T) = 1.5708 × (1.2 + 0.43 × 1.2) = 2.6955 mm<br> OSSB = tan(θ/2) · (R + T) = 1 × 2.4 = 2.4000 mm<br> BD = 2 · OSSB − BA = 4.8000 − 2.6955 = 2.1045 mm</div>
+  <p>En cotes extérieures, la longueur développée dans chaque direction est la somme des longueurs extérieures moins une déduction de pli par pli :</p>
+  <div class="formula">dans le sens des petits bords tombés : 40 + 180 + 40 − 2 × 2.1045 = 255.79 mm<br> dans le sens des grands bords tombés et des retours : 12 + 40 + 120 + 40 + 12 − 4 × 2.1045 = 215.58 mm</div>
+  <p>Le DXF exporté mesure <strong>255.8 × 215.6 mm</strong>, et chaque ligne du tableau de pliage indique BA 2.6955, OSSB 2.4000 et BD 2.1045. Le flan tient dans les trois formats de tôle standard que l'add-on vérifie.</p>
+  <figure>
+    <a href="../../img/smu-flat.jpg"><img src="../../img/smu-flat.jpg" srcset="../../img/smu-flat-800.jpg 800w, ../../img/smu-flat.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1120px" width="1600" height="900" loading="lazy" alt="The tray flat pattern as exported, dimensioned 255.8 by 215.6 mm, with six bend lines labelled UP 90 degrees R1.2 and a table of material, thickness, K-factor 0.43 and BA 2.6955 mm."></a>
+  </figure>
+  <p class="small"><a href="../../samples/enclosure_tray.dxf" download>enclosure_tray.dxf</a> · <a href="../../samples/enclosure_tray_bends.csv" download>enclosure_tray_bends.csv</a></p>
+
+  <h3>2. Châssis avec un pli en Z et un profil en U, acier doux de 1.5 mm</h3>
+  <p>Une base à six côtés aux angles avant coupés (bord avant 180 mm, bord arrière 240 mm, côtés 130 mm, deux bords en biais de 42.4 mm), un pli en Z le long de l'avant, un profil en U le long de l'arrière et des retours sur les deux côtés. <strong>11 plis</strong>, 10 vers le haut et 1 vers le bas, tous à 90° avec R = 1.5 mm et K = 0.43.</p>
+  <div class="formula">BA = 1.5708 × (1.5 + 0.43 × 1.5) = 3.3694 mm · BD = 2 × 3.0 − 3.3694 = 2.6306 mm<br> d'un côté à l'autre : 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
+  <p>Le développé exporté mesure <strong>343.5 × 269.8 mm</strong> ; plié, la pièce mesure <strong>240 × 170.5 × 60 mm</strong>. Le DXF contient 45 entités : un contour fermé, 11 lignes de pliage, 22 repères de pli et 11 annotations de pli.</p>
+  <p class="small"><a href="../../samples/chassis.dxf" download>chassis.dxf</a> · <a href="../../samples/chassis_bends.csv" download>chassis_bends.csv</a></p>
+
+  <div class="note">
+    <p>Les formules de pliage sont vérifiées dans les tests unitaires de l'add-on, par rapport à l'exemple publié par SendCutSend pour une pièce en aluminium 5052 avec une base de 6 in et deux bords tombés de 2 in (BA 0.1326 in, BD 0.1274 in, longueur développée 9.7452 in), et par rapport à des calculs manuels comme ceux ci-dessus. Cela garantit l'exactitude du calcul ; cela ne garantit pas que K soit juste pour votre atelier. Voir <a href="#faq-k">Quel facteur K utiliser ?</a></p>
+  </div>
+</section>
+
+<section id="output">
+  <h2>Fichiers produits</h2>
+
+  <h3>Développé DXF</h3>
+  <p>DXF R12 (AC1009), dessiné en millimètres, vu depuis la face supérieure de la pièce (les plis UP viennent vers vous). Les fichiers R12 ne contiennent pas de réglage d'unité : si votre logiciel demande l'unité à l'import, choisissez les millimètres. Cinq calques, pour que le prestataire de découpe puisse garder ou supprimer ce dont il a besoin :</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Calque</th><th>Type de ligne</th><th>Couleur ACI</th><th>Contenu</th></tr></thead>
+      <tbody>
+        <tr><td><code>CUT</code></td><td>Continu</td><td class="num">7</td><td>Contour fermé du flan, dégagements compris ; trous sous forme de cercles et trous oblongs sous forme de polylignes fermées</td></tr>
+        <tr><td><code>BEND_UP</code></td><td>Tireté</td><td class="num">1</td><td>Axes des plis orientés vers l'observateur</td></tr>
+        <tr><td><code>BEND_DOWN</code></td><td>Trait-point</td><td class="num">5</td><td>Axes des plis orientés à l'opposé de l'observateur</td></tr>
+        <tr><td><code>ETCH</code></td><td>Continu</td><td class="num">3</td><td>Repères de 3 mm aux deux extrémités de chaque ligne de pliage</td></tr>
+        <tr><td><code>TEXT</code></td><td>Continu</td><td class="num">2</td><td>Une annotation par pli, de 3 mm de haut</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Une annotation de pli du fichier du châssis indique <code>B1 UP 90.0deg R1.5 BA3.369</code>. Beaucoup d'ateliers ne veulent que le calque <code>CUT</code> pour établir un devis ; demandez-leur, et si c'est le cas, désactivez les autres calques avant l'envoi.</p>
+
+  <h3>Développé SVG</h3>
+  <p>Les mêmes lignes que le DXF, écrites dans <code>part.svg</code>. La largeur et la hauteur sont données en mm avec une viewBox correspondante : 1 unité = 1 mm et le fichier s'ouvre à l'échelle 1:1. Chaque calque DXF devient son propre calque (un groupe de calque Inkscape), avec des traits de 0.1 mm :</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Calque</th><th>Trait</th><th>Contenu</th></tr></thead>
+      <tbody>
+        <tr><td><code>CUT</code></td><td>Noir, continu</td><td>Contour, trous et trous oblongs</td></tr>
+        <tr><td><code>BEND_UP</code></td><td>Rouge, tireté</td><td>Axes des plis vers le haut</td></tr>
+        <tr><td><code>BEND_DOWN</code></td><td>Bleu, trait-point</td><td>Axes des plis vers le bas</td></tr>
+        <tr><td><code>ETCH</code></td><td>Vert</td><td>Repères des lignes de pliage</td></tr>
+        <tr><td><code>TEXT</code></td><td>Marron</td><td>Annotations de pli</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Les prestataires de découpe laser ont leurs propres règles de couleurs pour les lignes de coupe et de gravure ; vérifiez-les avant l'envoi. <a href="../../samples/vent_box.svg" download>vent_box.svg</a> est un export réel.</p>
+
+  <h3>Tableau de pliage CSV</h3>
+  <p>UTF-8 avec indicateur d'ordre des octets (BOM, pour qu'Excel l'ouvre correctement), une ligne d'en-tête, une ligne par pli, longueurs en mm. Les noms de colonnes peuvent être écrits en anglais ou en japonais.</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Colonne</th><th>Signification</th></tr></thead>
+      <tbody>
+        <tr><td><code>bend_no</code></td><td>Numéro du pli</td></tr>
+        <tr><td><code>flange_id</code>, <code>edge</code>, <code>chain_index</code></td><td>Quel bord tombé, sur quelle arête de la base, et à quel rang dans une chaîne (0 = sur la base)</td></tr>
+        <tr><td><code>direction</code></td><td>UP ou DOWN, vu depuis la face supérieure</td></tr>
+        <tr><td><code>bend_angle_deg</code>, <code>opening_angle_deg</code></td><td>Angle de pliage depuis le plat (90 = angle droit) et 180 moins cette valeur</td></tr>
+        <tr><td><code>inner_R_mm</code>, <code>T_mm</code>, <code>K</code>, <code>K_source</code></td><td>Rayon intérieur, épaisseur, facteur K et origine de K (table, fixe, DIN 6935)</td></tr>
+        <tr><td><code>flange_length_mm</code>, <code>dim_mode</code></td><td>Longueur du bord tombé telle que saisie, et type de cote : OUTSIDE, INSIDE ou TANGENT</td></tr>
+        <tr><td><code>flat_straight_mm</code></td><td>Partie plane du bord tombé dans le développé</td></tr>
+        <tr><td><code>dist_from_flange_edge_mm</code></td><td>Distance, dans le développé, entre le bord libre du bord tombé et l'axe du pli</td></tr>
+        <tr><td><code>dist_from_base_tangent_mm</code></td><td>Distance, dans le développé, entre la ligne de tangence du pli côté base et l'axe du pli</td></tr>
+        <tr><td><code>bend_line_length_mm</code></td><td>Longueur de la ligne de pliage</td></tr>
+        <tr><td><code>BA_mm</code>, <code>OSSB_mm</code>, <code>BD_mm</code></td><td>Longueur développée du pli, retrait extérieur et déduction de pli</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="file-label"><a href="../../samples/chassis_bends.csv" download>chassis_bends.csv</a> — trois premières lignes</p>
+<pre><code>bend_no,flange_id,edge,chain_index,direction,bend_angle_deg,opening_angle_deg,inner_R_mm,T_mm,K,K_source,flange_length_mm,dim_mode,flat_straight_mm,dist_from_flange_edge_mm,dist_from_base_tangent_mm,bend_line_length_mm,BA_mm,OSSB_mm,BD_mm
+1,F1,0,0,UP,90.00,90.00,1.500,1.500,0.4300,table,25.000,OUTSIDE,19.000,33.054,1.685,171.515,3.3694,3.0000,2.6306
+2,F2,0,1,DOWN,90.00,90.00,1.500,1.500,0.4300,table,12.000,OUTSIDE,9.000,10.685,24.054,171.515,3.3694,3.0000,2.6306
+3,F3,1,0,UP,90.00,90.00,1.500,1.500,0.4300,table,25.000,OUTSIDE,22.000,23.685,1.685,33.941,3.3694,3.0000,2.6306</code></pre>
+
+  <h3>JSON des paramètres</h3>
+  <p><code>part.smu.json</code> contient le contour de la base, chaque bord tombé et chaque trou, le matériau, le mode de K et le mode de cotation, pour qu'une pièce puisse être vérifiée ou reconstruite plus tard. Depuis la 1.1, il contient aussi un bloc <code>result</code> avec les dimensions du développé, les surfaces, le volume et la masse (<code>mass_kg</code>) ; ce bloc est destiné à votre lecture et il est ignoré lorsque le fichier est relu. Extrait de <code>vent_box.smu.json</code> :</p>
+<pre><code>{
+ "thickness": 1.5,
+ "radius": 1.5,
+ "flanges": [
+  { "id": "F1", "length": 40.0, "angle": 90.0, "direction": "UP", "edge": 0,
+    "parent": null, "offset_start": 3.0, "offset_end": 3.0, "relief": "RECT", ... },
+  ...
+ ],
+ "material": "AL5052",
+ "k_mode": "TABLE",
+ "dim_mode": "OUTSIDE",
+ "holes": [
+  { "id": "H1", "face": "BASE", "x": 60.0, "y": 65.0, "diameter": 5.0,
+    "kind": "SLOT", "length": 50.0, "angle": 90.0 },
+  ...
+  { "id": "H18", "face": "F5", "x": 174.0, "y": 11.0, "diameter": 4.5,
+    "kind": "ROUND", "length": 15.0, "angle": 0.0 }
+ ],
+ "density": 0.0,
+ "schema": "jinzo.sheet_metal_unfold/1",
+ "result": {
+  "material": "AL5052",
+  "density_g_cm3": 2.68,
+  "density_source": "material",
+  "thickness_mm": 1.5,
+  "flat_bbox_mm": [274.597, 219.896],
+  "flat_area_gross_mm2": 51558.938,
+  "holes_area_mm2": 2368.501,
+  "flat_area_net_mm2": 49190.437,
+  "volume_mm3": 73785.655,
+  "mass_kg": 0.1977,
+  "holes_cut": 18,
+  "holes_rejected": 0
+ }
+}</code></pre>
+</section>
+
+<section id="faq" class="faq">
+  <h2>FAQ</h2>
+
+  <details id="faq-fit" open>
+    <summary>Pour quelles pièces de tôlerie convient-il, et pour lesquelles non ?</summary>
+    <div class="answer">
+      <p>Adapté : des plaques à bords droits et des bords tombés droits, découpées au laser et pliées à la presse plieuse. Cela couvre les boîtiers, les bacs et les boîtes avec des parois sur les quatre côtés, les capots, les équerres et les panneaux de châssis, y compris les retours, les plis en Z et les profils oméga, les plaques de base aux angles coupés ou avec un nombre quelconque de bords droits, ainsi que les trous ronds et les trous oblongs sur les zones planes.</p>
+      <p>Peu adapté, dans cette version : fraisurages, taraudages, trous à collerette et persiennes, trous à cheval sur un pli, ourlets, plis à largeur variable, cônes et pièces de transition, plis vrillés ou par lissage, bords tombés ajoutés latéralement sur d'autres bords tombés, et maillages modélisés autrement. Il ne planifie pas l'ordre de pliage et ne compense pas le retour élastique.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Comment déplier une tôle dans Blender ?</summary>
+    <div class="answer">
+      <p>Blender n'a pas d'outils de tôlerie propres : le développé doit donc venir d'un outil qui connaît l'épaisseur, le rayon de pliage et le facteur K. Avec cet add-on, vous construisez la pièce à partir d'une plaque de base et de bords tombés, puis vous cliquez sur Show Flat Pattern ; l'add-on calcule la longueur développée de chaque pli et met le flan à plat.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Blender peut-il exporter un développé en DXF ?</summary>
+    <div class="answer">
+      <p>Pas à lui seul. Exporter un maillage plié en DXF donne ses arêtes, pas un flan développé. Sheet Metal Unfold écrit un fichier DXF R12 en millimètres avec le contour de découpe sur un calque <code>CUT</code> et les lignes de pliage, les repères de pli et les annotations de pli sur des calques séparés, ce qui correspond à la forme demandée par la plupart des prestataires de découpe laser et de poinçonnage. Il peut aussi écrire les mêmes lignes dans un SVG 1:1 en millimètres.</p>
+    </div>
+  </details>
+
+  <details id="faq-holes" open>
+    <summary>Puis-je ajouter des trous et des trous oblongs ?</summary>
+    <div class="answer">
+      <p>Oui, depuis la version 1.1. Les trous ronds et les trous oblongs se placent sur la plaque de base ou sur la partie plane de n'importe quel bord tombé, avec une position, un diamètre et, pour un trou oblong, une longueur et un angle. Ils sont découpés dans la pièce 3D, le développé, le DXF et le SVG. Un trou qui empiète sur un pli ou sort de sa zone plane, ou dont les réglages sont impossibles (par exemple un trou oblong pas plus long que sa largeur), est refusé, et l'export attend que vous le corrigiez. Les trous qui se chevauchent sont signalés comme une erreur mais ne bloquent pas l'export. Les trous trop proches d'un pli (2.5 × épaisseur + rayon intérieur), d'un bord ou d'un autre trou (2 × épaisseur), ou plus petits que l'épaisseur, déclenchent un avertissement. Ces distances sont des règles empiriques ; les règles de votre atelier priment. Les fraisurages, taraudages, trous à collerette et persiennes ne sont pas pris en charge.</p>
+    </div>
+  </details>
+
+  <details id="faq-weight" open>
+    <summary>Comment calcule-t-il la masse ?</summary>
+    <div class="answer">
+      <p>Masse = (surface du contour développé − trous découpés) × épaisseur × masse volumique. Les préréglages utilisent des masses volumiques nominales : acier doux 7.85, inox SUS304 7.93, aluminium 5052 2.68, cuivre C1100 8.89, laiton C2600 8.53 et acrylique 1.19 g/cm³. Vous pouvez saisir votre propre masse volumique pour chaque pièce, et Custom en exige une. La masse est affichée sous Checks et écrite dans le JSON des paramètres sous <code>mass_kg</code>. Comme le flan est mesuré sur la fibre neutre, le volume des plis est légèrement sous-estimé ; dans les tests de l'add-on, l'écart avec le volume du maillage Blender était de 0.1 à 0.3 %.</p>
+    </div>
+  </details>
+
+  <details id="faq-svg" open>
+    <summary>Peut-il exporter un SVG pour une découpeuse laser ?</summary>
+    <div class="answer">
+      <p>Oui, depuis la version 1.1. Le SVG contient les mêmes lignes que le DXF à l'échelle 1:1 en millimètres, un calque par calque DXF : lignes de coupe en noir continu, plis vers le haut en rouge tireté, plis vers le bas en bleu trait-point, gravure en vert et annotations en marron, avec des traits de 0.1 mm. Il s'ouvre dans Inkscape, Illustrator ou le logiciel d'une découpeuse laser. Les prestataires de découpe laser ont leurs propres règles de couleurs : vérifiez-les avant l'envoi.</p>
+    </div>
+  </details>
+
+  <details id="faq-kfactor" open>
+    <summary>Qu'est-ce que le facteur K ?</summary>
+    <div class="answer">
+      <p>Quand une tôle est pliée, l'intérieur est comprimé et l'extérieur est étiré. Entre les deux se trouve une couche qui conserve sa longueur : la fibre neutre. Le facteur K est la position de cette couche exprimée en fraction de l'épaisseur, mesurée depuis l'intérieur : K = t / T. Les valeurs courantes se situent entre environ 0.3 et 0.5. L'add-on s'en sert pour calculer la quantité de matière à plat que consomme chaque pli.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Quelle est la différence entre la longueur développée d'un pli (bend allowance) et la déduction de pli ?</summary>
+    <div class="answer">
+      <p>La longueur développée du pli (BA, bend allowance) est la longueur de la fibre neutre dans le pli : BA = θ · (R + K·T), avec θ en radians. La déduction de pli (BD) est ce que l'on retranche à la somme des longueurs extérieures des bords tombés pour obtenir la longueur développée : BD = 2 · OSSB − BA, où le retrait extérieur OSSB = tan(θ/2) · (R + T). Pour un pli à 90° dans de l'acier de 1.5 mm avec R = 1.5 mm et K = 0.43, BA = 3.3694 mm et BD = 2.6306 mm. Le tableau de pliage CSV indique BA, OSSB et BD pour chaque pli.</p>
+    </div>
+  </details>
+
+  <details id="faq-k" open>
+    <summary>Quel facteur K utiliser ?</summary>
+    <div class="answer">
+      <p>Celui que votre atelier a mesuré. La valeur par défaut provient d'une table générique de pliage en l'air : 0.33 / 0.38 / 0.40 pour aluminium / acier / inox quand R/T est inférieur à 1, 0.40 / 0.43 / 0.45 pour R/T de 1 à 3, et 0.50 au-delà. Les valeurs réelles dépendent de la machine, de l'outillage et du lot de matière. Demandez à l'atelier son facteur K ou sa déduction de pli, ou pliez une éprouvette, et saisissez-le comme K fixe ou comme correction de BA. Un mode basé sur la DIN 6935 est inclus, mais il n'a pas été vérifié par rapport au texte payant de la norme.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Peut-il déplier un maillage que j'ai déjà modélisé, ou un STL ?</summary>
+    <div class="answer">
+      <p>Non. Il déplie les pièces construites avec ses propres outils de plaque de base et de bord tombé. Détecter de façon fiable l'épaisseur, les faces de pli et les paires intérieur/extérieur sur un maillage quelconque est un problème à part, et une mauvaise estimation donnerait un flan faux sans avertissement. Vous pouvez en revanche partir d'une face plane d'un maillage existant (Plate from Selected Face) et y ajouter des bords tombés.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Quels plis sont pris en charge ?</summary>
+    <div class="answer">
+      <p>Les plis droits le long des arêtes de la base, à n'importe quel angle, vers le haut ou vers le bas, avec en option un rayon, des décalages et des dégagements d'angle propres à chaque bord tombé ; les bords tombés enchaînés sur d'autres bords tombés (retours, plis en Z, profils oméga) de même largeur que le parent ; les plaques de base avec un nombre quelconque de bords droits. Non pris en charge : ourlets (180°), plis à largeur variable, cônes, plis vrillés ou par lissage, et bords tombés ajoutés latéralement sur d'autres bords tombés.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Tient-il compte du retour élastique ou planifie-t-il l'ordre de pliage ?</summary>
+    <div class="answer">
+      <p>Non. La compensation du retour élastique est un réglage machine, et l'ordre de pliage dépend de la presse plieuse et de son outillage ; les deux restent du ressort de l'atelier. Le contrôle de collision 3D ne porte que sur les parties planes des bords tombés, pas sur les arcs de pli.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Cotes extérieures, intérieures ou tangentes : lesquelles utilise-t-il ?</summary>
+    <div class="answer">
+      <p>Les cotes extérieures par défaut : les arêtes de la base et les longueurs des bords tombés sont mesurées à la peau extérieure, comme sur la plupart des plans. Vous pouvez passer la pièce en cotes intérieures ou en longueurs des parties droites seules (tangent). Le tableau de pliage indique le mode utilisé.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Avec quelles versions de Blender fonctionne-t-il ?</summary>
+    <div class="answer">
+      <p>La version 1.2.0 a été testée sur Blender 5.2.6 sous Windows 11. Le manifeste d'extension autorise Blender 4.2 et versions ultérieures, mais les autres versions, macOS et Linux n'ont pas encore été testés.</p>
+    </div>
+  </details>
+
+  <details id="faq-ai" open>
+    <summary>Puis-je l'utiliser avec un assistant IA comme Claude ?</summary>
+    <div class="answer">
+      <p>Oui, si l'assistant peut exécuter du Python dans Blender via un serveur MCP comme blender-mcp (gratuit). L'add-on dispose d'une API Python avec un guide intégré (<code>smu.help()</code>) et renvoie du JSON. En mode sécurisé de blender-mcp, utilisez <code>bpy.ops.smu.api_help()</code> et <code>bpy.ops.smu.api_call</code>.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Mon prestataire de découpe laser acceptera-t-il le DXF ?</summary>
+    <div class="answer">
+      <p>Le fichier est un DXF R12 simple en millimètres avec un contour fermé, la forme la plus largement acceptée ; un SVG à l'échelle 1:1 en millimètres est écrit à côté. Les fichiers R12 ne contiennent pas de réglage d'unité : si votre logiciel demande l'unité à l'import, choisissez les millimètres. Il n'a pas encore été chargé dans le système de devis d'un prestataire en particulier : vérifiez donc la première commande avec lui. S'il ne veut que le contour, masquez ou supprimez tous les calques sauf <code>CUT</code>.</p>
+    </div>
+  </details>
+</section>
+
+<section id="limits">
+  <h2>Limites</h2>
+  <ul>
+    <li>Le facteur K par défaut provient d'une table générique de règles empiriques. Les longueurs développées réelles dépendent de la machine, de l'outillage et de la matière de votre atelier. Faites un pli d'essai avec votre atelier, puis saisissez le K étalonné ou une correction de BA avant de commander des pièces.</li>
+    <li>Les distances des trous et les valeurs de masse reposent sur des règles empiriques et des masses volumiques nominales. Les règles de votre atelier priment.</li>
+    <li>Il déplie les pièces construites avec l'add-on. Il n'analyse pas les maillages quelconques.</li>
+    <li>Les trous se placent uniquement sur les zones planes. Pas de fraisurages, taraudages, trous à collerette ni persiennes.</li>
+    <li>Non pris en charge : ourlets (180°), plis à largeur variable, cônes, plis vrillés et bords tombés ajoutés latéralement sur d'autres bords tombés. Pas de compensation du retour élastique ni de planification de l'ordre de pliage.</li>
+    <li>Les contrôles de collision 3D ne portent que sur les parties planes, pas sur les arcs de pli.</li>
+    <li>Acrylique : aucune valeur publiée fiable n'a été trouvée pour le pliage à la résistance chauffante, donc K = 0.5 est une hypothèse. Étalonnez avec une éprouvette.</li>
+    <li>Testé sous Windows 11 avec Blender 5.2.6. Le manifeste d'extension autorise Blender 4.2+, mais les autres versions, macOS et Linux n'ont pas été testés.</li>
+    <li>Le DXF n'a pas encore été passé dans le système de devis d'un prestataire de découpe en particulier.</li>
+  </ul>
+</section>
+
+<section id="install">
+  <h2>Installation</h2>
+  <ol>
+    <li>Téléchargez le zip (<code>sheet_metal_unfold-1.2.0.zip</code>) depuis votre reçu Gumroad. Ne le décompressez pas.</li>
+    <li>Dans Blender, ouvrez <strong>Edit → Preferences → Get Extensions</strong>, ouvrez le menu en haut à droite, choisissez <strong>Install from Disk…</strong> et sélectionnez le zip.</li>
+    <li>Dans la 3D Viewport, appuyez sur <kbd>N</kbd> et ouvrez l'onglet <strong>Sheet Metal</strong>.</li>
+  </ol>
+  <p>L'interface est en anglais et en japonais et suit le réglage de langue de Blender. L'add-on ne demande l'accès aux fichiers que pour écrire les fichiers DXF, SVG, CSV et JSON que vous exportez. Les pièces créées avec la version précédente s'ouvrent sans modification.</p>
+</section>
+
+<section id="changelog">
+  <h2>Version et historique des versions</h2>
+  <dl class="changelog">
+    <dt>1.2.0 — 1er janvier 2027</dt>
+    <dd>Une API Python pour les scripts et les assistants IA (<code>import bl_ext.user_default.sheet_metal_unfold.api as smu</code>) : longueurs en mm, résultats en JSON, validation par JSON Schema, codes d'erreur, un guide intégré (<code>smu.help()</code>, aussi en japonais) et <code>smu.describe()</code> pour chaque schéma. Des opérateurs pour les contextes où seul <code>bpy</code> peut être importé, comme le mode sécurisé de blender-mcp : <code>bpy.ops.smu.api_call</code> et <code>bpy.ops.smu.api_help</code>. L'add-on n'ouvre toujours aucune connexion réseau. Le panneau, les calculs et les fichiers exportés sont identiques à ceux de la 1.1.0.</dd>
+    <dt>1.1.0 — 31 décembre 2026</dt>
+    <dd>Trous et trous oblongs sur la plaque de base et sur la partie plane de n'importe quel bord tombé, découpés dans la pièce 3D, le développé, le DXF et le SVG. Les trous qui empiètent sur un pli ou sortent de leur zone plane, ou dont les réglages sont impossibles, sont refusés et l'export attend leur correction ; les trous qui se chevauchent sont signalés comme une erreur ; nouveaux avertissements pour les trous proches d'un pli, d'un bord ou d'un autre trou, et pour les trous plus petits que l'épaisseur. Masse selon le matériau : cuivre C1100 et laiton C2600 ajoutés aux matériaux, masse volumique personnalisable en option, dimensions du développé et kg affichés sous Checks, et un bloc <code>result</code> dans le JSON. Export SVG à l'échelle 1:1 en millimètres avec les calques du DXF. Inchangés : calques DXF existants, colonnes CSV et pièces sans trous ; une pièce enregistrée avec la 0.1.2 réexporte un DXF et un CSV identiques à l'octet près.</dd>
+    <dt>0.1.2 — 17 décembre 2026</dt>
+    <dd>Quand l'objet actif n'est pas une pièce de tôlerie, le panneau explique comment commencer et affiche le bouton correspondant. Quand un aperçu de développé est sélectionné, le panneau indique la pièce pliée correspondante et propose Select Folded Part. Zip construit avec la commande de construction d'extension de Blender.</dd>
+    <dt>0.1.1 — 17 décembre 2026</dt>
+    <dd>Correction d'une erreur d'import dans l'interface découverte lors du premier test sur Blender 5.2.6. Le plan de test complet (en arrière-plan et avec l'interface) a ensuite été validé.</dd>
+    <dt>0.1.0 — 17 décembre 2026</dt>
+    <dd>Première version : pièces construites par bords tombés, longueur développée des plis selon le facteur K, DXF R12 et tableau de pliage CSV, contrôles.</dd>
+  </dl>
+  <p class="updated">Dernière mise à jour : 1er janvier 2027</p>
+</section>
+
+<section id="buy">
+  <h2>Acheter</h2>
+  <p>Sheet Metal Unfold est vendu sur Gumroad en achat unique ; le prix actuel, et toute promotion éventuelle, y sont indiqués. Vous recevez le zip installable. Les signalements de bogues sont bienvenus en réponse à l'e-mail de reçu.</p>
+  <div class="actions"><a class="btn" href="https://jinzo31.gumroad.com/l/lwyvvl?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=smu">Voir sur Gumroad</a></div>
+  <p class="small muted">Licence : GPL-3.0-or-later, comme l'exigent les add-ons Blender qui utilisent son API Python.</p>
+</section>
+
+<section id="sources">
+  <h2>Sources</h2>
+  <p>Sur le facteur K, l'article de Wikipedia consacré au pliage résume la définition habituelle :</p>
+  <blockquote>
+    <p>“K-factor is a ratio of the location of the neutral line to the material thickness as defined by t/T.” It “is typically between 0.3 and 0.5.”</p>
+    <cite>— Wikipedia, “Bending (metalworking)” <a href="#src-wiki">[1]</a></cite>
+  </blockquote>
+  <blockquote>
+    <p>“The term K-factor is used to show how much the neutral axis moves off center in a bend.”</p>
+    <cite>— SendCutSend, guide de calcul de la longueur développée et de la déduction de pli <a href="#src-scs">[2]</a></cite>
+  </blockquote>
+  <ol class="sources">
+    <li id="src-wiki">Wikipedia, Bending (metalworking). <a href="https://en.wikipedia.org/wiki/Bending_(metalworking)">https://en.wikipedia.org/wiki/Bending_(metalworking)</a></li>
+    <li id="src-scs">SendCutSend, guide de calcul de la longueur développée et de la déduction de pli (exemple en 5052 : T 0.080 in, R 0.050 in, K 0.43, BA 0.1326 in, BD 0.1274 in, développé 9.7452 in). <a href="https://sendcutsend.com/blog/guide-to-calculating-bend-allowance-and-bend-deduction/">https://sendcutsend.com/blog/guide-to-calculating-bend-allowance-and-bend-deduction/</a></li>
+  </ol>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="../">Tous les add-ons</a> · <a href="../tube-bend-exporter/">Tube Bend Exporter</a> · <a href="../../privacy/">Confidentialité</a> · <a href="../../terms/">Conditions</a></p>
+    <p>Pour la <a href="../../privacy/" hreflang="en">politique de confidentialité</a> et les <a href="../../terms/" hreflang="en">conditions d’utilisation</a>, seule la version anglaise fait foi.</p>
+    <p>Toutes les pièces, valeurs, DXF, SVG et CSV de cette page sont produits par l'add-on lui-même. Les images 3D sont des rendus de ces pièces ; les lignes tiretées tracées sur l'acier marquent les axes de pliage.</p>
+    <p>Blender est une marque déposée de la Blender Foundation. Jinzo Works n'est ni affilié à la Blender Foundation ni approuvé par elle. Claude est une marque d'Anthropic. blender-mcp est un projet open source indépendant. Jinzo Works n'est affilié à aucun des deux ni approuvé par eux.</p>
+  </div>
+</footer>
+
+</body>
+</html>

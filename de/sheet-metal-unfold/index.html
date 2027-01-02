@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheet Metal Unfold — Blender-Add-on für Abwicklungen als DXF und SVG und Biegetabellen | Jinzo Works</title>
+<meta name="description" content="Sheet Metal Unfold ist ein Blender-Add-on, das Blechteile aus Grundplatte und Flanschen mit Bohrungen und Langlöchern aufbaut und eine Abwicklung als DXF oder SVG mit Biegezugabe nach K-Faktor exportiert, dazu eine Biegetabelle (CSV) für die Abkantpresse.">
+<link rel="canonical" href="https://jinzoworks.github.io/de/sheet-metal-unfold/">
+<link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/sheet-metal-unfold/">
+<link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/sheet-metal-unfold/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/sheet-metal-unfold/">
+<link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/sheet-metal-unfold/">
+<link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/sheet-metal-unfold/">
+<link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/sheet-metal-unfold/">
+<link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/sheet-metal-unfold/">
+<link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/sheet-metal-unfold/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sheet Metal Unfold — Blender-Add-on für Abwicklungen als DXF und SVG und Biegetabellen">
+<meta property="og:description" content="Bauen Sie in Blender Blechteile aus Grundplatte und Flanschen mit Bohrungen und Langlöchern und exportieren Sie eine Abwicklung als DXF oder SVG mit Biegezugabe nach K-Faktor, eine Biegetabelle als CSV und das Gewicht.">
+<meta property="og:url" content="https://jinzoworks.github.io/de/sheet-metal-unfold/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/smu-complex.jpg">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Sheet Metal Unfold",
+  "description": "Sheet Metal Unfold ist ein Blender-Add-on, das Blechteile aus Grundplatte und Flanschen mit Bohrungen und Langlöchern aufbaut und eine Abwicklung als DXF oder SVG mit Biegezugabe nach K-Faktor exportiert, dazu eine Biegetabelle (CSV) für die Abkantpresse.",
+  "applicationCategory": "DesignApplication",
+  "applicationSubCategory": "Blender add-on",
+  "operatingSystem": "Windows 11 (getestet). Läuft innerhalb von Blender; macOS und Linux nicht getestet.",
+  "softwareRequirements": "Blender 4.2 oder neuer (getestet mit Blender 5.2.6)",
+  "softwareVersion": "1.2.0",
+  "datePublished": "2026-12-31",
+  "dateModified": "2027-01-01",
+  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "url": "https://jinzoworks.github.io/de/sheet-metal-unfold/",
+  "image": "https://jinzoworks.github.io/img/smu-complex.jpg",
+  "screenshot": "https://jinzoworks.github.io/img/smu-ui.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "featureList": [
+    "Kästen und Wannen mit vier Wänden: Flansche an jeder Kante der Grundplatte, mit Rückkantungen, Z-Kantungen und Hutprofilen",
+    "Eckfreistiche: rechteckig, langlochförmig oder keiner",
+    "Runde Bohrungen und Langlöcher in der Grundplatte und in jedem Flansch, geprüft gegen die Biegungen",
+    "Gewicht in kg nach Werkstoff (sechs Vorgaben oder eigene Dichte), Bohrungen abgezogen",
+    "Prüft, ob der Zuschnitt auf eine Blechtafel 3×6 ft, 4×8 ft oder 1×2 m passt",
+    "Prüft Überlappungen in der Abwicklung und Kollisionen zwischen gekanteten Flanschen (gerade Abschnitte)",
+    "Abwicklung als DXF R12 mit den Layern CUT, BEND_UP, BEND_DOWN, ETCH und TEXT",
+    "Abwicklung als SVG im Maßstab 1:1 in Millimetern mit denselben Layern",
+    "Biegetabelle als CSV mit BA, OSSB und BD je Biegung",
+    "Oberfläche auf Englisch und Japanisch",
+    "Python-API für Skripte und KI-Assistenten: mit Claude und blender-mcp nutzbar (JSON Schema je Funktion, Ergebnisse als JSON)"
+  ],
+  "video": {
+    "@id": "https://jinzoworks.github.io/de/sheet-metal-unfold/#video"
+  },
+  "inLanguage": "de"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": "https://jinzoworks.github.io/de/sheet-metal-unfold/#video",
+  "name": "Blech in Blender abwickeln → DXF-Abwicklung + Biegetabelle",
+  "description": "Demo von Sheet Metal Unfold: eine Wanne 180 × 120 mm mit vier Wänden und zwei Rückkantungen, ihre Abwicklung, der Export von DXF und Biegetabelle, die Prüfungen und ein Gehäuse mit 11 Biegungen aus einer Platte mit 6 Kanten. Echte Bildschirmaufnahmen des Add-ons in Blender.",
+  "thumbnailUrl": "https://jinzoworks.github.io/img/smu-video.jpg",
+  "uploadDate": "2026-12-31",
+  "duration": "PT2M24S",
+  "url": "https://www.youtube.com/watch?v=0j5yHful-C4",
+  "embedUrl": "https://www.youtube.com/embed/0j5yHful-C4",
+  "inLanguage": "en",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "de",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Für welche Blechteile eignet es sich und für welche nicht?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Gut geeignet: Platten mit geraden Kanten und geraden Flanschen, die ein Laser schneidet und eine Abkantpresse kantet. Dazu gehören Gehäuse, Wannen und Kästen mit Wänden an allen vier Seiten, Deckel, Halter und Gehäuseplatten, auch mit Rückkantungen, Z-Kantungen und Hutprofilen, Grundplatten mit abgeschrägten Ecken oder beliebig vielen geraden Kanten sowie runde Bohrungen und Langlöcher in den ebenen Flächen. Weniger geeignet in dieser Version: Senkungen, Gewinde, Durchzüge und Kiemen, Bohrungen über eine Biegung hinweg, Umschläge, Biegungen mit sich ändernder Breite, Kegel und Übergangsstücke, verwundene oder Loft-Biegungen, seitlich an andere Flansche angesetzte Flansche und Meshes, die auf anderem Weg modelliert wurden. Es plant keine Biegefolge und kompensiert keine Rückfederung."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie wickle ich Blech in Blender ab?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Blender hat keine eigenen Blechwerkzeuge, also muss die Abwicklung von etwas kommen, das Blechdicke, Biegeradius und K-Faktor kennt. Mit diesem Add-on bauen Sie das Teil aus einer Grundplatte und Flanschen auf und klicken dann auf Show Flat Pattern; das Add-on berechnet die Biegezugabe für jede Biegung und legt den Zuschnitt an."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann Blender eine Abwicklung als DXF exportieren?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nicht von sich aus. Wenn Sie ein gekantetes Mesh als DXF exportieren, erhalten Sie seine Kanten, keinen ebenen Zuschnitt. Sheet Metal Unfold schreibt eine DXF-R12-Datei in Millimetern mit der Schnittkontur auf dem Layer CUT und den Biegelinien, Biegemarken und Biegebeschriftungen auf eigenen Layern. Diese Form verlangen die meisten Laser- und Stanzdienstleister. Dieselben Linien kann es auch als SVG im Maßstab 1:1 in Millimetern schreiben."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann ich Bohrungen und Langlöcher hinzufügen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja, seit Version 1.1. Runde Bohrungen und Langlöcher kommen in die Grundplatte oder in den geraden Teil eines beliebigen Flansches, mit Position, Durchmesser und bei einem Langloch zusätzlich Länge und Winkel. Sie werden im 3D-Teil, in der Abwicklung, in der DXF und im SVG ausgeschnitten. Eine Bohrung, die in eine Biegung oder über ihre ebene Fläche hinaus reicht oder deren Einstellungen unmöglich sind (zum Beispiel ein Langloch, das nicht länger als breit ist), wird abgewiesen, und der Export wartet, bis Sie sie korrigieren. Überlappende Bohrungen werden als Fehler gemeldet, stoppen den Export aber nicht. Bohrungen zu nahe an einer Biegung (2.5 × Blechdicke + Innenradius), an einer Kante oder an einer anderen Bohrung (2 × Blechdicke) oder kleiner als die Blechdicke erhalten eine Warnung. Diese Abstände sind Faustwerte; die Regeln Ihres Betriebs haben Vorrang. Senkungen, Gewinde, Durchzüge und Kiemen werden nicht unterstützt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie berechnet es das Gewicht?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Gewicht = (Fläche der Außenkontur der Abwicklung − ausgeschnittene Bohrungen) × Blechdicke × Dichte. Die Vorgaben verwenden nominelle Dichten: Baustahl 7.85, Edelstahl SUS304 7.93, Aluminium 5052 2.68, Kupfer C1100 8.89, Messing C2600 8.53 und Acryl 1.19 g/cm³. Sie können je Teil eine eigene Dichte eingeben, und Custom benötigt eine. Das Gewicht wird unter Checks angezeigt und als mass_kg in das Parameter-JSON geschrieben. Da der Zuschnitt auf der neutralen Faser gemessen wird, fällt das Volumen in den Biegungen etwas zu klein aus; in den Tests des Add-ons lag die Abweichung gegenüber dem Mesh-Volumen in Blender bei 0.1 bis 0.3 %."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann es SVG für einen Laserschneider exportieren?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja, seit Version 1.1. Das SVG enthält dieselben Linien wie die DXF im Maßstab 1:1 in Millimetern, ein Layer je DXF-Layer: Schnittlinien schwarz durchgezogen, Biegungen nach oben rot gestrichelt, Biegungen nach unten blau strichpunktiert, Markierungen grün und Beschriftungen braun, mit 0.1 mm Linienstärke. Es lässt sich in Inkscape, Illustrator oder der Software eines Laserschneiders öffnen. Laserdienstleister haben eigene Farbvorgaben; prüfen Sie diese vor dem Versand."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was ist der K-Faktor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Beim Biegen wird die Innenseite des Blechs gestaucht und die Außenseite gestreckt. Dazwischen liegt eine Schicht, die ihre Länge behält: die neutrale Faser. Der K-Faktor gibt die Lage dieser Schicht als Anteil der Blechdicke an, gemessen von der Innenseite: K = t / T. Übliche Werte liegen etwa zwischen 0.3 und 0.5. Das Add-on berechnet damit, wie viel ebenes Material jede Biegung verbraucht."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was ist der Unterschied zwischen Biegezugabe und Biegeverkürzung?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Die Biegezugabe (BA) ist die Länge der neutralen Faser im Biegebereich: BA = θ · (R + K·T), mit θ im Bogenmaß. Die Biegeverkürzung (BD) ist der Wert, den Sie von der Summe der äußeren Flanschlängen abziehen, um die gestreckte Länge zu erhalten: BD = 2 · OSSB − BA, mit dem äußeren Rücksprung OSSB = tan(θ/2) · (R + T). Für eine 90°-Biegung in 1.5 mm Stahl mit R = 1.5 mm und K = 0.43 ergibt sich BA = 3.3694 mm und BD = 2.6306 mm. Die Biegetabelle (CSV) enthält BA, OSSB und BD für jede Biegung."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Welchen K-Faktor sollte ich verwenden?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Den, den Ihr Betrieb gemessen hat. Der Standardwert stammt aus einer allgemeinen Tabelle für das Freibiegen: 0.33 / 0.38 / 0.40 für Aluminium / Stahl / Edelstahl bei R/T unter 1, 0.40 / 0.43 / 0.45 bei R/T von 1 bis 3 und 0.50 darüber. Die tatsächlichen Werte hängen von Maschine, Werkzeug und Materialcharge ab. Fragen Sie den Betrieb nach seinem K oder seiner Biegeverkürzung oder biegen Sie einen Probestreifen, und geben Sie den Wert als festes K oder als BA-Korrektur ein. Ein Modus nach DIN 6935 ist enthalten, wurde aber nicht gegen den kostenpflichtigen Normtext geprüft."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann es ein Mesh abwickeln, das ich bereits modelliert habe, oder eine STL-Datei?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Es wickelt Teile ab, die mit seinen eigenen Werkzeugen für Grundplatte und Flansche aufgebaut wurden. Blechdicke, Biegeflächen und zusammengehörige Innen- und Außenflächen in einem beliebigen Mesh zuverlässig zu erkennen, ist ein eigenes Problem, und eine falsche Annahme würde ohne Warnung einen falschen Zuschnitt liefern. Sie können aber von einer ebenen Fläche eines vorhandenen Meshs ausgehen (Plate from Selected Face) und daran Flansche anfügen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Welche Biegungen werden unterstützt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Gerade Biegungen entlang der Kanten der Grundplatte mit beliebigem Winkel, nach oben oder unten, optional mit eigenem Radius, Versätzen und Eckfreistichen je Flansch; an Flansche angehängte Flansche (Rückkantungen, Z-Kantungen, Hutprofile) mit derselben Breite wie der übergeordnete Flansch; Grundplatten mit beliebig vielen geraden Kanten. Nicht unterstützt: Umschläge (180°), Biegungen mit sich ändernder Breite, Kegel, verwundene oder Loft-Biegungen und seitlich an andere Flansche angesetzte Flansche."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Berücksichtigt es die Rückfederung oder plant es die Biegefolge?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Die Kompensation der Rückfederung ist eine Maschineneinstellung, und die Planung der Biegefolge hängt von der Abkantpresse und ihren Werkzeugen ab; beides bleibt beim Betrieb. Die 3D-Kollisionsprüfung betrachtet nur die geraden Teile der Flansche, nicht die Biegebögen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Außenmaße, Innenmaße oder Tangentenmaße — womit rechnet es?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Standardmäßig mit Außenmaßen: Kanten der Grundplatte und Flanschlängen werden bis zur äußeren Konturlinie gemessen, wie auf den meisten Zeichnungen. Sie können das Teil auf Innenmaße oder nur gerade Schenkel (Tangente) umstellen. Die Biegetabelle hält fest, welcher Modus verwendet wurde."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mit welchen Blender-Versionen funktioniert es?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Version 1.2.0 wurde mit Blender 5.2.6 unter Windows 11 getestet. Laut Extension-Manifest ist Blender 4.2 oder neuer zulässig, andere Versionen, macOS und Linux wurden aber noch nicht getestet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann ich es mit einem KI-Assistenten wie Claude verwenden?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja, wenn der Assistent über einen MCP-Server wie das kostenlose blender-mcp Python in Blender ausführen kann. Das Add-on hat eine Python-API mit eingebauter Anleitung (smu.help()) und liefert JSON zurück. Im abgesicherten Modus von blender-mcp verwenden Sie bpy.ops.smu.api_help() und bpy.ops.smu.api_call."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Akzeptiert mein Laserschneid-Dienstleister die DXF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Die Datei ist einfaches DXF R12 in Millimetern mit geschlossener Außenkontur, die am weitesten akzeptierte Form; daneben wird ein SVG im Maßstab 1:1 in Millimetern geschrieben. R12-Dateien enthalten keine Einheiteneinstellung; fragt Ihre Software beim Import nach der Einheit, wählen Sie Millimeter. Die Datei wurde noch nicht in das Angebotssystem eines bestimmten Dienstleisters hochgeladen; prüfen Sie die erste Bestellung deshalb mit ihm. Will er nur die Außenkontur, blenden Sie alle Layer außer CUT aus oder löschen Sie sie."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-smu">
+
+<header class="site-header">
+  <div class="wrap lang-row">
+    <nav class="lang-nav" aria-label="Sprache">
+      <a href="../../sheet-metal-unfold/" lang="en" hreflang="en">English</a>
+      <a href="../../ja/sheet-metal-unfold/" lang="ja" hreflang="ja">日本語</a>
+      <a href="../../zh-Hans/sheet-metal-unfold/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="../../ko/sheet-metal-unfold/" lang="ko" hreflang="ko">한국어</a>
+      <a href="../../de/sheet-metal-unfold/" lang="de" hreflang="de" aria-current="true">Deutsch</a>
+      <a href="../../fr/sheet-metal-unfold/" lang="fr" hreflang="fr">Français</a>
+      <a href="../../es/sheet-metal-unfold/" lang="es" hreflang="es">Español</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <a class="brand" href="../../de/">Jinzo Works</a>
+    <nav class="site-nav" aria-label="Website">
+      <a href="../../de/sheet-metal-unfold/" aria-current="page">Sheet Metal Unfold</a>
+      <a href="../../de/tube-bend-exporter/">Tube Bend Exporter</a>
+      <a href="../../de/guides/">Anleitungen</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">Blender-Add-on · Version 1.2.0</p>
+  <h1>Sheet Metal Unfold</h1>
+  <p class="lede">Sheet Metal Unfold ist ein Blender-Add-on, das Blechteile aus Grundplatte und Flanschen mit Bohrungen und Langlöchern aufbaut und eine Abwicklung als DXF oder SVG mit Biegezugabe nach K-Faktor exportiert, dazu eine Biegetabelle (CSV) für die Abkantpresse.</p>
+  <ul class="highlights four" aria-label="What it does">
+    <li><b>Kästen und Wannen</b>Flansche an jeder Kante der Grundplatte, sodass ein Kasten alle vier Wände bekommt, dazu Rückkantungen, Z-Kantungen und Hutprofile.</li>
+    <li><b>Eckfreistiche</b>Rechteckig, langlochförmig oder keiner, je Flansch einstellbar, damit sich die Ecken sauber kanten lassen.</li>
+    <li><b>Bohrungen und Langlöcher</b>In der Grundplatte und in jedem Flansch. Eine Bohrung, die in eine Biegung oder über ihre ebene Fläche hinaus reicht oder unmögliche Einstellungen hat, wird vor dem Export abgewiesen.</li>
+    <li><b>Gewicht nach Werkstoff</b>Sechs Werkstoffvorgaben oder eigene Dichte; das Gewicht in kg, Bohrungen abgezogen.</li>
+    <li><b>DXF und SVG</b>Die Abwicklung als DXF R12 und als SVG im Maßstab 1:1 in Millimetern, mit denselben Layern.</li>
+    <li><b>Passt es auf Ihre Tafel?</b>Prüft den Zuschnitt gegen Blechtafeln mit 3×6 ft, 4×8 ft und 1×2 m.</li>
+    <li><b>Überlappungen und Kollisionen</b>Meldet Überlappungen in der Abwicklung und gekantete Flansche, die kollidieren (gerade Abschnitte).</li>
+    <li><b>Englisch und Japanisch</b>Die Oberfläche folgt der Spracheinstellung von Blender.</li>
+  </ul>
+  <ul class="facts">
+    <li><b>Ausgabe</b> DXF R12 (mm), SVG (1:1, mm), Biegetabelle als CSV, Parameter-JSON mit Gewicht</li>
+    <li><b>KI-Assistenten</b> Mit Claude und blender-mcp über eine dokumentierte Python-API nutzbar</li>
+    <li><b>Getestet</b> Blender 5.2.6, Windows 11</li>
+    <li><b>Lizenz</b> GPL-3.0-or-later</li>
+  </ul>
+  <div class="actions"><a class="btn" href="https://jinzo31.gumroad.com/l/lwyvvl?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=smu">Auf Gumroad ansehen</a> <a class="btn btn-ghost" href="#video">Demo ansehen (2:24)</a></div>
+  <figure class="hero-figure">
+    <img src="../../img/smu-complex.jpg" srcset="../../img/smu-complex-800.jpg 800w, ../../img/smu-complex.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1120px" width="1600" height="900" alt="A sheet metal chassis built with the add-on, shown folded on the left and as its flat pattern with dashed bend lines on the right. 11 bends, flat 343.5 by 269.8 mm, folded 240 by 170.5 by 60 mm.">
+  </figure>
+  <ul class="toc" aria-label="On this page">
+    <li><a href="#video">Demovideo</a></li>
+    <li><a href="#ai">Nutzung mit einem KI-Assistenten</a></li>
+    <li><a href="#new">Neu in 1.1</a></li>
+    <li><a href="#who">Für wen es gedacht ist</a></li>
+    <li><a href="#how">So funktioniert es</a></li>
+    <li><a href="#examples">Rechenbeispiele</a></li>
+    <li><a href="#output">Ausgabedateien</a></li>
+    <li><a href="#faq">Häufige Fragen</a></li>
+    <li><a href="#limits">Einschränkungen</a></li>
+    <li><a href="#install">Installation</a></li>
+    <li><a href="#changelog">Änderungsprotokoll</a></li>
+  </ul>
+</section>
+
+<section id="video">
+  <h2>Demovideo</h2>
+  <div class="video">
+    <a class="video-link" href="https://www.youtube.com/watch?v=0j5yHful-C4"><img src="../../img/smu-video.jpg" srcset="../../img/smu-video-800.jpg 800w, ../../img/smu-video.jpg 1280w" sizes="(max-width: 900px) 100vw, 640px" width="1280" height="720" loading="lazy" alt="Video-Vorschaubild: ein sechseckiges Gehäuse in Blender und seine Abwicklung, 343.5 × 269.8 mm."><span class="play">Auf YouTube ansehen · 2:24</span></a>
+    <div>
+      <p>Echte Bildschirmaufnahmen des Add-ons in Blender, ohne Sprecher. Eine Wanne 180 × 120 mm mit vier Wänden und zwei Rückkantungen, ihre Abwicklung und der Export, die Prüfungen und ein Gehäuse mit 11 Biegungen.</p>
+      <ol class="chapters">
+        <li><time>0:08</time> Teil aufbauen</li>
+        <li><time>0:43</time> Abwickeln / Abwicklung</li>
+        <li><time>0:53</time> DXF + Biegetabelle exportieren</li>
+        <li><time>1:13</time> Prüfungen und Warnungen</li>
+        <li><time>1:34</time> Komplexes Beispiel</li>
+        <li><time>2:12</time> Grenzen</li>
+      </ol>
+      <p class="small muted">Öffnet sich auf YouTube. Auf dieser Seite wird nichts von YouTube geladen.</p>
+    </div>
+  </div>
+</section>
+
+<section id="ai">
+  <h2>Neu in 1.2: Nutzung mit einem KI-Assistenten</h2>
+  <p>Version 1.2 bringt eine Python-API für Skripte und KI-Assistenten. Wenn Sie Claude oder einen anderen MCP-fähigen Assistenten bereits über einen MCP-Server, der Python ausführen kann (etwa das kostenlose blender-mcp), mit Blender verbinden, können Sie ihn in normalen Worten bitten, ein Teil aufzubauen, die Prüfungen auszuführen und DXF, SVG und Biegetabelle zu exportieren.</p>
+  <ul>
+    <li>Das Add-on enthält eine eingebaute Anleitung für den Assistenten mit Einheiten, Arbeitsablauf, Grenzen und Beispielen sowie ein JSON Schema für jede Funktion. Ergebnisse und Fehler kommen als JSON zurück.</li>
+    <li>Es gelten dieselben Regeln wie im Panel. Abgewiesene Bohrungen stoppen den Export, und vorhandene Dateien werden nur auf ausdrücklichen Wunsch überschrieben.</li>
+    <li>Bitten Sie den Assistenten zuerst, die Anleitung auszuführen:</li>
+  </ul>
+  <pre><code>import bl_ext.user_default.sheet_metal_unfold.api as smu
+print(smu.help())</code></pre>
+  <ul>
+    <li>Im abgesicherten Modus von blender-mcp, in dem sich nur <code>bpy</code> importieren lässt, sollte er stattdessen <code>import bpy; bpy.ops.smu.api_help()</code> ausführen und <code>bpy.ops.smu.api_call</code> verwenden.</li>
+    <li>Das Add-on selbst baut keine Netzwerkverbindung auf und führt keinen Code aus. Den Code führt der MCP-Server aus, den Sie installieren.</li>
+    <li>Der Assistent, sein MCP-Server und ein gegebenenfalls nötiges Konto sind nicht enthalten. blender-mcp ist ein eigenständiges, kostenloses Projekt. Prüfen Sie Teil und Abwicklung vor der Bestellung selbst, wie bei jeder Zeichnung.</li>
+  </ul>
+</section>
+
+<section id="new">
+  <h2>Neu in 1.1: Bohrungen, Langlöcher, Gewicht und SVG</h2>
+  <p>Version 1.1.0 ergänzt denselben Arbeitsablauf um drei Dinge. Mit der früheren Version erstellte Teile öffnen sich unverändert, und ein Teil ohne Bohrungen exportiert dieselbe DXF und dieselbe Biegetabelle wie bisher.</p>
+  <ol class="steps plain">
+    <li>
+      <div>
+        <h3>Bohrungen und Langlöcher</h3>
+        <p>Im Abschnitt <strong>Holes</strong> des Panels setzt <strong>Add Hole</strong> eine runde Bohrung in die Grundplatte oder in den geraden Teil des aktiven Flansches. Legen Sie Position und Durchmesser fest, bei einem Langloch außerdem die Gesamtlänge und den Winkel. Die Bohrungen werden im 3D-Teil, in der Abwicklung, in der DXF (auf <code>CUT</code>) und im SVG ausgeschnitten.</p>
+        <p>Bohrungen werden gegen die Biegungen geprüft. Eine Bohrung, die in eine Biegezone oder über ihre ebene Fläche hinaus reicht oder deren Einstellungen unmöglich sind (zum Beispiel ein Langloch, das nicht länger als breit ist), wird abgewiesen: Sie wird nicht ausgeschnitten, und der Export wartet, bis Sie sie korrigieren. Überlappende Bohrungen werden als Fehler gemeldet, der Export läuft aber trotzdem. Liegt ein Bohrungsrand näher als 2.5 × Blechdicke + Innenradius an einer Biegetangente oder näher als 2 × Blechdicke an einer Kante oder einer anderen Bohrung, oder ist der Durchmesser kleiner als die Blechdicke, gibt es eine Warnung.</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-holes.jpg"><img src="../../img/smu-holes.jpg" srcset="../../img/smu-holes-800.jpg 800w, ../../img/smu-holes.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="An aluminium vent box with six slots in the base and holes and slots in the walls, shown folded and as its flat pattern with bend lines. 18 holes and slots on the DXF CUT layer, flat 274.6 by 219.9 mm, folded 200 by 146.5 by 40 mm."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>Gewicht nach Werkstoff</h3>
+        <p>Wählen Sie Baustahl, Edelstahl SUS304, Aluminium 5052, Kupfer C1100, Messing C2600 oder Acryl, oder geben Sie eine eigene Dichte ein (nötig bei Custom). Das Panel zeigt unter Checks die Abwicklungsgröße und das Gewicht in kg, und das Parameter-JSON erhält einen Block <code>result</code> mit den Flächen, dem Volumen und <code>mass_kg</code>.</p>
+        <p>Gewicht = (Fläche der Außenkontur der Abwicklung − ausgeschnittene Bohrungen) × Blechdicke × Dichte. Für den Lüftungskasten aus 1.5 mm Aluminium 5052: (51558.9 − 2368.5) mm² × 1.5 mm = 73785.7 mm³, × 2.68 g/cm³ = <strong>0.198 kg</strong>. Die Dichten sind nominelle Tabellenwerte.</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-weight.jpg"><img src="../../img/smu-weight.jpg" srcset="../../img/smu-weight-800.jpg 800w, ../../img/smu-weight.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Weight of the same vent box in six materials, from the add-on's export: mild steel 0.580 kg, stainless 0.586 kg, aluminium 5052 0.198 kg, copper 0.656 kg, brass 0.629 kg, acrylic 0.088 kg, with the area calculation for aluminium."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>SVG-Export</h3>
+        <p>Der Export schreibt jetzt zusätzlich <code>part.svg</code> (standardmäßig aktiv; eine Option im Exportdialog). Die Datei enthält dieselben Linien wie die DXF im Maßstab 1:1 in Millimetern, ein Layer je DXF-Layer: Schnittlinien schwarz durchgezogen, Biegungen nach oben rot gestrichelt, Biegungen nach unten blau strichpunktiert, Markierungen grün, Beschriftungen braun, Linienstärke 0.1 mm. So lässt sie sich leicht in Inkscape, Illustrator oder der Software eines Laserschneiders öffnen. Beachten Sie die Farbvorgaben Ihres Laserdienstleisters.</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-svg.jpg"><img src="../../img/smu-svg.jpg" srcset="../../img/smu-svg-800.jpg 800w, ../../img/smu-svg.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="The exported vent_box.svg, 278.6 by 223.9 mm, with an enlarged view of the front wall showing a red dashed up-bend, a blue dash-dot down-bend, round holes and bend notes, and a legend of the five layers."></a>
+        <figcaption>In der Detailansicht sind die Linien breiter gezeichnet als in der Datei (0.1 mm), damit sie in dieser Größe sichtbar sind.</figcaption>
+      </figure>
+    </li>
+  </ol>
+  <p class="small"><a href="../../samples/vent_box.dxf" download>vent_box.dxf</a> · <a href="../../samples/vent_box.svg" download>vent_box.svg</a> · <a href="../../samples/vent_box_bends.csv" download>vent_box_bends.csv</a></p>
+</section>
+
+<section id="who">
+  <h2>Für wen es gedacht ist</h2>
+  <p>Für alle, die bereits in Blender modellieren und ein Teil brauchen, das aus Blech geschnitten und gekantet wird: ein Elektronikgehäuse, eine Wanne oder ein Kasten mit Wänden an allen vier Seiten, ein Halter, eine Gehäuseplatte für eine Installation. Sie zeichnen das Teil als Grundplatte mit Flanschen, und das Add-on liefert den ebenen Zuschnitt, den ein Laser oder eine Stanze schneidet, mit den Biegelinien an der richtigen Stelle, dazu eine Tabelle, die dem Bediener der Abkantpresse sagt, was wo zu kanten ist.</p>
+  <p>Eher nichts für Sie ist es, wenn Sie bereits in einem CAD-Programm mit Blechmodul arbeiten oder ein Mesh abwickeln müssen, das auf anderem Weg modelliert wurde (ein importiertes STL, ein Sculpt, eine mit Modifiern aufgebaute Form). Das Add-on wickelt nur Teile ab, die es selbst aufgebaut hat, denn nur so kennt es die Blechdicke, den Biegeradius und weiß, welche Flächen Biegungen sind.</p>
+</section>
+
+<section id="how">
+  <h2>So funktioniert es</h2>
+  <ol class="steps">
+    <li>
+      <div>
+        <h3>Grundplatte anlegen</h3>
+        <p>Öffnen Sie den Reiter <strong>Sheet Metal</strong> in der Seitenleiste des 3D Viewport (<kbd>N</kbd>). Verwenden Sie <strong>New Rectangle Plate</strong>, oder wählen Sie im Edit Mode eine ebene Fläche eines vorhandenen Meshs und verwenden Sie <strong>Plate from Selected Face</strong>. Das Ausgangsmesh bleibt unverändert.</p>
+        <p>Legen Sie Blechdicke, Innenbiegeradius und Werkstoff fest. Der Werkstoff bestimmt einen Start-K-Faktor und die Dichte für das Gewicht (Baustahl, Edelstahl SUS304, Aluminium 5052, Kupfer C1100, Messing C2600, Acryl zum Biegen mit Heizdraht oder benutzerdefiniert).</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-ui.jpg"><img src="../../img/smu-ui.jpg" srcset="../../img/smu-ui-800.jpg 800w, ../../img/smu-ui.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Blender screenshot: the Sheet Metal Unfold panel in the sidebar with material, thickness, inner radius, dimension mode, K-factor mode and relief settings, next to a tray and its flat preview."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>Flansche hinzufügen</h3>
+        <p>Wählen Sie eine Kante der Grundplatte und fügen Sie einen Flansch hinzu. Jeder Flansch hat eine Länge, einen Biegewinkel, die Richtung nach oben oder unten, bei Bedarf einen eigenen Innenradius, Versätze an Anfang und Ende und einen Eckfreistich (rechteckig, langlochförmig oder keiner).</p>
+        <p>Flansche lassen sich an Flansche anhängen, für Rückkantungen, Z-Kantungen und Hutprofile (gleiche Breite wie der übergeordnete Flansch). Runde Bohrungen und Langlöcher können in der Grundplatte und in jedem Flansch ergänzt werden (<a href="#new">siehe oben</a>). Alles wird am Objekt gespeichert, sodass eine Wertänderung das Teil neu aufbaut; Rückgängig und Wiederholen funktionieren.</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-build.jpg"><img src="../../img/smu-build.jpg" srcset="../../img/smu-build-800.jpg 800w, ../../img/smu-build.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="An enclosure tray with four 40 mm flanges and two 12 mm return lips, next to a table listing each flange, its edge, length and direction."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>Abwicklung anzeigen</h3>
+        <p><strong>Show Flat Pattern</strong> wickelt das Teil ab. Jede Biegung erhält ihre eigene Biegezugabe aus dem K-Faktor, und die Biegemittellinien werden auf den Zuschnitt gelegt. Längen können als Außenmaße (Standard), als Innenmaße oder nur als gerade Schenkel gelesen werden.</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-unfold.jpg"><img src="../../img/smu-unfold.jpg" srcset="../../img/smu-unfold-800.jpg 800w, ../../img/smu-unfold.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="The tray folded, 180 by 120 by 40 mm, and its flat pattern, 255.8 by 215.6 mm with 6 bend lines."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>Prüfungen lesen</h3>
+        <p>Vor dem Export listet das Panel Probleme auf, wegen derer ein Betrieb die Zeichnung sonst zurückschicken würde:</p>
+        <ul>
+          <li>Flansch kürzer als das Minimum für die V-Matrize;</li>
+          <li>Innenradius für die Blechdicke zu klein;</li>
+          <li>fehlende oder zu kleine Freistiche, Ecken, die sich nur in einem Punkt berühren;</li>
+          <li>Überlappungen in der Abwicklung;</li>
+          <li>kollidierende gekantete Flansche (nur gerade Abschnitte);</li>
+          <li>Bohrungen in oder nahe einer Biegung, überlappend, nahe an einer Kante oder einer anderen Bohrung oder zu klein;</li>
+          <li>ob der Zuschnitt auf eine Blechtafel 3×6 ft, 4×8 ft oder 1×2 m passt.</li>
+        </ul>
+      </div>
+      <figure>
+        <a href="../../img/smu-checks.jpg"><img src="../../img/smu-checks.jpg" srcset="../../img/smu-checks-800.jpg 800w, ../../img/smu-checks.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Check results: the tray as built passes with no errors or warnings; edited copies show warnings for a 4 mm flange below the 5.04 mm minimum, flanges meeting at a point, and an inner radius of 0.4 mm on 1.2 mm sheet."></a>
+        <figcaption>Echte Prüfausgabe für die Wanne und drei absichtlich fehlerhafte Kopien.</figcaption>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>Export</h3>
+        <p><strong>Export DXF + Bend Table</strong> schreibt die Dateien nebeneinander: <code>part.dxf</code> und <code>part.svg</code> für das Schneiden, <code>part_bends.csv</code> für das Kanten und <code>part.smu.json</code> mit allen Parametern und dem Gewicht. Wird eine Bohrung abgewiesen, wird nichts geschrieben, bis sie korrigiert ist; überlappende Bohrungen werden als Fehler gemeldet, stoppen den Export aber nicht. Die Formate sind <a href="#output">unten</a> beschrieben.</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-export.jpg"><img src="../../img/smu-export.jpg" srcset="../../img/smu-export-800.jpg 800w, ../../img/smu-export.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="The exported DXF drawn with CUT outline, BEND_UP and BEND_DOWN lines, next to the first eight columns of the bend table CSV for 11 bends."></a>
+      </figure>
+    </li>
+  </ol>
+</section>
+
+<section id="examples">
+  <h2>Rechenbeispiele</h2>
+  <p>Beide Teile unten wurden mit den eigenen Operatoren des Add-ons aufgebaut und von ihm exportiert. Die Zahlen sind aus den exportierten Dateien übernommen, und Sie können die Rechnung von Hand nachvollziehen.</p>
+
+  <h3>1. Gehäusewanne, 1.2 mm Baustahl</h3>
+  <p>Grundplatte 180 × 120 mm, vier 40-mm-Flansche um 90° nach oben gekantet und an jeder Längsseite eine 12-mm-Rückkantung. Blechdicke T = 1.2 mm, Innenradius R = 1.2 mm. Für Baustahl mit R/T = 1 entnimmt das Add-on seiner Faustwerttabelle K = 0.43. Die Maße sind Außenmaße.</p>
+  <div class="formula">BA = θ · (R + K·T) = 1.5708 × (1.2 + 0.43 × 1.2) = 2.6955 mm<br> OSSB = tan(θ/2) · (R + T) = 1 × 2.4 = 2.4000 mm<br> BD = 2 · OSSB − BA = 4.8000 − 2.6955 = 2.1045 mm</div>
+  <p>Bei Außenmaßen ist die gestreckte Länge in jeder Richtung die Summe der Außenlängen minus eine Biegeverkürzung je Biegung:</p>
+  <div class="formula">über die kurzen Flansche: 40 + 180 + 40 − 2 × 2.1045 = 255.79 mm<br> über die langen Flansche und Rückkantungen: 12 + 40 + 120 + 40 + 12 − 4 × 2.1045 = 215.58 mm</div>
+  <p>Die exportierte DXF misst <strong>255.8 × 215.6 mm</strong>, und jede Zeile der Biegetabelle enthält BA 2.6955, OSSB 2.4000 und BD 2.1045. Der Zuschnitt passt auf alle drei Standard-Tafelformate, die das Add-on prüft.</p>
+  <figure>
+    <a href="../../img/smu-flat.jpg"><img src="../../img/smu-flat.jpg" srcset="../../img/smu-flat-800.jpg 800w, ../../img/smu-flat.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1120px" width="1600" height="900" loading="lazy" alt="The tray flat pattern as exported, dimensioned 255.8 by 215.6 mm, with six bend lines labelled UP 90 degrees R1.2 and a table of material, thickness, K-factor 0.43 and BA 2.6955 mm."></a>
+  </figure>
+  <p class="small"><a href="../../samples/enclosure_tray.dxf" download>enclosure_tray.dxf</a> · <a href="../../samples/enclosure_tray_bends.csv" download>enclosure_tray_bends.csv</a></p>
+
+  <h3>2. Gehäuse mit Z-Kantung und C-Profil, 1.5 mm Baustahl</h3>
+  <p>Eine sechseckige Grundplatte mit abgeschrägten vorderen Ecken (Vorderkante 180 mm, Hinterkante 240 mm, Seiten 130 mm, zwei schräge Kanten mit 42.4 mm), eine Z-Kantung an der Vorderseite, ein C-Profil an der Rückseite und Rückkantungen an beiden Seiten. <strong>11 Biegungen</strong>, 10 nach oben und 1 nach unten, alle 90° mit R = 1.5 mm und K = 0.43.</p>
+  <div class="formula">BA = 1.5708 × (1.5 + 0.43 × 1.5) = 3.3694 mm · BD = 2 × 3.0 − 3.3694 = 2.6306 mm<br> von Seite zu Seite: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
+  <p>Die exportierte Abwicklung misst <strong>343.5 × 269.8 mm</strong>; gekantet misst das Teil <strong>240 × 170.5 × 60 mm</strong>. Die DXF enthält 45 Elemente: eine geschlossene Außenkontur, 11 Biegelinien, 22 Biegemarken und 11 Biegebeschriftungen.</p>
+  <p class="small"><a href="../../samples/chassis.dxf" download>chassis.dxf</a> · <a href="../../samples/chassis_bends.csv" download>chassis_bends.csv</a></p>
+
+  <div class="note">
+    <p>Die Biegeformeln werden in den Unit-Tests des Add-ons gegen das von SendCutSend veröffentlichte Beispiel geprüft, ein Teil aus Aluminium 5052 mit 6 in Grundfläche und zwei 2-in-Flanschen (BA 0.1326 in, BD 0.1274 in, gestreckte Länge 9.7452 in), sowie gegen Handrechnungen wie die obigen. Damit stimmt die Rechnung; ob K für Ihren Betrieb stimmt, ist damit nicht gesagt. Siehe <a href="#faq-k">Welchen K-Faktor sollte ich verwenden?</a></p>
+  </div>
+</section>
+
+<section id="output">
+  <h2>Ausgabedateien</h2>
+
+  <h3>Abwicklung als DXF</h3>
+  <p>DXF R12 (AC1009), in Millimetern gezeichnet, gesehen von der Oberseite des Teils (UP-Biegungen kommen auf Sie zu). R12-Dateien enthalten keine Einheiteneinstellung; fragt Ihre Software beim Import nach der Einheit, wählen Sie Millimeter. Fünf Layer, damit der Schneiddienstleister behalten oder löschen kann, was er braucht:</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Layer</th><th>Linientyp</th><th>ACI-Farbe</th><th>Inhalt</th></tr></thead>
+      <tbody>
+        <tr><td><code>CUT</code></td><td>Durchgezogen</td><td class="num">7</td><td>Geschlossene Außenkontur des Zuschnitts einschließlich Freistichen; Bohrungen als Kreise und Langlöcher als geschlossene Polylinien</td></tr>
+        <tr><td><code>BEND_UP</code></td><td>Gestrichelt</td><td class="num">1</td><td>Biegemittellinien für Biegungen zum Betrachter hin</td></tr>
+        <tr><td><code>BEND_DOWN</code></td><td>Strichpunkt</td><td class="num">5</td><td>Biegemittellinien für Biegungen vom Betrachter weg</td></tr>
+        <tr><td><code>ETCH</code></td><td>Durchgezogen</td><td class="num">3</td><td>3 mm lange Marken an beiden Enden jeder Biegelinie</td></tr>
+        <tr><td><code>TEXT</code></td><td>Durchgezogen</td><td class="num">2</td><td>Eine Beschriftung je Biegung, 3 mm hoch</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Eine Biegebeschriftung aus der Gehäusedatei lautet <code>B1 UP 90.0deg R1.5 BA3.369</code>. Viele Betriebe wollen für das Angebot nur den Layer <code>CUT</code>; fragen Sie nach und schalten Sie in diesem Fall die übrigen Layer vor dem Versand aus.</p>
+
+  <h3>Abwicklung als SVG</h3>
+  <p>Dieselben Linien wie in der DXF, geschrieben als <code>part.svg</code>. Breite und Höhe sind in mm mit passender viewBox angegeben, also 1 Einheit = 1 mm, und die Datei öffnet sich im Maßstab 1:1. Jeder DXF-Layer wird zu einem eigenen Layer (eine Inkscape-Ebenengruppe), mit 0.1 mm Linienstärke:</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Layer</th><th>Linie</th><th>Inhalt</th></tr></thead>
+      <tbody>
+        <tr><td><code>CUT</code></td><td>Schwarz, durchgezogen</td><td>Außenkontur, Bohrungen und Langlöcher</td></tr>
+        <tr><td><code>BEND_UP</code></td><td>Rot, gestrichelt</td><td>Biegemittellinien nach oben</td></tr>
+        <tr><td><code>BEND_DOWN</code></td><td>Blau, strichpunktiert</td><td>Biegemittellinien nach unten</td></tr>
+        <tr><td><code>ETCH</code></td><td>Grün</td><td>Biegemarken</td></tr>
+        <tr><td><code>TEXT</code></td><td>Braun</td><td>Biegebeschriftungen</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Laserdienstleister haben eigene Farbvorgaben für Schnitt- und Gravurlinien; prüfen Sie diese vor dem Versand. <a href="../../samples/vent_box.svg" download>vent_box.svg</a> ist ein echter Export.</p>
+
+  <h3>Biegetabelle als CSV</h3>
+  <p>UTF-8 mit Byte-Order-Mark (damit Excel die Datei sauber öffnet), eine Kopfzeile, eine Zeile je Biegung, Längen in mm. Die Spaltennamen können auf Englisch oder Japanisch geschrieben werden.</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Spalte</th><th>Bedeutung</th></tr></thead>
+      <tbody>
+        <tr><td><code>bend_no</code></td><td>Nummer der Biegung</td></tr>
+        <tr><td><code>flange_id</code>, <code>edge</code>, <code>chain_index</code></td><td>Welcher Flansch, an welcher Kante der Grundplatte und an welcher Stelle einer Kette (0 = an der Grundplatte)</td></tr>
+        <tr><td><code>direction</code></td><td>UP oder DOWN, gesehen von der Oberseite</td></tr>
+        <tr><td><code>bend_angle_deg</code>, <code>opening_angle_deg</code></td><td>Biegung aus der Ebene (90 = rechter Winkel) und 180 minus dieser Wert</td></tr>
+        <tr><td><code>inner_R_mm</code>, <code>T_mm</code>, <code>K</code>, <code>K_source</code></td><td>Innenradius, Blechdicke, K-Faktor und Herkunft von K (Tabelle, fest, DIN 6935)</td></tr>
+        <tr><td><code>flange_length_mm</code>, <code>dim_mode</code></td><td>Flanschlänge wie eingegeben und ob sie OUTSIDE, INSIDE oder TANGENT ist</td></tr>
+        <tr><td><code>flat_straight_mm</code></td><td>Gerader Teil des Flansches in der Abwicklung</td></tr>
+        <tr><td><code>dist_from_flange_edge_mm</code></td><td>Abstand in der Abwicklung von der freien Flanschkante bis zur Biegemittellinie</td></tr>
+        <tr><td><code>dist_from_base_tangent_mm</code></td><td>Abstand in der Abwicklung von der grundplattenseitigen Biegetangente bis zur Biegemittellinie</td></tr>
+        <tr><td><code>bend_line_length_mm</code></td><td>Länge der Biegelinie</td></tr>
+        <tr><td><code>BA_mm</code>, <code>OSSB_mm</code>, <code>BD_mm</code></td><td>Biegezugabe, äußerer Rücksprung (Outside Setback) und Biegeverkürzung</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="file-label"><a href="../../samples/chassis_bends.csv" download>chassis_bends.csv</a> — die ersten drei Zeilen</p>
+<pre><code>bend_no,flange_id,edge,chain_index,direction,bend_angle_deg,opening_angle_deg,inner_R_mm,T_mm,K,K_source,flange_length_mm,dim_mode,flat_straight_mm,dist_from_flange_edge_mm,dist_from_base_tangent_mm,bend_line_length_mm,BA_mm,OSSB_mm,BD_mm
+1,F1,0,0,UP,90.00,90.00,1.500,1.500,0.4300,table,25.000,OUTSIDE,19.000,33.054,1.685,171.515,3.3694,3.0000,2.6306
+2,F2,0,1,DOWN,90.00,90.00,1.500,1.500,0.4300,table,12.000,OUTSIDE,9.000,10.685,24.054,171.515,3.3694,3.0000,2.6306
+3,F3,1,0,UP,90.00,90.00,1.500,1.500,0.4300,table,25.000,OUTSIDE,22.000,23.685,1.685,33.941,3.3694,3.0000,2.6306</code></pre>
+
+  <h3>Parameter-JSON</h3>
+  <p><code>part.smu.json</code> enthält die Kontur der Grundplatte, jeden Flansch und jede Bohrung, den Werkstoff, den K-Modus und den Bemaßungsmodus, sodass ein Teil später geprüft oder neu aufgebaut werden kann. Seit 1.1 gibt es außerdem einen Block <code>result</code> mit Abwicklungsgröße, Flächen, Volumen und Gewicht (<code>mass_kg</code>); er ist zum Lesen für Sie gedacht und wird beim Wiedereinlesen der Datei ignoriert. Ein Auszug aus <code>vent_box.smu.json</code>:</p>
+<pre><code>{
+ "thickness": 1.5,
+ "radius": 1.5,
+ "flanges": [
+  { "id": "F1", "length": 40.0, "angle": 90.0, "direction": "UP", "edge": 0,
+    "parent": null, "offset_start": 3.0, "offset_end": 3.0, "relief": "RECT", ... },
+  ...
+ ],
+ "material": "AL5052",
+ "k_mode": "TABLE",
+ "dim_mode": "OUTSIDE",
+ "holes": [
+  { "id": "H1", "face": "BASE", "x": 60.0, "y": 65.0, "diameter": 5.0,
+    "kind": "SLOT", "length": 50.0, "angle": 90.0 },
+  ...
+  { "id": "H18", "face": "F5", "x": 174.0, "y": 11.0, "diameter": 4.5,
+    "kind": "ROUND", "length": 15.0, "angle": 0.0 }
+ ],
+ "density": 0.0,
+ "schema": "jinzo.sheet_metal_unfold/1",
+ "result": {
+  "material": "AL5052",
+  "density_g_cm3": 2.68,
+  "density_source": "material",
+  "thickness_mm": 1.5,
+  "flat_bbox_mm": [274.597, 219.896],
+  "flat_area_gross_mm2": 51558.938,
+  "holes_area_mm2": 2368.501,
+  "flat_area_net_mm2": 49190.437,
+  "volume_mm3": 73785.655,
+  "mass_kg": 0.1977,
+  "holes_cut": 18,
+  "holes_rejected": 0
+ }
+}</code></pre>
+</section>
+
+<section id="faq" class="faq">
+  <h2>Häufige Fragen</h2>
+
+  <details id="faq-fit" open>
+    <summary>Für welche Blechteile eignet es sich und für welche nicht?</summary>
+    <div class="answer">
+      <p>Gut geeignet: Platten mit geraden Kanten und geraden Flanschen, die ein Laser schneidet und eine Abkantpresse kantet. Dazu gehören Gehäuse, Wannen und Kästen mit Wänden an allen vier Seiten, Deckel, Halter und Gehäuseplatten, auch mit Rückkantungen, Z-Kantungen und Hutprofilen, Grundplatten mit abgeschrägten Ecken oder beliebig vielen geraden Kanten sowie runde Bohrungen und Langlöcher in den ebenen Flächen.</p>
+      <p>Weniger geeignet in dieser Version: Senkungen, Gewinde, Durchzüge und Kiemen, Bohrungen über eine Biegung hinweg, Umschläge, Biegungen mit sich ändernder Breite, Kegel und Übergangsstücke, verwundene oder Loft-Biegungen, seitlich an andere Flansche angesetzte Flansche und Meshes, die auf anderem Weg modelliert wurden. Es plant keine Biegefolge und kompensiert keine Rückfederung.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Wie wickle ich Blech in Blender ab?</summary>
+    <div class="answer">
+      <p>Blender hat keine eigenen Blechwerkzeuge, also muss die Abwicklung von etwas kommen, das Blechdicke, Biegeradius und K-Faktor kennt. Mit diesem Add-on bauen Sie das Teil aus einer Grundplatte und Flanschen auf und klicken dann auf Show Flat Pattern; das Add-on berechnet die Biegezugabe für jede Biegung und legt den Zuschnitt an.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Kann Blender eine Abwicklung als DXF exportieren?</summary>
+    <div class="answer">
+      <p>Nicht von sich aus. Wenn Sie ein gekantetes Mesh als DXF exportieren, erhalten Sie seine Kanten, keinen ebenen Zuschnitt. Sheet Metal Unfold schreibt eine DXF-R12-Datei in Millimetern mit der Schnittkontur auf dem Layer <code>CUT</code> und den Biegelinien, Biegemarken und Biegebeschriftungen auf eigenen Layern. Diese Form verlangen die meisten Laser- und Stanzdienstleister. Dieselben Linien kann es auch als SVG im Maßstab 1:1 in Millimetern schreiben.</p>
+    </div>
+  </details>
+
+  <details id="faq-holes" open>
+    <summary>Kann ich Bohrungen und Langlöcher hinzufügen?</summary>
+    <div class="answer">
+      <p>Ja, seit Version 1.1. Runde Bohrungen und Langlöcher kommen in die Grundplatte oder in den geraden Teil eines beliebigen Flansches, mit Position, Durchmesser und bei einem Langloch zusätzlich Länge und Winkel. Sie werden im 3D-Teil, in der Abwicklung, in der DXF und im SVG ausgeschnitten. Eine Bohrung, die in eine Biegung oder über ihre ebene Fläche hinaus reicht oder deren Einstellungen unmöglich sind (zum Beispiel ein Langloch, das nicht länger als breit ist), wird abgewiesen, und der Export wartet, bis Sie sie korrigieren. Überlappende Bohrungen werden als Fehler gemeldet, stoppen den Export aber nicht. Bohrungen zu nahe an einer Biegung (2.5 × Blechdicke + Innenradius), an einer Kante oder an einer anderen Bohrung (2 × Blechdicke) oder kleiner als die Blechdicke erhalten eine Warnung. Diese Abstände sind Faustwerte; die Regeln Ihres Betriebs haben Vorrang. Senkungen, Gewinde, Durchzüge und Kiemen werden nicht unterstützt.</p>
+    </div>
+  </details>
+
+  <details id="faq-weight" open>
+    <summary>Wie berechnet es das Gewicht?</summary>
+    <div class="answer">
+      <p>Gewicht = (Fläche der Außenkontur der Abwicklung − ausgeschnittene Bohrungen) × Blechdicke × Dichte. Die Vorgaben verwenden nominelle Dichten: Baustahl 7.85, Edelstahl SUS304 7.93, Aluminium 5052 2.68, Kupfer C1100 8.89, Messing C2600 8.53 und Acryl 1.19 g/cm³. Sie können je Teil eine eigene Dichte eingeben, und Custom benötigt eine. Das Gewicht wird unter Checks angezeigt und als <code>mass_kg</code> in das Parameter-JSON geschrieben. Da der Zuschnitt auf der neutralen Faser gemessen wird, fällt das Volumen in den Biegungen etwas zu klein aus; in den Tests des Add-ons lag die Abweichung gegenüber dem Mesh-Volumen in Blender bei 0.1 bis 0.3 %.</p>
+    </div>
+  </details>
+
+  <details id="faq-svg" open>
+    <summary>Kann es SVG für einen Laserschneider exportieren?</summary>
+    <div class="answer">
+      <p>Ja, seit Version 1.1. Das SVG enthält dieselben Linien wie die DXF im Maßstab 1:1 in Millimetern, ein Layer je DXF-Layer: Schnittlinien schwarz durchgezogen, Biegungen nach oben rot gestrichelt, Biegungen nach unten blau strichpunktiert, Markierungen grün und Beschriftungen braun, mit 0.1 mm Linienstärke. Es lässt sich in Inkscape, Illustrator oder der Software eines Laserschneiders öffnen. Laserdienstleister haben eigene Farbvorgaben; prüfen Sie diese vor dem Versand.</p>
+    </div>
+  </details>
+
+  <details id="faq-kfactor" open>
+    <summary>Was ist der K-Faktor?</summary>
+    <div class="answer">
+      <p>Beim Biegen wird die Innenseite des Blechs gestaucht und die Außenseite gestreckt. Dazwischen liegt eine Schicht, die ihre Länge behält: die neutrale Faser. Der K-Faktor gibt die Lage dieser Schicht als Anteil der Blechdicke an, gemessen von der Innenseite: K = t / T. Übliche Werte liegen etwa zwischen 0.3 und 0.5. Das Add-on berechnet damit, wie viel ebenes Material jede Biegung verbraucht.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Was ist der Unterschied zwischen Biegezugabe und Biegeverkürzung?</summary>
+    <div class="answer">
+      <p>Die Biegezugabe (BA) ist die Länge der neutralen Faser im Biegebereich: BA = θ · (R + K·T), mit θ im Bogenmaß. Die Biegeverkürzung (BD) ist der Wert, den Sie von der Summe der äußeren Flanschlängen abziehen, um die gestreckte Länge zu erhalten: BD = 2 · OSSB − BA, mit dem äußeren Rücksprung OSSB = tan(θ/2) · (R + T). Für eine 90°-Biegung in 1.5 mm Stahl mit R = 1.5 mm und K = 0.43 ergibt sich BA = 3.3694 mm und BD = 2.6306 mm. Die Biegetabelle (CSV) enthält BA, OSSB und BD für jede Biegung.</p>
+    </div>
+  </details>
+
+  <details id="faq-k" open>
+    <summary>Welchen K-Faktor sollte ich verwenden?</summary>
+    <div class="answer">
+      <p>Den, den Ihr Betrieb gemessen hat. Der Standardwert stammt aus einer allgemeinen Tabelle für das Freibiegen: 0.33 / 0.38 / 0.40 für Aluminium / Stahl / Edelstahl bei R/T unter 1, 0.40 / 0.43 / 0.45 bei R/T von 1 bis 3 und 0.50 darüber. Die tatsächlichen Werte hängen von Maschine, Werkzeug und Materialcharge ab. Fragen Sie den Betrieb nach seinem K oder seiner Biegeverkürzung oder biegen Sie einen Probestreifen, und geben Sie den Wert als festes K oder als BA-Korrektur ein. Ein Modus nach DIN 6935 ist enthalten, wurde aber nicht gegen den kostenpflichtigen Normtext geprüft.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Kann es ein Mesh abwickeln, das ich bereits modelliert habe, oder eine STL-Datei?</summary>
+    <div class="answer">
+      <p>Nein. Es wickelt Teile ab, die mit seinen eigenen Werkzeugen für Grundplatte und Flansche aufgebaut wurden. Blechdicke, Biegeflächen und zusammengehörige Innen- und Außenflächen in einem beliebigen Mesh zuverlässig zu erkennen, ist ein eigenes Problem, und eine falsche Annahme würde ohne Warnung einen falschen Zuschnitt liefern. Sie können aber von einer ebenen Fläche eines vorhandenen Meshs ausgehen (Plate from Selected Face) und daran Flansche anfügen.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Welche Biegungen werden unterstützt?</summary>
+    <div class="answer">
+      <p>Gerade Biegungen entlang der Kanten der Grundplatte mit beliebigem Winkel, nach oben oder unten, optional mit eigenem Radius, Versätzen und Eckfreistichen je Flansch; an Flansche angehängte Flansche (Rückkantungen, Z-Kantungen, Hutprofile) mit derselben Breite wie der übergeordnete Flansch; Grundplatten mit beliebig vielen geraden Kanten. Nicht unterstützt: Umschläge (180°), Biegungen mit sich ändernder Breite, Kegel, verwundene oder Loft-Biegungen und seitlich an andere Flansche angesetzte Flansche.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Berücksichtigt es die Rückfederung oder plant es die Biegefolge?</summary>
+    <div class="answer">
+      <p>Nein. Die Kompensation der Rückfederung ist eine Maschineneinstellung, und die Planung der Biegefolge hängt von der Abkantpresse und ihren Werkzeugen ab; beides bleibt beim Betrieb. Die 3D-Kollisionsprüfung betrachtet nur die geraden Teile der Flansche, nicht die Biegebögen.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Außenmaße, Innenmaße oder Tangentenmaße — womit rechnet es?</summary>
+    <div class="answer">
+      <p>Standardmäßig mit Außenmaßen: Kanten der Grundplatte und Flanschlängen werden bis zur äußeren Konturlinie gemessen, wie auf den meisten Zeichnungen. Sie können das Teil auf Innenmaße oder nur gerade Schenkel (Tangente) umstellen. Die Biegetabelle hält fest, welcher Modus verwendet wurde.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Mit welchen Blender-Versionen funktioniert es?</summary>
+    <div class="answer">
+      <p>Version 1.2.0 wurde mit Blender 5.2.6 unter Windows 11 getestet. Laut Extension-Manifest ist Blender 4.2 oder neuer zulässig, andere Versionen, macOS und Linux wurden aber noch nicht getestet.</p>
+    </div>
+  </details>
+
+  <details id="faq-ai" open>
+    <summary>Kann ich es mit einem KI-Assistenten wie Claude verwenden?</summary>
+    <div class="answer">
+      <p>Ja, wenn der Assistent über einen MCP-Server wie das kostenlose blender-mcp Python in Blender ausführen kann. Das Add-on hat eine Python-API mit eingebauter Anleitung (<code>smu.help()</code>) und liefert JSON zurück. Im abgesicherten Modus von blender-mcp verwenden Sie <code>bpy.ops.smu.api_help()</code> und <code>bpy.ops.smu.api_call</code>.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Akzeptiert mein Laserschneid-Dienstleister die DXF?</summary>
+    <div class="answer">
+      <p>Die Datei ist einfaches DXF R12 in Millimetern mit geschlossener Außenkontur, die am weitesten akzeptierte Form; daneben wird ein SVG im Maßstab 1:1 in Millimetern geschrieben. R12-Dateien enthalten keine Einheiteneinstellung; fragt Ihre Software beim Import nach der Einheit, wählen Sie Millimeter. Die Datei wurde noch nicht in das Angebotssystem eines bestimmten Dienstleisters hochgeladen; prüfen Sie die erste Bestellung deshalb mit ihm. Will er nur die Außenkontur, blenden Sie alle Layer außer <code>CUT</code> aus oder löschen Sie sie.</p>
+    </div>
+  </details>
+</section>
+
+<section id="limits">
+  <h2>Einschränkungen</h2>
+  <ul>
+    <li>Der Standard-K-Faktor stammt aus einer allgemeinen Faustwerttabelle. Die tatsächlichen Zugaben hängen von Maschine, Werkzeug und Material Ihres Betriebs ab. Machen Sie mit Ihrem Betrieb eine Probebiegung und geben Sie vor der Bestellung von Teilen das kalibrierte K oder eine BA-Korrektur ein.</li>
+    <li>Die Werte für Bohrungsabstände und Gewicht sind Faustwerte und nominelle Dichten. Die Regeln Ihres Betriebs haben Vorrang.</li>
+    <li>Es wickelt Teile ab, die mit dem Add-on aufgebaut wurden. Beliebige Meshes analysiert es nicht.</li>
+    <li>Bohrungen nur in ebenen Flächen. Keine Senkungen, Gewinde, Durchzüge oder Kiemen.</li>
+    <li>Nicht unterstützt: Umschläge (180°), Biegungen mit sich ändernder Breite, Kegel, Verwindungen und seitlich an andere Flansche angesetzte Flansche. Keine Kompensation der Rückfederung und keine Planung der Biegefolge.</li>
+    <li>Die 3D-Kollisionsprüfung umfasst nur gerade Abschnitte, nicht die Biegebögen.</li>
+    <li>Acryl: Für das Biegen mit Heizdraht wurde keine verlässliche veröffentlichte Zugabe gefunden, daher ist K = 0.5 eine Annahme. Kalibrieren Sie mit einem Probestreifen.</li>
+    <li>Getestet unter Windows 11 mit Blender 5.2.6. Laut Extension-Manifest ist Blender 4.2+ zulässig, andere Versionen, macOS und Linux wurden aber nicht getestet.</li>
+    <li>Die DXF wurde noch nicht durch das Angebotssystem eines bestimmten Schneiddienstleisters geschickt.</li>
+  </ul>
+</section>
+
+<section id="install">
+  <h2>Installation</h2>
+  <ol>
+    <li>Laden Sie die ZIP-Datei (<code>sheet_metal_unfold-1.2.0.zip</code>) über Ihre Gumroad-Kaufbestätigung herunter. Entpacken Sie sie nicht.</li>
+    <li>Öffnen Sie in Blender <strong>Edit → Preferences → Get Extensions</strong>, öffnen Sie oben rechts das Menü, wählen Sie <strong>Install from Disk…</strong> und wählen Sie die ZIP-Datei aus.</li>
+    <li>Drücken Sie im 3D Viewport <kbd>N</kbd> und öffnen Sie den Reiter <strong>Sheet Metal</strong>.</li>
+  </ol>
+  <p>Die Oberfläche ist auf Englisch und Japanisch und folgt der Spracheinstellung von Blender. Das Add-on fordert Dateizugriff nur an, um die DXF-, SVG-, CSV- und JSON-Dateien zu schreiben, die Sie exportieren. Mit der früheren Version erstellte Teile öffnen sich unverändert.</p>
+</section>
+
+<section id="changelog">
+  <h2>Version und Änderungsprotokoll</h2>
+  <dl class="changelog">
+    <dt>1.2.0 — 1. Januar 2027</dt>
+    <dd>Eine Python-API für Skripte und KI-Assistenten (<code>import bl_ext.user_default.sheet_metal_unfold.api as smu</code>): Längen in mm, Ergebnisse als JSON, Prüfung per JSON Schema, Fehlercodes, eine eingebaute Anleitung (<code>smu.help()</code>, auch auf Japanisch) und <code>smu.describe()</code> für jedes Schema. Operatoren für Umgebungen, in denen sich nur <code>bpy</code> importieren lässt, etwa den abgesicherten Modus von blender-mcp: <code>bpy.ops.smu.api_call</code> und <code>bpy.ops.smu.api_help</code>. Das Add-on baut weiterhin keine Netzwerkverbindung auf. Panel, Berechnungen und exportierte Dateien sind dieselben wie in 1.1.0.</dd>
+    <dt>1.1.0 — 31. Dezember 2026</dt>
+    <dd>Bohrungen und Langlöcher in der Grundplatte und im geraden Teil jedes Flansches, ausgeschnitten im 3D-Teil, in der Abwicklung, in der DXF und im SVG. Bohrungen, die in eine Biegung oder über ihre ebene Fläche hinaus reichen oder unmögliche Einstellungen haben, werden abgewiesen, und der Export wartet, bis sie korrigiert sind; überlappende Bohrungen werden als Fehler gemeldet; neue Warnungen für Bohrungen nahe an einer Biegung, einer Kante oder einer anderen Bohrung und für Bohrungen kleiner als die Blechdicke. Gewicht nach Werkstoff: Kupfer C1100 und Messing C2600 als neue Werkstoffe, optional eigene Dichte, Abwicklungsgröße und kg unter Checks und ein Block <code>result</code> im JSON. SVG-Export im Maßstab 1:1 in Millimetern mit den Layern der DXF. Unverändert: bestehende DXF-Layer, CSV-Spalten und Teile ohne Bohrungen; ein mit 0.1.2 gespeichertes Teil exportiert eine byte-identische DXF und CSV.</dd>
+    <dt>0.1.2 — 17. Dezember 2026</dt>
+    <dd>Ist das aktive Objekt kein Blechteil, erklärt das Panel, wie man beginnt, und zeigt die passende Schaltfläche. Ist eine Abwicklungsvorschau ausgewählt, nennt das Panel das zugehörige gekantete Teil und bietet Select Folded Part an. ZIP-Datei mit dem Build-Befehl für Extensions von Blender selbst erstellt.</dd>
+    <dt>0.1.1 — 17. Dezember 2026</dt>
+    <dd>Einen Importfehler in der Oberfläche behoben, der beim ersten Test mit Blender 5.2.6 auffiel. Der vollständige Testplan (Hintergrund und GUI) lief danach fehlerfrei durch.</dd>
+    <dt>0.1.0 — 17. Dezember 2026</dt>
+    <dd>Erste Version: aus Flanschen aufgebaute Teile, Biegezugabe nach K-Faktor, DXF R12 und Biegetabelle als CSV, Prüfungen.</dd>
+  </dl>
+  <p class="updated">Zuletzt aktualisiert: 1. Januar 2027</p>
+</section>
+
+<section id="buy">
+  <h2>Kaufen</h2>
+  <p>Sheet Metal Unfold wird auf Gumroad als Einmalkauf verkauft; der aktuelle Preis und eventuelle Rabattaktionen stehen dort. Sie erhalten die installierbare ZIP-Datei. Fehlermeldungen sind als Antwort auf die Kaufbestätigung willkommen.</p>
+  <div class="actions"><a class="btn" href="https://jinzo31.gumroad.com/l/lwyvvl?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=smu">Auf Gumroad ansehen</a></div>
+  <p class="small muted">Lizenz: GPL-3.0-or-later, wie für Blender-Add-ons vorgeschrieben, die dessen Python-API verwenden.</p>
+</section>
+
+<section id="sources">
+  <h2>Quellen</h2>
+  <p>Zum K-Faktor fasst der Wikipedia-Artikel über das Biegen die übliche Definition zusammen:</p>
+  <blockquote>
+    <p>“K-factor is a ratio of the location of the neutral line to the material thickness as defined by t/T.” It “is typically between 0.3 and 0.5.”</p>
+    <cite>— Wikipedia, “Bending (metalworking)” <a href="#src-wiki">[1]</a></cite>
+  </blockquote>
+  <blockquote>
+    <p>“The term K-factor is used to show how much the neutral axis moves off center in a bend.”</p>
+    <cite>— SendCutSend, Leitfaden zur Berechnung von Biegezugabe und Biegeverkürzung <a href="#src-scs">[2]</a></cite>
+  </blockquote>
+  <ol class="sources">
+    <li id="src-wiki">Wikipedia, Bending (metalworking). <a href="https://en.wikipedia.org/wiki/Bending_(metalworking)">https://en.wikipedia.org/wiki/Bending_(metalworking)</a></li>
+    <li id="src-scs">SendCutSend, Leitfaden zur Berechnung von Biegezugabe und Biegeverkürzung (Beispiel 5052: T 0.080 in, R 0.050 in, K 0.43, BA 0.1326 in, BD 0.1274 in, gestreckt 9.7452 in). <a href="https://sendcutsend.com/blog/guide-to-calculating-bend-allowance-and-bend-deduction/">https://sendcutsend.com/blog/guide-to-calculating-bend-allowance-and-bend-deduction/</a></li>
+  </ol>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="../">Alle Add-ons</a> · <a href="../tube-bend-exporter/">Tube Bend Exporter</a> · <a href="../../privacy/">Datenschutz</a> · <a href="../../terms/">Nutzungsbedingungen</a></p>
+    <p>Für die <a href="../../privacy/" hreflang="en">Datenschutzerklärung</a> und die <a href="../../terms/" hreflang="en">Nutzungsbedingungen</a> ist allein die englische Fassung maßgeblich.</p>
+    <p>Alle Teile, Zahlen, DXF-, SVG- und CSV-Dateien auf dieser Seite sind echte Ausgaben des Add-ons. Die 3D-Bilder sind Renderings dieser Teile; die gestrichelten Linien auf dem Stahl markieren die Biegemittellinien.</p>
+    <p>Blender ist eine Marke der Blender Foundation. Jinzo Works steht in keiner Verbindung zur Blender Foundation und wird von ihr nicht unterstützt. Claude ist eine Marke von Anthropic. blender-mcp ist ein unabhängiges Open-Source-Projekt. Jinzo Works steht mit keinem der beiden in Verbindung und wird von keinem der beiden unterstützt.</p>
+  </div>
+</footer>
+
+</body>
+</html>

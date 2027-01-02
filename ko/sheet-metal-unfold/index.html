@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheet Metal Unfold — DXF·SVG 전개도와 굽힘 표를 출력하는 Blender 애드온 | Jinzo Works</title>
+<meta name="description" content="Sheet Metal Unfold는 플랜지 기반의 판금 부품을 구멍·장공과 함께 만들고, K 계수로 굽힘 여유를 반영한 DXF 또는 SVG 전개도와 프레스 브레이크용 굽힘 표(CSV)를 출력하는 Blender 애드온입니다.">
+<link rel="canonical" href="https://jinzoworks.github.io/ko/sheet-metal-unfold/">
+<link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/sheet-metal-unfold/">
+<link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/sheet-metal-unfold/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/sheet-metal-unfold/">
+<link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/sheet-metal-unfold/">
+<link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/sheet-metal-unfold/">
+<link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/sheet-metal-unfold/">
+<link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/sheet-metal-unfold/">
+<link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/sheet-metal-unfold/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sheet Metal Unfold — DXF·SVG 전개도와 굽힘 표를 출력하는 Blender 애드온">
+<meta property="og:description" content="Blender에서 구멍·장공이 있는 플랜지 기반 판금 부품을 만들고, K 계수로 굽힘 여유를 반영한 DXF 또는 SVG 전개도, 굽힘 표 CSV, 중량을 출력합니다.">
+<meta property="og:url" content="https://jinzoworks.github.io/ko/sheet-metal-unfold/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/smu-complex.jpg">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Sheet Metal Unfold",
+  "description": "Sheet Metal Unfold는 플랜지 기반의 판금 부품을 구멍·장공과 함께 만들고, K 계수로 굽힘 여유를 반영한 DXF 또는 SVG 전개도와 프레스 브레이크용 굽힘 표(CSV)를 출력하는 Blender 애드온입니다.",
+  "applicationCategory": "DesignApplication",
+  "applicationSubCategory": "Blender add-on",
+  "operatingSystem": "Windows 11(테스트 완료). Blender 안에서 실행되며, macOS와 Linux는 테스트하지 않았습니다.",
+  "softwareRequirements": "Blender 4.2 이상(Blender 5.2.6에서 테스트)",
+  "softwareVersion": "1.2.0",
+  "datePublished": "2026-12-31",
+  "dateModified": "2027-01-01",
+  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "url": "https://jinzoworks.github.io/ko/sheet-metal-unfold/",
+  "image": "https://jinzoworks.github.io/img/smu-complex.jpg",
+  "screenshot": "https://jinzoworks.github.io/img/smu-ui.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "featureList": [
+    "네 면에 벽이 있는 박스와 트레이: 베이스의 모든 변에 플랜지, 리턴 립, Z 벤딩, 햇 단면",
+    "코너 릴리프: 사각형, 장원형 또는 없음",
+    "베이스와 모든 플랜지에 원형 구멍과 장공, 굽힘부와의 간섭 검사",
+    "재질별 중량(kg)(프리셋 6종 또는 직접 입력한 밀도), 구멍 제외",
+    "전개 블랭크가 3×6 ft, 4×8 ft, 1×2 m 판재에 들어가는지 검사",
+    "전개도의 겹침과 굽힌 플랜지끼리의 간섭(직선부) 검사",
+    "CUT, BEND_UP, BEND_DOWN, ETCH, TEXT 레이어로 구성된 DXF R12 전개도",
+    "같은 레이어 구성의 밀리미터 단위 1:1 SVG 전개도",
+    "굽힘마다 BA, OSSB, BD를 기재한 굽힘 표 CSV",
+    "영어와 일본어 인터페이스",
+    "스크립트와 AI 어시스턴트용 Python API: Claude와 blender-mcp에서 사용(함수별 JSON Schema, JSON 결과)"
+  ],
+  "video": {
+    "@id": "https://jinzoworks.github.io/ko/sheet-metal-unfold/#video"
+  },
+  "inLanguage": "ko"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": "https://jinzoworks.github.io/ko/sheet-metal-unfold/#video",
+  "name": "Blender에서 판금 전개 → DXF 전개도 + 굽힘 표",
+  "description": "Sheet Metal Unfold 데모: 네 면의 벽과 리턴 립 두 개가 있는 180 × 120 mm 트레이, 그 전개도, DXF와 굽힘 표 출력, 검사, 그리고 6각형 판에서 만든 굽힘 11곳의 섀시. Blender에서 실제로 애드온을 조작한 화면 녹화입니다.",
+  "thumbnailUrl": "https://jinzoworks.github.io/img/smu-video.jpg",
+  "uploadDate": "2026-12-31",
+  "duration": "PT2M24S",
+  "url": "https://www.youtube.com/watch?v=0j5yHful-C4",
+  "embedUrl": "https://www.youtube.com/embed/0j5yHful-C4",
+  "inLanguage": "en",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ko",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "어떤 판금 부품에 적합하고, 어떤 부품에는 맞지 않나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "적합한 부품: 레이저로 절단하고 프레스 브레이크로 굽히는, 직선 변과 직선 플랜지로 이루어진 판입니다. 케이스, 트레이와 네 면에 벽이 있는 박스, 커버, 브래킷, 섀시 패널이 해당하며, 리턴 립, Z 벤딩, 햇 단면, 모서리를 잘라 낸 베이스 판이나 직선 변의 수에 제한이 없는 베이스 판, 평면 영역의 원형 구멍과 장공도 포함됩니다. 이 버전에서 맞지 않는 부품: 카운터싱크, 나사산, 버링 구멍과 루버, 굽힘부를 가로지르는 구멍, 헤밍, 폭이 바뀌는 굽힘, 원뿔과 트랜지션, 비틀린 굽힘이나 로프트 굽힘, 다른 플랜지의 옆면에 붙이는 플랜지, 다른 방식으로 모델링한 메시. 굽힘 순서를 계획하거나 스프링백을 보정하지도 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Blender에서 판금을 전개하려면 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Blender에는 자체 판금 도구가 없으므로, 전개도는 두께, 굽힘 반경, K 계수를 아는 도구에서 만들어야 합니다. 이 애드온에서는 베이스 판과 플랜지로 부품을 만든 뒤 Show Flat Pattern을 누릅니다. 그러면 애드온이 굽힘마다 굽힘 여유를 계산해 블랭크를 배치합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Blender에서 DXF 전개도를 내보낼 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Blender만으로는 안 됩니다. 굽힌 메시를 DXF로 내보내면 그 모서리가 나올 뿐, 평평한 블랭크가 나오지 않습니다. Sheet Metal Unfold는 밀리미터 단위의 DXF R12 파일을 쓰며, 절단 외곽은 CUT 레이어에, 굽힘선·굽힘 표시·굽힘 주석은 각각 별도 레이어에 넣습니다. 이는 대부분의 레이저 절단·펀칭 업체가 요구하는 형식입니다. 같은 선을 밀리미터 단위 1:1 SVG로도 쓸 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "구멍과 장공을 추가할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네, 버전 1.1부터 가능합니다. 원형 구멍과 장공은 베이스 판이나 모든 플랜지의 직선부에 낼 수 있으며, 위치와 지름, 장공이면 길이와 각도를 지정합니다. 구멍은 3D 부품, 전개도, DXF, SVG에 모두 반영됩니다. 굽힘부에 걸리거나 평면 영역을 벗어나는 구멍, 또는 설정이 성립하지 않는 구멍(예: 길이가 폭보다 길지 않은 장공)은 거부되며, 수정할 때까지 출력이 보류됩니다. 서로 겹치는 구멍은 오류로 표시되지만 출력을 막지는 않습니다. 굽힘부(2.5 × 두께 + 내측 반경), 가장자리나 다른 구멍(2 × 두께)에 너무 가깝거나 두께보다 작은 구멍에는 경고가 표시됩니다. 이 거리는 경험치이며, 가공 업체의 자체 기준이 우선합니다. 카운터싱크, 나사산, 버링 구멍, 루버는 지원하지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "중량은 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "중량 = (전개 외곽 면적 − 구멍 면적) × 두께 × 밀도. 프리셋은 공칭 밀도를 씁니다. 연강 7.85, 스테인리스 SUS304 7.93, 알루미늄 5052 2.68, 구리 C1100 8.89, 황동 C2600 8.53, 아크릴 1.19 g/cm³입니다. 부품마다 밀도를 직접 입력할 수 있으며, Custom에는 입력이 필요합니다. 중량은 Checks 아래에 표시되고 파라미터 JSON에 mass_kg로 기록됩니다. 블랭크를 중립축 기준으로 재기 때문에 굽힘부의 부피가 약간 적게 계산되며, 애드온의 테스트에서 Blender 메시 부피와의 차이는 0.1~0.3 %였습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "레이저 커터용 SVG를 출력할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네, 버전 1.1부터 가능합니다. SVG에는 DXF와 같은 선이 밀리미터 단위 1:1로 들어 있고, DXF 레이어마다 레이어가 하나씩 있습니다. 절단선은 검은 실선, 위쪽 굽힘은 빨간 파선, 아래쪽 굽힘은 파란 일점쇄선, 에칭은 녹색, 주석은 갈색이며 선 두께는 0.1 mm입니다. Inkscape, Illustrator, 레이저 커터 소프트웨어에서 열 수 있습니다. 레이저 가공 업체마다 색상 규칙이 있으니 보내기 전에 확인하십시오."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "K 계수란 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "판재를 굽히면 안쪽은 압축되고 바깥쪽은 늘어납니다. 그 사이 어딘가에 길이가 변하지 않는 층이 있는데, 이것이 중립축입니다. K 계수는 그 층의 위치를 안쪽에서 잰 두께에 대한 비율로 나타낸 값입니다: K = t / T. 일반적인 값은 대략 0.3~0.5입니다. 애드온은 이 값으로 굽힘마다 평판 재료가 얼마나 소요되는지 계산합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "굽힘 여유와 굽힘 공제는 어떻게 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "굽힘 여유(BA)는 굽힘부를 지나는 중립축의 길이입니다: BA = θ · (R + K·T), θ는 라디안. 굽힘 공제(BD)는 플랜지 외측 길이의 합에서 빼야 전개 길이가 되는 값입니다: BD = 2 · OSSB − BA, 여기서 외측 셋백 OSSB = tan(θ/2) · (R + T). R = 1.5 mm, K = 0.43인 1.5 mm 강판을 90° 굽히면 BA = 3.3694 mm, BD = 2.6306 mm입니다. 굽힘 표 CSV에는 굽힘마다 BA, OSSB, BD가 기재됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "K 계수는 얼마를 써야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "가공 업체가 측정한 값을 쓰십시오. 기본값은 일반적인 에어 벤딩 표에서 가져온 것입니다. R/T가 1 미만이면 알루미늄 / 강 / 스테인리스에 0.33 / 0.38 / 0.40, R/T가 1~3이면 0.40 / 0.43 / 0.45, 그 이상이면 0.50입니다. 실제 값은 기계, 금형, 재료 로트에 따라 달라집니다. 가공 업체에 K 또는 굽힘 공제를 물어보거나 시험 굽힘을 해서, 고정 K 또는 BA 보정값으로 입력하십시오. DIN 6935 기반 모드도 들어 있지만, 유료 규격 원문과 대조해 확인하지는 않았습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이미 모델링한 메시나 STL을 전개할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 자체 베이스 판·플랜지 도구로 만든 부품만 전개합니다. 임의의 메시에서 두께, 굽힘 면, 안팎 면의 짝을 확실하게 찾아내는 것은 별개의 문제이며, 잘못 추정하면 경고 없이 잘못된 블랭크가 나옵니다. 다만 기존 메시의 평평한 면 하나에서 시작해(Plate from Selected Face) 플랜지를 추가할 수는 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "어떤 굽힘을 지원하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "베이스 변을 따라가는 임의 각도의 직선 굽힘(위 또는 아래, 플랜지별 반경·오프셋·코너 릴리프 선택 가능), 부모와 같은 폭으로 플랜지에 이어 붙인 플랜지(리턴 립, Z 벤딩, 햇 단면), 직선 변의 수에 제한이 없는 베이스 판. 지원하지 않는 것: 헤밍(180°), 폭이 바뀌는 굽힘, 원뿔, 비틀린 굽힘이나 로프트 굽힘, 다른 플랜지의 옆면에 붙이는 플랜지."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "스프링백을 고려하거나 굽힘 순서를 계획해 주나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 스프링백 보정은 기계 설정이고, 굽힘 순서 계획은 프레스 브레이크와 금형에 따라 달라지므로 둘 다 가공 업체의 몫입니다. 3D 간섭 검사는 플랜지의 직선부만 보며, 굽힘부의 원호는 보지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "외측, 내측, 접선 치수 중 어느 것을 쓰나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기본은 외측 치수입니다. 대부분의 도면처럼 베이스 변과 플랜지 길이를 바깥 면(외측 몰드 라인)까지 잽니다. 부품을 내측 치수나 직선부만(접선) 기준으로 바꿀 수 있습니다. 어느 모드를 썼는지는 굽힘 표에 기록됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "어떤 Blender 버전에서 작동하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "버전 1.2.0은 Windows 11의 Blender 5.2.6에서 테스트했습니다. 확장 매니페스트상으로는 Blender 4.2 이상을 허용하지만, 다른 버전과 macOS, Linux에서는 아직 테스트하지 않았습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Claude 같은 AI 어시스턴트와 함께 쓸 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네, 어시스턴트가 무료인 blender-mcp 같은 MCP 서버를 통해 Blender 안에서 Python을 실행할 수 있다면 가능합니다. 애드온에는 내장 가이드(smu.help())가 있는 Python API가 있으며, 결과를 JSON으로 반환합니다. blender-mcp의 안전 모드에서는 bpy.ops.smu.api_help()와 bpy.ops.smu.api_call을 사용하십시오."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "레이저 절단 업체가 이 DXF를 받아 줄까요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "파일은 닫힌 외곽선으로 된 밀리미터 단위의 일반 DXF R12이며, 가장 널리 받아들여지는 형식입니다. 밀리미터 단위 1:1 SVG도 함께 출력됩니다. R12 파일에는 단위 설정이 없으므로, 가져올 때 소프트웨어가 단위를 물으면 밀리미터를 선택하십시오. 아직 특정 업체의 견적 시스템에 올려 본 적은 없으므로, 첫 주문은 업체와 함께 확인하십시오. 외곽선만 원한다면 CUT을 제외한 모든 레이어를 숨기거나 삭제하십시오."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-smu">
+
+<header class="site-header">
+  <div class="wrap lang-row">
+    <nav class="lang-nav" aria-label="언어">
+      <a href="../../sheet-metal-unfold/" lang="en" hreflang="en">English</a>
+      <a href="../../ja/sheet-metal-unfold/" lang="ja" hreflang="ja">日本語</a>
+      <a href="../../zh-Hans/sheet-metal-unfold/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="../../ko/sheet-metal-unfold/" lang="ko" hreflang="ko" aria-current="true">한국어</a>
+      <a href="../../de/sheet-metal-unfold/" lang="de" hreflang="de">Deutsch</a>
+      <a href="../../fr/sheet-metal-unfold/" lang="fr" hreflang="fr">Français</a>
+      <a href="../../es/sheet-metal-unfold/" lang="es" hreflang="es">Español</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <a class="brand" href="../../ko/">Jinzo Works</a>
+    <nav class="site-nav" aria-label="사이트">
+      <a href="../../ko/sheet-metal-unfold/" aria-current="page">Sheet Metal Unfold</a>
+      <a href="../../ko/tube-bend-exporter/">Tube Bend Exporter</a>
+      <a href="../../ko/guides/">가이드</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">Blender 애드온 · 버전 1.2.0</p>
+  <h1>Sheet Metal Unfold</h1>
+  <p class="lede">Sheet Metal Unfold는 플랜지 기반의 판금 부품을 구멍·장공과 함께 만들고, K 계수로 굽힘 여유를 반영한 DXF 또는 SVG 전개도와 프레스 브레이크용 굽힘 표(CSV)를 출력하는 Blender 애드온입니다.</p>
+  <ul class="highlights four" aria-label="What it does">
+    <li><b>박스와 트레이</b>베이스의 모든 변에 플랜지를 달 수 있어 박스의 네 벽을 모두 만들 수 있고, 리턴 립, Z 벤딩, 햇 단면도 가능합니다.</li>
+    <li><b>코너 릴리프</b>사각형, 장원형 또는 없음을 플랜지마다 지정해 모서리를 깔끔하게 굽힐 수 있습니다.</li>
+    <li><b>구멍과 장공</b>베이스와 모든 플랜지에 낼 수 있습니다. 굽힘부에 걸리거나 평면 영역을 벗어나는 구멍, 성립할 수 없는 설정의 구멍은 출력 전에 거부됩니다.</li>
+    <li><b>재질별 중량</b>재질 프리셋 6종 또는 직접 입력한 밀도로, 구멍을 뺀 중량을 kg으로 표시합니다.</li>
+    <li><b>DXF와 SVG</b>전개도를 DXF R12와 밀리미터 단위 1:1 SVG로, 같은 레이어 구성으로 출력합니다.</li>
+    <li><b>판재에 들어가는가?</b>전개 블랭크를 3×6 ft, 4×8 ft, 1×2 m 판재와 비교해 검사합니다.</li>
+    <li><b>겹침과 간섭</b>전개도의 겹침과, 굽힌 상태에서 서로 부딪히는 플랜지(직선부)를 표시합니다.</li>
+    <li><b>영어와 일본어</b>인터페이스는 Blender의 언어 설정을 따릅니다.</li>
+  </ul>
+  <ul class="facts">
+    <li><b>출력</b> DXF R12(mm), SVG(1:1 mm), 굽힘 표 CSV, 중량이 포함된 파라미터 JSON</li>
+    <li><b>AI 어시스턴트</b> 문서화된 Python API를 통해 Claude와 blender-mcp에서 사용</li>
+    <li><b>테스트 환경</b> Blender 5.2.6, Windows 11</li>
+    <li><b>라이선스</b> GPL-3.0-or-later</li>
+  </ul>
+  <div class="actions"><a class="btn" href="https://jinzo31.gumroad.com/l/lwyvvl?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=smu">Gumroad에서 보기</a> <a class="btn btn-ghost" href="#video">2:24 데모 영상 보기</a></div>
+  <figure class="hero-figure">
+    <img src="../../img/smu-complex.jpg" srcset="../../img/smu-complex-800.jpg 800w, ../../img/smu-complex.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1120px" width="1600" height="900" alt="A sheet metal chassis built with the add-on, shown folded on the left and as its flat pattern with dashed bend lines on the right. 11 bends, flat 343.5 by 269.8 mm, folded 240 by 170.5 by 60 mm.">
+  </figure>
+  <ul class="toc" aria-label="On this page">
+    <li><a href="#video">데모 영상</a></li>
+    <li><a href="#ai">AI 어시스턴트에서 사용</a></li>
+    <li><a href="#new">1.1의 새 기능</a></li>
+    <li><a href="#who">대상 사용자</a></li>
+    <li><a href="#how">작동 방식</a></li>
+    <li><a href="#examples">계산 예</a></li>
+    <li><a href="#output">출력 파일</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#limits">제한 사항</a></li>
+    <li><a href="#install">설치</a></li>
+    <li><a href="#changelog">변경 이력</a></li>
+  </ul>
+</section>
+
+<section id="video">
+  <h2>데모 영상</h2>
+  <div class="video">
+    <a class="video-link" href="https://www.youtube.com/watch?v=0j5yHful-C4"><img src="../../img/smu-video.jpg" srcset="../../img/smu-video-800.jpg 800w, ../../img/smu-video.jpg 1280w" sizes="(max-width: 900px) 100vw, 640px" width="1280" height="720" loading="lazy" alt="동영상 썸네일: Blender의 6각형 섀시와 그 전개도, 343.5 × 269.8 mm."><span class="play">YouTube에서 보기 · 2:24</span></a>
+    <div>
+      <p>Blender에서 애드온을 실제로 조작한 화면 녹화이며 내레이션은 없습니다. 네 면의 벽과 리턴 립 두 개가 있는 180 × 120 mm 트레이, 그 전개도와 출력, 검사, 그리고 굽힘 11곳의 섀시를 보여 줍니다.</p>
+      <ol class="chapters">
+        <li><time>0:08</time> 부품 만들기</li>
+        <li><time>0:43</time> 전개 / 전개도</li>
+        <li><time>0:53</time> DXF + 굽힘 표 출력</li>
+        <li><time>1:13</time> 검사와 경고</li>
+        <li><time>1:34</time> 복잡한 예</li>
+        <li><time>2:12</time> 제한 사항</li>
+      </ol>
+      <p class="small muted">YouTube에서 열립니다. 이 페이지에서는 YouTube의 어떤 콘텐츠도 불러오지 않습니다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="ai">
+  <h2>1.2의 새 기능: AI 어시스턴트에서 사용</h2>
+  <p>버전 1.2에서는 스크립트와 AI 어시스턴트용 Python API가 추가되었습니다. 무료인 blender-mcp처럼 Python을 실행할 수 있는 MCP 서버로 Claude나 다른 MCP 호환 어시스턴트를 이미 Blender에 연결해 두었다면, 일상적인 말로 부품을 만들고 검사를 실행하고 DXF, SVG, 굽힘 표를 출력하도록 요청할 수 있습니다.</p>
+  <ul>
+    <li>애드온에는 단위, 작업 흐름, 제한 사항, 예제를 다루는 어시스턴트용 내장 가이드와 모든 함수의 JSON Schema가 들어 있습니다. 결과와 오류는 JSON으로 반환됩니다.</li>
+    <li>패널과 같은 규칙이 적용됩니다. 거부된 구멍이 있으면 출력이 중단되고, 기존 파일은 요청한 경우에만 덮어씁니다.</li>
+    <li>먼저 어시스턴트에게 가이드를 실행하도록 요청하십시오.</li>
+  </ul>
+  <pre><code>import bl_ext.user_default.sheet_metal_unfold.api as smu
+print(smu.help())</code></pre>
+  <ul>
+    <li><code>bpy</code>만 import할 수 있는 blender-mcp의 안전 모드에서는 대신 <code>import bpy; bpy.ops.smu.api_help()</code>를 실행하고 <code>bpy.ops.smu.api_call</code>을 사용해야 합니다.</li>
+    <li>애드온 자체는 네트워크 연결을 열지 않으며 코드를 실행하지 않습니다. 코드를 실행하는 것은 사용자가 설치한 MCP 서버입니다.</li>
+    <li>어시스턴트, 그 MCP 서버, 필요한 계정은 포함되어 있지 않습니다. blender-mcp는 별도의 무료 프로젝트입니다. 다른 도면과 마찬가지로 주문하기 전에 부품과 전개도를 직접 확인하십시오.</li>
+  </ul>
+</section>
+
+<section id="new">
+  <h2>1.1의 새 기능: 구멍, 장공, 중량, SVG</h2>
+  <p>버전 1.1.0에서는 같은 작업 흐름에 세 가지가 추가되었습니다. 이전 버전으로 만든 부품은 그대로 열리며, 구멍이 없는 부품은 이전과 똑같은 DXF와 굽힘 표를 출력합니다.</p>
+  <ol class="steps plain">
+    <li>
+      <div>
+        <h3>구멍과 장공</h3>
+        <p>패널의 <strong>Holes</strong> 섹션에서 <strong>Add Hole</strong>을 누르면 베이스 판이나 활성 플랜지의 직선부에 원형 구멍이 생깁니다. 위치와 지름을 설정하고, 장공이면 끝에서 끝까지의 길이와 각도도 설정합니다. 구멍은 3D 부품, 전개도, DXF(<code>CUT</code> 레이어), SVG에 모두 반영됩니다.</p>
+        <p>구멍은 굽힘부와의 관계를 검사합니다. 굽힘 영역에 걸리거나 평면 영역을 벗어나는 구멍, 또는 설정이 성립하지 않는 구멍(예: 길이가 폭보다 길지 않은 장공)은 거부됩니다. 이런 구멍은 가공되지 않으며, 수정할 때까지 출력이 보류됩니다. 서로 겹치는 구멍은 오류로 표시되지만 출력은 진행됩니다. 구멍 가장자리가 굽힘 접선에서 2.5 × 두께 + 내측 반경보다 가깝거나, 가장자리나 다른 구멍에서 2 × 두께보다 가깝거나, 지름이 두께보다 작으면 경고가 표시됩니다.</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-holes.jpg"><img src="../../img/smu-holes.jpg" srcset="../../img/smu-holes-800.jpg 800w, ../../img/smu-holes.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="An aluminium vent box with six slots in the base and holes and slots in the walls, shown folded and as its flat pattern with bend lines. 18 holes and slots on the DXF CUT layer, flat 274.6 by 219.9 mm, folded 200 by 146.5 by 40 mm."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>재질별 중량</h3>
+        <p>연강, 스테인리스 SUS304, 알루미늄 5052, 구리 C1100, 황동 C2600, 아크릴 중에서 고르거나 밀도를 직접 입력합니다(Custom일 때 필요). 패널의 Checks 아래에 전개 크기와 중량(kg)이 표시되고, 파라미터 JSON에는 면적, 부피, <code>mass_kg</code> 값이 담긴 <code>result</code> 블록이 추가됩니다.</p>
+        <p>중량 = (전개 외곽 면적 − 구멍 면적) × 두께 × 밀도. 1.5 mm 알루미늄 5052의 벤트 박스라면 (51558.9 − 2368.5) mm² × 1.5 mm = 73785.7 mm³, × 2.68 g/cm³ = <strong>0.198 kg</strong>입니다. 밀도는 핸드북의 공칭값입니다.</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-weight.jpg"><img src="../../img/smu-weight.jpg" srcset="../../img/smu-weight-800.jpg 800w, ../../img/smu-weight.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Weight of the same vent box in six materials, from the add-on's export: mild steel 0.580 kg, stainless 0.586 kg, aluminium 5052 0.198 kg, copper 0.656 kg, brass 0.629 kg, acrylic 0.088 kg, with the area calculation for aluminium."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>SVG 출력</h3>
+        <p>이제 출력 시 <code>part.svg</code>도 함께 생성됩니다(기본값은 켜짐, 출력 대화 상자의 옵션). DXF와 같은 선이 밀리미터 단위 1:1로 들어 있고, DXF 레이어마다 레이어가 하나씩 있습니다. 절단선은 검은 실선, 위쪽 굽힘은 빨간 파선, 아래쪽 굽힘은 파란 일점쇄선, 에칭은 녹색, 주석은 갈색이며 선 두께는 0.1 mm입니다. 따라서 Inkscape, Illustrator, 레이저 커터 소프트웨어에서 쉽게 열 수 있습니다. 레이저 가공 업체의 색상 규칙을 확인하십시오.</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-svg.jpg"><img src="../../img/smu-svg.jpg" srcset="../../img/smu-svg-800.jpg 800w, ../../img/smu-svg.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="The exported vent_box.svg, 278.6 by 223.9 mm, with an enlarged view of the front wall showing a red dashed up-bend, a blue dash-dot down-bend, round holes and bend notes, and a legend of the five layers."></a>
+        <figcaption>확대 이미지에서는 이 크기에서도 보이도록 선을 파일(0.1 mm)보다 굵게 그렸습니다.</figcaption>
+      </figure>
+    </li>
+  </ol>
+  <p class="small"><a href="../../samples/vent_box.dxf" download>vent_box.dxf</a> · <a href="../../samples/vent_box.svg" download>vent_box.svg</a> · <a href="../../samples/vent_box_bends.csv" download>vent_box_bends.csv</a></p>
+</section>
+
+<section id="who">
+  <h2>대상 사용자</h2>
+  <p>이미 Blender로 모델링하고 있고, 판재를 잘라 굽혀 만드는 부품이 필요한 사람입니다. 전자기기 케이스, 트레이나 네 면에 벽이 있는 박스, 브래킷, 설치 작품용 섀시 패널 같은 것입니다. 부품을 베이스 판과 플랜지로 그리면, 애드온이 레이저나 펀치로 절단할 블랭크를 굽힘선이 올바른 위치에 들어간 상태로 만들어 주고, 프레스 브레이크 작업자에게 무엇을 어디서 굽힐지 알려 주는 표도 함께 만들어 줍니다.</p>
+  <p>이미 판금 기능이 있는 CAD 프로그램으로 작업하고 있거나, 다른 방식으로 모델링한 메시(가져온 STL, 스컬프트, 모디파이어로 만든 형상)를 전개해야 한다면 이 애드온은 맞지 않을 가능성이 큽니다. 애드온은 자신이 만든 부품만 전개합니다. 그래야만 두께, 굽힘 반경, 어느 면이 굽힘부인지를 알 수 있기 때문입니다.</p>
+</section>
+
+<section id="how">
+  <h2>작동 방식</h2>
+  <ol class="steps">
+    <li>
+      <div>
+        <h3>베이스 판 만들기</h3>
+        <p>3D Viewport 사이드바(<kbd>N</kbd>)에서 <strong>Sheet Metal</strong> 탭을 엽니다. <strong>New Rectangle Plate</strong>를 사용하거나, Edit Mode에서 기존 메시의 평평한 면 하나를 선택하고 <strong>Plate from Selected Face</strong>를 사용합니다. 원본 메시는 변경되지 않습니다.</p>
+        <p>두께, 내측 굽힘 반경, 재질을 설정합니다. 재질에 따라 K 계수의 초깃값과 중량 계산용 밀도가 정해집니다(연강, 스테인리스 SUS304, 알루미늄 5052, 구리 C1100, 황동 C2600, 라인 히터 벤딩용 아크릴, 또는 사용자 지정).</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-ui.jpg"><img src="../../img/smu-ui.jpg" srcset="../../img/smu-ui-800.jpg 800w, ../../img/smu-ui.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Blender screenshot: the Sheet Metal Unfold panel in the sidebar with material, thickness, inner radius, dimension mode, K-factor mode and relief settings, next to a tray and its flat preview."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>플랜지 추가</h3>
+        <p>베이스의 변을 골라 플랜지를 추가합니다. 플랜지마다 길이, 굽힘 각도, 위/아래 방향, 필요하면 개별 내측 반경, 시작·끝 오프셋, 코너 릴리프(사각형, 장원형 또는 없음)를 지정합니다.</p>
+        <p>플랜지에 플랜지를 이어 붙여 리턴 립, Z 벤딩, 햇 단면을 만들 수 있습니다(폭은 부모 플랜지와 같음). 원형 구멍과 장공은 베이스와 모든 플랜지에 추가할 수 있습니다(<a href="#new">위 참조</a>). 모든 정보가 오브젝트에 저장되므로 값을 바꾸면 부품이 다시 생성되며, 실행 취소와 다시 실행도 됩니다.</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-build.jpg"><img src="../../img/smu-build.jpg" srcset="../../img/smu-build-800.jpg 800w, ../../img/smu-build.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="An enclosure tray with four 40 mm flanges and two 12 mm return lips, next to a table listing each flange, its edge, length and direction."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>전개도 표시</h3>
+        <p><strong>Show Flat Pattern</strong>으로 부품을 전개합니다. 굽힘마다 K 계수로 굽힘 여유가 따로 계산되고, 굽힘 중심선이 블랭크 위에 배치됩니다. 길이는 외측 치수(기본값), 내측 치수, 직선부만 중 하나로 해석할 수 있습니다.</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-unfold.jpg"><img src="../../img/smu-unfold.jpg" srcset="../../img/smu-unfold-800.jpg 800w, ../../img/smu-unfold.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="The tray folded, 180 by 120 by 40 mm, and its flat pattern, 255.8 by 215.6 mm with 6 bend lines."></a>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>검사 결과 읽기</h3>
+        <p>출력하기 전에, 그대로 두면 가공 업체에서 되돌려 보낼 문제를 패널이 나열합니다.</p>
+        <ul>
+          <li>V 다이에 필요한 최소 길이보다 짧은 플랜지</li>
+          <li>두께에 비해 작은 내측 반경</li>
+          <li>없거나 너무 작은 릴리프, 한 점에서만 맞닿는 모서리</li>
+          <li>전개도의 겹침</li>
+          <li>굽힌 플랜지끼리의 간섭(직선부만)</li>
+          <li>굽힘부 안이나 근처의 구멍, 겹치는 구멍, 가장자리나 다른 구멍에 가까운 구멍, 너무 작은 구멍</li>
+          <li>블랭크가 3×6 ft, 4×8 ft, 1×2 m 판재에 들어가는지 여부</li>
+        </ul>
+      </div>
+      <figure>
+        <a href="../../img/smu-checks.jpg"><img src="../../img/smu-checks.jpg" srcset="../../img/smu-checks-800.jpg 800w, ../../img/smu-checks.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="Check results: the tray as built passes with no errors or warnings; edited copies show warnings for a 4 mm flange below the 5.04 mm minimum, flanges meeting at a point, and an inner radius of 0.4 mm on 1.2 mm sheet."></a>
+        <figcaption>트레이와, 일부러 잘못 만든 사본 세 개에 대한 실제 검사 출력.</figcaption>
+      </figure>
+    </li>
+    <li>
+      <div>
+        <h3>출력</h3>
+        <p><strong>Export DXF + Bend Table</strong>은 파일을 같은 위치에 나란히 씁니다. 절단용 <code>part.dxf</code>와 <code>part.svg</code>, 굽힘용 <code>part_bends.csv</code>, 그리고 모든 파라미터와 중량이 담긴 <code>part.smu.json</code>입니다. 거부된 구멍이 있으면 수정할 때까지 아무것도 쓰지 않습니다. 겹치는 구멍은 오류로 보고되지만 출력을 막지는 않습니다. 형식은 <a href="#output">아래</a>에서 설명합니다.</p>
+      </div>
+      <figure>
+        <a href="../../img/smu-export.jpg"><img src="../../img/smu-export.jpg" srcset="../../img/smu-export-800.jpg 800w, ../../img/smu-export.jpg 1600w" sizes="(max-width: 900px) 100vw, 640px" width="1600" height="900" loading="lazy" alt="The exported DXF drawn with CUT outline, BEND_UP and BEND_DOWN lines, next to the first eight columns of the bend table CSV for 11 bends."></a>
+      </figure>
+    </li>
+  </ol>
+</section>
+
+<section id="examples">
+  <h2>계산 예</h2>
+  <p>아래 두 부품은 모두 애드온 자체의 오퍼레이터로 만들고 애드온으로 출력했습니다. 수치는 출력된 파일에서 그대로 옮겼으며, 계산은 손으로 다시 해 볼 수 있습니다.</p>
+
+  <h3>1. 케이스 트레이, 1.2 mm 연강</h3>
+  <p>베이스 180 × 120 mm, 위로 90° 굽힌 40 mm 플랜지 4개, 양쪽 긴 변에 12 mm 리턴 립. 두께 T = 1.2 mm, 내측 반경 R = 1.2 mm. R/T = 1인 연강이므로 애드온의 경험치 표에서 K = 0.43을 적용합니다. 치수는 외측 치수입니다.</p>
+  <div class="formula">BA = θ · (R + K·T) = 1.5708 × (1.2 + 0.43 × 1.2) = 2.6955 mm<br> OSSB = tan(θ/2) · (R + T) = 1 × 2.4 = 2.4000 mm<br> BD = 2 · OSSB − BA = 4.8000 − 2.6955 = 2.1045 mm</div>
+  <p>외측 치수를 쓰면 각 방향의 전개 길이는 외측 길이의 합에서 굽힘 하나당 굽힘 공제 하나씩을 뺀 값입니다.</p>
+  <div class="formula">짧은 쪽 플랜지 방향: 40 + 180 + 40 − 2 × 2.1045 = 255.79 mm<br> 긴 쪽 플랜지와 립 방향: 12 + 40 + 120 + 40 + 12 − 4 × 2.1045 = 215.58 mm</div>
+  <p>출력된 DXF의 크기는 <strong>255.8 × 215.6 mm</strong>이고, 굽힘 표의 모든 행에 BA 2.6955, OSSB 2.4000, BD 2.1045가 기재됩니다. 블랭크는 애드온이 검사하는 세 가지 원판 규격에 모두 들어갑니다.</p>
+  <figure>
+    <a href="../../img/smu-flat.jpg"><img src="../../img/smu-flat.jpg" srcset="../../img/smu-flat-800.jpg 800w, ../../img/smu-flat.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1120px" width="1600" height="900" loading="lazy" alt="The tray flat pattern as exported, dimensioned 255.8 by 215.6 mm, with six bend lines labelled UP 90 degrees R1.2 and a table of material, thickness, K-factor 0.43 and BA 2.6955 mm."></a>
+  </figure>
+  <p class="small"><a href="../../samples/enclosure_tray.dxf" download>enclosure_tray.dxf</a> · <a href="../../samples/enclosure_tray_bends.csv" download>enclosure_tray_bends.csv</a></p>
+
+  <h3>2. Z 벤딩과 C 채널이 있는 섀시, 1.5 mm 연강</h3>
+  <p>앞쪽 모서리를 잘라 낸 6각형 베이스(앞변 180 mm, 뒷변 240 mm, 옆변 130 mm, 42.4 mm 대각선 변 2개), 앞쪽을 따라 Z 벤딩, 뒤쪽을 따라 C 채널, 양옆에 리턴 립. <strong>굽힘 11곳</strong>, 위쪽 10곳과 아래쪽 1곳, 모두 90°, R = 1.5 mm, K = 0.43입니다.</p>
+  <div class="formula">BA = 1.5708 × (1.5 + 0.43 × 1.5) = 3.3694 mm · BD = 2 × 3.0 − 3.3694 = 2.6306 mm<br> 좌우 방향: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
+  <p>출력된 전개도는 <strong>343.5 × 269.8 mm</strong>이고, 굽힌 부품은 <strong>240 × 170.5 × 60 mm</strong>입니다. DXF에는 45개의 엔티티가 있습니다. 닫힌 외곽선 1개, 굽힘선 11개, 굽힘 표시 눈금 22개, 굽힘 주석 11개입니다.</p>
+  <p class="small"><a href="../../samples/chassis.dxf" download>chassis.dxf</a> · <a href="../../samples/chassis_bends.csv" download>chassis_bends.csv</a></p>
+
+  <div class="note">
+    <p>굽힘 공식은 애드온의 단위 테스트에서, 6 in 베이스와 2 in 플랜지 두 개로 된 5052 알루미늄 부품에 대한 SendCutSend의 공개 예제(BA 0.1326 in, BD 0.1274 in, 전개 길이 9.7452 in) 및 위와 같은 손 계산과 비교해 검증했습니다. 이것으로 계산이 맞다는 것은 보장되지만, K가 귀하의 가공 업체에 맞다는 것까지 보장되지는 않습니다. <a href="#faq-k">K 계수는 얼마를 써야 하나요?</a>를 참조하십시오.</p>
+  </div>
+</section>
+
+<section id="output">
+  <h2>출력 파일</h2>
+
+  <h3>DXF 전개도</h3>
+  <p>DXF R12(AC1009), 밀리미터 단위로 그리며, 부품의 윗면에서 본 모습입니다(UP 굽힘은 보는 사람 쪽으로 올라옴). R12 파일에는 단위 설정이 없으므로, 가져올 때 소프트웨어가 단위를 물으면 밀리미터를 선택하십시오. 레이어는 5개이며, 절단 업체가 필요한 것만 남기거나 지울 수 있습니다.</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>레이어</th><th>선 종류</th><th>ACI 색상</th><th>내용</th></tr></thead>
+      <tbody>
+        <tr><td><code>CUT</code></td><td>실선(Continuous)</td><td class="num">7</td><td>릴리프를 포함한 블랭크의 닫힌 외곽선, 원으로 된 구멍과 닫힌 폴리라인으로 된 장공</td></tr>
+        <tr><td><code>BEND_UP</code></td><td>파선(Dashed)</td><td class="num">1</td><td>보는 사람 쪽으로 굽히는 굽힘의 중심선</td></tr>
+        <tr><td><code>BEND_DOWN</code></td><td>일점쇄선(Dash-dot)</td><td class="num">5</td><td>보는 사람 반대쪽으로 굽히는 굽힘의 중심선</td></tr>
+        <tr><td><code>ETCH</code></td><td>실선(Continuous)</td><td class="num">3</td><td>모든 굽힘선 양 끝의 3 mm 표시</td></tr>
+        <tr><td><code>TEXT</code></td><td>실선(Continuous)</td><td class="num">2</td><td>굽힘마다 주석 1개, 높이 3 mm</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>섀시 파일의 굽힘 주석은 <code>B1 UP 90.0deg R1.5 BA3.369</code>와 같습니다. 견적에는 <code>CUT</code> 레이어만 원하는 가공 업체가 많으니, 업체에 확인하고 그렇다면 보내기 전에 다른 레이어를 끄십시오.</p>
+
+  <h3>SVG 전개도</h3>
+  <p>DXF와 같은 선을 <code>part.svg</code>로 씁니다. 폭과 높이는 mm로 지정되고 viewBox도 이에 맞추므로 1 단위 = 1 mm이며, 파일은 1:1로 열립니다. DXF 레이어마다 각각 레이어(Inkscape 레이어 그룹)가 되고, 선 두께는 0.1 mm입니다.</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>레이어</th><th>선</th><th>내용</th></tr></thead>
+      <tbody>
+        <tr><td><code>CUT</code></td><td>검정, 실선</td><td>외곽선, 구멍, 장공</td></tr>
+        <tr><td><code>BEND_UP</code></td><td>빨강, 파선</td><td>위쪽 굽힘의 중심선</td></tr>
+        <tr><td><code>BEND_DOWN</code></td><td>파랑, 일점쇄선</td><td>아래쪽 굽힘의 중심선</td></tr>
+        <tr><td><code>ETCH</code></td><td>녹색</td><td>굽힘선 눈금</td></tr>
+        <tr><td><code>TEXT</code></td><td>갈색</td><td>굽힘 주석</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>레이저 가공 업체마다 절단선과 각인선의 색상 규칙이 따로 있으니, 보내기 전에 확인하십시오. <a href="../../samples/vent_box.svg" download>vent_box.svg</a>는 실제 출력 파일입니다.</p>
+
+  <h3>굽힘 표 CSV</h3>
+  <p>BOM(바이트 순서 표시)이 있는 UTF-8이며(Excel에서 깨지지 않고 열림), 헤더 행 1개, 굽힘마다 행 1개, 길이는 mm입니다. 열 이름은 영어나 일본어로 쓸 수 있습니다.</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>열</th><th>의미</th></tr></thead>
+      <tbody>
+        <tr><td><code>bend_no</code></td><td>굽힘 번호</td></tr>
+        <tr><td><code>flange_id</code>, <code>edge</code>, <code>chain_index</code></td><td>어느 플랜지인지, 베이스의 어느 변에 있는지, 체인의 몇 번째인지(0 = 베이스에 직접)</td></tr>
+        <tr><td><code>direction</code></td><td>윗면에서 본 UP 또는 DOWN</td></tr>
+        <tr><td><code>bend_angle_deg</code>, <code>opening_angle_deg</code></td><td>평판에서 굽힌 양(90 = 직각)과 180에서 그 값을 뺀 값</td></tr>
+        <tr><td><code>inner_R_mm</code>, <code>T_mm</code>, <code>K</code>, <code>K_source</code></td><td>내측 반경, 두께, K 계수, K의 출처(표, 고정값, DIN 6935)</td></tr>
+        <tr><td><code>flange_length_mm</code>, <code>dim_mode</code></td><td>입력한 플랜지 길이와, 그 값이 OUTSIDE, INSIDE, TANGENT 중 무엇인지</td></tr>
+        <tr><td><code>flat_straight_mm</code></td><td>전개 상태에서 플랜지의 직선부</td></tr>
+        <tr><td><code>dist_from_flange_edge_mm</code></td><td>전개 상태에서 플랜지 자유단에서 굽힘 중심선까지의 거리</td></tr>
+        <tr><td><code>dist_from_base_tangent_mm</code></td><td>전개 상태에서 베이스 쪽 굽힘 접선에서 굽힘 중심선까지의 거리</td></tr>
+        <tr><td><code>bend_line_length_mm</code></td><td>굽힘선의 길이</td></tr>
+        <tr><td><code>BA_mm</code>, <code>OSSB_mm</code>, <code>BD_mm</code></td><td>굽힘 여유, 외측 셋백, 굽힘 공제</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="file-label"><a href="../../samples/chassis_bends.csv" download>chassis_bends.csv</a> — 처음 세 행</p>
+<pre><code>bend_no,flange_id,edge,chain_index,direction,bend_angle_deg,opening_angle_deg,inner_R_mm,T_mm,K,K_source,flange_length_mm,dim_mode,flat_straight_mm,dist_from_flange_edge_mm,dist_from_base_tangent_mm,bend_line_length_mm,BA_mm,OSSB_mm,BD_mm
+1,F1,0,0,UP,90.00,90.00,1.500,1.500,0.4300,table,25.000,OUTSIDE,19.000,33.054,1.685,171.515,3.3694,3.0000,2.6306
+2,F2,0,1,DOWN,90.00,90.00,1.500,1.500,0.4300,table,12.000,OUTSIDE,9.000,10.685,24.054,171.515,3.3694,3.0000,2.6306
+3,F3,1,0,UP,90.00,90.00,1.500,1.500,0.4300,table,25.000,OUTSIDE,22.000,23.685,1.685,33.941,3.3694,3.0000,2.6306</code></pre>
+
+  <h3>파라미터 JSON</h3>
+  <p><code>part.smu.json</code>에는 베이스 외곽, 모든 플랜지와 구멍, 재질, K 모드, 치수 모드가 담겨 있어 나중에 부품을 검사하거나 다시 만들 수 있습니다. 1.1부터는 전개 크기, 면적, 부피, 중량(<code>mass_kg</code>)이 담긴 <code>result</code> 블록도 있습니다. 이 블록은 사람이 읽기 위한 것이며, 파일을 다시 읽어 들일 때는 무시됩니다. <code>vent_box.smu.json</code>에서 발췌:</p>
+<pre><code>{
+ "thickness": 1.5,
+ "radius": 1.5,
+ "flanges": [
+  { "id": "F1", "length": 40.0, "angle": 90.0, "direction": "UP", "edge": 0,
+    "parent": null, "offset_start": 3.0, "offset_end": 3.0, "relief": "RECT", ... },
+  ...
+ ],
+ "material": "AL5052",
+ "k_mode": "TABLE",
+ "dim_mode": "OUTSIDE",
+ "holes": [
+  { "id": "H1", "face": "BASE", "x": 60.0, "y": 65.0, "diameter": 5.0,
+    "kind": "SLOT", "length": 50.0, "angle": 90.0 },
+  ...
+  { "id": "H18", "face": "F5", "x": 174.0, "y": 11.0, "diameter": 4.5,
+    "kind": "ROUND", "length": 15.0, "angle": 0.0 }
+ ],
+ "density": 0.0,
+ "schema": "jinzo.sheet_metal_unfold/1",
+ "result": {
+  "material": "AL5052",
+  "density_g_cm3": 2.68,
+  "density_source": "material",
+  "thickness_mm": 1.5,
+  "flat_bbox_mm": [274.597, 219.896],
+  "flat_area_gross_mm2": 51558.938,
+  "holes_area_mm2": 2368.501,
+  "flat_area_net_mm2": 49190.437,
+  "volume_mm3": 73785.655,
+  "mass_kg": 0.1977,
+  "holes_cut": 18,
+  "holes_rejected": 0
+ }
+}</code></pre>
+</section>
+
+<section id="faq" class="faq">
+  <h2>FAQ</h2>
+
+  <details id="faq-fit" open>
+    <summary>어떤 판금 부품에 적합하고, 어떤 부품에는 맞지 않나요?</summary>
+    <div class="answer">
+      <p>적합한 부품: 레이저로 절단하고 프레스 브레이크로 굽히는, 직선 변과 직선 플랜지로 이루어진 판입니다. 케이스, 트레이와 네 면에 벽이 있는 박스, 커버, 브래킷, 섀시 패널이 해당하며, 리턴 립, Z 벤딩, 햇 단면, 모서리를 잘라 낸 베이스 판이나 직선 변의 수에 제한이 없는 베이스 판, 평면 영역의 원형 구멍과 장공도 포함됩니다.</p>
+      <p>이 버전에서 맞지 않는 부품: 카운터싱크, 나사산, 버링 구멍과 루버, 굽힘부를 가로지르는 구멍, 헤밍, 폭이 바뀌는 굽힘, 원뿔과 트랜지션, 비틀린 굽힘이나 로프트 굽힘, 다른 플랜지의 옆면에 붙이는 플랜지, 다른 방식으로 모델링한 메시. 굽힘 순서를 계획하거나 스프링백을 보정하지도 않습니다.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Blender에서 판금을 전개하려면 어떻게 하나요?</summary>
+    <div class="answer">
+      <p>Blender에는 자체 판금 도구가 없으므로, 전개도는 두께, 굽힘 반경, K 계수를 아는 도구에서 만들어야 합니다. 이 애드온에서는 베이스 판과 플랜지로 부품을 만든 뒤 Show Flat Pattern을 누릅니다. 그러면 애드온이 굽힘마다 굽힘 여유를 계산해 블랭크를 배치합니다.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Blender에서 DXF 전개도를 내보낼 수 있나요?</summary>
+    <div class="answer">
+      <p>Blender만으로는 안 됩니다. 굽힌 메시를 DXF로 내보내면 그 모서리가 나올 뿐, 평평한 블랭크가 나오지 않습니다. Sheet Metal Unfold는 밀리미터 단위의 DXF R12 파일을 쓰며, 절단 외곽은 <code>CUT</code> 레이어에, 굽힘선·굽힘 표시·굽힘 주석은 각각 별도 레이어에 넣습니다. 이는 대부분의 레이저 절단·펀칭 업체가 요구하는 형식입니다. 같은 선을 밀리미터 단위 1:1 SVG로도 쓸 수 있습니다.</p>
+    </div>
+  </details>
+
+  <details id="faq-holes" open>
+    <summary>구멍과 장공을 추가할 수 있나요?</summary>
+    <div class="answer">
+      <p>네, 버전 1.1부터 가능합니다. 원형 구멍과 장공은 베이스 판이나 모든 플랜지의 직선부에 낼 수 있으며, 위치와 지름, 장공이면 길이와 각도를 지정합니다. 구멍은 3D 부품, 전개도, DXF, SVG에 모두 반영됩니다. 굽힘부에 걸리거나 평면 영역을 벗어나는 구멍, 또는 설정이 성립하지 않는 구멍(예: 길이가 폭보다 길지 않은 장공)은 거부되며, 수정할 때까지 출력이 보류됩니다. 서로 겹치는 구멍은 오류로 표시되지만 출력을 막지는 않습니다. 굽힘부(2.5 × 두께 + 내측 반경), 가장자리나 다른 구멍(2 × 두께)에 너무 가깝거나 두께보다 작은 구멍에는 경고가 표시됩니다. 이 거리는 경험치이며, 가공 업체의 자체 기준이 우선합니다. 카운터싱크, 나사산, 버링 구멍, 루버는 지원하지 않습니다.</p>
+    </div>
+  </details>
+
+  <details id="faq-weight" open>
+    <summary>중량은 어떻게 계산하나요?</summary>
+    <div class="answer">
+      <p>중량 = (전개 외곽 면적 − 구멍 면적) × 두께 × 밀도. 프리셋은 공칭 밀도를 씁니다. 연강 7.85, 스테인리스 SUS304 7.93, 알루미늄 5052 2.68, 구리 C1100 8.89, 황동 C2600 8.53, 아크릴 1.19 g/cm³입니다. 부품마다 밀도를 직접 입력할 수 있으며, Custom에는 입력이 필요합니다. 중량은 Checks 아래에 표시되고 파라미터 JSON에 <code>mass_kg</code>로 기록됩니다. 블랭크를 중립축 기준으로 재기 때문에 굽힘부의 부피가 약간 적게 계산되며, 애드온의 테스트에서 Blender 메시 부피와의 차이는 0.1~0.3 %였습니다.</p>
+    </div>
+  </details>
+
+  <details id="faq-svg" open>
+    <summary>레이저 커터용 SVG를 출력할 수 있나요?</summary>
+    <div class="answer">
+      <p>네, 버전 1.1부터 가능합니다. SVG에는 DXF와 같은 선이 밀리미터 단위 1:1로 들어 있고, DXF 레이어마다 레이어가 하나씩 있습니다. 절단선은 검은 실선, 위쪽 굽힘은 빨간 파선, 아래쪽 굽힘은 파란 일점쇄선, 에칭은 녹색, 주석은 갈색이며 선 두께는 0.1 mm입니다. Inkscape, Illustrator, 레이저 커터 소프트웨어에서 열 수 있습니다. 레이저 가공 업체마다 색상 규칙이 있으니 보내기 전에 확인하십시오.</p>
+    </div>
+  </details>
+
+  <details id="faq-kfactor" open>
+    <summary>K 계수란 무엇인가요?</summary>
+    <div class="answer">
+      <p>판재를 굽히면 안쪽은 압축되고 바깥쪽은 늘어납니다. 그 사이 어딘가에 길이가 변하지 않는 층이 있는데, 이것이 중립축입니다. K 계수는 그 층의 위치를 안쪽에서 잰 두께에 대한 비율로 나타낸 값입니다: K = t / T. 일반적인 값은 대략 0.3~0.5입니다. 애드온은 이 값으로 굽힘마다 평판 재료가 얼마나 소요되는지 계산합니다.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>굽힘 여유와 굽힘 공제는 어떻게 다른가요?</summary>
+    <div class="answer">
+      <p>굽힘 여유(BA)는 굽힘부를 지나는 중립축의 길이입니다: BA = θ · (R + K·T), θ는 라디안. 굽힘 공제(BD)는 플랜지 외측 길이의 합에서 빼야 전개 길이가 되는 값입니다: BD = 2 · OSSB − BA, 여기서 외측 셋백 OSSB = tan(θ/2) · (R + T). R = 1.5 mm, K = 0.43인 1.5 mm 강판을 90° 굽히면 BA = 3.3694 mm, BD = 2.6306 mm입니다. 굽힘 표 CSV에는 굽힘마다 BA, OSSB, BD가 기재됩니다.</p>
+    </div>
+  </details>
+
+  <details id="faq-k" open>
+    <summary>K 계수는 얼마를 써야 하나요?</summary>
+    <div class="answer">
+      <p>가공 업체가 측정한 값을 쓰십시오. 기본값은 일반적인 에어 벤딩 표에서 가져온 것입니다. R/T가 1 미만이면 알루미늄 / 강 / 스테인리스에 0.33 / 0.38 / 0.40, R/T가 1~3이면 0.40 / 0.43 / 0.45, 그 이상이면 0.50입니다. 실제 값은 기계, 금형, 재료 로트에 따라 달라집니다. 가공 업체에 K 또는 굽힘 공제를 물어보거나 시험 굽힘을 해서, 고정 K 또는 BA 보정값으로 입력하십시오. DIN 6935 기반 모드도 들어 있지만, 유료 규격 원문과 대조해 확인하지는 않았습니다.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>이미 모델링한 메시나 STL을 전개할 수 있나요?</summary>
+    <div class="answer">
+      <p>아니요. 자체 베이스 판·플랜지 도구로 만든 부품만 전개합니다. 임의의 메시에서 두께, 굽힘 면, 안팎 면의 짝을 확실하게 찾아내는 것은 별개의 문제이며, 잘못 추정하면 경고 없이 잘못된 블랭크가 나옵니다. 다만 기존 메시의 평평한 면 하나에서 시작해(Plate from Selected Face) 플랜지를 추가할 수는 있습니다.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>어떤 굽힘을 지원하나요?</summary>
+    <div class="answer">
+      <p>베이스 변을 따라가는 임의 각도의 직선 굽힘(위 또는 아래, 플랜지별 반경·오프셋·코너 릴리프 선택 가능), 부모와 같은 폭으로 플랜지에 이어 붙인 플랜지(리턴 립, Z 벤딩, 햇 단면), 직선 변의 수에 제한이 없는 베이스 판. 지원하지 않는 것: 헤밍(180°), 폭이 바뀌는 굽힘, 원뿔, 비틀린 굽힘이나 로프트 굽힘, 다른 플랜지의 옆면에 붙이는 플랜지.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>스프링백을 고려하거나 굽힘 순서를 계획해 주나요?</summary>
+    <div class="answer">
+      <p>아니요. 스프링백 보정은 기계 설정이고, 굽힘 순서 계획은 프레스 브레이크와 금형에 따라 달라지므로 둘 다 가공 업체의 몫입니다. 3D 간섭 검사는 플랜지의 직선부만 보며, 굽힘부의 원호는 보지 않습니다.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>외측, 내측, 접선 치수 중 어느 것을 쓰나요?</summary>
+    <div class="answer">
+      <p>기본은 외측 치수입니다. 대부분의 도면처럼 베이스 변과 플랜지 길이를 바깥 면(외측 몰드 라인)까지 잽니다. 부품을 내측 치수나 직선부만(접선) 기준으로 바꿀 수 있습니다. 어느 모드를 썼는지는 굽힘 표에 기록됩니다.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>어떤 Blender 버전에서 작동하나요?</summary>
+    <div class="answer">
+      <p>버전 1.2.0은 Windows 11의 Blender 5.2.6에서 테스트했습니다. 확장 매니페스트상으로는 Blender 4.2 이상을 허용하지만, 다른 버전과 macOS, Linux에서는 아직 테스트하지 않았습니다.</p>
+    </div>
+  </details>
+
+  <details id="faq-ai" open>
+    <summary>Claude 같은 AI 어시스턴트와 함께 쓸 수 있나요?</summary>
+    <div class="answer">
+      <p>네, 어시스턴트가 무료인 blender-mcp 같은 MCP 서버를 통해 Blender 안에서 Python을 실행할 수 있다면 가능합니다. 애드온에는 내장 가이드(<code>smu.help()</code>)가 있는 Python API가 있으며, 결과를 JSON으로 반환합니다. blender-mcp의 안전 모드에서는 <code>bpy.ops.smu.api_help()</code>와 <code>bpy.ops.smu.api_call</code>을 사용하십시오.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>레이저 절단 업체가 이 DXF를 받아 줄까요?</summary>
+    <div class="answer">
+      <p>파일은 닫힌 외곽선으로 된 밀리미터 단위의 일반 DXF R12이며, 가장 널리 받아들여지는 형식입니다. 밀리미터 단위 1:1 SVG도 함께 출력됩니다. R12 파일에는 단위 설정이 없으므로, 가져올 때 소프트웨어가 단위를 물으면 밀리미터를 선택하십시오. 아직 특정 업체의 견적 시스템에 올려 본 적은 없으므로, 첫 주문은 업체와 함께 확인하십시오. 외곽선만 원한다면 <code>CUT</code>을 제외한 모든 레이어를 숨기거나 삭제하십시오.</p>
+    </div>
+  </details>
+</section>
+
+<section id="limits">
+  <h2>제한 사항</h2>
+  <ul>
+    <li>기본 K 계수는 일반적인 경험치 표에서 가져온 것입니다. 실제 굽힘 여유는 가공 업체의 기계, 금형, 재료에 따라 달라집니다. 부품을 주문하기 전에 가공 업체와 시험 굽힘을 하고, 보정한 K 또는 BA 보정값을 입력하십시오.</li>
+    <li>구멍 거리와 중량의 수치는 경험치와 공칭 밀도입니다. 가공 업체의 자체 기준이 우선합니다.</li>
+    <li>애드온으로 만든 부품을 전개합니다. 임의의 메시는 분석하지 않습니다.</li>
+    <li>구멍은 평면 영역에만 낼 수 있습니다. 카운터싱크, 나사산, 버링 구멍, 루버는 없습니다.</li>
+    <li>지원하지 않는 것: 헤밍(180°), 폭이 바뀌는 굽힘, 원뿔, 비틀림, 다른 플랜지의 옆면에 붙이는 플랜지. 스프링백 보정과 굽힘 순서 계획은 하지 않습니다.</li>
+    <li>3D 간섭 검사는 직선부만 대상으로 하며, 굽힘부의 원호는 포함하지 않습니다.</li>
+    <li>아크릴: 라인 히터 벤딩에 대해 신뢰할 만한 공개 굽힘 여유 자료를 찾지 못했으므로 K = 0.5는 가정값입니다. 시험편으로 보정하십시오.</li>
+    <li>Windows 11의 Blender 5.2.6에서 테스트했습니다. 확장 매니페스트상으로는 Blender 4.2+를 허용하지만, 다른 버전과 macOS, Linux는 테스트하지 않았습니다.</li>
+    <li>DXF는 아직 특정 절단 업체의 견적 시스템을 거쳐 본 적이 없습니다.</li>
+  </ul>
+</section>
+
+<section id="install">
+  <h2>설치</h2>
+  <ol>
+    <li>Gumroad 영수증에서 zip 파일(<code>sheet_metal_unfold-1.2.0.zip</code>)을 내려받습니다. 압축은 풀지 마십시오.</li>
+    <li>Blender에서 <strong>Edit → Preferences → Get Extensions</strong>를 열고, 오른쪽 위의 메뉴를 열어 <strong>Install from Disk…</strong>를 선택한 뒤 zip 파일을 고릅니다.</li>
+    <li>3D Viewport에서 <kbd>N</kbd>을 누르고 <strong>Sheet Metal</strong> 탭을 엽니다.</li>
+  </ol>
+  <p>인터페이스는 영어와 일본어이며 Blender의 언어 설정을 따릅니다. 애드온이 파일 접근을 요청하는 것은 사용자가 출력하는 DXF, SVG, CSV, JSON 파일을 쓸 때뿐입니다. 이전 버전으로 만든 부품은 그대로 열립니다.</p>
+</section>
+
+<section id="changelog">
+  <h2>버전과 변경 이력</h2>
+  <dl class="changelog">
+    <dt>1.2.0 — 2027년 1월 1일</dt>
+    <dd>스크립트와 AI 어시스턴트용 Python API(<code>import bl_ext.user_default.sheet_metal_unfold.api as smu</code>): 길이는 mm, JSON 결과, JSON Schema 검사, 오류 코드, 내장 가이드(<code>smu.help()</code>, 일본어도 있음), 모든 스키마에 대한 <code>smu.describe()</code>. blender-mcp의 안전 모드처럼 <code>bpy</code>만 import할 수 있는 환경을 위한 오퍼레이터: <code>bpy.ops.smu.api_call</code>과 <code>bpy.ops.smu.api_help</code>. 애드온은 여전히 네트워크 연결을 열지 않습니다. 패널, 계산, 출력 파일은 1.1.0과 같습니다.</dd>
+    <dt>1.1.0 — 2026년 12월 31일</dt>
+    <dd>베이스 판과 모든 플랜지의 직선부에 구멍과 장공을 낼 수 있으며, 3D 부품, 전개도, DXF, SVG에 반영됩니다. 굽힘부에 걸리거나 평면 영역을 벗어나는 구멍, 설정이 성립하지 않는 구멍은 거부되고 수정할 때까지 출력이 보류됩니다. 겹치는 구멍은 오류로 표시됩니다. 굽힘부·가장자리·다른 구멍에 가까운 구멍과 두께보다 작은 구멍에 대한 경고를 새로 추가했습니다. 재질별 중량: 재질에 구리 C1100과 황동 C2600 추가, 밀도 직접 입력 옵션, Checks 아래에 전개 크기와 kg 표시, JSON에 <code>result</code> 블록 추가. DXF와 같은 레이어 구성의 밀리미터 단위 1:1 SVG 출력. 변경 없음: 기존 DXF 레이어, CSV 열, 구멍이 없는 부품. 0.1.2로 저장한 부품은 바이트 단위까지 동일한 DXF와 CSV를 다시 출력합니다.</dd>
+    <dt>0.1.2 — 2026년 12월 17일</dt>
+    <dd>활성 오브젝트가 판금 부품이 아니면, 패널이 시작 방법을 안내하고 해당 버튼을 보여 줍니다. 전개도 미리 보기를 선택하면, 패널이 굽힌 상태의 부품 이름을 표시하고 Select Folded Part를 제공합니다. zip은 Blender 자체의 확장 빌드 명령으로 만들었습니다.</dd>
+    <dt>0.1.1 — 2026년 12월 17일</dt>
+    <dd>Blender 5.2.6에서 처음 테스트할 때 발견된 인터페이스의 import 오류를 수정했습니다. 이후 전체 테스트 계획(백그라운드와 GUI)을 통과했습니다.</dd>
+    <dt>0.1.0 — 2026년 12월 17일</dt>
+    <dd>첫 버전: 플랜지로 만드는 부품, K 계수 굽힘 여유, DXF R12와 굽힘 표 CSV, 검사.</dd>
+  </dl>
+  <p class="updated">최종 업데이트: 2027년 1월 1일</p>
+</section>
+
+<section id="buy">
+  <h2>구매</h2>
+  <p>Sheet Metal Unfold는 Gumroad에서 일회성 구매로 판매합니다. 현재 가격과 할인 여부는 Gumroad에 표시되어 있습니다. 설치용 zip 파일을 받게 됩니다. 버그 신고는 영수증 메일에 회신해 주시면 환영합니다.</p>
+  <div class="actions"><a class="btn" href="https://jinzo31.gumroad.com/l/lwyvvl?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=smu">Gumroad에서 보기</a></div>
+  <p class="small muted">라이선스: GPL-3.0-or-later. Blender의 Python API를 사용하는 애드온에 요구되는 라이선스입니다.</p>
+</section>
+
+<section id="sources">
+  <h2>출처</h2>
+  <p>K 계수에 대해 Wikipedia의 굽힘 가공 문서는 일반적인 정의를 이렇게 요약합니다.</p>
+  <blockquote>
+    <p>“K-factor is a ratio of the location of the neutral line to the material thickness as defined by t/T.” It “is typically between 0.3 and 0.5.”</p>
+    <cite>— Wikipedia, “Bending (metalworking)” <a href="#src-wiki">[1]</a></cite>
+  </blockquote>
+  <blockquote>
+    <p>“The term K-factor is used to show how much the neutral axis moves off center in a bend.”</p>
+    <cite>— SendCutSend, 굽힘 여유와 굽힘 공제 계산 가이드 <a href="#src-scs">[2]</a></cite>
+  </blockquote>
+  <ol class="sources">
+    <li id="src-wiki">Wikipedia, Bending (metalworking). <a href="https://en.wikipedia.org/wiki/Bending_(metalworking)">https://en.wikipedia.org/wiki/Bending_(metalworking)</a></li>
+    <li id="src-scs">SendCutSend, 굽힘 여유와 굽힘 공제 계산 가이드(5052 예: T 0.080 in, R 0.050 in, K 0.43, BA 0.1326 in, BD 0.1274 in, 전개 9.7452 in). <a href="https://sendcutsend.com/blog/guide-to-calculating-bend-allowance-and-bend-deduction/">https://sendcutsend.com/blog/guide-to-calculating-bend-allowance-and-bend-deduction/</a></li>
+  </ol>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="../">모든 애드온</a> · <a href="../tube-bend-exporter/">Tube Bend Exporter</a> · <a href="../../privacy/">개인정보 처리방침</a> · <a href="../../terms/">이용 약관</a></p>
+    <p><a href="../../privacy/" hreflang="en">개인정보 처리방침</a>과 <a href="../../terms/" hreflang="en">이용 약관</a>은 영어 원문을 기준으로 합니다.</p>
+    <p>이 페이지의 모든 부품, 수치, DXF, SVG, CSV는 애드온이 실제로 출력한 것입니다. 3D 이미지는 그 부품을 렌더링한 것이며, 강판 위에 그린 파선은 굽힘 중심선을 나타냅니다.</p>
+    <p>Blender는 Blender Foundation의 상표입니다. Jinzo Works는 Blender Foundation과 제휴 관계가 없으며 Blender Foundation의 보증을 받지 않았습니다. Claude는 Anthropic의 상표입니다. blender-mcp는 독립적인 오픈 소스 프로젝트입니다. Jinzo Works는 이들 어느 쪽과도 제휴 관계가 없으며 보증을 받지 않았습니다.</p>
+  </div>
+</footer>
+
+</body>
+</html>

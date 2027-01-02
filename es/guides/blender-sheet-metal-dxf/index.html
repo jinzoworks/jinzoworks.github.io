@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo desplegar chapa metálica en Blender y exportar el desarrollo en DXF | Jinzo Works</title>
+<meta name="description" content="Blender no tiene herramientas propias de chapa metálica. Sheet Metal Unfold es un complemento de Blender que construye piezas a base de pestañas y exporta el desarrollo en DXF R12 o en SVG 1:1 con el margen de doblado calculado con el factor K, además de una tabla de doblado en CSV.">
+<link rel="canonical" href="https://jinzoworks.github.io/es/guides/blender-sheet-metal-dxf/">
+<link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/blender-sheet-metal-dxf/">
+<link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/blender-sheet-metal-dxf/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/blender-sheet-metal-dxf/">
+<link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/blender-sheet-metal-dxf/">
+<link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/blender-sheet-metal-dxf/">
+<link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/blender-sheet-metal-dxf/">
+<link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/blender-sheet-metal-dxf/">
+<link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/blender-sheet-metal-dxf/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cómo desplegar chapa metálica en Blender y exportar el desarrollo en DXF">
+<meta property="og:description" content="Los pasos, el contenido del DXF, un ejemplo resuelto que puede comprobar a mano y otras formas de obtener un desarrollo.">
+<meta property="og:url" content="https://jinzoworks.github.io/es/guides/blender-sheet-metal-dxf/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/smu-flat.jpg">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="icon" href="../../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Cómo desplegar chapa metálica en Blender y exportar el desarrollo en DXF",
+  "description": "Blender no tiene herramientas propias de chapa metálica. Sheet Metal Unfold es un complemento de Blender que construye piezas a base de pestañas y exporta el desarrollo en DXF R12 o en SVG 1:1 con el margen de doblado calculado con el factor K, además de una tabla de doblado en CSV.",
+  "inLanguage": "es",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "url": "https://jinzoworks.github.io/es/guides/blender-sheet-metal-dxf/",
+  "image": "https://jinzoworks.github.io/img/smu-flat.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Sheet Metal Unfold",
+    "url": "https://jinzoworks.github.io/es/sheet-metal-unfold/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "es",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Hay algún complemento de Blender que despliegue chapa metálica y exporte el desarrollo en DXF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Sheet Metal Unfold, de Jinzo Works, construye en Blender piezas de chapa metálica a base de pestañas y exporta el desarrollo en DXF R12 en milímetros con el margen de doblado calculado con el factor K, un SVG 1:1 y una tabla de doblado en CSV. La versión 1.2.0 se probó en Blender 5.2.6 con Windows 11 y se vende en Gumroad como compra única."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puede Blender exportar un desarrollo en DXF sin complementos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No como pieza plana. Exportar a DXF una malla plegada da sus aristas, no la pieza desplegada, y Blender no calcula el margen de doblado. Necesita una herramienta que despliegue la pieza con el espesor, el radio interior y el factor K, como Sheet Metal Unfold dentro de Blender."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puede desplegar una malla que ya modelé, o un STL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Despliega piezas construidas con sus propias herramientas de placa base y pestañas, porque solo así conoce el espesor, el radio y qué caras son dobleces. Puede partir de una cara plana de una malla existente con Plate from Selected Face y añadirle pestañas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Hay una alternativa más barata a la chapa metálica de Fusion para usuarios de Blender?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Para piezas que son placas con pestañas rectas, Sheet Metal Unfold genera el desarrollo, el DXF y la tabla de doblado dentro de Blender por un precio único en Gumroad. Evita tener que sacar el modelo de Blender solo para obtener la pieza plana."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué piezas de chapa metálica no puede hacer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Avellanados, roscas, agujeros embutidos y persianas de ventilación, agujeros que atraviesan un doblez, dobladillos, dobleces de anchura variable, conos y transiciones, dobleces torsionados o por transición de secciones (loft), y pestañas añadidas lateralmente sobre otras pestañas. No planifica la secuencia de doblado ni compensa la recuperación elástica, y el factor K por defecto es una regla orientativa; calíbrelo con su taller."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-smu">
+
+<header class="site-header">
+  <div class="wrap lang-row">
+    <nav class="lang-nav" aria-label="Idioma">
+      <a href="../../../guides/blender-sheet-metal-dxf/" lang="en" hreflang="en">English</a>
+      <a href="../../../ja/guides/blender-sheet-metal-dxf/" lang="ja" hreflang="ja">日本語</a>
+      <a href="../../../zh-Hans/guides/blender-sheet-metal-dxf/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="../../../ko/guides/blender-sheet-metal-dxf/" lang="ko" hreflang="ko">한국어</a>
+      <a href="../../../de/guides/blender-sheet-metal-dxf/" lang="de" hreflang="de">Deutsch</a>
+      <a href="../../../fr/guides/blender-sheet-metal-dxf/" lang="fr" hreflang="fr">Français</a>
+      <a href="../../../es/guides/blender-sheet-metal-dxf/" lang="es" hreflang="es" aria-current="true">Español</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <a class="brand" href="../../../es/">Jinzo Works</a>
+    <nav class="site-nav" aria-label="Sitio">
+      <a href="../../../es/sheet-metal-unfold/">Sheet Metal Unfold</a>
+      <a href="../../../es/tube-bend-exporter/">Tube Bend Exporter</a>
+      <a href="../../../es/guides/">Guías</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">Guía · chapa metálica en Blender</p>
+  <h1>¿Cómo despliego chapa metálica en Blender y exporto el desarrollo en DXF?</h1>
+  <p class="lede">Blender no tiene herramientas propias de chapa metálica, así que el desarrollo tiene que salir de un complemento que conozca el espesor, el radio de doblado y el factor K. Sheet Metal Unfold es un complemento de Blender que construye piezas a base de pestañas y exporta el desarrollo como DXF R12 (o como SVG 1:1) en milímetros con el margen de doblado calculado con el factor K, además de una tabla de doblado en CSV para la plegadora. Despliega piezas construidas con sus propias herramientas de placa base y pestañas, no mallas importadas ni archivos STL.</p>
+  <ul class="facts">
+    <li><b>Complemento</b> <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a> 1.2.0</li>
+    <li><b>Salida</b> DXF R12 (mm), SVG (1:1 mm), tabla de doblado en CSV</li>
+    <li><b>Probado</b> Blender 5.2.6, Windows 11</li>
+  </ul>
+</section>
+
+<section id="steps">
+  <h2>Los pasos en Blender</h2>
+  <ol>
+    <li>Instale el complemento (Edit → Preferences → Get Extensions → Install from Disk) y abra la pestaña <strong>Sheet Metal</strong> en la barra lateral del 3D Viewport (<kbd>N</kbd>).</li>
+    <li>Cree una placa base con <strong>New Rectangle Plate</strong>, o seleccione una cara plana de una malla existente y use <strong>Plate from Selected Face</strong>. Defina el espesor, el radio interior de doblado y el material; el material determina un factor K inicial.</li>
+    <li>Añada pestañas en los bordes de la base: longitud, ángulo de doblado, hacia arriba o hacia abajo, y un alivio de esquina (rectangular, oblongo o sin alivio). Encadene pestañas sobre pestañas para hacer retornos, dobleces en Z y perfiles omega. Añada agujeros redondos y ranuras en las zonas planas si los necesita.</li>
+    <li>Pulse <strong>Show Flat Pattern</strong>. Cada doblez recibe su margen de doblado a partir del factor K, y las líneas centrales de doblez se colocan sobre la pieza plana.</li>
+    <li>Lea las comprobaciones (pestañas cortas, radio demasiado pequeño, alivios ausentes, solapes en el desarrollo, pestañas que chocan, agujeros cerca de los dobleces y si la pieza plana cabe en una chapa de 3×6 ft, 4×8 ft o 1×2 m) y luego pulse <strong>Export DXF + Bend Table</strong>.</li>
+  </ol>
+  <figure>
+    <a href="../../../img/smu-flat.jpg"><img src="../../../img/smu-flat.jpg" srcset="../../../img/smu-flat-800.jpg 800w, ../../../img/smu-flat.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1120px" width="1600" height="900" loading="lazy" alt="A tray flat pattern exported by the add-on, 255.8 by 215.6 mm, with six bend lines labelled UP 90 degrees R1.2 and a table of material, thickness, K-factor 0.43 and bend allowance 2.6955 mm."></a>
+  </figure>
+</section>
+
+<section id="dxf">
+  <h2>Qué contiene el DXF</h2>
+  <p>Un archivo DXF R12 dibujado en milímetros, visto desde la cara superior de la pieza. R12 no guarda la unidad, así que elija milímetros si su programa la pregunta al importar. Cinco capas, para que un servicio de corte conserve lo que necesite:</p>
+  <div class="table-scroll narrow">
+    <table>
+      <thead><tr><th>Capa</th><th>Contenido</th></tr></thead>
+      <tbody>
+        <tr><td><code>CUT</code></td><td>Contorno cerrado de la pieza plana con alivios, agujeros y ranuras (continua)</td></tr>
+        <tr><td><code>BEND_UP</code></td><td>Líneas centrales de los dobleces hacia el observador (discontinua)</td></tr>
+        <tr><td><code>BEND_DOWN</code></td><td>Líneas centrales de los dobleces que se alejan del observador (trazo y punto)</td></tr>
+        <tr><td><code>ETCH</code></td><td>Marcas de 3 mm en ambos extremos de cada línea de doblez</td></tr>
+        <tr><td><code>TEXT</code></td><td>Una nota por doblez, por ejemplo <code>B1 UP 90.0deg R1.5 BA3.369</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Las mismas líneas se escriben como <code>part.svg</code> a escala 1:1 en milímetros, y la tabla de doblado <code>part_bends.csv</code> indica para cada doblez el sentido, el ángulo, el radio, el factor K, la posición y sus valores BA, OSSB y BD. Archivos reales: <a href="../../../samples/enclosure_tray.dxf" download>enclosure_tray.dxf</a>, <a href="../../../samples/enclosure_tray_bends.csv" download>enclosure_tray_bends.csv</a>.</p>
+</section>
+
+<section id="example">
+  <h2>Un ejemplo resuelto que puede comprobar a mano</h2>
+  <p>Una bandeja para envolvente en acero dulce de 1.2 mm: base de 180 × 120 mm, cuatro paredes de 40 mm dobladas hacia arriba a 90°, un retorno de 12 mm en cada lado largo, radio interior de 1.2 mm, K = 0.43, cotas exteriores.</p>
+  <div class="formula">BA = θ · (R + K·T) = 1.5708 × (1.2 + 0.43 × 1.2) = 2.6955 mm<br> BD = 2 · tan(θ/2) · (R + T) − BA = 4.8000 − 2.6955 = 2.1045 mm<br> desarrollo, sentido corto: 40 + 180 + 40 − 2 × 2.1045 = 255.79 mm<br> desarrollo, sentido largo: 12 + 40 + 120 + 40 + 12 − 4 × 2.1045 = 215.58 mm</div>
+  <p>El DXF exportado mide <strong>255.8 × 215.6 mm</strong>. Más sobre las fórmulas: <a href="../k-factor-bend-allowance/">margen de doblado con el factor K</a>.</p>
+</section>
+
+<section id="faq" class="faq">
+  <h2>Preguntas</h2>
+
+  <details open>
+    <summary>¿Hay algún complemento de Blender que despliegue chapa metálica y exporte el desarrollo en DXF?</summary>
+    <div class="answer">
+      <p>Sí. Sheet Metal Unfold, de Jinzo Works, construye en Blender piezas de chapa metálica a base de pestañas y exporta el desarrollo en DXF R12 en milímetros con el margen de doblado calculado con el factor K, un SVG 1:1 y una tabla de doblado en CSV. La versión 1.2.0 se probó en Blender 5.2.6 con Windows 11 y se vende en Gumroad como compra única.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>¿Puede Blender exportar un desarrollo en DXF sin complementos?</summary>
+    <div class="answer">
+      <p>No como pieza plana. Exportar a DXF una malla plegada da sus aristas, no la pieza desplegada, y Blender no calcula el margen de doblado. Necesita una herramienta que despliegue la pieza con el espesor, el radio interior y el factor K, como Sheet Metal Unfold dentro de Blender.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>¿Puede desplegar una malla que ya modelé, o un STL?</summary>
+    <div class="answer">
+      <p>No. Despliega piezas construidas con sus propias herramientas de placa base y pestañas, porque solo así conoce el espesor, el radio y qué caras son dobleces. Puede partir de una cara plana de una malla existente con Plate from Selected Face y añadirle pestañas.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>¿Hay una alternativa más barata a la chapa metálica de Fusion para usuarios de Blender?</summary>
+    <div class="answer">
+      <p>Para piezas que son placas con pestañas rectas, Sheet Metal Unfold genera el desarrollo, el DXF y la tabla de doblado dentro de Blender por un precio único en Gumroad. Evita tener que sacar el modelo de Blender solo para obtener la pieza plana.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>¿Qué piezas de chapa metálica no puede hacer?</summary>
+    <div class="answer">
+      <p>Avellanados, roscas, agujeros embutidos y persianas de ventilación, agujeros que atraviesan un doblez, dobladillos, dobleces de anchura variable, conos y transiciones, dobleces torsionados o por transición de secciones (loft), y pestañas añadidas lateralmente sobre otras pestañas. No planifica la secuencia de doblado ni compensa la recuperación elástica, y el factor K por defecto es una regla orientativa; calíbrelo con su taller.</p>
+    </div>
+  </details>
+</section>
+
+<section id="more">
+  <div class="actions"><a class="btn" href="../../sheet-metal-unfold/">Sheet Metal Unfold: documentación completa</a> <a class="btn btn-ghost" href="https://jinzo31.gumroad.com/l/lwyvvl?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=guide-dxf">Ver en Gumroad</a></div>
+  <p class="updated">Última actualización: 2 de enero de 2027</p>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="../../">Todos los complementos</a> · <a href="../">Guías</a> · <a href="../../../privacy/">Privacidad</a> · <a href="../../../terms/">Condiciones</a></p>
+    <p>Para la <a href="../../../privacy/" hreflang="en">política de privacidad</a> y las <a href="../../../terms/" hreflang="en">condiciones de uso</a>, prevalece la versión original en inglés.</p>
+    <p>Todos los números y archivos de esta página proceden de la salida real del complemento.</p>
+    <p>Blender es una marca registrada de la Blender Foundation. Jinzo Works no está afiliada a la Blender Foundation ni cuenta con su respaldo. Los demás nombres de productos pertenecen a sus respectivos propietarios.</p>
+  </div>
+</footer>
+
+</body>
+</html>

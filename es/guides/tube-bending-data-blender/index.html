@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datos de curvado de tubos (LRA, XYZ) y longitud de corte a partir de un modelo de Blender | Jinzo Works</title>
+<meta name="description" content="Modele el tubo como una línea central con esquinas vivas. Para cada curva, la curvadora necesita el avance, la rotación y el ángulo de curvado (LRA); la longitud de corte es la suma de los tramos rectos más CLR × ángulo por cada curva. Tube Bend Exporter escribe ambos en CSV desde Blender.">
+<link rel="canonical" href="https://jinzoworks.github.io/es/guides/tube-bending-data-blender/">
+<link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/guides/tube-bending-data-blender/">
+<link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/guides/tube-bending-data-blender/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/guides/tube-bending-data-blender/">
+<link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/guides/tube-bending-data-blender/">
+<link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/guides/tube-bending-data-blender/">
+<link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/guides/tube-bending-data-blender/">
+<link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/guides/tube-bending-data-blender/">
+<link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/guides/tube-bending-data-blender/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Datos de curvado de tubos (LRA, XYZ) y longitud de corte a partir de un modelo de Blender">
+<meta property="og:description" content="Qué necesita un taller para una pieza de tubo curvado, cómo se calcula la longitud de corte, un ejemplo resuelto y otras formas de obtener los datos.">
+<meta property="og:url" content="https://jinzoworks.github.io/es/guides/tube-bending-data-blender/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/tube-cutlength.jpg">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="icon" href="../../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Datos de curvado de tubos (LRA, XYZ) y longitud de corte a partir de un modelo de Blender",
+  "description": "Modele el tubo como una línea central con esquinas vivas. Para cada curva, la curvadora necesita el avance, la rotación y el ángulo de curvado (LRA); la longitud de corte es la suma de los tramos rectos más CLR × ángulo por cada curva. Tube Bend Exporter escribe ambos en CSV desde Blender.",
+  "inLanguage": "es",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "url": "https://jinzoworks.github.io/es/guides/tube-bending-data-blender/",
+  "image": "https://jinzoworks.github.io/img/tube-cutlength.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Jinzo Works",
+    "url": "https://jinzoworks.github.io/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Tube Bend Exporter",
+    "url": "https://jinzoworks.github.io/es/tube-bend-exporter/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "es",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Cómo exporto desde Blender datos de curvado de tubos (LRA / YBC)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Blender no tiene salida propia para curvado de tubos. Dibuje la línea central del tubo con esquinas vivas, introduzca el diámetro exterior y el CLR de la matriz en Tube Bend Exporter y pulse Export Bend Data: obtiene un CSV LRA, un CSV XYZ y la longitud de corte. Los valores LRA son nominales; las máquinas que guardan un conjunto corregido (a menudo llamado YBC) aplican sus propias correcciones de recuperación elástica y alargamiento."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo calculo la longitud de corte de un tubo curvado?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sume las longitudes rectas entre puntos de tangencia y el arco de cada curva, medidos sobre la línea central; cada arco es CLR × ángulo de curvado en radianes. Para una curva de 90° con CLR 45 mm, el arco mide 70.686 mm. Esto supone que la línea central no se estira; ajuste con la curva de prueba del taller."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué datos le doy a un taller para el armazón de una silla o una mesa de tubo de acero curvado?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "El tamaño del tubo, la pared y el material, el CLR de su matriz, la tabla LRA (avance, rotación y ángulo por curva) o los puntos XYZ de las esquinas, y la longitud de corte. Tube Bend Exporter escribe todo esto a partir de la línea central de Blender, además de un informe con comprobaciones de tramos rectos más cortos que la mordaza y de un CLR ajustado para el diámetro."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puede cada curva tener un radio distinto, o puedo usar una curva suave?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Se usa un único CLR para todas las curvas, como con una sola matriz. Una curva Bézier puede servir de trayectoria, pero solo se leen sus puntos de anclaje, como esquinas vivas; las curvas suaves o de radio variable no se ajustan."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="theme-tube">
+
+<header class="site-header">
+  <div class="wrap lang-row">
+    <nav class="lang-nav" aria-label="Idioma">
+      <a href="../../../guides/tube-bending-data-blender/" lang="en" hreflang="en">English</a>
+      <a href="../../../ja/guides/tube-bending-data-blender/" lang="ja" hreflang="ja">日本語</a>
+      <a href="../../../zh-Hans/guides/tube-bending-data-blender/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="../../../ko/guides/tube-bending-data-blender/" lang="ko" hreflang="ko">한국어</a>
+      <a href="../../../de/guides/tube-bending-data-blender/" lang="de" hreflang="de">Deutsch</a>
+      <a href="../../../fr/guides/tube-bending-data-blender/" lang="fr" hreflang="fr">Français</a>
+      <a href="../../../es/guides/tube-bending-data-blender/" lang="es" hreflang="es" aria-current="true">Español</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <a class="brand" href="../../../es/">Jinzo Works</a>
+    <nav class="site-nav" aria-label="Sitio">
+      <a href="../../../es/sheet-metal-unfold/">Sheet Metal Unfold</a>
+      <a href="../../../es/tube-bend-exporter/">Tube Bend Exporter</a>
+      <a href="../../../es/guides/">Guías</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">Guía · tubo curvado desde Blender</p>
+  <h1>¿Cómo obtengo en Blender los datos de curvado de tubo (LRA, XYZ) y la longitud de corte?</h1>
+  <p class="lede">Modele el tubo como una línea central con esquinas vivas y después conviértala: para cada curva, una curvadora de tubos necesita la longitud de avance, la rotación entre planos de curvado y el ángulo de curvado (LRA), y el tubo se corta a la suma de los tramos rectos más el arco de cada curva, CLR × ángulo en radianes. Tube Bend Exporter es un complemento de Blender que lee la línea central y exporta los datos de curvado LRA y XYZ en CSV, con la longitud de corte y un informe de texto. Todavía no se ha probado en una curvadora de tubos real, así que verifique la primera pieza con una curva de prueba.</p>
+  <ul class="facts">
+    <li><b>Complemento</b> <a href="../../tube-bend-exporter/">Tube Bend Exporter</a> 0.1.3</li>
+    <li><b>Salida</b> CSV LRA, CSV XYZ, informe (mm o pulgadas)</li>
+    <li><b>Probado</b> Blender 5.2.6, Windows 11</li>
+  </ul>
+</section>
+
+<section id="needs">
+  <h2>Qué necesita el taller</h2>
+  <ul>
+    <li><strong>El tubo:</strong> diámetro exterior, espesor de pared y material.</li>
+    <li><strong>La matriz:</strong> el radio en la línea central (CLR) con el que van a curvar. Pídalo antes de terminar el modelo, porque un taller solo puede curvar los radios para los que tiene utillaje.</li>
+    <li><strong>Las curvas:</strong> una tabla LRA (avance, rotación y ángulo de cada curva, y después el último tramo recto), o los puntos de las esquinas (XYZ) que definen el mismo tubo.</li>
+    <li><strong>La longitud de corte</strong> del tubo recto antes de curvarlo.</li>
+    <li><strong>El criterio de rotación:</strong> las máquinas difieren en el sentido en que cuentan la rotación. Tube Bend Exporter la mide según la regla de la mano derecha alrededor de la dirección de avance y puede invertir el signo.</li>
+  </ul>
+</section>
+
+<section id="example">
+  <h2>Ejemplo resuelto: una pata de mesa</h2>
+  <p>Tubo de OD 22 mm, pared de 1.5 mm, acero al carbono, CLR 45 mm. Puntos de la línea central (0, 0, 720), (0, 0, 0), (500, 0, 0), (500, 0, 720) mm: dos curvas de 90° en un plano.</p>
+  <div class="formula">retroceso = CLR · tan(A/2) = 45 × tan 45° = 45.000 mm<br> arco = CLR · A[rad] = 45 × 1.5708 = 70.686 mm<br> avances: 720 − 45 = 675.000 · 500 − 45 − 45 = 410.000 · último tramo recto 675.000<br> longitud de corte = 675 + 70.686 + 410 + 70.686 + 675 = 1901.372 mm</div>
+  <p>El archivo LRA exportado tiene dos filas con L 675.000 / 410.000, R 0, A 90, una fila END de 675.000 y <code># CUT_LENGTH,1901.372</code> (<a href="../../../samples/LegA_lra.csv" download>LegA_lra.csv</a>, <a href="../../../samples/LegA_xyz.csv" download>LegA_xyz.csv</a>). Para un armazón de silla con ocho curvas en planos distintos, donde lo difícil a mano son las rotaciones, el complemento da una longitud de corte de 3945.090 mm (<a href="../../../samples/ChairFrame_lra.csv" download>ChairFrame_lra.csv</a>).</p>
+  <figure>
+    <a href="../../../img/tube-cutlength.jpg"><img src="../../../img/tube-cutlength.jpg" srcset="../../../img/tube-cutlength-800.jpg 800w, ../../../img/tube-cutlength.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1120px" width="1600" height="900" loading="lazy" alt="Cut length breakdown for the table leg: straights 675, 410 and 675 mm and two bend arcs of 70.686 mm, total 1901.372 mm."></a>
+  </figure>
+</section>
+
+<section id="faq" class="faq">
+  <h2>Preguntas</h2>
+
+  <details open>
+    <summary>¿Cómo exporto desde Blender datos de curvado de tubos (LRA / YBC)?</summary>
+    <div class="answer">
+      <p>Blender no tiene salida propia para curvado de tubos. Dibuje la línea central del tubo con esquinas vivas, introduzca el diámetro exterior y el CLR de la matriz en Tube Bend Exporter y pulse Export Bend Data: obtiene un CSV LRA, un CSV XYZ y la longitud de corte. Los valores LRA son nominales; las máquinas que guardan un conjunto corregido (a menudo llamado YBC) aplican sus propias correcciones de recuperación elástica y alargamiento.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>¿Cómo calculo la longitud de corte de un tubo curvado?</summary>
+    <div class="answer">
+      <p>Sume las longitudes rectas entre puntos de tangencia y el arco de cada curva, medidos sobre la línea central; cada arco es CLR × ángulo de curvado en radianes. Para una curva de 90° con CLR 45 mm, el arco mide 70.686 mm. Esto supone que la línea central no se estira; ajuste con la curva de prueba del taller.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>¿Qué datos le doy a un taller para el armazón de una silla o una mesa de tubo de acero curvado?</summary>
+    <div class="answer">
+      <p>El tamaño del tubo, la pared y el material, el CLR de su matriz, la tabla LRA (avance, rotación y ángulo por curva) o los puntos XYZ de las esquinas, y la longitud de corte. Tube Bend Exporter escribe todo esto a partir de la línea central de Blender, además de un informe con comprobaciones de tramos rectos más cortos que la mordaza y de un CLR ajustado para el diámetro.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>¿Puede cada curva tener un radio distinto, o puedo usar una curva suave?</summary>
+    <div class="answer">
+      <p>No. Se usa un único CLR para todas las curvas, como con una sola matriz. Una curva Bézier puede servir de trayectoria, pero solo se leen sus puntos de anclaje, como esquinas vivas; las curvas suaves o de radio variable no se ajustan.</p>
+    </div>
+  </details>
+</section>
+
+<section id="more">
+  <div class="actions"><a class="btn" href="../../tube-bend-exporter/">Tube Bend Exporter: documentación completa</a> <a class="btn btn-ghost" href="https://jinzo31.gumroad.com/l/iowit?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=guide-tube">Ver en Gumroad</a></div>
+  <p class="updated">Última actualización: 2 de enero de 2027</p>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="../../">Todos los complementos</a> · <a href="../">Guías</a> · <a href="../../../privacy/">Privacidad</a> · <a href="../../../terms/">Condiciones</a></p>
+    <p>Para la <a href="../../../privacy/" hreflang="en">política de privacidad</a> y las <a href="../../../terms/" hreflang="en">condiciones de uso</a>, prevalece la versión original en inglés.</p>
+    <p>Todos los números y CSV de esta página proceden de la salida real del complemento.</p>
+    <p>Blender es una marca registrada de la Blender Foundation. Jinzo Works no está afiliada a la Blender Foundation ni cuenta con su respaldo. Los demás nombres de productos pertenecen a sus respectivos propietarios.</p>
+  </div>
+</footer>
+
+</body>
+</html>

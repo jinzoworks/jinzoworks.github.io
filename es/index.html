@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jinzo Works — complementos de Blender para chapa metálica y curvado de tubos</title>
+<meta name="description" content="Jinzo Works crea pequeños complementos de Blender que convierten modelos en archivos que un taller puede usar: Sheet Metal Unfold (desarrollos en DXF y SVG, tablas de doblado y peso) y Tube Bend Exporter (datos de curvado LRA / XYZ y longitud de corte).">
+<link rel="canonical" href="https://jinzoworks.github.io/es/">
+<link rel="alternate" hreflang="en" href="https://jinzoworks.github.io/">
+<link rel="alternate" hreflang="ja" href="https://jinzoworks.github.io/ja/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jinzoworks.github.io/zh-Hans/">
+<link rel="alternate" hreflang="ko" href="https://jinzoworks.github.io/ko/">
+<link rel="alternate" hreflang="de" href="https://jinzoworks.github.io/de/">
+<link rel="alternate" hreflang="fr" href="https://jinzoworks.github.io/fr/">
+<link rel="alternate" hreflang="es" href="https://jinzoworks.github.io/es/">
+<link rel="alternate" hreflang="x-default" href="https://jinzoworks.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jinzo Works — complementos de Blender para fabricación">
+<meta property="og:description" content="Sheet Metal Unfold y Tube Bend Exporter: de un modelo de Blender a los archivos con los que trabaja un taller.">
+<meta property="og:url" content="https://jinzoworks.github.io/es/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/og-jinzoworks.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logotipo de Jinzo Works: las letras JZW recortadas en un bloque, junto al nombre JINZO WORKS.">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Jinzo Works",
+  "url": "https://jinzoworks.github.io/",
+  "description": "Jinzo Works crea pequeños complementos de Blender que convierten modelos en archivos que un taller puede usar.",
+  "sameAs": [
+    "https://jinzo31.gumroad.com/"
+  ]
+}
+</script>
+</head>
+<body class="theme-index">
+
+<header class="site-header">
+  <div class="wrap lang-row">
+    <nav class="lang-nav" aria-label="Idioma">
+      <a href="../" lang="en" hreflang="en">English</a>
+      <a href="../ja/" lang="ja" hreflang="ja">日本語</a>
+      <a href="../zh-Hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+      <a href="../ko/" lang="ko" hreflang="ko">한국어</a>
+      <a href="../de/" lang="de" hreflang="de">Deutsch</a>
+      <a href="../fr/" lang="fr" hreflang="fr">Français</a>
+      <a href="../es/" lang="es" hreflang="es" aria-current="true">Español</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <a class="brand" href="../es/" aria-current="page">Jinzo Works</a>
+    <nav class="site-nav" aria-label="Sitio">
+      <a href="../es/sheet-metal-unfold/">Sheet Metal Unfold</a>
+      <a href="../es/tube-bend-exporter/">Tube Bend Exporter</a>
+      <a href="../es/guides/">Guías</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">Complementos de Blender</p>
+  <h1>De un modelo de Blender a los archivos con los que trabaja un taller</h1>
+  <p class="lede">Jinzo Works crea pequeños complementos de Blender que convierten modelos en archivos que un taller puede usar.</p>
+  <p class="sub">Sheet Metal Unfold construye cajas y bandejas con pestañas en todos los bordes, alivios de esquina, agujeros y ranuras, calcula el peso y comprueba la pieza plana frente a su chapa antes de hacer el pedido. Tube Bend Exporter genera la tabla LRA y la longitud de corte para una curvadora de tubos. Cada complemento hace una tarea concreta, escribe archivos sencillos (DXF, SVG, CSV, texto) e indica lo que no hace.</p>
+</section>
+
+<section aria-label="Add-ons">
+  <div class="cards">
+    <article class="card smu">
+      <a href="sheet-metal-unfold/"><img src="../img/smu-complex-800.jpg" srcset="../img/smu-complex-800.jpg 800w, ../img/smu-complex.jpg 1600w" sizes="(max-width: 900px) 100vw, 548px" width="800" height="450" alt="A sheet metal chassis folded and as its flat pattern with bend lines."></a>
+      <div class="card-body">
+        <h2>Sheet Metal Unfold</h2>
+        <p>Sheet Metal Unfold es un complemento de Blender que construye piezas de chapa metálica a base de pestañas, con agujeros y ranuras, y exporta el desarrollo (patrón plano) en DXF o SVG con el margen de doblado calculado a partir del factor K, además de una tabla de doblado (CSV) para la plegadora.</p>
+        <ul class="highlights">
+          <li><b>Cajas y bandejas:</b> pestañas en todos los bordes, con retornos, dobleces en Z y perfiles omega</li>
+          <li><b>Alivios de esquina:</b> rectangulares, oblongos o sin alivio</li>
+          <li><b>Agujeros y ranuras</b> en la base y en cualquier pestaña, comprobados frente a los dobleces</li>
+          <li><b>Peso según el material</b> en kg, descontando los agujeros</li>
+          <li><b>Desarrollos en DXF y SVG</b> a escala 1:1 en milímetros</li>
+          <li><b>Comprobación del formato de chapa:</b> ¿cabe la pieza plana en 3×6 ft, 4×8 ft o 1×2 m?</li>
+          <li><b>Comprobación de solapes y colisiones</b> en el desarrollo y en la pieza plegada</li>
+          <li>Interfaz en <b>inglés y japonés</b></li>
+          <li><b>Úselo con Claude y blender-mcp</b> mediante una API de Python</li>
+        </ul>
+        <ul class="facts">
+          <li><b>v1.2.0</b></li>
+          <li>Ejemplo: 11 dobleces → desarrollo de 343.5 × 269.8 mm</li>
+        </ul>
+        <div class="actions"><a class="btn" href="sheet-metal-unfold/">Cómo funciona</a> <a class="btn btn-ghost" href="https://jinzo31.gumroad.com/l/lwyvvl?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=index">Ver en Gumroad</a></div>
+      </div>
+    </article>
+    <article class="card tube">
+      <a href="tube-bend-exporter/"><img src="../img/tube-complex-800.jpg" srcset="../img/tube-complex-800.jpg 800w, ../img/tube-complex.jpg 1600w" sizes="(max-width: 900px) 100vw, 548px" width="800" height="450" alt="A chair frame bent from one tube with eight labelled bends and its LRA table."></a>
+      <div class="card-body">
+        <h2>Tube Bend Exporter</h2>
+        <p>Tube Bend Exporter es un complemento de Blender que convierte la línea central de un tubo curvado en datos de curvado LRA (avance, rotación, ángulo de curvado) y XYZ, además de la longitud de corte, exportados como CSV para una curvadora de tubos.</p>
+        <ul class="highlights">
+          <li><b>CSV LRA y XYZ</b> a partir de una línea central dibujada como polilínea con esquinas</li>
+          <li><b>Longitud de corte</b> del tubo recto antes de curvarlo</li>
+          <li><b>Comprobaciones:</b> tramos rectos más cortos que la mordaza, CLR demasiado ajustado y una prueba aproximada de autocolisión</li>
+          <li>Interfaz e informe en <b>inglés y japonés</b></li>
+        </ul>
+        <ul class="facts">
+          <li><b>v0.1.3</b></li>
+          <li>Ejemplo: 8 curvas → longitud de corte de 3945.090 mm</li>
+        </ul>
+        <div class="actions"><a class="btn" href="tube-bend-exporter/">Cómo funciona</a> <a class="btn btn-ghost" href="https://jinzo31.gumroad.com/l/iowit?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=index">Ver en Gumroad</a></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="guides">
+  <h2>Guías</h2>
+  <ul>
+    <li><a href="guides/blender-sheet-metal-dxf/">¿Cómo despliego chapa metálica en Blender y exporto el desarrollo en DXF?</a></li>
+    <li><a href="guides/sendcutsend-dxf-from-blender/">¿Cómo envío una pieza de chapa de Blender a SendCutSend en DXF?</a></li>
+    <li><a href="guides/k-factor-bend-allowance/">¿Cómo se calcula el margen de doblado con el factor K?</a></li>
+    <li><a href="guides/tube-bending-data-blender/">¿Cómo obtengo en Blender los datos de curvado de tubo (LRA, XYZ) y la longitud de corte?</a></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sobre estos complementos</h2>
+  <ul>
+    <li>Probados en Blender 5.2.6 con Windows 11. Los manifiestos de la extensión admiten Blender 4.2 y posteriores; otras versiones, macOS y Linux aún no se han probado.</li>
+    <li>Todos los números y archivos que aparecen en estas páginas son la salida real de los complementos, y los archivos de ejemplo pueden descargarse desde cada página.</li>
+    <li>Licencia GPL-3.0-or-later, como corresponde a los complementos de Blender. Se venden a través de Gumroad, donde figuran los precios.</li>
+    <li>Vídeos de demostración en YouTube: <a href="https://www.youtube.com/watch?v=0j5yHful-C4">Sheet Metal Unfold (2:24)</a> y <a href="https://www.youtube.com/watch?v=bxJGihiFGxM">Tube Bend Exporter (2:02)</a>.</li>
+    <li>Errores y preguntas: responda al correo del recibo de Gumroad o abra una incidencia en <a href="https://github.com/jinzoworks/jinzoworks.github.io/issues">GitHub</a>.</li>
+  </ul>
+  <p class="updated">Última actualización: 2 de enero de 2027</p>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="sheet-metal-unfold/">Sheet Metal Unfold</a> · <a href="tube-bend-exporter/">Tube Bend Exporter</a> · <a href="guides/">Guías</a> · <a href="../privacy/">Privacidad</a> · <a href="../terms/">Condiciones</a></p>
+    <p>Para la <a href="../privacy/" hreflang="en">política de privacidad</a> y las <a href="../terms/" hreflang="en">condiciones de uso</a>, prevalece la versión original en inglés.</p>
+    <p>Blender es una marca registrada de la Blender Foundation. Jinzo Works no está afiliada a la Blender Foundation ni cuenta con su respaldo.</p>
+  </div>
+</footer>
+
+</body>
+</html>
