@@ -1,0 +1,217 @@
+<!doctype html>
+<!--
+【日本語の要約】答えのページ：「K 係数で曲げ代（bend allowance）を計算するには？ それをする Blender のアドオンは？」と「プレスブレーキ用の曲げ表を Blender から作るには？」（質問集の 3・7・19）。式と実例の数値は説明ページ・実際の出力と同じ（トレー 2.6955 / 2.1045 / 255.79、シャシー 3.3694 / 2.6306 / 343.48、SendCutSend の公開の例 BA 0.1326 in ほか）。K の表の値はアドオンの既定の表。
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bend allowance with a K-factor: formula, worked example and a Blender add-on | Jinzo Works</title>
+<meta name="description" content="BA = θ · (R + K·T). A 90° bend in 1.2 mm steel with R = 1.2 mm and K = 0.43 has BA 2.6955 mm and BD 2.1045 mm. Sheet Metal Unfold computes this for every bend in Blender and writes a bend table CSV.">
+<link rel="canonical" href="https://jinzoworks.github.io/guides/k-factor-bend-allowance/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Bend allowance with a K-factor: formula, worked example and a Blender add-on">
+<meta property="og:description" content="Bend allowance, outside setback and bend deduction, with numbers you can check, and how to get a bend table for the press brake from Blender.">
+<meta property="og:url" content="https://jinzoworks.github.io/guides/k-factor-bend-allowance/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/smu-flat.jpg">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Bend allowance with a K-factor: formula, worked example and a Blender add-on",
+  "description": "BA = θ · (R + K·T). A 90° bend in 1.2 mm steel with R = 1.2 mm and K = 0.43 has BA 2.6955 mm and BD 2.1045 mm. Sheet Metal Unfold computes this for every bend in Blender and writes a bend table CSV.",
+  "inLanguage": "en",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "url": "https://jinzoworks.github.io/guides/k-factor-bend-allowance/",
+  "image": "https://jinzoworks.github.io/img/smu-flat.jpg",
+  "author": { "@type": "Organization", "name": "Jinzo Works", "url": "https://jinzoworks.github.io/" },
+  "publisher": { "@type": "Organization", "name": "Jinzo Works", "url": "https://jinzoworks.github.io/" },
+  "about": { "@type": "SoftwareApplication", "name": "Sheet Metal Unfold", "url": "https://jinzoworks.github.io/sheet-metal-unfold/" }
+}
+</script>
+<!-- FAQ-JSONLD:BEGIN -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is there a Blender add-on that calculates bend allowance with a K-factor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Sheet Metal Unfold computes the bend allowance for every bend from the thickness, the inner radius and the K-factor (from a table, a fixed value or a DIN 6935 based mode), lays out the flat blank, and exports it as DXF and SVG with a bend table CSV. Version 1.2.0 was tested on Blender 5.2.6 under Windows 11."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between bend allowance and bend deduction?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bend allowance is the length of the neutral axis through the bend, BA = θ · (R + K·T). Bend deduction is what you subtract from the sum of the outside flange lengths, BD = 2 · OSSB − BA with OSSB = tan(θ/2) · (R + T). For a 90° bend with R = 1.5 mm, T = 1.5 mm and K = 0.43: BA = 3.3694 mm, BD = 2.6306 mm."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I create a bend table for a press brake from a Blender model?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Build the part with Sheet Metal Unfold and use Export DXF + Bend Table. Next to the DXF it writes part_bends.csv with one row per bend: direction, angle, radius, K, the position of the bend line and BA, OSSB and BD. It does not plan the bend sequence; that depends on the press brake and its tooling."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the K-factor account for springback?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. K sets the flat length. Springback compensation is a machine setting and stays with the shop; Sheet Metal Unfold does not model it."
+      }
+    }
+  ]
+}
+</script>
+<!-- FAQ-JSONLD:END -->
+</head>
+<body class="theme-smu">
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../">Jinzo Works</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a>
+      <a href="../../tube-bend-exporter/">Tube Bend Exporter</a>
+      <a href="../">Guides</a>
+      <a href="../../ja/" lang="ja">日本語</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">Guide · bend allowance</p>
+  <h1>How do I calculate bend allowance with a K-factor?</h1>
+  <p class="lede">Bend allowance is the length of the neutral axis through the bend: BA = θ · (R + K·T), with the bend angle θ in radians, the inner radius R, the thickness T and the K-factor K. For a 90° bend in 1.2 mm mild steel with R = 1.2 mm and K = 0.43, BA = 2.6955 mm and the bend deduction is 2.1045 mm. In Blender, the Sheet Metal Unfold add-on computes this for every bend and writes BA, outside setback and bend deduction per bend to a bend table CSV.</p>
+  <ul class="facts">
+    <li><b>Add-on</b> <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a> 1.2.0</li>
+    <li><b>Checked against</b> SendCutSend's published example and hand calculations</li>
+  </ul>
+</section>
+
+<section id="formulas">
+  <h2>The three numbers</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Term</th><th>Formula</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>K-factor</td><td><code>K = t / T</code></td><td>Where the neutral axis (the layer that keeps its length) sits, as a fraction of the thickness from the inside. Typically about 0.3 to 0.5.</td></tr>
+        <tr><td>Bend allowance (BA)</td><td><code>BA = θ · (R + K·T)</code></td><td>Flat material the bend consumes, measured on the neutral axis</td></tr>
+        <tr><td>Outside setback (OSSB)</td><td><code>OSSB = tan(θ/2) · (R + T)</code></td><td>From the outside corner (virtual sharp) back to where the bend starts</td></tr>
+        <tr><td>Bend deduction (BD)</td><td><code>BD = 2 · OSSB − BA</code></td><td>What you subtract from the outside flange lengths to get the flat length</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Flat length with outside dimensions = the sum of the outside lengths − one BD per bend.</p>
+</section>
+
+<section id="examples">
+  <h2>Worked examples from real exports</h2>
+  <h3>Tray, 1.2 mm mild steel, R = 1.2 mm, K = 0.43</h3>
+  <div class="formula">BA = 1.5708 × (1.2 + 0.43 × 1.2) = 2.6955 mm<br>
+OSSB = tan 45° × (1.2 + 1.2) = 2.4000 mm<br>
+BD = 2 × 2.4000 − 2.6955 = 2.1045 mm<br>
+flat: 40 + 180 + 40 − 2 × 2.1045 = 255.79 mm</div>
+  <p>The exported DXF measures 255.8 mm in that direction, and every row of <a href="../../samples/enclosure_tray_bends.csv" download>enclosure_tray_bends.csv</a> lists BA 2.6955, OSSB 2.4000 and BD 2.1045.</p>
+  <h3>Chassis, 1.5 mm mild steel, R = 1.5 mm, K = 0.43, 11 bends</h3>
+  <div class="formula">BA = 1.5708 × (1.5 + 0.43 × 1.5) = 3.3694 mm · BD = 2 × 3.0 − 3.3694 = 2.6306 mm<br>
+side to side: 12 + 45 + 240 + 45 + 12 − 4 × 2.6306 = 343.48 mm</div>
+  <p>The exported flat pattern is 343.5 × 269.8 mm (<a href="../../samples/chassis.dxf" download>chassis.dxf</a>, <a href="../../samples/chassis_bends.csv" download>chassis_bends.csv</a>).</p>
+  <div class="note">
+    <p>The add-on's unit tests also check SendCutSend's published example for a 5052 aluminium part with a 6 in base and two 2 in flanges (T 0.080 in, R 0.050 in, K 0.43): BA 0.1326 in, BD 0.1274 in, flat length 9.7452 in <a href="#src-scs">[1]</a>.</p>
+  </div>
+</section>
+
+<section id="k">
+  <h2>Which K-factor to use</h2>
+  <p>The one your shop measured, or the one the service publishes for your material and thickness. Real values depend on the machine, the die and the material batch. Without one, Sheet Metal Unfold starts from a generic air-bending table (a rule of thumb):</p>
+  <div class="table-scroll narrow">
+    <table>
+      <thead><tr><th>R / T</th><th class="num">Aluminium</th><th class="num">Steel</th><th class="num">Stainless</th></tr></thead>
+      <tbody>
+        <tr><td>below 1</td><td class="num">0.33</td><td class="num">0.38</td><td class="num">0.40</td></tr>
+        <tr><td>1 to 3</td><td class="num">0.40</td><td class="num">0.43</td><td class="num">0.45</td></tr>
+        <tr><td>above 3</td><td class="num">0.50</td><td class="num">0.50</td><td class="num">0.50</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>You can replace it with a fixed K or a BA adjustment per part. A DIN 6935 based mode is included but has not been checked against the paid standard text.</p>
+</section>
+
+<section id="table">
+  <h2>A bend table for the press brake</h2>
+  <p>The bend table CSV that Sheet Metal Unfold writes next to the DXF has one row per bend: bend number, flange and edge, direction (UP or DOWN, seen from the top face), bend angle, inner radius, thickness, K and where K came from, flange length and dimension mode, the distance from the flange edge and from the base tangent line to the bend centre line, the bend line length, and BA, OSSB and BD. It is UTF-8 with a byte-order mark so Excel opens it cleanly, and the column names can be English or Japanese.</p>
+</section>
+
+<section id="faq" class="faq">
+  <h2>Questions</h2>
+
+  <details open>
+    <summary>Is there a Blender add-on that calculates bend allowance with a K-factor?</summary>
+    <div class="answer">
+      <p>Yes. Sheet Metal Unfold computes the bend allowance for every bend from the thickness, the inner radius and the K-factor (from a table, a fixed value or a DIN 6935 based mode), lays out the flat blank, and exports it as DXF and SVG with a bend table CSV. Version 1.2.0 was tested on Blender 5.2.6 under Windows 11.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>What is the difference between bend allowance and bend deduction?</summary>
+    <div class="answer">
+      <p>Bend allowance is the length of the neutral axis through the bend, BA = θ · (R + K·T). Bend deduction is what you subtract from the sum of the outside flange lengths, BD = 2 · OSSB − BA with OSSB = tan(θ/2) · (R + T). For a 90° bend with R = 1.5 mm, T = 1.5 mm and K = 0.43: BA = 3.3694 mm, BD = 2.6306 mm.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>How do I create a bend table for a press brake from a Blender model?</summary>
+    <div class="answer">
+      <p>Build the part with Sheet Metal Unfold and use Export DXF + Bend Table. Next to the DXF it writes <code>part_bends.csv</code> with one row per bend: direction, angle, radius, K, the position of the bend line and BA, OSSB and BD. It does not plan the bend sequence; that depends on the press brake and its tooling.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Does the K-factor account for springback?</summary>
+    <div class="answer">
+      <p>No. K sets the flat length. Springback compensation is a machine setting and stays with the shop; Sheet Metal Unfold does not model it.</p>
+    </div>
+  </details>
+</section>
+
+<section id="sources">
+  <h2>Sources</h2>
+  <ol class="sources">
+    <li id="src-scs">SendCutSend, guide to calculating bend allowance and bend deduction. <a href="https://sendcutsend.com/blog/guide-to-calculating-bend-allowance-and-bend-deduction/">https://sendcutsend.com/blog/guide-to-calculating-bend-allowance-and-bend-deduction/</a></li>
+    <li id="src-wiki">Wikipedia, Bending (metalworking). <a href="https://en.wikipedia.org/wiki/Bending_(metalworking)">https://en.wikipedia.org/wiki/Bending_(metalworking)</a></li>
+  </ol>
+  <div class="actions">
+    <a class="btn" href="../../sheet-metal-unfold/">Sheet Metal Unfold: full documentation</a>
+    <a class="btn btn-ghost" href="https://jinzo31.gumroad.com/l/lwyvvl?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=guide-k">See it on Gumroad</a>
+  </div>
+  <p class="updated">Last updated: 2 January 2027</p>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="../../">All add-ons</a> · <a href="../">Guides</a> · <a href="../../privacy/">Privacy</a> · <a href="../../terms/">Terms</a></p>
+    <p>All numbers and files on this page come from the add-on's own output.</p>
+    <p>Blender is a trademark of the Blender Foundation. Jinzo Works is not affiliated with or endorsed by the Blender Foundation.</p>
+  </div>
+</footer>
+
+</body>
+</html>

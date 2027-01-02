@@ -263,6 +263,13 @@ blockquote cite { font-style: normal; font-size: 14px; color: var(--muted); }
 
 .updated { color: var(--muted); font-size: 14px; margin-top: 8px; }
 
+/* ---------- guides list ---------- */
+
+.guide-list { max-width: var(--prose); margin: 0; }
+.guide-list dt { font-size: 19px; font-weight: 600; line-height: 1.35; margin-top: 28px; }
+.guide-list dt:first-child { margin-top: 0; }
+.guide-list dd { margin: 6px 0 0; color: var(--text-2); }
+
 /* ---------- responsive ---------- */
 
 @media (max-width: 900px) {
@@ -280,7 +287,7 @@ blockquote cite { font-style: normal; font-size: 14px; color: var(--muted); }
   .hero { padding-top: 32px; }
   main section { margin-top: 56px; }
   .site-header .wrap { flex-wrap: wrap; height: auto; gap: 2px 16px; padding-top: 10px; padding-bottom: 10px; }
-  .site-nav { margin-left: 0; gap: 18px; font-size: 14px; width: 100%; }
+  .site-nav { margin-left: 0; gap: 4px 18px; font-size: 14px; width: 100%; flex-wrap: wrap; }
   .brand { font-size: 13px; }
   .site-nav .wide-only { display: none; }
   th, td { padding: 8px 10px; }

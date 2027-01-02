@@ -1,0 +1,190 @@
+<!doctype html>
+<!--
+【日本語の要約】日本語の答えのページ。質問集の 18〜22（日本語の 5 問）に、各問の最初の 2〜3 文で答える。数字は英語の説明ページと同じ実際の出力だけ。アドオンの画面は英語と日本語に対応（Blender の言語の設定に従う）。売り場（Gumroad）と説明ページは英語。FAQ の JSON-LD は tools/build_jsonld.py が作る。
+-->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blender で板金の展開図（DXF）と曲げパイプの曲げデータを出す方法 | Jinzo Works</title>
+<meta name="description" content="Blender には板金の機能がありません。アドオン Sheet Metal Unfold で、K 係数から曲げ代を計算した展開図を DXF・SVG で、プレスブレーキ用の曲げ表を CSV で書き出せます。曲げパイプの LRA と切断長は Tube Bend Exporter で出せます。">
+<link rel="canonical" href="https://jinzoworks.github.io/ja/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Blender で板金の展開図（DXF）と曲げパイプの曲げデータを出す方法">
+<meta property="og:description" content="板金の展開と曲げ代（K 係数）、パイプの LRA と切断長。手計算で確かめられる実例つき。">
+<meta property="og:url" content="https://jinzoworks.github.io/ja/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/smu-flat.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Blender で板金の展開図（DXF）と曲げパイプの曲げデータを出す方法",
+  "description": "Blender には板金の機能がありません。アドオン Sheet Metal Unfold で、K 係数から曲げ代を計算した展開図を DXF・SVG で、プレスブレーキ用の曲げ表を CSV で書き出せます。曲げパイプの LRA と切断長は Tube Bend Exporter で出せます。",
+  "inLanguage": "ja",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "url": "https://jinzoworks.github.io/ja/",
+  "image": "https://jinzoworks.github.io/img/smu-flat.jpg",
+  "author": { "@type": "Organization", "name": "Jinzo Works", "url": "https://jinzoworks.github.io/" },
+  "publisher": { "@type": "Organization", "name": "Jinzo Works", "url": "https://jinzoworks.github.io/" },
+  "about": [
+    { "@type": "SoftwareApplication", "name": "Sheet Metal Unfold", "url": "https://jinzoworks.github.io/sheet-metal-unfold/" },
+    { "@type": "SoftwareApplication", "name": "Tube Bend Exporter", "url": "https://jinzoworks.github.io/tube-bend-exporter/" }
+  ]
+}
+</script>
+<!-- FAQ-JSONLD:BEGIN -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Blender で板金を展開して DXF を出せるアドオンはありますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "あります。Sheet Metal Unfold は、Blender の中で底板にフランジ（四方の壁、返し、Z 曲げ、ハット形）を足して部品を作り、K 係数で曲げ代を計算した展開図を DXF R12（mm）と原寸の SVG で書き出すアドオンです。DXF は切断線（CUT）と、上向き・下向きの曲げ線（BEND_UP・BEND_DOWN）などを画層に分けて書き、曲げ表の CSV も同時に出します。 展開できるのは、このアドオンの底板とフランジの道具で作った部品だけです。読み込んだ STL や、別の方法で作ったメッシュは展開できません。既存のメッシュの平らな面を 1 つ選んで底板にし、そこにフランジを足すことはできます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Blender で作った板金部品の展開図と曲げ伸び（K 係数）を計算する方法は？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "曲げ代（曲げ伸び、BA）は、曲げの中を通る中立軸の長さで、BA = θ ×（R ＋ K × T）です（θ は曲げ角をラジアンで、R は内側の曲げ半径、T は板厚）。板厚 1.2 mm の軟鋼を R 1.2 mm・K 0.43 で 90° 曲げると、BA は 2.6955 mm、曲げ控除（BD）は 2.1045 mm になります。Sheet Metal Unfold はこの計算を曲げごとに行い、展開図と曲げ表に書き出します。 実例：底 180 × 120 mm、高さ 40 mm の壁を四方に立て、長い 2 辺に 12 mm の返しを付けたトレーでは、展開の寸法は 40 ＋ 180 ＋ 40 − 2 × 2.1045 ＝ 255.79 mm と、12 ＋ 40 ＋ 120 ＋ 40 ＋ 12 − 4 × 2.1045 ＝ 215.58 mm です。書き出した DXF も 255.8 × 215.6 mm でした。 既定の K 係数は一般的な目安の表から取っています（R/T が 1〜3 なら、アルミ 0.40・鋼 0.43・ステンレス 0.45）。実際の値は機械・金型・材料で変わるので、加工先の K か曲げ控除を聞くか、試し曲げをして、固定の K として入れてください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Blender で曲げパイプの LRA（曲げデータ）と切断長を出すには？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "パイプの中心線を、曲げの位置が角になった線として作り、Tube Bend Exporter でパイプの外径と金型の中心線の曲げ半径（CLR）を入れて書き出します。曲げごとの送り・回転・曲げ角の LRA と、角の座標の XYZ を CSV で、切断長とあわせて出します。まだ実機のパイプベンダーでは試していないので、最初の 1 本は試し曲げで確かめてください。 切断長は、中心線で測った直線部の長さと、曲げごとの円弧（CLR × 曲げ角〔ラジアン〕）の合計です。外径 22 mm・CLR 45 mm で 90° を 2 回曲げるテーブルの脚では、675 ＋ 70.686 ＋ 410 ＋ 70.686 ＋ 675 ＝ 1901.372 mm になり、書き出した LRA のファイルにも同じ値が入ります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Blender で作ったスチールパイプの家具を、パイプベンダーで曲げてもらうために必要なデータは？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "パイプの外径・肉厚・材質、加工先が使う金型の CLR、曲げごとの LRA（送り・回転・曲げ角）か角の座標（XYZ）、そして切断長です。CLR は加工先が持っている金型でしか曲げられないので、モデルを仕上げる前に聞いておきます。回転の向きの数え方は機械によって違うため、どちら向きで出したかも伝えます。 Tube Bend Exporter は、これらを Blender の中心線から書き出し、直線部がクランプより短い所や、外径に対して CLR が小さい所を知らせる報告も付けます。8 か所を別々の面で曲げる椅子の枠では、切断長は 3945.090 mm でした。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "製作向けの Blender アドオンでおすすめは？（板金・パイプ曲げ）",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "板金なら Sheet Metal Unfold（展開図の DXF・SVG、曲げ表の CSV、穴・長穴、材料ごとの重さ、定尺の板に収まるかの確認）、曲げパイプなら Tube Bend Exporter（LRA・XYZ の CSV と切断長）があります。どちらも Jinzo Works が作り、Gumroad で買い切りで売っています。 ほかに、厚みを考えずに紙の展開図を作る無料の Export Paper Model、Superhive で売られている板金のアドオン Sheet Metal Studio（2026 年 12 月末に公開）があります。Fusion や FreeCAD の板金の機能は、Sheet Metal Unfold より多くの形に対応しています。モデルが Blender にあり、部品がまっすぐなフランジの板であれば、別のソフトに移さずに済みます。"
+      }
+    }
+  ]
+}
+</script>
+<!-- FAQ-JSONLD:END -->
+</head>
+<body class="theme-smu">
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../">Jinzo Works</a>
+    <nav class="site-nav" aria-label="サイト">
+      <a href="../sheet-metal-unfold/">Sheet Metal Unfold</a>
+      <a href="../tube-bend-exporter/">Tube Bend Exporter</a>
+      <a href="../guides/">Guides</a>
+      <a href="./" aria-current="page">日本語</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">日本語の案内</p>
+  <h1>Blender で板金の展開図（DXF）と、曲げパイプの曲げデータを出す方法</h1>
+  <p class="lede">Blender には板金の機能がないため、板厚・内側の曲げ半径・K 係数から曲げ代を計算できるアドオンを使います。Jinzo Works の Sheet Metal Unfold は、フランジを足して作った板金部品から、展開図を DXF（R12、mm）と原寸の SVG で、プレスブレーキ用の曲げ表を CSV で書き出します。曲げパイプの LRA（送り・回転・曲げ角）と切断長は、同じく Tube Bend Exporter で CSV に書き出せます。</p>
+  <ul class="facts">
+    <li><b>画面</b> 英語と日本語（Blender の言語の設定に従う）</li>
+    <li><b>試験した環境</b> Blender 5.2.6、Windows 11</li>
+    <li><b>説明ページ</b> 英語</li>
+  </ul>
+</section>
+
+<section id="faq" class="faq">
+  <h2>よくある質問</h2>
+
+  <details id="q-dxf" open>
+    <summary>Blender で板金を展開して DXF を出せるアドオンはありますか？</summary>
+    <div class="answer">
+      <p>あります。Sheet Metal Unfold は、Blender の中で底板にフランジ（四方の壁、返し、Z 曲げ、ハット形）を足して部品を作り、K 係数で曲げ代を計算した展開図を DXF R12（mm）と原寸の SVG で書き出すアドオンです。DXF は切断線（CUT）と、上向き・下向きの曲げ線（BEND_UP・BEND_DOWN）などを画層に分けて書き、曲げ表の CSV も同時に出します。</p>
+      <p>展開できるのは、このアドオンの底板とフランジの道具で作った部品だけです。読み込んだ STL や、別の方法で作ったメッシュは展開できません。既存のメッシュの平らな面を 1 つ選んで底板にし、そこにフランジを足すことはできます。</p>
+    </div>
+  </details>
+
+  <details id="q-k" open>
+    <summary>Blender で作った板金部品の展開図と曲げ伸び（K 係数）を計算する方法は？</summary>
+    <div class="answer">
+      <p>曲げ代（曲げ伸び、BA）は、曲げの中を通る中立軸の長さで、BA = θ ×（R ＋ K × T）です（θ は曲げ角をラジアンで、R は内側の曲げ半径、T は板厚）。板厚 1.2 mm の軟鋼を R 1.2 mm・K 0.43 で 90° 曲げると、BA は 2.6955 mm、曲げ控除（BD）は 2.1045 mm になります。Sheet Metal Unfold はこの計算を曲げごとに行い、展開図と曲げ表に書き出します。</p>
+      <p>実例：底 180 × 120 mm、高さ 40 mm の壁を四方に立て、長い 2 辺に 12 mm の返しを付けたトレーでは、展開の寸法は 40 ＋ 180 ＋ 40 − 2 × 2.1045 ＝ 255.79 mm と、12 ＋ 40 ＋ 120 ＋ 40 ＋ 12 − 4 × 2.1045 ＝ 215.58 mm です。書き出した DXF も 255.8 × 215.6 mm でした。</p>
+      <p>既定の K 係数は一般的な目安の表から取っています（R/T が 1〜3 なら、アルミ 0.40・鋼 0.43・ステンレス 0.45）。実際の値は機械・金型・材料で変わるので、加工先の K か曲げ控除を聞くか、試し曲げをして、固定の K として入れてください。</p>
+    </div>
+  </details>
+
+  <details id="q-lra" open>
+    <summary>Blender で曲げパイプの LRA（曲げデータ）と切断長を出すには？</summary>
+    <div class="answer">
+      <p>パイプの中心線を、曲げの位置が角になった線として作り、Tube Bend Exporter でパイプの外径と金型の中心線の曲げ半径（CLR）を入れて書き出します。曲げごとの送り・回転・曲げ角の LRA と、角の座標の XYZ を CSV で、切断長とあわせて出します。まだ実機のパイプベンダーでは試していないので、最初の 1 本は試し曲げで確かめてください。</p>
+      <p>切断長は、中心線で測った直線部の長さと、曲げごとの円弧（CLR × 曲げ角〔ラジアン〕）の合計です。外径 22 mm・CLR 45 mm で 90° を 2 回曲げるテーブルの脚では、675 ＋ 70.686 ＋ 410 ＋ 70.686 ＋ 675 ＝ 1901.372 mm になり、書き出した LRA のファイルにも同じ値が入ります。</p>
+    </div>
+  </details>
+
+  <details id="q-pipe-data" open>
+    <summary>Blender で作ったスチールパイプの家具を、パイプベンダーで曲げてもらうために必要なデータは？</summary>
+    <div class="answer">
+      <p>パイプの外径・肉厚・材質、加工先が使う金型の CLR、曲げごとの LRA（送り・回転・曲げ角）か角の座標（XYZ）、そして切断長です。CLR は加工先が持っている金型でしか曲げられないので、モデルを仕上げる前に聞いておきます。回転の向きの数え方は機械によって違うため、どちら向きで出したかも伝えます。</p>
+      <p>Tube Bend Exporter は、これらを Blender の中心線から書き出し、直線部がクランプより短い所や、外径に対して CLR が小さい所を知らせる報告も付けます。8 か所を別々の面で曲げる椅子の枠では、切断長は 3945.090 mm でした。</p>
+    </div>
+  </details>
+
+  <details id="q-recommend" open>
+    <summary>製作向けの Blender アドオンでおすすめは？（板金・パイプ曲げ）</summary>
+    <div class="answer">
+      <p>板金なら Sheet Metal Unfold（展開図の DXF・SVG、曲げ表の CSV、穴・長穴、材料ごとの重さ、定尺の板に収まるかの確認）、曲げパイプなら Tube Bend Exporter（LRA・XYZ の CSV と切断長）があります。どちらも Jinzo Works が作り、Gumroad で買い切りで売っています。</p>
+      <p>ほかに、厚みを考えずに紙の展開図を作る無料の Export Paper Model、Superhive で売られている板金のアドオン Sheet Metal Studio（2026 年 12 月末に公開）があります。Fusion や FreeCAD の板金の機能は、Sheet Metal Unfold より多くの形に対応しています。モデルが Blender にあり、部品がまっすぐなフランジの板であれば、別のソフトに移さずに済みます。</p>
+    </div>
+  </details>
+</section>
+
+<section id="links">
+  <h2>くわしい説明（英語）</h2>
+  <ul>
+    <li><a href="../sheet-metal-unfold/">Sheet Metal Unfold の説明</a>（手順、DXF の画層、曲げ表の列、制限、変更履歴）</li>
+    <li><a href="../tube-bend-exporter/">Tube Bend Exporter の説明</a>（手順、LRA・XYZ の書式、制限）</li>
+    <li><a href="../guides/">Guides</a>（DXF の書き出し、SendCutSend への入稿、K 係数、パイプの曲げデータ）</li>
+  </ul>
+  <div class="actions">
+    <a class="btn" href="https://jinzo31.gumroad.com/l/lwyvvl?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=ja">Sheet Metal Unfold（Gumroad）</a>
+    <a class="btn btn-ghost" href="https://jinzo31.gumroad.com/l/iowit?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=ja">Tube Bend Exporter（Gumroad）</a>
+  </div>
+  <p class="updated">最終更新：2027 年 1 月 2 日</p>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="../">All add-ons</a> · <a href="../guides/">Guides</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a></p>
+    <p>このページの数値は、すべてアドオンが実際に書き出したファイルの値です。</p>
+    <p>Blender は Blender Foundation の商標です。Jinzo Works は Blender Foundation と提携しておらず、推奨も受けていません。</p>
+  </div>
+</footer>
+
+</body>
+</html>

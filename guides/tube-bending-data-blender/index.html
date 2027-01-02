@@ -1,0 +1,220 @@
+<!doctype html>
+<!--
+【日本語の要約】答えのページ：「Blender の曲げパイプから LRA・XYZ の曲げデータと切断長を出すには？」（質問集の 9〜13・20・21）。数字は Cases/C-20261217-tube-bend-exporter の実際の出力（説明ページと同じ：脚 1901.372 mm、椅子 3945.090 mm と LRA の表）。他の方法は説明ページの比較（各社のページ、2026-12 に確認）の事実だけ。実機のパイプベンダーでは未試験と明記。
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tube bending data (LRA, XYZ) and cut length from a Blender model | Jinzo Works</title>
+<meta name="description" content="Model the tube as a centreline with sharp corners. For each bend the bender needs feed, rotation and bend angle (LRA); the cut length is the straights plus CLR × angle per bend. Tube Bend Exporter writes both as CSV from Blender.">
+<link rel="canonical" href="https://jinzoworks.github.io/guides/tube-bending-data-blender/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tube bending data (LRA, XYZ) and cut length from a Blender model">
+<meta property="og:description" content="What a fabricator needs for a bent-tube part, how the cut length is calculated, a worked example, and the other ways to get the data.">
+<meta property="og:url" content="https://jinzoworks.github.io/guides/tube-bending-data-blender/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/tube-cutlength.jpg">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Tube bending data (LRA, XYZ) and cut length from a Blender model",
+  "description": "Model the tube as a centreline with sharp corners. For each bend the bender needs feed, rotation and bend angle (LRA); the cut length is the straights plus CLR × angle per bend. Tube Bend Exporter writes both as CSV from Blender.",
+  "inLanguage": "en",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "url": "https://jinzoworks.github.io/guides/tube-bending-data-blender/",
+  "image": "https://jinzoworks.github.io/img/tube-cutlength.jpg",
+  "author": { "@type": "Organization", "name": "Jinzo Works", "url": "https://jinzoworks.github.io/" },
+  "publisher": { "@type": "Organization", "name": "Jinzo Works", "url": "https://jinzoworks.github.io/" },
+  "about": { "@type": "SoftwareApplication", "name": "Tube Bend Exporter", "url": "https://jinzoworks.github.io/tube-bend-exporter/" }
+}
+</script>
+<!-- FAQ-JSONLD:BEGIN -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I export tube bending data (LRA / YBC) from Blender?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Blender has no tube-bending output of its own. Draw the tube's centreline with sharp corners, enter the outside diameter and the die's CLR in Tube Bend Exporter, and press Export Bend Data: you get an LRA CSV, an XYZ CSV and the cut length. The LRA values are nominal; machines that keep a corrected set (often called YBC) apply their own springback and elongation corrections."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate the cut length of a bent tube?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add up the straight lengths between tangent points and the arc of every bend, measured on the centreline; each arc is CLR × bend angle in radians. For a 90° bend with CLR 45 mm the arc is 70.686 mm. This assumes the centreline does not stretch; adjust with the shop's test bend."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the Blender equivalent of the Fusion Tube Bending Data Exchanger?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tube Bend Exporter does the export side in Blender: LRA and XYZ CSV and the cut length from a centreline. Unlike the Fusion app, it does not import XYZ data, and it writes CSV and text only, not machine-specific files."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What data do I give a fabricator for a bent steel tube chair or table frame?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The tube size, wall and material, the CLR of their die, the LRA table (feed, rotation, angle per bend) or the XYZ corner points, and the cut length. Tube Bend Exporter writes all of these from the Blender centreline, plus a report with checks for straights shorter than the clamp and a CLR that is tight for the diameter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can each bend have a different radius, or can I use a smooth curve?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. One CLR is used for every bend, as with a single die. A Bézier curve can be the path, but only its anchor points are read, as sharp corners; smooth or variable-radius curves are not fitted."
+      }
+    }
+  ]
+}
+</script>
+<!-- FAQ-JSONLD:END -->
+</head>
+<body class="theme-tube">
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../">Jinzo Works</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a>
+      <a href="../../tube-bend-exporter/">Tube Bend Exporter</a>
+      <a href="../">Guides</a>
+      <a href="../../ja/" lang="ja">日本語</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">Guide · bent tube from Blender</p>
+  <h1>How do I get tube bending data (LRA, XYZ) and the cut length from Blender?</h1>
+  <p class="lede">Model the tube as a centreline with sharp corners, then convert it: for every bend a tube bender needs the feed length, the rotation between bend planes and the bend angle (LRA), and the tube is cut to the straights plus each bend's arc, CLR × angle in radians. Tube Bend Exporter is a Blender add-on that reads the centreline and exports LRA and XYZ bend data as CSV, with the cut length and a text report. It has not yet been run on a real tube bender, so prove the first part with a test bend.</p>
+  <ul class="facts">
+    <li><b>Add-on</b> <a href="../../tube-bend-exporter/">Tube Bend Exporter</a> 0.1.3</li>
+    <li><b>Output</b> LRA CSV, XYZ CSV, report (mm or inch)</li>
+    <li><b>Tested</b> Blender 5.2.6, Windows 11</li>
+  </ul>
+</section>
+
+<section id="needs">
+  <h2>What the fabricator needs</h2>
+  <ul>
+    <li><strong>The tube:</strong> outside diameter, wall thickness and material.</li>
+    <li><strong>The die:</strong> the centreline radius (CLR) they will bend with. Ask for it before you finish the model, because a shop can only bend the radii it has tooling for.</li>
+    <li><strong>The bends:</strong> an LRA table (feed, rotation, angle for every bend, then the last straight), or the corner points (XYZ) that define the same tube.</li>
+    <li><strong>The cut length</strong> of the straight tube before bending.</li>
+    <li><strong>The rotation convention:</strong> machines differ in which way they count rotation. Tube Bend Exporter measures it right-handed about the feed direction and can flip the sign.</li>
+  </ul>
+</section>
+
+<section id="example">
+  <h2>Worked example: a table leg</h2>
+  <p>Tube OD 22 mm, wall 1.5 mm, carbon steel, CLR 45 mm. Centreline points (0, 0, 720), (0, 0, 0), (500, 0, 0), (500, 0, 720) mm: two 90° bends in one plane.</p>
+  <div class="formula">setback = CLR · tan(A/2) = 45 × tan 45° = 45.000 mm<br>
+arc = CLR · A[rad] = 45 × 1.5708 = 70.686 mm<br>
+feeds: 720 − 45 = 675.000 · 500 − 45 − 45 = 410.000 · last straight 675.000<br>
+cut length = 675 + 70.686 + 410 + 70.686 + 675 = 1901.372 mm</div>
+  <p>The exported LRA file has two rows of L 675.000 / 410.000, R 0, A 90, an END row of 675.000, and <code># CUT_LENGTH,1901.372</code> (<a href="../../samples/LegA_lra.csv" download>LegA_lra.csv</a>, <a href="../../samples/LegA_xyz.csv" download>LegA_xyz.csv</a>). For a chair frame with eight bends in different planes, where the rotations are the hard part by hand, the add-on gives a cut length of 3945.090 mm (<a href="../../samples/ChairFrame_lra.csv" download>ChairFrame_lra.csv</a>).</p>
+  <figure>
+    <a href="../../img/tube-cutlength.jpg"><img src="../../img/tube-cutlength.jpg" srcset="../../img/tube-cutlength-800.jpg 800w, ../../img/tube-cutlength.jpg 1600w" sizes="(max-width: 1180px) 100vw, 1120px" width="1600" height="900" loading="lazy" alt="Cut length breakdown for the table leg: straights 675, 410 and 675 mm and two bend arcs of 70.686 mm, total 1901.372 mm."></a>
+  </figure>
+</section>
+
+<section id="compare">
+  <h2>Other ways to get the data</h2>
+  <p>From each tool's own page, checked December 2026.</p>
+  <div class="table-scroll narrow">
+    <table>
+      <thead><tr><th>Option</th><th>What it produces</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Tube Bend Exporter</strong></td><td>LRA and XYZ CSV, cut length and checks from a centreline in Blender</td></tr>
+        <tr><td><strong>Tube Bending Data Exchanger</strong> (Fusion app)</td><td>XYZ and LRA/YBC export and developed length from Fusion geometry; also imports XYZ <a href="#src-tbde">[1]</a></td></tr>
+        <tr><td><strong>Inventor Tube &amp; Pipe</strong></td><td>Bending-machine ASCII files in XYZ or YBC/LRA format <a href="#src-inventor">[2]</a></td></tr>
+        <tr><td><strong>By hand</strong></td><td>Setbacks, arcs and straights per bend, as in the example above</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>In searches in December 2026 (Superhive, Gumroad, Blender Extensions and the forums) we did not find another Blender add-on that exports LRA or XYZ bending data. If your parts are modelled in Fusion, the Fusion app does the same job there.</p>
+</section>
+
+<section id="faq" class="faq">
+  <h2>Questions</h2>
+
+  <details open>
+    <summary>How do I export tube bending data (LRA / YBC) from Blender?</summary>
+    <div class="answer">
+      <p>Blender has no tube-bending output of its own. Draw the tube's centreline with sharp corners, enter the outside diameter and the die's CLR in Tube Bend Exporter, and press Export Bend Data: you get an LRA CSV, an XYZ CSV and the cut length. The LRA values are nominal; machines that keep a corrected set (often called YBC) apply their own springback and elongation corrections.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>How do I calculate the cut length of a bent tube?</summary>
+    <div class="answer">
+      <p>Add up the straight lengths between tangent points and the arc of every bend, measured on the centreline; each arc is CLR × bend angle in radians. For a 90° bend with CLR 45 mm the arc is 70.686 mm. This assumes the centreline does not stretch; adjust with the shop's test bend.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>What is the Blender equivalent of the Fusion Tube Bending Data Exchanger?</summary>
+    <div class="answer">
+      <p>Tube Bend Exporter does the export side in Blender: LRA and XYZ CSV and the cut length from a centreline. Unlike the Fusion app, it does not import XYZ data, and it writes CSV and text only, not machine-specific files.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>What data do I give a fabricator for a bent steel tube chair or table frame?</summary>
+    <div class="answer">
+      <p>The tube size, wall and material, the CLR of their die, the LRA table (feed, rotation, angle per bend) or the XYZ corner points, and the cut length. Tube Bend Exporter writes all of these from the Blender centreline, plus a report with checks for straights shorter than the clamp and a CLR that is tight for the diameter.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Can each bend have a different radius, or can I use a smooth curve?</summary>
+    <div class="answer">
+      <p>No. One CLR is used for every bend, as with a single die. A Bézier curve can be the path, but only its anchor points are read, as sharp corners; smooth or variable-radius curves are not fitted.</p>
+    </div>
+  </details>
+</section>
+
+<section id="sources">
+  <h2>Sources</h2>
+  <ol class="sources">
+    <li id="src-tbde">Autodesk App Store, Tube Bending Data Exchanger. <a href="https://marketplace.autodesk.com/apps/687bbeaf-63aa-4444-ad29-d3da94b04784">https://marketplace.autodesk.com/apps/687bbeaf-63aa-4444-ad29-d3da94b04784</a></li>
+    <li id="src-inventor">Autodesk Inventor help, About Tube Bending Output. <a href="https://help.autodesk.com/cloudhelp/2026/ENU/Inventor-Help/files/GUID-9845B870-C66D-4566-B56D-E045C355BEFF.htm">https://help.autodesk.com/cloudhelp/2026/ENU/Inventor-Help/files/GUID-9845B870-C66D-4566-B56D-E045C355BEFF.htm</a></li>
+  </ol>
+  <div class="actions">
+    <a class="btn" href="../../tube-bend-exporter/">Tube Bend Exporter: full documentation</a>
+    <a class="btn btn-ghost" href="https://jinzo31.gumroad.com/l/iowit?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=guide-tube">See it on Gumroad</a>
+  </div>
+  <p class="updated">Last updated: 2 January 2027</p>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="../../">All add-ons</a> · <a href="../">Guides</a> · <a href="../../privacy/">Privacy</a> · <a href="../../terms/">Terms</a></p>
+    <p>All numbers and CSV on this page come from the add-on's own output.</p>
+    <p>Blender is a trademark of the Blender Foundation. Jinzo Works is not affiliated with or endorsed by the Blender Foundation. Other product names belong to their owners.</p>
+  </div>
+</footer>
+
+</body>
+</html>

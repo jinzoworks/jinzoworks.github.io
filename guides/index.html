@@ -1,0 +1,71 @@
+<!doctype html>
+<!--
+【日本語の要約】答えのページの一覧。各ページの題（質問）と、最初の一文の答え。日本語のページ（/ja/）へのリンク。
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guides: sheet metal and tube bending from Blender | Jinzo Works</title>
+<meta name="description" content="Short, direct answers: unfolding sheet metal in Blender and exporting a DXF flat pattern, sending it to SendCutSend, bend allowance with a K-factor, and tube bending data (LRA, XYZ) and cut length.">
+<link rel="canonical" href="https://jinzoworks.github.io/guides/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Guides: sheet metal and tube bending from Blender">
+<meta property="og:description" content="Direct answers with worked examples you can check by hand.">
+<meta property="og:url" content="https://jinzoworks.github.io/guides/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/og-jinzoworks.png">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+<body class="theme-index">
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../">Jinzo Works</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="../sheet-metal-unfold/">Sheet Metal Unfold</a>
+      <a href="../tube-bend-exporter/">Tube Bend Exporter</a>
+      <a href="./" aria-current="page">Guides</a>
+      <a href="../ja/" lang="ja">日本語</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">Guides</p>
+  <h1>Sheet metal and tube bending from Blender</h1>
+  <p class="lede">Each guide answers one question in its first few sentences, then shows the steps and a worked example whose numbers come from the add-ons' real exports.</p>
+</section>
+
+<section aria-label="Guides">
+  <dl class="guide-list">
+    <dt><a href="blender-sheet-metal-dxf/">How do I unfold sheet metal in Blender and export a DXF flat pattern?</a></dt>
+    <dd>Blender has no sheet metal tools of its own; the Sheet Metal Unfold add-on builds flange-based parts and exports a DXF R12 or 1:1 SVG flat pattern with K-factor bend allowance, plus a bend table CSV.</dd>
+    <dt><a href="sendcutsend-dxf-from-blender/">How do I send a sheet metal part from Blender to SendCutSend as a DXF?</a></dt>
+    <dd>Send the 1:1 flat blank with bend centre lines, made with the shop's own K-factor and radius, and tidy the layers to their guidelines before upload.</dd>
+    <dt><a href="k-factor-bend-allowance/">How do I calculate bend allowance with a K-factor?</a></dt>
+    <dd>BA = θ · (R + K·T). A 90° bend in 1.2 mm steel with R = 1.2 mm and K = 0.43 has BA 2.6955 mm and BD 2.1045 mm.</dd>
+    <dt><a href="tube-bending-data-blender/">How do I get tube bending data (LRA, XYZ) and the cut length from Blender?</a></dt>
+    <dd>Model the centreline with sharp corners; the Tube Bend Exporter add-on writes feed, rotation and angle per bend and the cut length as CSV.</dd>
+    <dt><a href="../ja/" lang="ja">日本語：Blender で板金の展開図（DXF）と曲げパイプの曲げデータを出す方法</a></dt>
+    <dd lang="ja">板金の展開と曲げ代（K 係数）、パイプの LRA と切断長についての質問に、日本語で答えています。</dd>
+  </dl>
+  <p class="updated">Last updated: 2 January 2027</p>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="../">All add-ons</a> · <a href="../sheet-metal-unfold/">Sheet Metal Unfold</a> · <a href="../tube-bend-exporter/">Tube Bend Exporter</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a></p>
+    <p>Blender is a trademark of the Blender Foundation. Jinzo Works is not affiliated with or endorsed by the Blender Foundation.</p>
+  </div>
+</footer>
+
+</body>
+</html>

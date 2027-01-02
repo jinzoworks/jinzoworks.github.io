@@ -1,0 +1,194 @@
+<!doctype html>
+<!--
+【日本語の要約】答えのページ：「Blender の板金を SendCutSend などのレーザー加工の業者に DXF で出すには？」（質問集の 5）。SendCutSend の手引きの内容は 2027-01-02 に読んだ物（案件の記録 case.md と README の出典）。1.2 の DXF は 5 画層なので、先方の手引きの書き方とは違う点をそのまま書き、直し方を書く。1.3 の業者の設定は「次の版（準備中）」の 1 文だけ。SendCutSend への実際のアップロードはしていない、と明記。
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sending a sheet metal part from Blender to SendCutSend as a DXF | Jinzo Works</title>
+<meta name="description" content="Send the flat pattern, not the folded model. How to get a 1:1 DXF flat blank with bend centre lines out of Blender with Sheet Metal Unfold, set it to SendCutSend's bend values, and tidy the layers before upload.">
+<link rel="canonical" href="https://jinzoworks.github.io/guides/sendcutsend-dxf-from-blender/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Sending a sheet metal part from Blender to SendCutSend as a DXF">
+<meta property="og:description" content="The flat blank at 1:1, bend lines at the centre of each bend, the shop's own K and radius, and what to change in the file before upload.">
+<meta property="og:url" content="https://jinzoworks.github.io/guides/sendcutsend-dxf-from-blender/">
+<meta property="og:image" content="https://jinzoworks.github.io/img/smu-export.jpg">
+<meta name="theme-color" content="#1c2024">
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Sending a sheet metal part from Blender to SendCutSend as a DXF",
+  "description": "Send the flat pattern, not the folded model. How to get a 1:1 DXF flat blank with bend centre lines out of Blender with Sheet Metal Unfold, set it to SendCutSend's bend values, and tidy the layers before upload.",
+  "inLanguage": "en",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "url": "https://jinzoworks.github.io/guides/sendcutsend-dxf-from-blender/",
+  "image": "https://jinzoworks.github.io/img/smu-export.jpg",
+  "author": { "@type": "Organization", "name": "Jinzo Works", "url": "https://jinzoworks.github.io/" },
+  "publisher": { "@type": "Organization", "name": "Jinzo Works", "url": "https://jinzoworks.github.io/" },
+  "about": { "@type": "SoftwareApplication", "name": "Sheet Metal Unfold", "url": "https://jinzoworks.github.io/sheet-metal-unfold/" }
+}
+</script>
+<!-- FAQ-JSONLD:BEGIN -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do I upload the folded 3D model or the flat pattern?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For parts you want bent, SendCutSend's guidelines describe a 2D file of the flat blank with bend lines at the centre of each bend. Blender's own DXF export of the folded mesh is not a flat blank; an add-on such as Sheet Metal Unfold unfolds the part with bend allowance first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which K-factor should I use for SendCutSend?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The one in their bending calculator for your material and thickness, together with their inner bend radius. Enter it in Sheet Metal Unfold as a fixed K. With a generic K, the flat blank may not match what their press brake produces."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the same apply to other laser cutting services?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The idea is the same: a 1:1 flat blank with a closed cut outline and bend centre lines, using the shop's own K or bend deduction. Layer, colour and linetype rules differ from shop to shop, so read theirs. If a shop wants the outline only, delete every layer except CUT."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I send an SVG instead?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sheet Metal Unfold also writes the flat pattern as an SVG at 1:1 in millimetres with the same layers as the DXF. Whether a service accepts SVG for bent parts, and which colours it expects, is up to the service. SendCutSend's guidelines give their DXF rules for bend lines, as in the table above."
+      }
+    }
+  ]
+}
+</script>
+<!-- FAQ-JSONLD:END -->
+</head>
+<body class="theme-smu">
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../">Jinzo Works</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a>
+      <a href="../../tube-bend-exporter/">Tube Bend Exporter</a>
+      <a href="../">Guides</a>
+      <a href="../../ja/" lang="ja">日本語</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">Guide · laser cutting and bending services</p>
+  <h1>How do I send a sheet metal part from Blender to SendCutSend as a DXF?</h1>
+  <p class="lede">Send the flat pattern, not the folded model: SendCutSend's bending guidelines ask for a 2D file of the flat blank at 1:1, with the cut lines solid and a dashed bend line at the centre of each bend. Sheet Metal Unfold writes that flat blank from Blender as a DXF R12 in millimetres, with the bend centre lines placed from the K-factor. Set the thickness, inner radius and K to the values SendCutSend lists for your material first, and tidy the layers before you upload.</p>
+  <ul class="facts">
+    <li><b>Add-on</b> <a href="../../sheet-metal-unfold/">Sheet Metal Unfold</a> 1.2.0</li>
+    <li><b>Guidelines read</b> 2 January 2027</li>
+  </ul>
+</section>
+
+<section id="steps">
+  <h2>Step by step</h2>
+  <ol>
+    <li><strong>Pick a material and thickness the service lists.</strong> SendCutSend bends only the thicknesses on its bending chart, and it does not offer custom bend radii. Look up your material and thickness in their bending calculator and note the inner bend radius and the K-factor.</li>
+    <li><strong>Enter those values in the add-on.</strong> In the Sheet Metal panel set the thickness and the inner radius, and set the K-factor mode to a fixed value with their K. The add-on's default K comes from a generic rule-of-thumb table, which is not the shop's.</li>
+    <li><strong>Build the part and read the checks.</strong> Add the flanges, holes and slots, press Show Flat Pattern, and fix what the checks report. Keep the bend angles within what the service bends (5° to 130° in their guidelines).</li>
+    <li><strong>Export.</strong> Export DXF + Bend Table writes <code>part.dxf</code> (and <code>part.svg</code>) at 1:1 in millimetres.</li>
+    <li><strong>Tidy the file to their rules</strong> (table below), upload it in millimetres, and check the flat size against their bending calculator.</li>
+  </ol>
+</section>
+
+<section id="match">
+  <h2>What their guidelines ask, and what the add-on writes</h2>
+  <p>SendCutSend's guidelines as read on 2 January 2027 <a href="#src-scs-bend">[1]</a> <a href="#src-scs-lines">[2]</a>, against the DXF from Sheet Metal Unfold 1.2:</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Their guideline</th><th>Sheet Metal Unfold 1.2 DXF</th><th>What to do</th></tr></thead>
+      <tbody>
+        <tr><td>Flat blank at 1:1, in inches or millimetres</td><td>1:1, millimetres (R12 has no unit setting)</td><td>Choose millimetres on upload</td></tr>
+        <tr><td>Cut lines solid</td><td>Outline, holes and slots on <code>CUT</code>, continuous</td><td>Nothing</td></tr>
+        <tr><td>A dashed bend line at the centre of each bend</td><td>Bend centre lines on <code>BEND_UP</code> (dashed) and <code>BEND_DOWN</code> (dash-dot)</td><td>Set the <code>BEND_DOWN</code> lines to a dashed linetype</td></tr>
+        <tr><td>Only cut lines and bend lines</td><td>Also <code>ETCH</code> (marks at the ends of bend lines) and <code>TEXT</code> (a note per bend)</td><td>Delete the <code>ETCH</code> and <code>TEXT</code> layers</td></tr>
+        <tr><td>All objects on the same layer</td><td>Five layers</td><td>Move the remaining lines to one layer</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>These edits can be made in any 2D CAD program that opens DXF. Keep the original export: the bend notes in <code>TEXT</code> and the bend table CSV are still useful for checking the order. Support for fabricators' own settings is planned for the next version (in preparation).</p>
+  <div class="note">
+    <p>We have not yet uploaded a file from the add-on to SendCutSend's quoting system, so treat the first order as a check. Their guidelines can change; read the current page before you order. SendCutSend is not affiliated with Jinzo Works and has not reviewed this add-on.</p>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <h2>Questions</h2>
+
+  <details open>
+    <summary>Do I upload the folded 3D model or the flat pattern?</summary>
+    <div class="answer">
+      <p>For parts you want bent, SendCutSend's guidelines describe a 2D file of the flat blank with bend lines at the centre of each bend. Blender's own DXF export of the folded mesh is not a flat blank; an add-on such as Sheet Metal Unfold unfolds the part with bend allowance first.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Which K-factor should I use for SendCutSend?</summary>
+    <div class="answer">
+      <p>The one in their bending calculator for your material and thickness, together with their inner bend radius. Enter it in Sheet Metal Unfold as a fixed K. With a generic K, the flat blank may not match what their press brake produces.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Does the same apply to other laser cutting services?</summary>
+    <div class="answer">
+      <p>The idea is the same: a 1:1 flat blank with a closed cut outline and bend centre lines, using the shop's own K or bend deduction. Layer, colour and linetype rules differ from shop to shop, so read theirs. If a shop wants the outline only, delete every layer except <code>CUT</code>.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary>Can I send an SVG instead?</summary>
+    <div class="answer">
+      <p>Sheet Metal Unfold also writes the flat pattern as an SVG at 1:1 in millimetres with the same layers as the DXF. Whether a service accepts SVG for bent parts, and which colours it expects, is up to the service. SendCutSend's guidelines give their DXF rules for bend lines, as in the table above.</p>
+    </div>
+  </details>
+</section>
+
+<section id="sources">
+  <h2>Sources</h2>
+  <ol class="sources">
+    <li id="src-scs-bend">SendCutSend, bending guidelines (read 2 January 2027). <a href="https://sendcutsend.com/guidelines/bending/">https://sendcutsend.com/guidelines/bending/</a> — bending calculator and chart: <a href="https://sendcutsend.com/bending-calculator/">https://sendcutsend.com/bending-calculator/</a></li>
+    <li id="src-scs-lines">SendCutSend, why aren't my bend lines showing up (read 2 January 2027). <a href="https://sendcutsend.com/faq/why-arent-my-bend-lines-showing-up">https://sendcutsend.com/faq/why-arent-my-bend-lines-showing-up</a></li>
+  </ol>
+  <div class="actions">
+    <a class="btn" href="../../sheet-metal-unfold/">Sheet Metal Unfold: full documentation</a>
+    <a class="btn btn-ghost" href="https://jinzo31.gumroad.com/l/lwyvvl?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=guide-scs">See it on Gumroad</a>
+  </div>
+  <p class="updated">Last updated: 2 January 2027</p>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Jinzo Works · <a href="../../">All add-ons</a> · <a href="../">Guides</a> · <a href="../../privacy/">Privacy</a> · <a href="../../terms/">Terms</a></p>
+    <p>Blender is a trademark of the Blender Foundation. Jinzo Works is not affiliated with or endorsed by the Blender Foundation or SendCutSend. Other product names belong to their owners.</p>
+  </div>
+</footer>
+
+</body>
+</html>
