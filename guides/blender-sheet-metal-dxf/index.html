@@ -54,7 +54,7 @@
       "name": "Can Blender export a DXF flat pattern without an add-on?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Not as a flat blank. Exporting a folded mesh to DXF gives its edges, not the unfolded part, and Blender has no bend allowance. You need a tool that unfolds the part with the thickness, the inner radius and the K-factor, such as Sheet Metal Unfold inside Blender or a CAD program with a sheet metal environment."
+        "text": "Not as a flat blank. Exporting a folded mesh to DXF gives its edges, not the unfolded part, and Blender has no bend allowance. You need a tool that unfolds the part with the thickness, the inner radius and the K-factor, such as Sheet Metal Unfold inside Blender."
       }
     },
     {
@@ -70,7 +70,7 @@
       "name": "Is there a cheaper alternative to Fusion sheet metal for Blender users?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "For parts that are plates with straight flanges, Sheet Metal Unfold does the flat pattern, DXF and bend table inside Blender for a one-time price on Gumroad. Free options exist too: the FreeCAD SheetMetal workbench (open source), and Fusion's Personal Use licence for non-commercial work. Fusion and FreeCAD cover more sheet metal features; the add-on saves moving the model out of Blender."
+        "text": "For parts that are plates with straight flanges, Sheet Metal Unfold does the flat pattern, DXF and bend table inside Blender for a one-time price on Gumroad. It saves moving the model out of Blender only to get the flat blank."
       }
     },
     {
@@ -155,24 +155,6 @@ flat, long way: 12 + 40 + 120 + 40 + 12 − 4 × 2.1045 = 215.58 mm</div>
   <p>The exported DXF measures <strong>255.8 × 215.6 mm</strong>. More on the formulas: <a href="../k-factor-bend-allowance/">bend allowance with a K-factor</a>.</p>
 </section>
 
-<section id="compare">
-  <h2>Other ways to get a flat pattern</h2>
-  <p>Facts taken from each tool's own page on the date shown. Prices and terms change, so check the current page.</p>
-  <div class="table-scroll">
-    <table class="compare">
-      <thead><tr><th>Option</th><th>What it does</th><th>Flat pattern out</th></tr></thead>
-      <tbody>
-        <tr><td>Sheet Metal Unfold</td><td>Blender add-on. Parts built from a base plate and flanges on every edge (boxes and trays with four walls, return lips, Z-bends, hat sections), corner reliefs, holes and slots, weight, sheet-size, overlap and collision checks. English and Japanese interface.</td><td>DXF R12 with 5 layers, SVG 1:1, bend table CSV</td></tr>
-        <tr><td>Sheet Metal Studio</td><td>Blender add-on on Superhive, version 1.0.0. Flange profiles (L, U, Z, hat, flat, custom), K-factor bend allowance, holes on the straight part of flanges, weight by material, manufacturing checks. Its page lists four-walled boxes, corner reliefs and hems as not included. <a href="#src-sms">[1]</a></td><td>DXF in mm with CUT, BEND_UP and BEND_DOWN layers, SVG 1:1, bend table CSV <a href="#src-sms">[1]</a></td></tr>
-        <tr><td>Export Paper Model</td><td>Free Blender add-on. Unfolds any mesh into a net for paper; no sheet thickness or bend allowance. <a href="#src-paper">[2]</a></td><td>PDF, SVG</td></tr>
-        <tr><td>FreeCAD SheetMetal workbench</td><td>Free and open source. Sheet metal features and an unfolder with a K-factor. <a href="#src-freecad">[3]</a></td><td>DXF, SVG <a href="#src-freecad">[3]</a></td></tr>
-        <tr><td>Autodesk Fusion</td><td>CAD program with a sheet metal environment and flat patterns. A Personal Use licence exists for non-commercial use. <a href="#src-fusion">[4]</a> <a href="#src-fusion-personal">[5]</a></td><td>DXF with outer and inner profiles, bend lines and text on separate layers <a href="#src-fusion">[4]</a></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p>If you already work in a CAD program with a sheet metal environment, it handles a wider range of features than this add-on. Sheet Metal Unfold is for parts that live in Blender and are plates with straight flanges, where moving the model to another program only to get the flat blank is the expensive step.</p>
-</section>
-
 <section id="faq" class="faq">
   <h2>Questions</h2>
 
@@ -186,7 +168,7 @@ flat, long way: 12 + 40 + 120 + 40 + 12 − 4 × 2.1045 = 215.58 mm</div>
   <details open>
     <summary>Can Blender export a DXF flat pattern without an add-on?</summary>
     <div class="answer">
-      <p>Not as a flat blank. Exporting a folded mesh to DXF gives its edges, not the unfolded part, and Blender has no bend allowance. You need a tool that unfolds the part with the thickness, the inner radius and the K-factor, such as Sheet Metal Unfold inside Blender or a CAD program with a sheet metal environment.</p>
+      <p>Not as a flat blank. Exporting a folded mesh to DXF gives its edges, not the unfolded part, and Blender has no bend allowance. You need a tool that unfolds the part with the thickness, the inner radius and the K-factor, such as Sheet Metal Unfold inside Blender.</p>
     </div>
   </details>
 
@@ -200,7 +182,7 @@ flat, long way: 12 + 40 + 120 + 40 + 12 − 4 × 2.1045 = 215.58 mm</div>
   <details open>
     <summary>Is there a cheaper alternative to Fusion sheet metal for Blender users?</summary>
     <div class="answer">
-      <p>For parts that are plates with straight flanges, Sheet Metal Unfold does the flat pattern, DXF and bend table inside Blender for a one-time price on Gumroad. Free options exist too: the FreeCAD SheetMetal workbench (open source), and Fusion's Personal Use licence for non-commercial work. Fusion and FreeCAD cover more sheet metal features; the add-on saves moving the model out of Blender.</p>
+      <p>For parts that are plates with straight flanges, Sheet Metal Unfold does the flat pattern, DXF and bend table inside Blender for a one-time price on Gumroad. It saves moving the model out of Blender only to get the flat blank.</p>
     </div>
   </details>
 
@@ -212,15 +194,7 @@ flat, long way: 12 + 40 + 120 + 40 + 12 − 4 × 2.1045 = 215.58 mm</div>
   </details>
 </section>
 
-<section id="sources">
-  <h2>Sources</h2>
-  <ol class="sources">
-    <li id="src-sms">Superhive, Sheet Metal Studio product page (read 31 December 2026). <a href="https://superhivemarket.com/products/sheet-metal-studio">https://superhivemarket.com/products/sheet-metal-studio</a></li>
-    <li id="src-paper">Blender manual, Export Paper Model. <a href="https://docs.blender.org/manual/en/3.6/addons/import_export/paper_model.html">https://docs.blender.org/manual/en/3.6/addons/import_export/paper_model.html</a></li>
-    <li id="src-freecad">FreeCAD SheetMetal workbench. <a href="https://github.com/shaise/FreeCAD_SheetMetal">https://github.com/shaise/FreeCAD_SheetMetal</a></li>
-    <li id="src-fusion">Autodesk, Fusion help: export a sheet metal flat pattern as DXF. <a href="https://help.autodesk.com/cloudhelp/ENU/Fusion-Sheet-Metal/files/GUID-9C211F95-7739-460F-BCA4-100AF6A444A2.htm">https://help.autodesk.com/cloudhelp/ENU/Fusion-Sheet-Metal/files/GUID-9C211F95-7739-460F-BCA4-100AF6A444A2.htm</a></li>
-    <li id="src-fusion-personal">Autodesk, Fusion for personal use. <a href="https://www.autodesk.com/campaigns/fusion-360-personal-use-changes">https://www.autodesk.com/campaigns/fusion-360-personal-use-changes</a></li>
-  </ol>
+<section id="more">
   <div class="actions">
     <a class="btn" href="../../sheet-metal-unfold/">Sheet Metal Unfold: full documentation</a>
     <a class="btn btn-ghost" href="https://jinzo31.gumroad.com/l/lwyvvl?utm_source=docs&amp;utm_medium=referral&amp;utm_campaign=guide-dxf">See it on Gumroad</a>
